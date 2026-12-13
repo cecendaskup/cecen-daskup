@@ -428,16 +428,48 @@ useEffect(() => {
               </>
             )}
 
-            {activePage === "Profilim" && (
-              <div className="coming-soon">
-                <div>🐺</div>
-                <h2>Profilim</h2>
-                <p>Ad: {profile?.first_name}</p>
-                <p>Soyad: {profile?.last_name}</p>
-                <p>Kullanıcı adı: @{profile?.username}</p>
-                <p>E-posta: {user.email}</p>
+           {activePage === "Profilim" && (
+  <div className="profile-page">
+    <div className="coming-soon">
+      <div>🐺</div>
+      <h2>Profilim</h2>
+      <p>Ad: {profile?.first_name}</p>
+      <p>Soyad: {profile?.last_name}</p>
+      <p>Kullanıcı adı: @{profile?.username}</p>
+      <p>E-posta: {user.email}</p>
+    </div>
+
+    <div className="feed">
+      <h3>📢 Paylaşımlarım</h3>
+
+      {posts.filter(post => post.user_id === user.id).length === 0 ? (
+        <p>Henüz bir paylaşım yapmadınız.</p>
+      ) : (
+        posts
+          .filter(post => post.user_id === user.id)
+          .map(post => (
+            <article className="post-card" key={post.id}>
+              <div className="post-author">
+                <div className="post-avatar">🐺</div>
+                <div>
+                  <strong>{post.author}</strong>
+                  <small>{post.date}</small>
+                </div>
               </div>
-            )}
+
+              <p>{post.text}</p>
+
+              <div className="post-actions">
+                <button onClick={() => likePost(post.id)}>
+                  {post.liked ? "❤️ Beğeniyi Geri Çek" : "🤍 Beğen"} ({post.likes})
+                </button>
+              </div>
+            </article>
+          ))
+      )}
+    </div>
+  </div>
+)}
 
             {activePage !== "Akış" && activePage !== "Profilim" && (
               <div className="coming-soon">
