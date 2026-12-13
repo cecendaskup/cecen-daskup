@@ -265,8 +265,8 @@ main {
 }
 
 .chechen-flag {
-  width: 150px;
-  height: auto;
+  width: 230px;
+  height: 160px;
   object-fit: contain;
   flex-shrink: 0;
 }
