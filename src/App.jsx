@@ -415,9 +415,9 @@ useEffect(() => {
                       <p>{post.text}</p>
 
                       <div className="post-actions">
-                        <button onClick={() => likePost(post.id)}>
-                          ❤️ Beğen ({post.likes})
-                        </button>
+                       <button onClick={() => likePost(post.id)}>
+  {post.liked ? "❤️ Beğeniyi Geri Çek" : "🤍 Beğen"} ({post.likes})
+</button>
                         <button disabled>💬 Yorum</button>
                       </div>
                     </article>
