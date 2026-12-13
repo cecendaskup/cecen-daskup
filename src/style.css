@@ -237,10 +237,14 @@ main {
     gap: 15px;
   }
 
-  .site-logo,
-  .chechen-flag {
-    width: 75px;
-  }
+ .site-logo {
+  width: 115px;
+  height: 115px;
+}
+
+.chechen-flag {
+  width: 75px;
+}
 
   .site-title {
     flex-basis: 100%;
