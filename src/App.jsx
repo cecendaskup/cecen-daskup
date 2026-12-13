@@ -240,7 +240,7 @@ export default function App() {
 
           <aside className="social-right">
             <div className="right-card">
-              <h3>🇨🇭 ÇEÇEN DASKÜP</h3>
+              <h3>ÇEÇEN DASKÜP</h3>
               <p>
                 Köklerimiz Bir, Geleceğimiz Bir.
               </p>
