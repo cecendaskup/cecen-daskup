@@ -46,7 +46,7 @@ export default function App() {
      <header>
   <div className="site-brand">
     <img
-      src="/cecen-logo.png"
+      src="/cecen-logo.png.png"
       alt="ÇEÇEN DASKÜP Bozkurt Logosu"
       className="site-logo"
     />
