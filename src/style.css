@@ -231,20 +231,63 @@ main {
 }
 
 @media (max-width: 600px) {
-  .site-brand {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-  }
+.site-brand {
+  max-width: 1250px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
 
- .site-logo {
-  width: 115px;
-  height: 115px;
+.site-logo {
+  width: 340px;
+  height: 340px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.site-title {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+
+.site-title h1 {
+  font-size: 36px;
+  letter-spacing: 3px;
+}
+
+.site-title p {
+  margin: 12px 0 0;
+  color: #e8e8e8;
 }
 
 .chechen-flag {
-  width: 75px;
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
 }
+
+@media (max-width: 600px) {
+  .site-brand {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .site-logo {
+    width: 230px;
+    height: 230px;
+    flex-shrink: 1;
+  }
+
+  .chechen-flag {
+    width: 100px;
+    flex-shrink: 0;
+  }
 
   .site-title {
     flex-basis: 100%;
