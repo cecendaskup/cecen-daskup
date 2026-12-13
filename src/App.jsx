@@ -55,7 +55,54 @@ const [showNewPassword, setShowNewPassword] = useState(false);
 
     loadProfile();
   }, [user]);
+useEffect(() => {
+    async function loadPosts() {
+      if (!user) {
+        setPosts([]);
+        return;
+      }
 
+      const { data: postData, error } = await supabase
+        .from("posts")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        setMessage(error.message);
+        return;
+      }
+
+      if (!postData || postData.length === 0) {
+        setPosts([]);
+        return;
+      }
+
+      const postIds = postData.map(post => post.id);
+
+      const [{ data: likes }, { data: comments }] = await Promise.all([
+        supabase.from("likes").select("*").in("post_id", postIds),
+        supabase.from("comments").select("*").in("post_id", postIds)
+      ]);
+
+      const updatedPosts = postData.map(post => ({
+        id: post.id,
+        text: post.content,
+        author: post.author,
+        date: new Date(post.created_at).toLocaleString("tr-TR"),
+        likes: (likes || []).filter(like => like.post_id === post.id).length,
+        liked: (likes || []).some(
+          like => like.post_id === post.id && like.user_id === user.id
+        ),
+        comments: (comments || []).filter(
+          comment => comment.post_id === post.id
+        )
+      }));
+
+      setPosts(updatedPosts);
+    }
+
+    loadPosts();
+  }, [user]);
   async function handleAuth(e) {
     e.preventDefault();
     setMessage("");
