@@ -302,3 +302,17 @@ main {
     font-size: 13px;
   }
 }
+.site-brand .chechen-flag {
+  width: 300px !important;
+  height: 200px !important;
+  max-width: none !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .site-brand .chechen-flag {
+    width: 110px !important;
+    height: 80px !important;
+  }
+}
