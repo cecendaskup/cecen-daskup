@@ -182,11 +182,65 @@ export default function App() {
       const likes = likesResult.data || [];
       const comments = commentsResult.data || [];
 
+      // Gönderi ve yorum sahiplerinin kullanıcı adlarını getir
+      const authorIds = [
+        ...new Set([
+          ...postData.map(post => post.user_id),
+          ...comments.map(comment => comment.user_id),
+        ]),
+      ].filter(Boolean);
+
+      const { data: authorProfiles, error: authorError } =
+        await supabase
+          .from("profiles")
+          .select("id, username")
+          .in("id", authorIds);
+
+      if (!active) return;
+
+      if (authorError) {
+        setMessage(authorError.message);
+        return;
+      }
+
+      const profileMap = new Map(
+        (authorProfiles || []).map(p => [
+          p.id,
+          p.username,
+        ])
+      );
+
+      // E-posta yerine kullanıcı adını göster
+      const displayAuthor = (userId, oldAuthor) => {
+        const name =
+          profileMap.get(userId) ||
+          (userId === user.id ? getUsername() : "");
+
+        if (name) {
+          return "@" + name;
+        }
+
+        // Eski kayıtlarda e-posta varsa gösterme
+        if (
+          oldAuthor &&
+          !oldAuthor.includes("@")
+        ) {
+          return oldAuthor;
+        }
+
+        return "ÇEÇEN DASKÜP Üyesi";
+      };
+
       const formattedPosts = postData.map(post => ({
         id: post.id,
         text: post.content,
         user_id: post.user_id,
-        author: post.author,
+
+        author: displayAuthor(
+          post.user_id,
+          post.author
+        ),
+
         date: new Date(post.created_at).toLocaleString("tr-TR"),
 
         likes: likes.filter(
@@ -199,9 +253,15 @@ export default function App() {
             like.user_id === user.id
         ),
 
-        comments: comments.filter(
-          comment => comment.post_id === post.id
-        ),
+        comments: comments
+          .filter(comment => comment.post_id === post.id)
+          .map(comment => ({
+            ...comment,
+            author: displayAuthor(
+              comment.user_id,
+              comment.author
+            ),
+          })),
       }));
 
       setPosts(formattedPosts);
@@ -212,7 +272,7 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, [user]);
+  }, [user, profile]);
 
   // Üye olma ve giriş yapma
   async function handleAuth(e) {
