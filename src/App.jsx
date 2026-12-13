@@ -87,6 +87,7 @@ useEffect(() => {
       const updatedPosts = postData.map(post => ({
         id: post.id,
         text: post.content,
+        user_id: post.user_id,
         author: post.author,
         date: new Date(post.created_at).toLocaleString("tr-TR"),
         likes: (likes || []).filter(like => like.post_id === post.id).length,
@@ -200,6 +201,7 @@ useEffect(() => {
 
   setPosts(prev => [{
     id: data.id,
+    user_id: data.user_id,
     text: data.content,
     author: data.author,
     date: new Date(data.created_at).toLocaleString("tr-TR"),
