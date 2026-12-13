@@ -6,33 +6,43 @@ export default function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-const [showPassword, setShowPassword] = useState(false);
-const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  
-const [resetCode, setResetCode] = useState("");
-const [newPassword, setNewPassword] = useState("");
-const [confirmNewPassword, setConfirmNewPassword] = useState("");
-const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [username, setUsername] = useState("");
+
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
+  const [posts, setPosts] = useState([]);
+
   const [postText, setPostText] = useState("");
   const [activePage, setActivePage] = useState("Akış");
-  const [posts, setPosts] = useState([]);
+
+  const menuItems = [
+    { icon: "🏠", name: "Akış" },
+    { icon: "👤", name: "Profilim" },
+    { icon: "👥", name: "Arkadaşlar" },
+    { icon: "📷", name: "Fotoğraflar" },
+    { icon: "💬", name: "Mesajlar" },
+    { icon: "🔔", name: "Bildirimler" },
+    { icon: "🏘️", name: "Köylerimiz" },
+  ];
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       setUser(data.session?.user ?? null);
     });
 
-    const { data: listener } =
-      supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
         setUser(session?.user ?? null);
-      });
+      }
+    );
 
     return () => listener.subscription.unsubscribe();
   }, []);
@@ -50,19 +60,25 @@ const [showNewPassword, setShowNewPassword] = useState(false);
         .eq("id", user.id)
         .maybeSingle();
 
-      if (!error) setProfile(data);
+      if (error) {
+        setMessage(error.message);
+        return;
+      }
+
+      setProfile(data);
     }
 
     loadProfile();
   }, [user]);
-useEffect(() => {
+
+  useEffect(() => {
     async function loadPosts() {
       if (!user) {
         setPosts([]);
         return;
       }
 
-      const { data: postData, error } = await supabase
+      const { data, error } = await supabase
         .from("posts")
         .select("*")
         .order("created_at", { ascending: false });
@@ -72,53 +88,71 @@ useEffect(() => {
         return;
       }
 
-      if (!postData || postData.length === 0) {
+      const postData = data || [];
+
+      if (postData.length === 0) {
         setPosts([]);
         return;
       }
 
       const postIds = postData.map(post => post.id);
 
-      const [{ data: likes }, { data: comments }] = await Promise.all([
+      const [likesResult, commentsResult] = await Promise.all([
         supabase.from("likes").select("*").in("post_id", postIds),
-        supabase.from("comments").select("*").in("post_id", postIds)
+        supabase.from("comments").select("*").in("post_id", postIds),
       ]);
 
-      const updatedPosts = postData.map(post => ({
-        id: post.id,
-        text: post.content,
-        user_id: post.user_id,
-        author: post.author,
-        date: new Date(post.created_at).toLocaleString("tr-TR"),
-        likes: (likes || []).filter(like => like.post_id === post.id).length,
-        liked: (likes || []).some(
-          like => like.post_id === post.id && like.user_id === user.id
-        ),
-        comments: (comments || []).filter(
-          comment => comment.post_id === post.id
-        )
-      }));
+      if (likesResult.error) {
+        setMessage(likesResult.error.message);
+        return;
+      }
 
-      setPosts(updatedPosts);
+      const likes = likesResult.data || [];
+      const comments = commentsResult.data || [];
+
+      setPosts(
+        postData.map(post => ({
+          id: post.id,
+          text: post.content,
+          user_id: post.user_id,
+          author: post.author,
+          date: new Date(post.created_at).toLocaleString("tr-TR"),
+          likes: likes.filter(like => like.post_id === post.id).length,
+          liked: likes.some(
+            like =>
+              like.post_id === post.id &&
+              like.user_id === user.id
+          ),
+          comments: comments.filter(
+            comment => comment.post_id === post.id
+          ),
+        }))
+      );
     }
 
     loadPosts();
   }, [user]);
+
   async function handleAuth(e) {
     e.preventDefault();
     setMessage("");
     setLoading(true);
 
     try {
-  if (mode === "register") {
+      if (mode === "register") {
+        if (password !== confirmPassword) {
+          throw new Error("Girdiğiniz şifreler eşleşmiyor!");
+        }
 
-    if (password !== confirmPassword) {
-      throw new Error("Girdiğiniz şifreler eşleşmiyor!");
-    }
+        const cleanUsername = username.trim().toLowerCase();
 
-    const cleanUsername = username.trim().toLowerCase();
+        if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
+          throw new Error(
+            "Kullanıcı adı 3-20 karakter olmalı. İngilizce harf, rakam ve alt çizgi kullanın."
+          );
+        }
 
-        const { data, error } = await supabase.auth.signUp({
+        const { error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
           options: {
@@ -126,21 +160,16 @@ useEffect(() => {
               first_name: firstName.trim(),
               last_name: lastName.trim(),
               username: cleanUsername,
-              display_name: firstName.trim() + " " + lastName.trim(),
+              display_name: `${firstName.trim()} ${lastName.trim()}`,
             },
           },
         });
 
         if (error) throw error;
 
-        if (data.session) {
-          setMessage("Üyeliğiniz başarıyla oluşturuldu!");
-        } else {
-          setMessage(
-            "Kayıt başarılı! E-posta adresinize gönderilen doğrulama bağlantısını kontrol edin."
-          );
-        }
-
+        setMessage(
+          "Kayıt başarılı! E-posta adresinize gönderilen doğrulama bağlantısını kontrol edin."
+        );
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: email.trim(),
@@ -149,13 +178,12 @@ useEffect(() => {
 
         if (error) throw error;
       }
-
     } catch (error) {
       if (
         error.message?.toLowerCase().includes("duplicate") ||
         error.message?.toLowerCase().includes("unique")
       ) {
-        setMessage("Bu kullanıcı adı zaten alınmış. Başka bir kullanıcı adı deneyin.");
+        setMessage("Bu kullanıcı adı zaten alınmış.");
       } else {
         setMessage(error.message);
       }
@@ -170,147 +198,143 @@ useEffect(() => {
     if (error) {
       setMessage(error.message);
     } else {
-      setMessage("Çıkış yaptınız.");
       setActivePage("Akış");
+      setMessage("Çıkış yaptınız.");
     }
   }
 
   async function createPost(e) {
-  e.preventDefault();
-
-  if (!postText.trim() || !user) return;
-
-  const author = profile?.username
-    ? "@" + profile.username
-    : user.email || "ÇEÇEN DASKÜP Üyesi";
-
-  const { data, error } = await supabase
-    .from("posts")
-    .insert({
-      user_id: user.id,
-      author,
-      content: postText.trim()
-    })
-    .select()
-    .single();
-
-  if (error) {
-    setMessage(error.message);
-    return;
-  }
-
-  setPosts(prev => [{
-    id: data.id,
-    user_id: data.user_id,
-    text: data.content,
-    author: data.author,
-    date: new Date(data.created_at).toLocaleString("tr-TR"),
-    likes: 0,
-    liked: false,
-    comments: []
-  }, ...prev]);
-
-  setPostText("");
-  setMessage("Paylaşımın yayınlandı!");
-}
     e.preventDefault();
 
-    if (!postText.trim()) return;
+    if (!postText.trim() || !user) return;
 
-    const newPost = {
-      id: Date.now(),
-      text: postText,
-      author: profile?.username
-        ? "@" + profile.username
-        : user?.email || "ÇEÇEN DASKÜP Üyesi",
-      date: new Date().toLocaleString("tr-TR"),
-      likes: 0,
-    };
+    setLoading(true);
 
-    setPosts(prev => [newPost, ...prev]);
-    setPostText("");
+    const author = profile?.username
+      ? "@" + profile.username
+      : user.email || "ÇEÇEN DASKÜP Üyesi";
+
+    try {
+      const { data, error } = await supabase
+        .from("posts")
+        .insert({
+          user_id: user.id,
+          author,
+          content: postText.trim(),
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      setPosts(prev => [
+        {
+          id: data.id,
+          user_id: data.user_id,
+          text: data.content,
+          author: data.author,
+          date: new Date(data.created_at).toLocaleString("tr-TR"),
+          likes: 0,
+          liked: false,
+          comments: [],
+        },
+        ...prev,
+      ]);
+
+      setPostText("");
+      setMessage("Paylaşımın yayınlandı!");
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function likePost(id) {
-  if (!user) return;
+    if (!user) return;
 
-  const existingLike = await supabase
-    .from("likes")
-    .select("id")
-    .eq("post_id", id)
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (existingLike.error) {
-    setMessage(existingLike.error.message);
-    return;
-  }
-
-  if (existingLike.data) {
-    const { error } = await supabase
+    const existingLike = await supabase
       .from("likes")
-      .delete()
+      .select("id")
       .eq("post_id", id)
-      .eq("user_id", user.id);
+      .eq("user_id", user.id)
+      .maybeSingle();
 
-    if (error) {
-      setMessage(error.message);
+    if (existingLike.error) {
+      setMessage(existingLike.error.message);
       return;
     }
-  } else {
-    const { error } = await supabase
+
+    if (existingLike.data) {
+      const { error } = await supabase
+        .from("likes")
+        .delete()
+        .eq("post_id", id)
+        .eq("user_id", user.id);
+
+      if (error) {
+        setMessage(error.message);
+        return;
+      }
+    } else {
+      const { error } = await supabase
+        .from("likes")
+        .insert({
+          post_id: id,
+          user_id: user.id,
+        });
+
+      if (error) {
+        setMessage(error.message);
+        return;
+      }
+    }
+
+    const { data: likes, error } = await supabase
       .from("likes")
-      .insert({
-        post_id: id,
-        user_id: user.id
-      });
+      .select("*")
+      .eq("post_id", id);
 
     if (error) {
       setMessage(error.message);
       return;
     }
-  }
 
-  const { data: likes, error } = await supabase
-    .from("likes")
-    .select("*")
-    .eq("post_id", id);
-
-  if (error) {
-    setMessage(error.message);
-    return;
-  }
-
-  setPosts(prev =>
-    prev.map(post =>
-      post.id === id
-        ? {
-            ...post,
-            likes: likes.length,
-            liked: likes.some(like => like.user_id === user.id)
-          }
-        : post
-    )
-  );
-}
     setPosts(prev =>
       prev.map(post =>
         post.id === id
-          ? { ...post, likes: post.likes + 1 }
+          ? {
+              ...post,
+              likes: likes.length,
+              liked: likes.some(like => like.user_id === user.id),
+            }
           : post
       )
     );
   }
 
-  const menuItems = [
-    { icon: "🏠", name: "Akış" },
-    { icon: "👤", name: "Profilim" },
-    { icon: "👥", name: "Arkadaşlar" },
-    { icon: "📷", name: "Fotoğraflar" },
-    { icon: "💬", name: "Mesajlar" },
-    { icon: "🔔", name: "Bildirimler" },
-    { icon: "🏘️", name: "Köylerimiz" },
-  ];
+  function renderPost(post) {
+    return (
+      <article className="post-card" key={post.id}>
+        <div className="post-author">
+          <div className="post-avatar">🐺</div>
+          <div>
+            <strong>{post.author}</strong>
+            <small>{post.date}</small>
+          </div>
+        </div>
+
+        <p>{post.text}</p>
+
+        <div className="post-actions">
+          <button onClick={() => likePost(post.id)}>
+            {post.liked ? "❤️ Beğeniyi Geri Çek" : "🤍 Beğen"} ({post.likes})
+          </button>
+          <button disabled>💬 Yorum</button>
+        </div>
+      </article>
+    );
+  }
 
   if (user) {
     return (
@@ -388,7 +412,9 @@ useEffect(() => {
                     onChange={e => setPostText(e.target.value)}
                   />
 
-                  <button type="submit">📢 Paylaş</button>
+                  <button type="submit" disabled={loading}>
+                    {loading ? "Paylaşılıyor..." : "📢 Paylaş"}
+                  </button>
                 </form>
 
                 <div className="feed">
@@ -404,72 +430,33 @@ useEffect(() => {
                     </div>
                   )}
 
-                  {posts.map(post => (
-                    <article className="post-card" key={post.id}>
-                      <div className="post-author">
-                        <div className="post-avatar">🐺</div>
-                        <div>
-                          <strong>{post.author}</strong>
-                          <small>{post.date}</small>
-                        </div>
-                      </div>
-
-                      <p>{post.text}</p>
-
-                      <div className="post-actions">
-                       <button onClick={() => likePost(post.id)}>
-  {post.liked ? "❤️ Beğeniyi Geri Çek" : "🤍 Beğen"} ({post.likes})
-</button>
-                        <button disabled>💬 Yorum</button>
-                      </div>
-                    </article>
-                  ))}
+                  {posts.map(renderPost)}
                 </div>
               </>
             )}
 
-           {activePage === "Profilim" && (
-  <div className="profile-page">
-    <div className="coming-soon">
-      <div>🐺</div>
-      <h2>Profilim</h2>
-      <p>Ad: {profile?.first_name}</p>
-      <p>Soyad: {profile?.last_name}</p>
-      <p>Kullanıcı adı: @{profile?.username}</p>
-      <p>E-posta: {user.email}</p>
-    </div>
+            {activePage === "Profilim" && (
+              <div className="profile-page">
+                <div className="coming-soon">
+                  <div>🐺</div>
+                  <h2>Profilim</h2>
+                  <p>Ad: {profile?.first_name}</p>
+                  <p>Soyad: {profile?.last_name}</p>
+                  <p>Kullanıcı adı: @{profile?.username}</p>
+                  <p>E-posta: {user.email}</p>
+                </div>
 
-    <div className="feed">
-      <h3>📢 Paylaşımlarım</h3>
+                <div className="feed">
+                  <h3>📢 Paylaşımlarım</h3>
 
-      {posts.filter(post => post.user_id === user.id).length === 0 ? (
-        <p>Henüz bir paylaşım yapmadınız.</p>
-      ) : (
-        posts
-          .filter(post => post.user_id === user.id)
-          .map(post => (
-            <article className="post-card" key={post.id}>
-              <div className="post-author">
-                <div className="post-avatar">🐺</div>
-                <div>
-                  <strong>{post.author}</strong>
-                  <small>{post.date}</small>
+                  {posts.filter(post => post.user_id === user.id).length === 0
+                    ? <p>Henüz bir paylaşım yapmadınız.</p>
+                    : posts
+                        .filter(post => post.user_id === user.id)
+                        .map(renderPost)}
                 </div>
               </div>
-
-              <p>{post.text}</p>
-
-              <div className="post-actions">
-                <button onClick={() => likePost(post.id)}>
-                  {post.liked ? "❤️ Beğeniyi Geri Çek" : "🤍 Beğen"} ({post.likes})
-                </button>
-              </div>
-            </article>
-          ))
-      )}
-    </div>
-  </div>
-)}
+            )}
 
             {activePage !== "Akış" && activePage !== "Profilim" && (
               <div className="coming-soon">
@@ -484,6 +471,8 @@ useEffect(() => {
                 </button>
               </div>
             )}
+
+            {message && <p className="auth-message">{message}</p>}
           </main>
 
           <aside className="social-right">
@@ -499,9 +488,7 @@ useEffect(() => {
 
             <div className="right-card">
               <h3>🤝 Topluluğumuz</h3>
-              <p>
-                Türkiye'deki tüm Çeçenleri bir araya getiriyoruz.
-              </p>
+              <p>Türkiye'deki tüm Çeçenleri bir araya getiriyoruz.</p>
             </div>
           </aside>
         </div>
@@ -593,9 +580,7 @@ useEffect(() => {
                     value={username}
                     onChange={e =>
                       setUsername(
-                        e.target.value
-                          .toLowerCase()
-                          .replace(/[^a-z0-9_]/g, "")
+                        e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, "")
                       )
                     }
                     minLength={3}
@@ -619,40 +604,45 @@ useEffect(() => {
               />
 
               <div className="password-field">
-  <input
-    type={showPassword ? "text" : "password"}
-    placeholder="Şifreniz (en az 6 karakter)"
-    value={password}
-    onChange={e => setPassword(e.target.value)}
-    minLength={6}
-    required
-  />
-  <button
-    type="button"
-    onClick={() => setShowPassword(!showPassword)}
-  >
-    {showPassword ? "🙈" : "👁️"}
-  </button>
-</div>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Şifreniz (en az 6 karakter)"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  minLength={6}
+                  required
+                />
 
-{mode === "register" && (
-  <div className="password-field">
-    <input
-      type={showConfirmPassword ? "text" : "password"}
-      placeholder="Şifrenizi tekrar girin"
-      value={confirmPassword}
-      onChange={e => setConfirmPassword(e.target.value)}
-      minLength={6}
-      required
-    />
-    <button
-      type="button"
-      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-    >
-      {showConfirmPassword ? "🙈" : "👁️"}
-    </button>
-  </div>
-)}
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? "🙈" : "👁️"}
+                </button>
+              </div>
+
+              {mode === "register" && (
+                <div className="password-field">
+                  <input
+                    type={showConfirmPassword ? "text" : "password"}
+                    placeholder="Şifrenizi tekrar girin"
+                    value={confirmPassword}
+                    onChange={e => setConfirmPassword(e.target.value)}
+                    minLength={6}
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setShowConfirmPassword(!showConfirmPassword)
+                    }
+                  >
+                    {showConfirmPassword ? "🙈" : "👁️"}
+                  </button>
+                </div>
+              )}
+
               <button
                 type="submit"
                 disabled={loading}
@@ -661,14 +651,12 @@ useEffect(() => {
                 {loading
                   ? "İşleniyor..."
                   : mode === "login"
-                  ? "GİRİŞ YAP"
-                  : "ÜYE OL"}
+                    ? "GİRİŞ YAP"
+                    : "ÜYE OL"}
               </button>
             </form>
 
-            {message && (
-              <p className="auth-message">{message}</p>
-            )}
+            {message && <p className="auth-message">{message}</p>}
 
             <div className="auth-switch">
               {mode === "login"
