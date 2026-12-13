@@ -62,14 +62,13 @@ const [showNewPassword, setShowNewPassword] = useState(false);
     setLoading(true);
 
     try {
-      if (mode === "register") {
-        const cleanUsername = username.trim().toLowerCase();
+  if (mode === "register") {
 
-        if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
-          throw new Error(
-            "Kullanıcı adı 3-20 karakter olmalı. Sadece İngilizce harf, rakam ve _ kullanabilirsiniz."
-          );
-        }
+    if (password !== confirmPassword) {
+      throw new Error("Girdiğiniz şifreler eşleşmiyor!");
+    }
+
+    const cleanUsername = username.trim().toLowerCase();
 
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
