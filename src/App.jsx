@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { supabase } from "./supabase";
 
 export default function App() {
-  // Üyelik ve giriş
   const [mode, setMode] = useState("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -10,26 +9,30 @@ export default function App() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  // Kullanıcı bilgileri
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [username, setUsername] = useState("");
 
-  // Uygulama durumu
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [authReady, setAuthReady] = useState(false);
 
-  // Sosyal platform
   const [posts, setPosts] = useState([]);
+  const [postsLoading, setPostsLoading] = useState(false);
   const [postText, setPostText] = useState("");
   const [commentTexts, setCommentTexts] = useState({});
   const [openComments, setOpenComments] = useState({});
   const [busyLikes, setBusyLikes] = useState({});
   const [busyComments, setBusyComments] = useState({});
   const [activePage, setActivePage] = useState("Akış");
+
+  // Gönderi düzenleme ve menü
+  const [openMenu, setOpenMenu] = useState(null);
+  const [editingPost, setEditingPost] = useState(null);
+  const [editingText, setEditingText] = useState("");
+  const [savingEdit, setSavingEdit] = useState(false);
 
   const menuItems = [
     { icon: "🏠", name: "Akış" },
@@ -41,21 +44,14 @@ export default function App() {
     { icon: "🏘️", name: "Köylerimiz" },
   ];
 
-  // Kullanıcı adını belirle
-  const getUsername = () => {
-    return (
-      profile?.username ||
-      user?.user_metadata?.username ||
-      ""
-    );
-  };
+  const getUsername = () =>
+    profile?.username ||
+    user?.user_metadata?.username ||
+    "";
 
   const getAuthor = () => {
     const name = getUsername();
-
-    return name
-      ? "@" + name
-      : "ÇEÇEN DASKÜP Üyesi";
+    return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
   };
 
   // Oturum kontrolü
@@ -67,9 +63,7 @@ export default function App() {
 
       if (!mounted) return;
 
-      if (error) {
-        setMessage(error.message);
-      }
+      if (error) setMessage(error.message);
 
       setUser(data?.session?.user ?? null);
       setAuthReady(true);
@@ -90,7 +84,7 @@ export default function App() {
     };
   }, []);
 
-  // Profil bilgilerini getir
+  // Profil yükleme
   useEffect(() => {
     let active = true;
 
@@ -109,7 +103,7 @@ export default function App() {
       if (!active) return;
 
       if (error) {
-        setMessage(error.message);
+        setMessage("Profil yüklenemedi: " + error.message);
         return;
       }
 
@@ -123,7 +117,7 @@ export default function App() {
     };
   }, [user]);
 
-  // Paylaşımları, beğenileri ve yorumları getir
+  // Gönderileri, beğenileri ve yorumları veritabanından yükle
   useEffect(() => {
     let active = true;
 
@@ -133,138 +127,116 @@ export default function App() {
         return;
       }
 
-      const { data, error } = await supabase
-        .from("posts")
-        .select("*")
-        .order("created_at", { ascending: false });
+      setPostsLoading(true);
 
-      if (!active) return;
-
-      if (error) {
-        setMessage(error.message);
-        return;
-      }
-
-      const postData = data || [];
-
-      if (postData.length === 0) {
-        setPosts([]);
-        return;
-      }
-
-      const postIds = postData.map(post => post.id);
-
-      const [likesResult, commentsResult] = await Promise.all([
-        supabase
-          .from("likes")
-          .select("post_id,user_id")
-          .in("post_id", postIds),
-
-        supabase
-          .from("comments")
+      try {
+        const { data: postData, error } = await supabase
+          .from("posts")
           .select("*")
-          .in("post_id", postIds)
-          .order("created_at", { ascending: true }),
-      ]);
+          .order("created_at", { ascending: false });
 
-      if (!active) return;
+        if (error) throw error;
+        if (!active) return;
 
-      if (likesResult.error) {
-        setMessage(likesResult.error.message);
-        return;
-      }
+        const postIds = (postData || []).map(p => p.id);
 
-      if (commentsResult.error) {
-        setMessage(commentsResult.error.message);
-        return;
-      }
-
-      const likes = likesResult.data || [];
-      const comments = commentsResult.data || [];
-
-      // Gönderi ve yorum sahiplerinin kullanıcı adlarını getir
-      const authorIds = [
-        ...new Set([
-          ...postData.map(post => post.user_id),
-          ...comments.map(comment => comment.user_id),
-        ]),
-      ].filter(Boolean);
-
-      const { data: authorProfiles, error: authorError } =
-        await supabase
-          .from("profiles")
-          .select("id, username")
-          .in("id", authorIds);
-
-      if (!active) return;
-
-      if (authorError) {
-        setMessage(authorError.message);
-        return;
-      }
-
-      const profileMap = new Map(
-        (authorProfiles || []).map(p => [
-          p.id,
-          p.username,
-        ])
-      );
-
-      // E-posta yerine kullanıcı adını göster
-      const displayAuthor = (userId, oldAuthor) => {
-        const name =
-          profileMap.get(userId) ||
-          (userId === user.id ? getUsername() : "");
-
-        if (name) {
-          return "@" + name;
+        if (postIds.length === 0) {
+          setPosts([]);
+          return;
         }
 
-        // Eski kayıtlarda e-posta varsa gösterme
-        if (
-          oldAuthor &&
-          !oldAuthor.includes("@")
-        ) {
-          return oldAuthor;
+        const [likesResult, commentsResult] = await Promise.all([
+          supabase
+            .from("likes")
+            .select("post_id,user_id")
+            .in("post_id", postIds),
+
+          supabase
+            .from("comments")
+            .select("*")
+            .in("post_id", postIds)
+            .order("created_at", { ascending: true }),
+        ]);
+
+        if (likesResult.error) throw likesResult.error;
+        if (commentsResult.error) throw commentsResult.error;
+
+        const likes = likesResult.data || [];
+        const comments = commentsResult.data || [];
+
+        const authorIds = [
+          ...new Set([
+            ...(postData || []).map(p => p.user_id),
+            ...comments.map(c => c.user_id),
+          ]),
+        ].filter(Boolean);
+
+        let profileMap = new Map();
+
+        if (authorIds.length > 0) {
+          const { data: authorProfiles, error: profileError } =
+            await supabase
+              .from("profiles")
+              .select("id,username")
+              .in("id", authorIds);
+
+          if (profileError) throw profileError;
+
+          profileMap = new Map(
+            (authorProfiles || []).map(p => [p.id, p.username])
+          );
         }
 
-        return "ÇEÇEN DASKÜP Üyesi";
-      };
+        if (!active) return;
 
-      const formattedPosts = postData.map(post => ({
-        id: post.id,
-        text: post.content,
-        user_id: post.user_id,
+        const displayAuthor = (userId, oldAuthor) => {
+          const name =
+            profileMap.get(userId) ||
+            (userId === user.id ? getUsername() : "");
 
-        author: displayAuthor(
-          post.user_id,
-          post.author
-        ),
+          if (name) return "@" + name;
 
-        date: new Date(post.created_at).toLocaleString("tr-TR"),
+          if (oldAuthor && !oldAuthor.includes("@")) {
+            return oldAuthor;
+          }
 
-        likes: likes.filter(
-          like => like.post_id === post.id
-        ).length,
+          return "ÇEÇEN DASKÜP Üyesi";
+        };
 
-        liked: likes.some(
-          like =>
-            like.post_id === post.id &&
-            like.user_id === user.id
-        ),
+        const formattedPosts = (postData || []).map(post => ({
+          id: post.id,
+          text: post.content,
+          user_id: post.user_id,
+          author: displayAuthor(post.user_id, post.author),
+          date: new Date(post.created_at).toLocaleString("tr-TR"),
 
-        comments: comments
-          .filter(comment => comment.post_id === post.id)
-          .map(comment => ({
-            ...comment,
-            author: displayAuthor(
-              comment.user_id,
-              comment.author
-            ),
-          })),
-      }));
+          likes: likes.filter(
+            like => like.post_id === post.id
+          ).length,
 
-      setPosts(formattedPosts);
+          liked: likes.some(
+            like =>
+              like.post_id === post.id &&
+              like.user_id === user.id
+          ),
+
+          comments: comments
+            .filter(c => c.post_id === post.id)
+            .map(c => ({
+              ...c,
+              author: displayAuthor(c.user_id, c.author),
+            })),
+        }));
+
+        setPosts(formattedPosts);
+
+      } catch (error) {
+        if (active) {
+          setMessage("Gönderiler yüklenemedi: " + error.message);
+        }
+      } finally {
+        if (active) setPostsLoading(false);
+      }
     }
 
     loadPosts();
@@ -274,10 +246,9 @@ export default function App() {
     };
   }, [user, profile]);
 
-  // Üye olma ve giriş yapma
+  // Üye olma ve giriş
   async function handleAuth(e) {
     e.preventDefault();
-
     setMessage("");
     setLoading(true);
 
@@ -292,7 +263,7 @@ export default function App() {
         }
 
         if (password !== confirmPassword) {
-          throw new Error("Girdiğiniz şifreler eşleşmiyor!");
+          throw new Error("Şifreler eşleşmiyor!");
         }
 
         if (password.length < 6) {
@@ -300,22 +271,18 @@ export default function App() {
         }
 
         if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
-          throw new Error(
-            "Kullanıcı adı 3-20 karakter olmalı. İngilizce harf, rakam ve alt çizgi kullanın."
-          );
+          throw new Error("Kullanıcı adı 3-20 karakter olmalıdır.");
         }
 
         const { error } = await supabase.auth.signUp({
           email: cleanEmail,
           password,
-
           options: {
             data: {
               first_name: firstName.trim(),
               last_name: lastName.trim(),
               username: cleanUsername,
-              display_name:
-                `${firstName.trim()} ${lastName.trim()}`,
+              display_name: `${firstName.trim()} ${lastName.trim()}`,
             },
           },
         });
@@ -323,12 +290,11 @@ export default function App() {
         if (error) throw error;
 
         setMessage(
-          "Kayıt başarılı! E-posta adresinize gönderilen doğrulama bağlantısını kontrol edin."
+          "Kayıt başarılı! E-posta doğrulama bağlantısını kontrol edin."
         );
 
         setPassword("");
         setConfirmPassword("");
-
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: cleanEmail,
@@ -337,7 +303,6 @@ export default function App() {
 
         if (error) throw error;
       }
-
     } catch (error) {
       const errorText = error.message?.toLowerCase() || "";
 
@@ -350,32 +315,30 @@ export default function App() {
       } else {
         setMessage(error.message || "Bir hata oluştu.");
       }
-
     } finally {
       setLoading(false);
     }
   }
 
-  // Çıkış yap
+  // Çıkış
   async function handleLogout() {
     setLoading(true);
-    setMessage("");
 
     const { error } = await supabase.auth.signOut();
 
     if (error) {
       setMessage(error.message);
     } else {
-      setActivePage("Akış");
       setPosts([]);
       setProfile(null);
+      setActivePage("Akış");
       setMessage("");
     }
 
     setLoading(false);
   }
 
-  // Yeni paylaşım oluştur
+  // Gönderi oluştur
   async function createPost(e) {
     e.preventDefault();
 
@@ -401,7 +364,7 @@ export default function App() {
         id: data.id,
         user_id: data.user_id,
         text: data.content,
-        author: data.author,
+        author: getAuthor(),
         date: new Date(data.created_at).toLocaleString("tr-TR"),
         likes: 0,
         liked: false,
@@ -413,29 +376,132 @@ export default function App() {
       setMessage("Paylaşımın başarıyla yayınlandı!");
 
     } catch (error) {
-      setMessage(error.message);
+      setMessage("Paylaşım yapılamadı: " + error.message);
     } finally {
       setLoading(false);
     }
   }
 
-  // Beğen ve beğeniyi geri çek
+  // Gönderi düzenleme
+  async function savePostEdit(postId) {
+    if (!editingText.trim() || savingEdit) return;
+
+    setSavingEdit(true);
+    setMessage("");
+
+    try {
+      const { data, error } = await supabase
+        .from("posts")
+        .update({ content: editingText.trim() })
+        .eq("id", postId)
+        .eq("user_id", user.id)
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      setPosts(prev =>
+        prev.map(post =>
+          post.id === postId
+            ? { ...post, text: data.content }
+            : post
+        )
+      );
+
+      setEditingPost(null);
+      setEditingText("");
+      setOpenMenu(null);
+      setMessage("Gönderin güncellendi.");
+
+    } catch (error) {
+      setMessage("Düzenleme yapılamadı: " + error.message);
+    } finally {
+      setSavingEdit(false);
+    }
+  }
+
+  // Gönderi silme
+  async function deletePost(postId) {
+    if (!window.confirm("Bu gönderiyi ve yorumlarını silmek istiyor musun?")) {
+      return;
+    }
+
+    setMessage("");
+
+    try {
+      const { data, error } = await supabase
+        .from("posts")
+        .delete()
+        .eq("id", postId)
+        .eq("user_id", user.id)
+        .select("id");
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error("Gönderi silinemedi. Yetkinizi veya RLS ayarlarını kontrol edin.");
+      }
+
+      setPosts(prev => prev.filter(post => post.id !== postId));
+      setOpenMenu(null);
+      setMessage("Gönderi silindi.");
+
+    } catch (error) {
+      setMessage("Silme işlemi başarısız: " + error.message);
+    }
+  }
+
+  // Yorum silme
+  async function deleteComment(postId, commentId) {
+    if (!window.confirm("Bu yorumu silmek istiyor musun?")) return;
+
+    try {
+      const { data, error } = await supabase
+        .from("comments")
+        .delete()
+        .eq("id", commentId)
+        .eq("user_id", user.id)
+        .select("id");
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error("Yorum silinemedi. Yalnızca kendi yorumunuzu silebilirsiniz.");
+      }
+
+      setPosts(prev =>
+        prev.map(post =>
+          post.id === postId
+            ? {
+                ...post,
+                comments: post.comments.filter(
+                  c => c.id !== commentId
+                ),
+              }
+            : post
+        )
+      );
+
+      setMessage("Yorum silindi.");
+
+    } catch (error) {
+      setMessage("Yorum silinemedi: " + error.message);
+    }
+  }
+
+  // Beğeni
   async function likePost(postId) {
     if (!user || busyLikes[postId]) return;
 
-    setBusyLikes(prev => ({
-      ...prev,
-      [postId]: true,
-    }));
+    setBusyLikes(prev => ({ ...prev, [postId]: true }));
 
     try {
-      const { data: existingLike, error: checkError } =
-        await supabase
-          .from("likes")
-          .select("post_id,user_id")
-          .eq("post_id", postId)
-          .eq("user_id", user.id)
-          .maybeSingle();
+      const { data: existingLike, error: checkError } = await supabase
+        .from("likes")
+        .select("post_id,user_id")
+        .eq("post_id", postId)
+        .eq("user_id", user.id)
+        .maybeSingle();
 
       if (checkError) throw checkError;
 
@@ -447,7 +513,6 @@ export default function App() {
           .eq("user_id", user.id);
 
         if (error) throw error;
-
       } else {
         const { error } = await supabase
           .from("likes")
@@ -472,9 +537,7 @@ export default function App() {
             ? {
                 ...post,
                 likes: likes.length,
-                liked: likes.some(
-                  like => like.user_id === user.id
-                ),
+                liked: likes.some(l => l.user_id === user.id),
               }
             : post
         )
@@ -483,23 +546,17 @@ export default function App() {
     } catch (error) {
       setMessage(error.message);
     } finally {
-      setBusyLikes(prev => ({
-        ...prev,
-        [postId]: false,
-      }));
+      setBusyLikes(prev => ({ ...prev, [postId]: false }));
     }
   }
 
-  // Yorum ekle
+  // Yorum ekleme
   async function addComment(postId) {
     const content = commentTexts[postId]?.trim();
 
     if (!content || !user || busyComments[postId]) return;
 
-    setBusyComments(prev => ({
-      ...prev,
-      [postId]: true,
-    }));
+    setBusyComments(prev => ({ ...prev, [postId]: true }));
 
     try {
       const { data, error } = await supabase
@@ -520,31 +577,29 @@ export default function App() {
           post.id === postId
             ? {
                 ...post,
-                comments: [...post.comments, data],
+                comments: [
+                  ...post.comments,
+                  { ...data, author: getAuthor() },
+                ],
               }
             : post
         )
       );
 
-      setCommentTexts(prev => ({
-        ...prev,
-        [postId]: "",
-      }));
-
+      setCommentTexts(prev => ({ ...prev, [postId]: "" }));
       setMessage("Yorumun başarıyla gönderildi.");
 
     } catch (error) {
-      setMessage(error.message);
+      setMessage("Yorum gönderilemedi: " + error.message);
     } finally {
-      setBusyComments(prev => ({
-        ...prev,
-        [postId]: false,
-      }));
+      setBusyComments(prev => ({ ...prev, [postId]: false }));
     }
   }
 
-  // Paylaşım kartı
+  // Gönderi kartı
   function renderPost(post) {
+    const isOwner = post.user_id === user.id;
+
     return (
       <article className="post-card" key={post.id}>
 
@@ -555,20 +610,104 @@ export default function App() {
             <strong>{post.author}</strong>
             <small>{post.date}</small>
           </div>
+
+          {isOwner && (
+            <div style={{ marginLeft: "auto", position: "relative" }}>
+              <button
+                type="button"
+                onClick={() =>
+                  setOpenMenu(openMenu === post.id ? null : post.id)
+                }
+                aria-label="Gönderi seçenekleri"
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  cursor: "pointer",
+                  fontSize: "25px",
+                  padding: "4px 10px",
+                }}
+              >
+                ⋮
+              </button>
+
+              {openMenu === post.id && (
+                <div
+                  style={{
+                    position: "absolute",
+                    right: 0,
+                    top: "35px",
+                    zIndex: 20,
+                    background: "white",
+                    border: "1px solid #ddd",
+                    borderRadius: "8px",
+                    boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                    minWidth: "145px",
+                    padding: "5px",
+                  }}
+                >
+                  <button
+                    type="button"
+                    style={menuButtonStyle}
+                    onClick={() => {
+                      setEditingPost(post.id);
+                      setEditingText(post.text);
+                      setOpenMenu(null);
+                    }}
+                  >
+                    ✏️ Düzenle
+                  </button>
+
+                  <button
+                    type="button"
+                    style={{ ...menuButtonStyle, color: "#c62828" }}
+                    onClick={() => deletePost(post.id)}
+                  >
+                    🗑️ Sil
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
-        <p>{post.text}</p>
+        {editingPost === post.id ? (
+          <div style={{ marginTop: "12px" }}>
+            <textarea
+              value={editingText}
+              onChange={e => setEditingText(e.target.value)}
+              rows={4}
+              style={{ width: "100%", boxSizing: "border-box" }}
+            />
+
+            <button
+              type="button"
+              disabled={savingEdit || !editingText.trim()}
+              onClick={() => savePostEdit(post.id)}
+            >
+              {savingEdit ? "Kaydediliyor..." : "Kaydet"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setEditingPost(null);
+                setEditingText("");
+              }}
+            >
+              Vazgeç
+            </button>
+          </div>
+        ) : (
+          <p>{post.text}</p>
+        )}
 
         <div className="post-actions">
-
           <button
             type="button"
             onClick={() => likePost(post.id)}
             disabled={!!busyLikes[post.id]}
           >
-            {post.liked
-              ? "❤️ Beğeniyi Geri Çek"
-              : "🤍 Beğen"}
+            {post.liked ? "❤️ Beğeniyi Geri Çek" : "🤍 Beğen"}
             {" "}({post.likes})
           </button>
 
@@ -583,7 +722,6 @@ export default function App() {
           >
             💬 Yorum ({post.comments.length})
           </button>
-
         </div>
 
         {openComments[post.id] && (
@@ -594,9 +732,29 @@ export default function App() {
                 <div
                   key={comment.id}
                   className="comment-item"
+                  style={{ position: "relative" }}
                 >
                   <strong>{comment.author}</strong>
                   <p>{comment.content}</p>
+
+                  {comment.user_id === user.id && (
+                    <button
+                      type="button"
+                      onClick={() => deleteComment(post.id, comment.id)}
+                      title="Yorumu sil"
+                      style={{
+                        position: "absolute",
+                        right: 0,
+                        top: 0,
+                        border: "none",
+                        background: "transparent",
+                        cursor: "pointer",
+                        color: "#c62828",
+                      }}
+                    >
+                      🗑️
+                    </button>
+                  )}
                 </div>
               ))}
 
@@ -631,20 +789,27 @@ export default function App() {
                   !!busyComments[post.id]
                 }
               >
-                {busyComments[post.id]
-                  ? "Gönderiliyor..."
-                  : "Gönder"}
+                {busyComments[post.id] ? "Gönderiliyor..." : "Gönder"}
               </button>
             </form>
-
           </div>
         )}
-
       </article>
     );
   }
 
-  // Oturum kontrolü tamamlanana kadar bekle
+  const menuButtonStyle = {
+    display: "block",
+    width: "100%",
+    padding: "10px",
+    textAlign: "left",
+    border: "none",
+    background: "transparent",
+    cursor: "pointer",
+    borderRadius: "5px",
+  };
+
+  // Oturum yükleniyor
   if (!authReady) {
     return (
       <div className="auth-card">
@@ -654,18 +819,14 @@ export default function App() {
     );
   }
 
-  // Giriş yapmış kullanıcı ekranı
+  // Giriş yapılmış ekran
   if (user) {
     return (
       <div className="social-app">
 
         <header className="social-header">
-
           <div className="social-brand">
-            <img
-              src="/cecen-logo.png.png"
-              alt="ÇEÇEN DASKÜP"
-            />
+            <img src="/cecen-logo.png.png" alt="ÇEÇEN DASKÜP" />
 
             <div>
               <h1>ÇEÇEN DASKÜP</h1>
@@ -678,34 +839,23 @@ export default function App() {
               alt="Çeçenistan bayrağı"
             />
           </div>
-
         </header>
 
         <div className="social-layout">
 
-          {/* SOL MENÜ */}
           <aside className="social-sidebar">
-
             <div className="member-info">
-
               <div className="member-avatar">🐺</div>
 
               <strong>
                 {profile?.first_name ||
-                  user.user_metadata?.first_name ||
-                  "Üye"}{" "}
-
+                  user.user_metadata?.first_name || "Üye"}{" "}
                 {profile?.last_name ||
-                  user.user_metadata?.last_name ||
-                  ""}
+                  user.user_metadata?.last_name || ""}
               </strong>
 
-              <small>
-                @{getUsername() || "üye"}
-              </small>
-
+              <small>@{getUsername() || "üye"}</small>
               <small>{user.email}</small>
-
             </div>
 
             <h3>MENÜ</h3>
@@ -737,14 +887,11 @@ export default function App() {
             >
               🚪 Çıkış Yap
             </button>
-
           </aside>
 
-          {/* ANA İÇERİK */}
           <main className="social-main">
 
             <div className="social-welcome">
-
               <h2>
                 Hoş geldin,{" "}
                 {profile?.first_name ||
@@ -756,18 +903,11 @@ export default function App() {
                 ÇEÇEN DASKÜP ailesine hoş geldin.
                 Birlikte daha güçlüyüz!
               </p>
-
             </div>
 
-            {/* AKIŞ */}
             {activePage === "Akış" && (
               <>
-
-                <form
-                  className="create-post"
-                  onSubmit={createPost}
-                >
-
+                <form className="create-post" onSubmit={createPost}>
                   <h3>Bir paylaşım yap</h3>
 
                   <textarea
@@ -781,121 +921,73 @@ export default function App() {
                     type="submit"
                     disabled={loading || !postText.trim()}
                   >
-                    {loading
-                      ? "Paylaşılıyor..."
-                      : "📢 Paylaş"}
+                    {loading ? "Paylaşılıyor..." : "📢 Paylaş"}
                   </button>
-
                 </form>
 
                 <div className="feed">
-
                   <h3>Topluluk Paylaşımları</h3>
 
-                  {posts.length === 0 && (
+                  {postsLoading && <p>Gönderiler yükleniyor...</p>}
+
+                  {!postsLoading && posts.length === 0 && (
                     <div className="empty-feed">
                       <span>🐺</span>
-
-                      <h3>İlk paylaşımı sen yap!</h3>
-
-                      <p>
-                        ÇEÇEN DASKÜP topluluğunda
-                        paylaşımını bekliyoruz.
-                      </p>
+                      <h3>Henüz paylaşım yok.</h3>
+                      <p>İlk paylaşımı sen yap!</p>
                     </div>
                   )}
 
                   {posts.map(renderPost)}
-
                 </div>
-
               </>
             )}
 
-            {/* PROFİLİM */}
             {activePage === "Profilim" && (
               <div className="profile-page">
-
                 <div className="coming-soon">
-
                   <div>🐺</div>
-
                   <h2>Profilim</h2>
 
-                  <p>
-                    Ad: {profile?.first_name ||
-                      user.user_metadata?.first_name}
-                  </p>
-
-                  <p>
-                    Soyad: {profile?.last_name ||
-                      user.user_metadata?.last_name}
-                  </p>
-
-                  <p>
-                    Kullanıcı adı: @{getUsername()}
-                  </p>
-
-                  <p>
-                    E-posta: {user.email}
-                  </p>
-
+                  <p>Ad: {profile?.first_name || user.user_metadata?.first_name}</p>
+                  <p>Soyad: {profile?.last_name || user.user_metadata?.last_name}</p>
+                  <p>Kullanıcı adı: @{getUsername()}</p>
+                  <p>E-posta: {user.email}</p>
                 </div>
 
                 <div className="feed">
-
                   <h3>📢 Paylaşımlarım</h3>
 
-                  {posts.filter(
-                    post => post.user_id === user.id
-                  ).length === 0 ? (
-                    <p>Henüz bir paylaşım yapmadınız.</p>
-                  ) : (
-                    posts
-                      .filter(post => post.user_id === user.id)
-                      .map(renderPost)
-                  )}
-
+                  {posts.filter(p => p.user_id === user.id).length === 0
+                    ? <p>Henüz bir paylaşım yapmadınız.</p>
+                    : posts
+                        .filter(p => p.user_id === user.id)
+                        .map(renderPost)}
                 </div>
-
               </div>
             )}
 
-            {/* DİĞER MENÜLER */}
-            {activePage !== "Akış" &&
-              activePage !== "Profilim" && (
-                <div className="coming-soon">
+            {activePage !== "Akış" && activePage !== "Profilim" && (
+              <div className="coming-soon">
+                <div>🐺</div>
+                <h2>{activePage}</h2>
+                <p>Bu bölüm üzerinde çalışıyoruz.</p>
 
-                  <div>🐺</div>
-
-                  <h2>{activePage}</h2>
-
-                  <p>
-                    Bu bölüm üzerinde çalışıyoruz.
-                    Çok yakında burada olacağız!
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={() => setActivePage("Akış")}
-                  >
-                    Ana Akışa Dön
-                  </button>
-
-                </div>
-              )}
-
-            {message && (
-              <p className="auth-message">
-                {message}
-              </p>
+                <button
+                  type="button"
+                  onClick={() => setActivePage("Akış")}
+                >
+                  Ana Akışa Dön
+                </button>
+              </div>
             )}
 
+            {message && (
+              <p className="auth-message">{message}</p>
+            )}
           </main>
 
-          {/* SAĞ BİLGİ ALANI */}
           <aside className="social-right">
-
             <div className="right-card">
               <h3>ÇEÇEN DASKÜP</h3>
               <p>Köklerimiz Bir, Geleceğimiz Bir.</p>
@@ -908,27 +1000,20 @@ export default function App() {
 
             <div className="right-card">
               <h3>🤝 Topluluğumuz</h3>
-              <p>
-                Türkiye'deki tüm Çeçenleri bir araya getiriyoruz.
-              </p>
+              <p>Türkiye'deki tüm Çeçenleri bir araya getiriyoruz.</p>
             </div>
-
           </aside>
 
         </div>
-
       </div>
     );
   }
 
-  // Giriş yapmamış kullanıcı ekranı
+  // Giriş ekranı
   return (
     <div>
-
       <header>
-
         <div className="site-brand">
-
           <img
             src="/cecen-logo.png.png"
             alt="ÇEÇEN DASKÜP Bozkurt Logosu"
@@ -936,14 +1021,11 @@ export default function App() {
           />
 
           <div className="site-title">
-
             <h1>ÇEÇEN DASKÜP</h1>
-
             <p>
               Çeçen Bozkurt Köyü Dayanışma,
               Sosyal ve Kültürel Platformu
             </p>
-
           </div>
 
           <img
@@ -951,7 +1033,6 @@ export default function App() {
             alt="Çeçenistan bayrağı"
             className="chechen-flag"
           />
-
         </div>
 
         <nav>
@@ -962,34 +1043,24 @@ export default function App() {
           <a href="#iletisim">İletişim</a>
           <a href="#uyelik">Üye Girişi</a>
         </nav>
-
       </header>
 
       <main>
-
         <section id="anasayfa">
-
           <h2>Birlikte Daha Güçlüyüz</h2>
-
           <p>
             Çeçen DASKÜP'e hoş geldiniz.
             Kültürümüzü yaşatmak ve dayanışmamızı
             güçlendirmek için buradayız.
           </p>
-
         </section>
 
-        {/* ÜYELİK */}
         <section id="uyelik" className="auth-section">
-
           <div className="auth-card">
-
             <div className="auth-icon">🐺</div>
 
             <h2>
-              {mode === "login"
-                ? "Üye Girişi"
-                : "Aramıza Katıl"}
+              {mode === "login" ? "Üye Girişi" : "Aramıza Katıl"}
             </h2>
 
             <p className="auth-description">
@@ -998,14 +1069,9 @@ export default function App() {
                 : "ÇEÇEN DASKÜP ailesine katılın."}
             </p>
 
-            <form
-              onSubmit={handleAuth}
-              className="auth-form"
-            >
-
+            <form onSubmit={handleAuth} className="auth-form">
               {mode === "register" && (
                 <>
-
                   <input
                     type="text"
                     placeholder="Adınız"
@@ -1028,8 +1094,7 @@ export default function App() {
                     value={username}
                     onChange={e =>
                       setUsername(
-                        e.target.value
-                          .toLowerCase()
+                        e.target.value.toLowerCase()
                           .replace(/[^a-z0-9_]/g, "")
                       )
                     }
@@ -1042,7 +1107,6 @@ export default function App() {
                     Kullanıcı adınız size özel olacaktır.
                     İngilizce harf, rakam ve alt çizgi kullanabilirsiniz.
                   </small>
-
                 </>
               )}
 
@@ -1054,9 +1118,7 @@ export default function App() {
                 required
               />
 
-              {/* ŞİFRE */}
               <div className="password-field">
-
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="Şifreniz (en az 6 karakter)"
@@ -1068,30 +1130,19 @@ export default function App() {
 
                 <button
                   type="button"
-                  onClick={() =>
-                    setShowPassword(prev => !prev)
-                  }
+                  onClick={() => setShowPassword(prev => !prev)}
                 >
                   {showPassword ? "🙈" : "👁️"}
                 </button>
-
               </div>
 
-              {/* ŞİFRE TEKRARI */}
               {mode === "register" && (
                 <div className="password-field">
-
                   <input
-                    type={
-                      showConfirmPassword
-                        ? "text"
-                        : "password"
-                    }
+                    type={showConfirmPassword ? "text" : "password"}
                     placeholder="Şifrenizi tekrar girin"
                     value={confirmPassword}
-                    onChange={e =>
-                      setConfirmPassword(e.target.value)
-                    }
+                    onChange={e => setConfirmPassword(e.target.value)}
                     minLength={6}
                     required
                   />
@@ -1104,7 +1155,6 @@ export default function App() {
                   >
                     {showConfirmPassword ? "🙈" : "👁️"}
                   </button>
-
                 </div>
               )}
 
@@ -1115,21 +1165,15 @@ export default function App() {
               >
                 {loading
                   ? "İşleniyor..."
-                  : mode === "login"
-                    ? "GİRİŞ YAP"
-                    : "ÜYE OL"}
+                  : mode === "login" ? "GİRİŞ YAP" : "ÜYE OL"}
               </button>
-
             </form>
 
             {message && (
-              <p className="auth-message">
-                {message}
-              </p>
+              <p className="auth-message">{message}</p>
             )}
 
             <div className="auth-switch">
-
               {mode === "login"
                 ? "Henüz üye değil misiniz?"
                 : "Zaten hesabınız var mı?"}
@@ -1140,25 +1184,17 @@ export default function App() {
                   setMode(prev =>
                     prev === "login" ? "register" : "login"
                   );
-
                   setMessage("");
                   setPassword("");
                   setConfirmPassword("");
                 }}
               >
-                {mode === "login"
-                  ? "Üye Ol"
-                  : "Giriş Yap"}
+                {mode === "login" ? "Üye Ol" : "Giriş Yap"}
               </button>
-
             </div>
-
           </div>
-
         </section>
-
       </main>
-
     </div>
   );
 }
