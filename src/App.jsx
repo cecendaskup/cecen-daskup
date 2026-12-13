@@ -56,11 +56,11 @@ export default function App() {
       <p>Çeçen Bozkurt Köyü Dayanışma, Sosyal ve Kültürel Platformu</p>
     </div>
 
-    <img
-      src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_the_Chechen_Republic_of_Ichkeria.svg"
-      alt="Çeçenistan bayrağı"
-      className="chechen-flag"
-    />
+<img
+  src="/cecen%20bayrak.jpeg"
+  alt="Çeçenistan bayrağı"
+  className="chechen-flag"
+/>
   </div>
 
   <nav>
