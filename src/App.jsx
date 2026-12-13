@@ -174,7 +174,43 @@ useEffect(() => {
     }
   }
 
-  function createPost(e) {
+  async function createPost(e) {
+  e.preventDefault();
+
+  if (!postText.trim() || !user) return;
+
+  const author = profile?.username
+    ? "@" + profile.username
+    : user.email || "ÇEÇEN DASKÜP Üyesi";
+
+  const { data, error } = await supabase
+    .from("posts")
+    .insert({
+      user_id: user.id,
+      author,
+      content: postText.trim()
+    })
+    .select()
+    .single();
+
+  if (error) {
+    setMessage(error.message);
+    return;
+  }
+
+  setPosts(prev => [{
+    id: data.id,
+    text: data.content,
+    author: data.author,
+    date: new Date(data.created_at).toLocaleString("tr-TR"),
+    likes: 0,
+    liked: false,
+    comments: []
+  }, ...prev]);
+
+  setPostText("");
+  setMessage("Paylaşımın yayınlandı!");
+}
     e.preventDefault();
 
     if (!postText.trim()) return;
