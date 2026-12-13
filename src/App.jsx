@@ -255,7 +255,7 @@ export default function App() {
 
     const existingLike = await supabase
       .from("likes")
-      .select("id")
+      .select("post_id,user_id")
       .eq("post_id", id)
       .eq("user_id", user.id)
       .maybeSingle();
