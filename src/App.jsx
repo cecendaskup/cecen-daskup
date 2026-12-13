@@ -19,7 +19,7 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [posts, setPosts] = useState([]);
-
+const [commentTexts, setCommentTexts] = useState({});
   const [postText, setPostText] = useState("");
   const [activePage, setActivePage] = useState("Akış");
 
@@ -312,7 +312,44 @@ export default function App() {
       )
     );
   }
+async function addComment(postId) {
+  const content = commentTexts[postId]?.trim();
 
+  if (!content || !user) return;
+
+  const author = profile?.username
+    ? "@" + profile.username
+    : "ÇEÇEN DASKÜP Üyesi";
+
+  const { data, error } = await supabase
+    .from("comments")
+    .insert({
+      post_id: postId,
+      user_id: user.id,
+      author,
+      content,
+    })
+    .select()
+    .single();
+
+  if (error) {
+    setMessage(error.message);
+    return;
+  }
+
+  setPosts(prev =>
+    prev.map(post =>
+      post.id === postId
+        ? { ...post, comments: [...post.comments, data] }
+        : post
+    )
+  );
+
+  setCommentTexts(prev => ({
+    ...prev,
+    [postId]: "",
+  }));
+}
   function renderPost(post) {
     return (
       <article className="post-card" key={post.id}>
