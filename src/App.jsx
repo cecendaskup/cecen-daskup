@@ -229,7 +229,68 @@ useEffect(() => {
     setPostText("");
   }
 
-  function likePost(id) {
+  async function likePost(id) {
+  if (!user) return;
+
+  const existingLike = await supabase
+    .from("likes")
+    .select("id")
+    .eq("post_id", id)
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (existingLike.error) {
+    setMessage(existingLike.error.message);
+    return;
+  }
+
+  if (existingLike.data) {
+    const { error } = await supabase
+      .from("likes")
+      .delete()
+      .eq("post_id", id)
+      .eq("user_id", user.id);
+
+    if (error) {
+      setMessage(error.message);
+      return;
+    }
+  } else {
+    const { error } = await supabase
+      .from("likes")
+      .insert({
+        post_id: id,
+        user_id: user.id
+      });
+
+    if (error) {
+      setMessage(error.message);
+      return;
+    }
+  }
+
+  const { data: likes, error } = await supabase
+    .from("likes")
+    .select("*")
+    .eq("post_id", id);
+
+  if (error) {
+    setMessage(error.message);
+    return;
+  }
+
+  setPosts(prev =>
+    prev.map(post =>
+      post.id === id
+        ? {
+            ...post,
+            likes: likes.length,
+            liked: likes.some(like => like.user_id === user.id)
+          }
+        : post
+    )
+  );
+}
     setPosts(prev =>
       prev.map(post =>
         post.id === id
