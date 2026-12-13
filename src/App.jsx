@@ -136,6 +136,7 @@ export default function App() {
           .order("created_at", { ascending: false });
 
         if (error) throw error;
+        console.log("YÜKLENEN GÖNDERİLER:", postData);
         if (!active) return;
 
         const postIds = (postData || []).map(p => p.id);
