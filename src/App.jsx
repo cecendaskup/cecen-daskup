@@ -20,6 +20,7 @@ export default function App() {
   const [profile, setProfile] = useState(null);
   const [posts, setPosts] = useState([]);
 const [commentTexts, setCommentTexts] = useState({});
+  const [openComments, setOpenComments] = useState({});
   const [postText, setPostText] = useState("");
   const [activePage, setActivePage] = useState("Akış");
 
@@ -367,7 +368,47 @@ async function addComment(postId) {
           <button onClick={() => likePost(post.id)}>
             {post.liked ? "❤️ Beğeniyi Geri Çek" : "🤍 Beğen"} ({post.likes})
           </button>
-          <button disabled>💬 Yorum</button>
+          <button
+  type="button"
+  onClick={() =>
+    setOpenComments(prev => ({
+      ...prev,
+      [post.id]: !prev[post.id],
+    }))
+  }
+>
+  💬 Yorum ({post.comments.length})
+</button>
+          {openComments[post.id] && (
+  <div className="comments-section">
+  {post.comments.map(comment => (
+    <div key={comment.id} className="comment-item">
+      <strong>{comment.author}</strong>
+      <p>{comment.content}</p>
+    </div>
+)}
+
+  <form
+    onSubmit={e => {
+      e.preventDefault();
+      addComment(post.id);
+    }}
+  >
+    <input
+      type="text"
+      placeholder="Yorumunu yaz..."
+      value={commentTexts[post.id] || ""}
+      onChange={e =>
+        setCommentTexts(prev => ({
+          ...prev,
+          [post.id]: e.target.value,
+        }))
+      }
+    />
+
+    <button type="submit">Gönder</button>
+  </form>
+</div>
         </div>
       </article>
     );
