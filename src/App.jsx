@@ -5,9 +5,13 @@ export default function App() {
   const [mode, setMode] = useState("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [username, setUsername] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [user, setUser] = useState(null);
+  const [profile, setProfile] = useState(null);
   const [postText, setPostText] = useState("");
   const [activePage, setActivePage] = useState("Akış");
   const [posts, setPosts] = useState([]);
@@ -25,6 +29,25 @@ export default function App() {
     return () => listener.subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    async function loadProfile() {
+      if (!user) {
+        setProfile(null);
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (!error) setProfile(data);
+    }
+
+    loadProfile();
+  }, [user]);
+
   async function handleAuth(e) {
     e.preventDefault();
     setMessage("");
@@ -32,24 +55,55 @@ export default function App() {
 
     try {
       if (mode === "register") {
-        const { error } = await supabase.auth.signUp({
-          email,
+        const cleanUsername = username.trim().toLowerCase();
+
+        if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
+          throw new Error(
+            "Kullanıcı adı 3-20 karakter olmalı. Sadece İngilizce harf, rakam ve _ kullanabilirsiniz."
+          );
+        }
+
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(),
           password,
+          options: {
+            data: {
+              first_name: firstName.trim(),
+              last_name: lastName.trim(),
+              username: cleanUsername,
+              display_name: firstName.trim() + " " + lastName.trim(),
+            },
+          },
         });
 
         if (error) throw error;
 
-        setMessage("Kayıt başarılı! E-postanızı kontrol edin.");
+        if (data.session) {
+          setMessage("Üyeliğiniz başarıyla oluşturuldu!");
+        } else {
+          setMessage(
+            "Kayıt başarılı! E-posta adresinize gönderilen doğrulama bağlantısını kontrol edin."
+          );
+        }
+
       } else {
         const { error } = await supabase.auth.signInWithPassword({
-          email,
+          email: email.trim(),
           password,
         });
 
         if (error) throw error;
       }
+
     } catch (error) {
-      setMessage(error.message);
+      if (
+        error.message?.toLowerCase().includes("duplicate") ||
+        error.message?.toLowerCase().includes("unique")
+      ) {
+        setMessage("Bu kullanıcı adı zaten alınmış. Başka bir kullanıcı adı deneyin.");
+      } else {
+        setMessage(error.message);
+      }
     } finally {
       setLoading(false);
     }
@@ -74,21 +128,25 @@ export default function App() {
     const newPost = {
       id: Date.now(),
       text: postText,
-      author: user?.email || "ÇEÇEN DASKÜP Üyesi",
+      author: profile?.username
+        ? "@" + profile.username
+        : user?.email || "ÇEÇEN DASKÜP Üyesi",
       date: new Date().toLocaleString("tr-TR"),
       likes: 0,
     };
 
-    setPosts([newPost, ...posts]);
+    setPosts(prev => [newPost, ...prev]);
     setPostText("");
   }
 
   function likePost(id) {
-    setPosts(posts.map(post =>
-      post.id === id
-        ? { ...post, likes: post.likes + 1 }
-        : post
-    ));
+    setPosts(prev =>
+      prev.map(post =>
+        post.id === id
+          ? { ...post, likes: post.likes + 1 }
+          : post
+      )
+    );
   }
 
   const menuItems = [
@@ -106,10 +164,7 @@ export default function App() {
       <div className="social-app">
         <header className="social-header">
           <div className="social-brand">
-            <img
-              src="/cecen-logo.png.png"
-              alt="ÇEÇEN DASKÜP"
-            />
+            <img src="/cecen-logo.png.png" alt="ÇEÇEN DASKÜP" />
             <div>
               <h1>ÇEÇEN DASKÜP</h1>
               <p>Sosyal Platform</p>
@@ -126,7 +181,13 @@ export default function App() {
           <aside className="social-sidebar">
             <div className="member-info">
               <div className="member-avatar">🐺</div>
-              <strong>Üye Hesabım</strong>
+              <strong>
+                {profile?.first_name || "Üye"}{" "}
+                {profile?.last_name || "Hesabım"}
+              </strong>
+              <small>
+                @{profile?.username || user.user_metadata?.username || "üye"}
+              </small>
               <small>{user.email}</small>
             </div>
 
@@ -147,17 +208,16 @@ export default function App() {
               </button>
             ))}
 
-            <button
-              className="side-logout"
-              onClick={handleLogout}
-            >
+            <button className="side-logout" onClick={handleLogout}>
               🚪 Çıkış Yap
             </button>
           </aside>
 
           <main className="social-main">
             <div className="social-welcome">
-              <h2>Hoş geldin! 🐺</h2>
+              <h2>
+                Hoş geldin, {profile?.first_name || "ÇEÇEN DASKÜP üyesi"}! 🐺
+              </h2>
               <p>
                 ÇEÇEN DASKÜP ailesine hoş geldin.
                 Birlikte daha güçlüyüz!
@@ -166,10 +226,7 @@ export default function App() {
 
             {activePage === "Akış" && (
               <>
-                <form
-                  className="create-post"
-                  onSubmit={createPost}
-                >
+                <form className="create-post" onSubmit={createPost}>
                   <h3>Bir paylaşım yap</h3>
 
                   <textarea
@@ -178,9 +235,7 @@ export default function App() {
                     onChange={e => setPostText(e.target.value)}
                   />
 
-                  <button type="submit">
-                    📢 Paylaş
-                  </button>
+                  <button type="submit">📢 Paylaş</button>
                 </form>
 
                 <div className="feed">
@@ -191,8 +246,7 @@ export default function App() {
                       <span>🐺</span>
                       <h3>İlk paylaşımı sen yap!</h3>
                       <p>
-                        ÇEÇEN DASKÜP topluluğunda
-                        paylaşımını bekliyoruz.
+                        ÇEÇEN DASKÜP topluluğunda paylaşımını bekliyoruz.
                       </p>
                     </div>
                   )}
@@ -213,9 +267,7 @@ export default function App() {
                         <button onClick={() => likePost(post.id)}>
                           ❤️ Beğen ({post.likes})
                         </button>
-                        <button disabled>
-                          💬 Yorum
-                        </button>
+                        <button disabled>💬 Yorum</button>
                       </div>
                     </article>
                   ))}
@@ -223,7 +275,18 @@ export default function App() {
               </>
             )}
 
-            {activePage !== "Akış" && (
+            {activePage === "Profilim" && (
+              <div className="coming-soon">
+                <div>🐺</div>
+                <h2>Profilim</h2>
+                <p>Ad: {profile?.first_name}</p>
+                <p>Soyad: {profile?.last_name}</p>
+                <p>Kullanıcı adı: @{profile?.username}</p>
+                <p>E-posta: {user.email}</p>
+              </div>
+            )}
+
+            {activePage !== "Akış" && activePage !== "Profilim" && (
               <div className="coming-soon">
                 <div>🐺</div>
                 <h2>{activePage}</h2>
@@ -241,9 +304,7 @@ export default function App() {
           <aside className="social-right">
             <div className="right-card">
               <h3>ÇEÇEN DASKÜP</h3>
-              <p>
-                Köklerimiz Bir, Geleceğimiz Bir.
-              </p>
+              <p>Köklerimiz Bir, Geleceğimiz Bir.</p>
             </div>
 
             <div className="right-card">
@@ -323,6 +384,47 @@ export default function App() {
             </p>
 
             <form onSubmit={handleAuth} className="auth-form">
+              {mode === "register" && (
+                <>
+                  <input
+                    type="text"
+                    placeholder="Adınız"
+                    value={firstName}
+                    onChange={e => setFirstName(e.target.value)}
+                    required
+                  />
+
+                  <input
+                    type="text"
+                    placeholder="Soyadınız"
+                    value={lastName}
+                    onChange={e => setLastName(e.target.value)}
+                    required
+                  />
+
+                  <input
+                    type="text"
+                    placeholder="Kullanıcı adı (3-20 karakter)"
+                    value={username}
+                    onChange={e =>
+                      setUsername(
+                        e.target.value
+                          .toLowerCase()
+                          .replace(/[^a-z0-9_]/g, "")
+                      )
+                    }
+                    minLength={3}
+                    maxLength={20}
+                    required
+                  />
+
+                  <small>
+                    Kullanıcı adınız size özel olacaktır.
+                    İngilizce harf, rakam ve alt çizgi kullanabilirsiniz.
+                  </small>
+                </>
+              )}
+
               <input
                 type="email"
                 placeholder="E-posta adresiniz"
