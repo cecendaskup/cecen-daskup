@@ -441,15 +441,41 @@ const [showNewPassword, setShowNewPassword] = useState(false);
                 required
               />
 
-              <input
-                type="password"
-                placeholder="Şifreniz (en az 6 karakter)"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                minLength={6}
-                required
-              />
+              <div className="password-field">
+  <input
+    type={showPassword ? "text" : "password"}
+    placeholder="Şifreniz (en az 6 karakter)"
+    value={password}
+    onChange={e => setPassword(e.target.value)}
+    minLength={6}
+    required
+  />
+  <button
+    type="button"
+    onClick={() => setShowPassword(!showPassword)}
+  >
+    {showPassword ? "🙈" : "👁️"}
+  </button>
+</div>
 
+{mode === "register" && (
+  <div className="password-field">
+    <input
+      type={showConfirmPassword ? "text" : "password"}
+      placeholder="Şifrenizi tekrar girin"
+      value={confirmPassword}
+      onChange={e => setConfirmPassword(e.target.value)}
+      minLength={6}
+      required
+    />
+    <button
+      type="button"
+      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+    >
+      {showConfirmPassword ? "🙈" : "👁️"}
+    </button>
+  </div>
+)}
               <button
                 type="submit"
                 disabled={loading}
