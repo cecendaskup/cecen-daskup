@@ -43,17 +43,34 @@ export default function App() {
 
   return (
     <div>
-      <header>
-        <h1>ÇEÇEN DASKÜP</h1>
-        <p>Çeçen Bozkurt Köyü Dayanışma, Sosyal ve Kültürel Platformu</p>
-        <nav>
-          <a href="#anasayfa">Ana Sayfa</a>
-          <a href="#hakkimizda">Hakkımızda</a>
-          <a href="#kultur">Kültürümüz</a>
-          <a href="#galeri">Galeri</a>
-          <a href="#iletisim">İletişim</a>
-        </nav>
-      </header>
+     <header>
+  <div className="site-brand">
+    <img
+      src="/cecen-logo.png"
+      alt="ÇEÇEN DASKÜP Bozkurt Logosu"
+      className="site-logo"
+    />
+
+    <div className="site-title">
+      <h1>ÇEÇEN DASKÜP</h1>
+      <p>Çeçen Bozkurt Köyü Dayanışma, Sosyal ve Kültürel Platformu</p>
+    </div>
+
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_the_Chechen_Republic_of_Ichkeria.svg"
+      alt="Çeçenistan bayrağı"
+      className="chechen-flag"
+    />
+  </div>
+
+  <nav>
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#kultur">Kültürümüz</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
+</header>
 
       <main>
         <section id="anasayfa">
