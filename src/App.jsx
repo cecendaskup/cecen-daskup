@@ -382,11 +382,11 @@ async function addComment(postId) {
           {openComments[post.id] && (
   <div className="comments-section">
   {post.comments.map(comment => (
-    <div key={comment.id} className="comment-item">
-      <strong>{comment.author}</strong>
-      <p>{comment.content}</p>
-    </div>
-)}
+  <div key={comment.id} className="comment-item">
+    <strong>{comment.author}</strong>
+    <p>{comment.content}</p>
+  </div>
+))}
 
   <form
     onSubmit={e => {
