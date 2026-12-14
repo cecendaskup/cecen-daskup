@@ -1116,7 +1116,7 @@ button:disabled {
   color: white;
 }
 
-/* Tablet ve telefon */
+/* TABLET VE TELEFON SOHBET AYARLARI */
 @media (max-width: 1050px) {
   .social-layout {
     padding-right: 20px;
@@ -1145,15 +1145,21 @@ button:disabled {
     pointer-events: none;
   }
 
+  /* Tablet ve telefonda sağ üstte büyük sohbet balonu */
   .chat-panel-toggle {
-    display: block;
-    top: auto;
-    bottom: 20px;
+    position: fixed;
+    right: 15px;
+    top: 15px;
+    bottom: auto;
+    padding: 16px 23px;
+    font-size: 17px;
+    border-radius: 30px;
     z-index: 1900;
+    display: block;
   }
 }
 
-/* Küçük telefonlar */
+/* KÜÇÜK TELEFONLAR */
 @media (max-width: 700px) {
   .social-layout {
     padding-left: 10px;
@@ -1165,18 +1171,11 @@ button:disabled {
     height: 100dvh;
   }
 
-  .social-right.chat-panel.chat-panel-open {
-    transform: translateX(0);
-  }
-
-  .social-right.chat-panel.chat-panel-closed {
-    transform: translateX(105%);
-  }
-
   .chat-panel-toggle {
     right: 12px;
-    bottom: 15px;
-    top: auto;
-    padding: 12px 17px;
+    top: 12px;
+    bottom: auto;
+    padding: 16px 21px;
+    font-size: 17px;
   }
 }
