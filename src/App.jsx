@@ -831,23 +831,15 @@ export default function App() {
     return (
       <div className="social-app">
 
-        <header className="social-header">
-          <div className="social-brand">
-            <img src="/cecen-logo.png.png" alt="ÇEÇEN DASKÜP" />
-
-            <div>
-              <h1>ÇEÇEN DASKÜP</h1>
-              <p>Sosyal Platform</p>
-            </div>
-
-            <img
-              className="social-flag"
-              src="/cecen%20bayrak.jpeg"
-              alt="Çeçenistan bayrağı"
-            />
-          </div>
-         
-        </header>
+<header className="social-header">
+  <div className="social-brand">
+    <img
+      src="/cecen-logo.png.png"
+      alt="ÇEÇEN DASKÜP"
+      className="social-logo-large"
+    />
+  </div>
+</header>
 
         <div className="social-layout">
 
