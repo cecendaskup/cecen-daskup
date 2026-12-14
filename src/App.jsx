@@ -71,47 +71,66 @@ export default function App() {
 
   // Arkadaşlıkları yükle
   const loadFriendships = async () => {
-    if (!user) return;
+  if (!user) return;
 
-    const { data, error } = await supabase
-      .from("friendships")
-      .select("*")
-      .or(`requester_id.eq.${user.id},receiver_id.eq.${user.id}`);
+  const { data, error } = await supabase
+    .from("friendships")
+    .select("*")
+    .or(`requester_id.eq.${user.id},receiver_id.eq.${user.id}`);
 
-    if (error) {
-      console.error("Arkadaşlıklar yüklenemedi:", error);
-      setMessage("Arkadaşlıklar yüklenemedi: " + error.message);
-      return;
-    }
+  if (error) {
+    console.error("Arkadaşlıklar yüklenemedi:", error);
+    setMessage("Arkadaşlıklar yüklenemedi: " + error.message);
+    return;
+  }
 
-    setFriendships(data || []);
+  const records = data || [];
+  setFriendships(records);
 
-    const friendIds = (data || [])
-      .filter(item => item.status === "accepted")
-      .map(item =>
-        item.requester_id === user.id
-          ? item.receiver_id
-          : item.requester_id
-      );
+  const friendIds = records
+    .filter(item => item.status === "accepted")
+    .map(item =>
+      item.requester_id === user.id
+        ? item.receiver_id
+        : item.requester_id
+    );
 
-    if (friendIds.length === 0) {
-      setFriendProfiles([]);
-      return;
-    }
+  const incomingIds = records
+    .filter(
+      item =>
+        item.receiver_id === user.id &&
+        item.status === "pending"
+    )
+    .map(item => item.requester_id);
 
-    const { data: profiles, error: profileError } = await supabase
-      .from("profiles")
-      .select("id, username, first_name, last_name")
-      .in("id", friendIds);
+  const allIds = [...new Set([...friendIds, ...incomingIds])];
 
-    if (profileError) {
-      console.error("Arkadaş profilleri yüklenemedi:", profileError);
-      return;
-    }
+  if (allIds.length === 0) {
+    setFriendProfiles([]);
+    setIncomingProfiles([]);
+    return;
+  }
 
-    setFriendProfiles(profiles || []);
-  };
+  const { data: profiles, error: profileError } = await supabase
+    .from("profiles")
+    .select("id, username, first_name, last_name")
+    .in("id", allIds);
 
+  if (profileError) {
+    console.error("Üye profilleri yüklenemedi:", profileError);
+    return;
+  }
+
+  const profileList = profiles || [];
+
+  setFriendProfiles(
+    profileList.filter(profile => friendIds.includes(profile.id))
+  );
+
+  setIncomingProfiles(
+    profileList.filter(profile => incomingIds.includes(profile.id))
+  );
+};
   // Kullanıcı oturumu açıldığında arkadaşlıkları yükle
   useEffect(() => {
     if (user) {
