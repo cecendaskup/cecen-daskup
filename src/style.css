@@ -846,7 +846,7 @@ button:disabled {
     height: 60px !important;
   }
 }
-/* Giriş sonrası büyük bozkurt logosu */
+/* Giriş sonrası bozkurt logosu */
 .social-header {
   padding: 20px;
   min-height: 0;
@@ -863,8 +863,8 @@ button:disabled {
 
 .social-header .social-brand .social-logo-large {
   display: block;
-  width: min(900px, 95vw) !important;
-  height: 700px !important;
+  width: min(450px, 95vw) !important;
+  height: 350px !important;
   max-width: 95vw !important;
   object-fit: contain;
   flex-shrink: 0;
@@ -873,7 +873,7 @@ button:disabled {
 /* Telefon görünümü */
 @media (max-width: 700px) {
   .social-header .social-brand .social-logo-large {
-    width: 95vw !important;
-    height: 450px !important;
+    width: 47.5vw !important;
+    height: 225px !important;
   }
 }
