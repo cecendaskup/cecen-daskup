@@ -1482,6 +1482,29 @@ useEffect(() => {
                       {unreadCount > 99 ? "99+" : unreadCount}
                     </span>
                   )}
+                  {item.name === "Bildirimler" && incomingProfiles.length > 0 && (
+  <span
+    style={{
+      background: "#e53935",
+      color: "#fff",
+      borderRadius: "50%",
+      minWidth: "21px",
+      height: "21px",
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      fontSize: "12px",
+      fontWeight: "bold",
+      marginLeft: "auto",
+      padding: "0 4px",
+      boxSizing: "border-box",
+    }}
+  >
+    {incomingProfiles.length > 99
+      ? "99+"
+      : incomingProfiles.length}
+  </span>
+)}
                 </button>
               </React.Fragment>
             ))}
