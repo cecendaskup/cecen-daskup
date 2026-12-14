@@ -851,18 +851,19 @@ button:disabled {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 30px 20px;
 }
 
 .social-brand .social-logo-large {
-  width: 300px;
-  height: 230px;
+  width: 900px !important;
+  height: 700px !important;
+  max-width: 95vw;
   object-fit: contain;
 }
 
 @media (max-width: 600px) {
   .social-brand .social-logo-large {
-    width: 220px;
-    height: 180px;
+    width: 95vw !important;
+    height: 450px !important;
   }
 }
