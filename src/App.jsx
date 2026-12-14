@@ -679,6 +679,54 @@ useEffect(() => {
       subscription.unsubscribe();
     };
   }, []);
+  // Kullanıcının son aktiflik zamanını güncelle
+useEffect(() => {
+  if (!user) return;
+
+  let updating = false;
+
+  const updateLastSeen = async () => {
+    if (updating) return;
+
+    updating = true;
+
+    const { error } = await supabase
+      .from("profiles")
+      .update({
+        last_seen_at: new Date().toISOString(),
+      })
+      .eq("id", user.id);
+
+    if (error) {
+      console.error("Aktiflik güncellenemedi:", error);
+    }
+
+    updating = false;
+  };
+
+  updateLastSeen();
+
+  const interval = setInterval(updateLastSeen, 30000);
+
+  const handleVisibilityChange = () => {
+    if (document.visibilityState === "visible") {
+      updateLastSeen();
+    }
+  };
+
+  document.addEventListener(
+    "visibilitychange",
+    handleVisibilityChange
+  );
+
+  return () => {
+    clearInterval(interval);
+    document.removeEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+  };
+}, [user]);
 
   // Profil yükleme
   useEffect(() => {
