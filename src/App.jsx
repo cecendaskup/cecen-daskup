@@ -37,6 +37,12 @@ export default function App() {
   const [friendProfiles, setFriendProfiles] = useState([]);
   const [friendActionLoading, setFriendActionLoading] = useState(false);
   const [incomingProfiles, setIncomingProfiles] = useState([]);
+  // Özel mesajlaşma sistemi
+const [selectedFriend, setSelectedFriend] = useState(null);
+const [messages, setMessages] = useState([]);
+const [messageText, setMessageText] = useState("");
+const [messagesLoading, setMessagesLoading] = useState(false);
+const [sendingMessage, setSendingMessage] = useState(false);
 
   // Gönderi düzenleme ve menü
   const [openMenu, setOpenMenu] = useState(null);
