@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cecen-daskup.bayammelik.workers.dev/sitemap.xml
