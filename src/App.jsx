@@ -874,24 +874,31 @@ export default function App() {
 
             <h3>MENÜ</h3>
 
-            {menuItems.map(item => (
-              <button
-                key={item.name}
-                type="button"
-                className={
-                  activePage === item.name
-                    ? "side-link active"
-                    : "side-link"
-                }
-                onClick={() => {
-                  setActivePage(item.name);
-                  setMessage("");
-                }}
-              >
-                <span>{item.icon}</span>
-                {item.name}
-              </button>
-            ))}
+            {menuItems.map((item, index) => (
+  <React.Fragment key={item.name}>
+    {index === 7 && (
+      <h3 className="menu-section-title">
+        DİĞER BÖLÜMLER
+      </h3>
+    )}
+
+    <button
+      type="button"
+      className={
+        activePage === item.name
+          ? "side-link active"
+          : "side-link"
+      }
+      onClick={() => {
+        setActivePage(item.name);
+        setMessage("");
+      }}
+    >
+      <span>{item.icon}</span>
+      {item.name}
+    </button>
+  </React.Fragment>
+))}
 
             <button
               type="button"
