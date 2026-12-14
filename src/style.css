@@ -22,7 +22,40 @@ header {
   background: #173b2b;
   color: white;
 }
+/* Üye ekranı üst menüsü */
+.member-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 16px;
+  margin-top: 12px;
+  background: #102d20;
+  border-radius: 8px;
+}
 
+.member-nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.member-nav a:hover {
+  color: #d8c48c;
+}
+
+@media (max-width: 700px) {
+  .member-nav {
+    gap: 12px;
+    padding: 12px 5px;
+  }
+
+  .member-nav a {
+    font-size: 12px;
+  }
+}
 .site-brand {
   display: flex;
   align-items: center;
