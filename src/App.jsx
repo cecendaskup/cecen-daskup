@@ -28,6 +28,7 @@ export default function App() {
   const [busyLikes, setBusyLikes] = useState({});
   const [busyComments, setBusyComments] = useState({});
   const [activePage, setActivePage] = useState("Akış");
+  const [feedTab, setFeedTab] = useState("community");
 
   // Arkadaşlık sistemi
   const [memberSearch, setMemberSearch] = useState("");
