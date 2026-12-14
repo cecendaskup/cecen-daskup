@@ -1251,7 +1251,34 @@ useEffect(() => {
       setLoading(false);
     }
   }
+const handlePasswordReset = async () => {
+  if (!email.trim()) {
+    setMessage("Önce e-posta adresinizi yazın.");
+    return;
+  }
 
+  setLoading(true);
+  setMessage("");
+
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(
+      email,
+      {
+        redirectTo: window.location.origin,
+      }
+    );
+
+    if (error) {
+      setMessage(error.message);
+    } else {
+      setMessage("Şifre yenileme bağlantısı e-posta adresinize gönderildi.");
+    }
+  } catch (error) {
+    setMessage(error.message);
+  } finally {
+    setLoading(false);
+  }
+};
   // Çıkış
   async function handleLogout() {
     setLoading(true);
