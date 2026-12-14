@@ -1964,12 +1964,27 @@ useEffect(() => {
         )}
       </div>
 
-      <div className="profile-details">
-        <p>Ad: {profile?.first_name}</p>
-        <p>Soyad: {profile?.last_name}</p>
-        <p>Kullanıcı adı: @{getUsername()}</p>
-        <p>E-posta: {user.email}</p>
-      </div>
+     <div className="profile-details">
+  <div className="profile-detail-row">
+    <span>Ad</span>
+    <strong>{profile?.first_name || user.user_metadata?.first_name || "-"}</strong>
+  </div>
+
+  <div className="profile-detail-row">
+    <span>Soyad</span>
+    <strong>{profile?.last_name || user.user_metadata?.last_name || "-"}</strong>
+  </div>
+
+  <div className="profile-detail-row">
+    <span>Kullanıcı adı</span>
+    <strong>@{getUsername()}</strong>
+  </div>
+
+  <div className="profile-detail-row">
+    <span>E-posta</span>
+    <strong>{user.email}</strong>
+  </div>
+</div>
 
     </div>
 
