@@ -18,6 +18,8 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
+  const [avatarLoading, setAvatarLoading] = useState(false);
+const avatarInputRef = useRef(null);
   const [authReady, setAuthReady] = useState(false);
 
   const [posts, setPosts] = useState([]);
