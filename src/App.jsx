@@ -28,6 +28,15 @@ export default function App() {
   const [busyLikes, setBusyLikes] = useState({});
   const [busyComments, setBusyComments] = useState({});
   const [activePage, setActivePage] = useState("Akış");
+  // Arkadaşlık sistemi
+const [memberSearch, setMemberSearch] = useState("");
+const [searchResults, setSearchResults] = useState([]);
+const [searchLoading, setSearchLoading] = useState(false);
+
+const [friendships, setFriendships] = useState([]);
+const [friendProfiles, setFriendProfiles] = useState([]);
+const [selectedMember, setSelectedMember] = useState(null);
+const [friendActionLoading, setFriendActionLoading] = useState(false);
 
   // Gönderi düzenleme ve menü
   const [openMenu, setOpenMenu] = useState(null);
