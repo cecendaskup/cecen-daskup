@@ -142,7 +142,23 @@ const sendFriendRequest = async (receiverId) => {
 
   setFriendActionLoading(true);
   setMessage("");
+const existing = friendships.find(
+  item =>
+    (item.requester_id === user.id &&
+      item.receiver_id === receiverId) ||
+    (item.requester_id === receiverId &&
+      item.receiver_id === user.id)
+);
 
+if (existing) {
+  setMessage(
+    existing.status === "accepted"
+      ? "Bu kişi zaten arkadaşınız."
+      : "Bu kişiyle zaten bekleyen bir arkadaşlık isteğiniz var."
+  );
+  setFriendActionLoading(false);
+  return;
+}
   const { error } = await supabase
     .from("friendships")
     .insert({
