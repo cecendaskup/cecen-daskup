@@ -1973,68 +1973,70 @@ useEffect(() => {
                 </div>
 
                 {/* ARKADAŞLARIM */}
-                <div className="feed">
-                  <h3>👥 Arkadaşlarım</h3>
+<div className="feed">
+  <h3>👥 Arkadaşlarım</h3>
 
-                  {friendProfiles.length === 0 ? (
-                    <p>Henüz arkadaşınız bulunmuyor.</p>
-                  ) : (
-                    friendProfiles.map((friend) => (
-                      <div
-                        className="comment-item"
-                        key={friend.id}
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          gap: "10px",
-                          flexWrap: "wrap",
-                        }}
-                      >
-                        <div>
-                          <strong>
-                            {friend.first_name} {friend.last_name}
-                          </strong>
+  {friendProfiles.length === 0 ? (
+    <p>Henüz arkadaşınız bulunmuyor.</p>
+  ) : (
+    friendProfiles.map((friend) => (
+      <div
+        className="comment-item"
+        key={friend.id}
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: "10px",
+          flexWrap: "wrap",
+        }}
+      >
+        <div>
+          <strong>
+            {friend.first_name} {friend.last_name}
+          </strong>
 
-                          <p>@{friend.username}</p>
-                        <div
-  style={{
-    display: "flex",
-    alignItems: "center",
-    gap: "6px",
-    marginTop: "5px",
-    fontSize: "12px",
-    color: isOnline(friend.last_seen_at)
-      ? "#16a34a"
-      : "#888",
-  }}
->
-  <span
-    style={{
-      width: "9px",
-      height: "9px",
-      borderRadius: "50%",
-      background: isOnline(friend.last_seen_at)
-        ? "#22c55e"
-        : "#9ca3af",
-      display: "inline-block",
-    }}
-  />
+          <p>@{friend.username}</p>
 
-  {formatLastSeen(friend.last_seen_at)}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "6px",
+              marginTop: "5px",
+              fontSize: "12px",
+              color: isOnline(friend.last_seen_at)
+                ? "#16a34a"
+                : "#888",
+            }}
+          >
+            <span
+              style={{
+                width: "9px",
+                height: "9px",
+                borderRadius: "50%",
+                background: isOnline(friend.last_seen_at)
+                  ? "#22c55e"
+                  : "#9ca3af",
+                display: "inline-block",
+              }}
+            />
+
+            {formatLastSeen(friend.last_seen_at)}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => removeFriend(friend.id)}
+        >
+          🗑️ Arkadaşı Sil
+        </button>
+      </div>
+    ))
+  )}
 </div>
-
-                        <button
-                          type="button"
-                          onClick={() => removeFriend(friend.id)}
-                        >
-                          🗑️ Arkadaşı Sil
-                        </button>
-                      </div>
-                    ))
-                  )}
-                </div>
-
+                
             {/* GELEN ARKADAŞLIK İSTEKLERİ */}
                 <div className="feed">
                   <h3>📩 Gelen Arkadaşlık İstekleri</h3>
