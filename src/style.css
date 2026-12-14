@@ -846,3 +846,23 @@ button:disabled {
     height: 60px !important;
   }
 }
+/* Üye girişinden sonraki büyük bozkurt amblemi */
+.social-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.social-brand .social-logo-large {
+  width: 300px;
+  height: 230px;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .social-brand .social-logo-large {
+    width: 220px;
+    height: 180px;
+  }
+}
