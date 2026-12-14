@@ -942,10 +942,15 @@ const respondFriendRequest = async (requesterId, status) => {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-      setAuthReady(true);
-    });
+    } = supabase.auth.onAuthStateChange((event, session) => {
+  setUser(session?.user ?? null);
+  setAuthReady(true);
+
+  if (event === "PASSWORD_RECOVERY") {
+    setIsResettingPassword(true);
+    setMessage("Yeni şifrenizi belirleyebilirsiniz.");
+  }
+});
 
     return () => {
       mounted = false;
