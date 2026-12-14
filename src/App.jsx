@@ -45,6 +45,7 @@ export default function App() {
   const [messagesLoading, setMessagesLoading] = useState(false);
   const [sendingMessage, setSendingMessage] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [unreadBySender, setUnreadBySender] = useState({});
   const [incomingNotice, setIncomingNotice] = useState("");
 
   // Gönderi düzenleme ve menü
