@@ -697,9 +697,12 @@ useEffect(() => {
       })
       .eq("id", user.id);
 
-    if (error) {
-      console.error("Aktiflik güncellenemedi:", error);
-    }
+   if (error) {
+  console.error(
+    "Aktiflik güncellenemedi:",
+    JSON.stringify(error, null, 2)
+  );
+}
 
     updating = false;
   };
