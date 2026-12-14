@@ -942,7 +942,7 @@ useEffect(() => {
           if (profileError) throw profileError;
 
           profileMap = new Map(
-            (authorProfiles || []).map((p) => [p.id, p.username])
+            (authorProfiles || []).map((p) => [p.id, p])
           );
         }
 
