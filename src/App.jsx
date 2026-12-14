@@ -164,6 +164,7 @@ const interval = setInterval(() => {
         },
         async (payload) => {
           await fetchUnreadCount();
+          await fetchUnreadBySender();
 
           if (
             payload.eventType === "INSERT" &&
