@@ -2256,7 +2256,6 @@ useEffect(() => {
 >
   <div className="chat-panel-header">
     <div>
-      <h3>💬 Sohbet</h3>
       <small>Arkadaşların</small>
     </div>
 
