@@ -84,6 +84,26 @@ const [notificationPermission, setNotificationPermission] = useState(
     const name = getUsername();
     return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
   };
+  // Tarayıcı bildirim izni
+const requestBrowserNotificationPermission = async () => {
+  if (!("Notification" in window)) {
+    setNotificationPermission("unsupported");
+    return;
+  }
+
+  try {
+    const permission = await Notification.requestPermission();
+    setNotificationPermission(permission);
+
+    if (permission === "granted") {
+      setMessage("Tarayıcı bildirimleri etkinleştirildi! 🐺");
+    } else {
+      setMessage("Tarayıcı bildirim izni verilmedi.");
+    }
+  } catch (error) {
+    console.error("Bildirim izni hatası:", error);
+  }
+};
 
   // Okunmamış mesaj sayısını getir
   const fetchUnreadCount = async () => {
