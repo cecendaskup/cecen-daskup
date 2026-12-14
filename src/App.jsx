@@ -1926,59 +1926,28 @@ useEffect(() => {
  </div>
 )}
             
-          {/* PROFİLİM */}
+         {/* PROFİLİM */}
 {activePage === "Profilim" && (
   <div className="profile-page">
 
     <div className="profile-card">
 
-      <div className="profile-avatar-wrapper">
-        {profile?.avatar_url ? (
-          <img
-            src={profile.avatar_url}
-            alt="Profil fotoğrafı"
-            className="profile-avatar-image"
-          />
-        ) : (
-          <div className="profile-avatar-placeholder">
-            🐺
-          </div>
-        )}
+      <div className="profile-left">
 
-        <div className="avatar-controls">
-          <input
-            ref={avatarInputRef}
-            type="file"
-            accept="image/*"
-            onChange={uploadAvatar}
-            style={{ display: "none" }}
-          />
-
-          <button
-            type="button"
-            onClick={() => avatarInputRef.current?.click()}
-            disabled={avatarLoading}
-          >
-            {avatarLoading
-              ? "İşleniyor..."
-              : profile?.avatar_url
-                ? "📷 Fotoğrafı Değiştir"
-                : "📷 Fotoğraf Ekle"}
-          </button>
-
-          {profile?.avatar_url && (
-            <button
-              type="button"
-              onClick={removeAvatar}
-              disabled={avatarLoading}
-            >
-              🗑️ Fotoğrafı Kaldır
-            </button>
+        <div className="profile-avatar-wrapper">
+          {profile?.avatar_url ? (
+            <img
+              src={profile.avatar_url}
+              alt="Profil fotoğrafı"
+              className="profile-avatar-image"
+            />
+          ) : (
+            <div className="profile-avatar-placeholder">
+              🐺
+            </div>
           )}
         </div>
-      </div>
 
-      <div className="profile-info-area">
         <h2>
           {profile?.first_name || user.user_metadata?.first_name}{" "}
           {profile?.last_name || user.user_metadata?.last_name}
@@ -1988,33 +1957,40 @@ useEffect(() => {
           @{getUsername()}
         </p>
 
-        <div className="profile-details">
+      </div>
 
-          <div className="profile-detail-row">
-            <span>Ad</span>
-            <strong>
-              {profile?.first_name || user.user_metadata?.first_name || "-"}
-            </strong>
-          </div>
+      <div className="avatar-controls">
 
-          <div className="profile-detail-row">
-            <span>Soyad</span>
-            <strong>
-              {profile?.last_name || user.user_metadata?.last_name || "-"}
-            </strong>
-          </div>
+        <input
+          ref={avatarInputRef}
+          type="file"
+          accept="image/*"
+          onChange={uploadAvatar}
+          style={{ display: "none" }}
+        />
 
-          <div className="profile-detail-row">
-            <span>Kullanıcı adı</span>
-            <strong>@{getUsername()}</strong>
-          </div>
+        <button
+          type="button"
+          onClick={() => avatarInputRef.current?.click()}
+          disabled={avatarLoading}
+        >
+          {avatarLoading
+            ? "İşleniyor..."
+            : profile?.avatar_url
+              ? "📷 Fotoğrafı Değiştir"
+              : "📷 Fotoğraf Ekle"}
+        </button>
 
-          <div className="profile-detail-row">
-            <span>E-posta</span>
-            <strong>{user.email}</strong>
-          </div>
+        {profile?.avatar_url && (
+          <button
+            type="button"
+            onClick={removeAvatar}
+            disabled={avatarLoading}
+          >
+            🗑️ Fotoğrafı Kaldır
+          </button>
+        )}
 
-        </div>
       </div>
 
     </div>
