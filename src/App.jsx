@@ -81,7 +81,71 @@ const [notificationPermission, setNotificationPermission] = useState(
     { icon: "📢", name: "Duyurular" },
     { icon: "🤝", name: "Topluluğumuz" },
   ];
+const hakkimizdaIcerigi = (
+  <div className="about-content">
+    <h1>ÇEÇEN DASKÜP</h1>
+    <h3>Köklerimiz Bir, Geleceğimiz Bir.</h3>
 
+    <h2>Biz kimiz?</h2>
+    <p>
+      ÇEÇEN DASKÜP, Çeçen halkının tarihini, kültürünü, geleneklerini ve
+      toplumsal bağlarını yaşatmak; Türkiye'de ve dünyanın farklı bölgelerinde
+      yaşayan Çeçenleri ortak bir platformda buluşturmak amacıyla oluşturulmuş
+      bir dijital topluluk platformudur.
+    </p>
+    <p>
+      Bizleri bir araya getiren yalnızca ortak bir geçmiş değil; aynı zamanda
+      dilimiz, kültürümüz, geleneklerimiz, aile bağlarımız ve gelecek nesillere
+      bırakmak istediğimiz ortak mirasımızdır.
+    </p>
+
+    <h2>Tarihimiz ve köklerimiz</h2>
+    <p>
+      Kökenleri Kuzey Kafkasya'ya dayanan Çeçen halkı, tarih boyunca zorlu
+      mücadelelerden ve büyük göçlerden geçmiştir. Özellikle 19. yüzyılda
+      yaşanan savaşlar ve siyasi gelişmeler sonucunda çok sayıda Çeçen,
+      yurdunu terk ederek Osmanlı topraklarına göç etmek zorunda kalmıştır.
+    </p>
+    <p>
+      Anadolu'nun farklı bölgelerine yerleşen Çeçen aileler, yeni yaşam
+      alanlarında zamanla köyler kurmuş, toplumsal bağlarını korumuş ve
+      kültürel değerlerini kuşaktan kuşağa aktarmıştır.
+    </p>
+    <p>
+      Bugün Türkiye'nin farklı şehirlerinde yaşayan Çeçen toplulukları,
+      geçmişten gelen bu ortak hafızanın önemli bir parçasıdır.
+    </p>
+
+    <h2>Amacımız</h2>
+    <p>
+      ÇEÇEN DASKÜP olarak amacımız, geçmişimizle geleceğimiz arasında
+      güçlü bir bağ kurmaktır.
+    </p>
+    <ul>
+      <li>Çeçen tarihini ve kültürünü tanıtmak.</li>
+      <li>Türkiye'deki Çeçen köylerini tanımak ve tanıtmak.</li>
+      <li>Köylerimizin tarihlerini, fotoğraflarını ve hatıralarını gelecek nesillere aktarmak.</li>
+      <li>Farklı şehirlerde yaşayan Çeçenler arasındaki iletişimi güçlendirmek.</li>
+      <li>Kültürel değerlerimizi, geleneklerimizi ve dilimizi yaşatmak.</li>
+      <li>Genç nesillerin kendi köklerini tanımasına katkı sağlamak.</li>
+      <li>Toplumsal dayanışmayı ve birlik ruhunu geliştirmek.</li>
+    </ul>
+
+    <h2>Geleceğe bakışımız</h2>
+    <p>
+      Geçmişimizi unutmadan geleceğe yürümek istiyoruz. Büyüklerimizin
+      hatıralarını, köylerimizin hikâyelerini ve kültürel mirasımızı yalnızca
+      bugün için değil, bizden sonraki nesiller için de korumayı önemsiyoruz.
+    </p>
+    <p>
+      Çünkü biliyoruz ki bir halkı yaşatan yalnızca geçmişi değil,
+      geçmişinden aldığı değerleri geleceğe taşıyabilmesidir.
+    </p>
+
+    <h3>ÇEÇEN DASKÜP – Köklerimiz Bir, Geleceğimiz Bir.</h3>
+  </div>
+);
+  
  const getUsername = () => {
   const name =
     profile?.username ||
