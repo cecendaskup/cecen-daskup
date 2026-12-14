@@ -1852,7 +1852,67 @@ const handleUpdatePassword = async (e) => {
       </div>
     );
   }
+ // Yeni şifre belirleme ekranı
+  if (isResettingPassword) {
+    return (
+      <section id="uyelik" className="auth-section">
+        <div className="auth-card">
+          <div className="auth-icon">
+            <img
+              src="/cecen-logo.png.png"
+              alt="ÇEÇEN DASKÜP"
+              style={{
+                width: "100px",
+                height: "100px",
+                objectFit: "contain",
+              }}
+            />
+          </div>
 
+          <h2>Yeni Şifre Belirle</h2>
+
+          <p className="auth-description">
+            Hesabınız için yeni bir şifre oluşturun.
+          </p>
+
+          <form onSubmit={handleUpdatePassword} className="auth-form">
+            <input
+              type="password"
+              placeholder="Yeni şifreniz"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              minLength={6}
+              required
+            />
+
+            <input
+              type="password"
+              placeholder="Yeni şifrenizi tekrar yazın"
+              value={confirmNewPassword}
+              onChange={(e) => setConfirmNewPassword(e.target.value)}
+              minLength={6}
+              required
+            />
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="auth-submit"
+            >
+              {loading ? "Kaydediliyor..." : "YENİ ŞİFREMİ KAYDET"}
+            </button>
+          </form>
+
+          {message && (
+            <p className="auth-message">{message}</p>
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  // Giriş yapılmış ekran
+  if (user) {
   // Giriş yapılmış ekran
   if (user) {
     return (
