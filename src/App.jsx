@@ -846,13 +846,7 @@ export default function App() {
               alt="Çeçenistan bayrağı"
             />
           </div>
-          <nav className="member-nav">
-  <a href="#anasayfa">Ana Sayfa</a>
-  <a href="#hakkimizda">Hakkımızda</a>
-  <a href="#kultur">Kültürümüz</a>
-  <a href="#galeri">Galeri</a>
-  <a href="#iletisim">İletişim</a>
-</nav>
+         
         </header>
 
         <div className="social-layout">
