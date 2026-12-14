@@ -1533,6 +1533,33 @@ useEffect(() => {
                 Birlikte daha güçlüyüz!
               </p>
             </div>
+            {friendRequestNotice && (
+  <div
+    style={{
+      background: "#e8f5e9",
+      color: "#256b35",
+      padding: "14px",
+      borderRadius: "10px",
+      marginBottom: "15px",
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center",
+      gap: "10px",
+    }}
+  >
+    <strong>🔔 {friendRequestNotice}</strong>
+
+    <button
+      type="button"
+      onClick={() => {
+        setFriendRequestNotice("");
+        setActivePage("Arkadaşlar");
+      }}
+    >
+      Görüntüle
+    </button>
+  </div>
+)}
 
             {/* ANA AKIŞ */}
             {activePage === "Akış" && (
