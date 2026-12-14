@@ -109,6 +109,33 @@ const loadFriendships = async () => {
 
   setFriendProfiles(profiles || []);
 };
+  // Üye ara
+const searchMembers = async () => {
+  const search = memberSearch.trim();
+
+  if (!search) {
+    setSearchResults([]);
+    return;
+  }
+
+  setSearchLoading(true);
+
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id, username, first_name, last_name")
+    .ilike("username", `%${search}%`)
+    .neq("id", user.id)
+    .limit(20);
+
+  if (error) {
+    console.error("Üye arama hatası:", error);
+    setMessage("Üyeler aranırken bir hata oluştu.");
+  } else {
+    setSearchResults(data || []);
+  }
+
+  setSearchLoading(false);
+};
   // Oturum kontrolü
   useEffect(() => {
     let mounted = true;
