@@ -1289,6 +1289,40 @@ const handlePasswordReset = async () => {
     setLoading(false);
   }
 };
+  // Yeni şifreyi kaydet
+const handleUpdatePassword = async (e) => {
+  e.preventDefault();
+  setMessage("");
+
+  if (newPassword.length < 6) {
+    setMessage("Şifreniz en az 6 karakter olmalıdır.");
+    return;
+  }
+
+  if (newPassword !== confirmNewPassword) {
+    setMessage("Şifreler eşleşmiyor.");
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    const { error } = await supabase.auth.updateUser({
+      password: newPassword,
+    });
+
+    if (error) throw error;
+
+    setNewPassword("");
+    setConfirmNewPassword("");
+    setIsResettingPassword(false);
+    setMessage("Şifreniz başarıyla güncellendi. Yeni şifrenizle giriş yapabilirsiniz.");
+  } catch (error) {
+    setMessage(error.message || "Şifre güncellenemedi.");
+  } finally {
+    setLoading(false);
+  }
+};
   // Çıkış
   async function handleLogout() {
     setLoading(true);
