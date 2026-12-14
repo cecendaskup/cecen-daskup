@@ -36,6 +36,7 @@ export default function App() {
   const [friendships, setFriendships] = useState([]);
   const [friendProfiles, setFriendProfiles] = useState([]);
   const [friendActionLoading, setFriendActionLoading] = useState(false);
+  const [incomingProfiles, setIncomingProfiles] = useState([]);
 
   // Gönderi düzenleme ve menü
   const [openMenu, setOpenMenu] = useState(null);
