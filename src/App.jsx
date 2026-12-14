@@ -2035,7 +2035,7 @@ useEffect(() => {
                   )}
                 </div>
 
-                {/* GELEN ARKADAŞLIK İSTEKLERİ */}
+            {/* GELEN ARKADAŞLIK İSTEKLERİ */}
                 <div className="feed">
                   <h3>📩 Gelen Arkadaşlık İstekleri</h3>
 
