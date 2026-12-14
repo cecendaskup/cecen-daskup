@@ -1982,6 +1982,95 @@ useEffect(() => {
                 </div>
               </div>
             )}
+            {/* BİLDİRİMLER */}
+{activePage === "Bildirimler" && (
+  <div className="friends-page">
+    <div className="feed">
+      <h3>🔔 Bildirimler</h3>
+
+      <div
+        style={{
+          padding: "15px",
+          background: "#f4f5f7",
+          borderRadius: "10px",
+          marginBottom: "15px",
+        }}
+      >
+        <h4>🖥️ Tarayıcı Bildirimleri</h4>
+
+        <p>
+          Arkadaşlık istekleri geldiğinde tarayıcından
+          bildirim almak için izin verebilirsin.
+        </p>
+
+        {notificationPermission === "granted" ? (
+          <p style={{ color: "green" }}>
+            ✅ Tarayıcı bildirimleri etkin.
+          </p>
+        ) : notificationPermission === "denied" ? (
+          <p>
+            Tarayıcı bildirimleri engellenmiş.
+            Tarayıcı ayarlarından izin vermen gerekiyor.
+          </p>
+        ) : notificationPermission === "unsupported" ? (
+          <p>Bu tarayıcı bildirimleri desteklemiyor.</p>
+        ) : (
+          <button
+            type="button"
+            onClick={requestBrowserNotificationPermission}
+          >
+            🔔 Bildirimleri Etkinleştir
+          </button>
+        )}
+      </div>
+
+      <h3>📩 Arkadaşlık İstekleri</h3>
+
+      {incomingProfiles.length === 0 ? (
+        <p>Şu anda yeni bir arkadaşlık isteğin yok. 🐺</p>
+      ) : (
+        incomingProfiles.map((person) => (
+          <div
+            className="comment-item"
+            key={person.id}
+          >
+            <strong>
+              {person.first_name} {person.last_name}
+            </strong>
+
+            <p>@{person.username}</p>
+
+            <button
+              type="button"
+              onClick={() =>
+                respondFriendRequest(person.id, "accepted")
+              }
+            >
+              ✅ Kabul Et
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                respondFriendRequest(person.id, "rejected")
+              }
+            >
+              ❌ Reddet
+            </button>
+          </div>
+        ))
+      )}
+
+      <button
+        type="button"
+        onClick={() => setActivePage("Arkadaşlar")}
+        style={{ marginTop: "15px" }}
+      >
+        👥 Arkadaşlar Sayfasına Git
+      </button>
+    </div>
+  </div>
+)}
 
             {/* DİĞER BÖLÜMLER */}
             {activePage !== "Akış" &&
