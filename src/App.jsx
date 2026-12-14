@@ -1881,9 +1881,14 @@ useEffect(() => {
                       ? "side-link active"
                       : "side-link"
                   }
-                  onClick={async () => {
+                 onClick={async () => {
   if (item.name === "Kültürümüz") {
     setShowCulture(true);
+    return;
+  }
+
+  if (item.name === "Hakkımızda") {
+    setShowAbout(true);
     return;
   }
 
