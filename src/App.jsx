@@ -789,6 +789,7 @@ const interval = setInterval(() => {
       setSelectedFriend(null);
       setMessages([]);
       setUnreadCount(0);
+      setUnreadBySender({});
       setMessageText("");
       setIncomingNotice("");
       setActivePage("Akış");
