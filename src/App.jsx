@@ -84,6 +84,40 @@ const [notificationPermission, setNotificationPermission] = useState(
     const name = getUsername();
     return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
   };
+  // Son aktiflik zamanını göster
+const formatLastSeen = (lastSeenAt) => {
+  if (!lastSeenAt) return "Henüz aktiflik bilgisi yok";
+
+  const lastSeen = new Date(lastSeenAt).getTime();
+  const now = Date.now();
+  const difference = Math.max(0, now - lastSeen);
+
+  if (difference < 2 * 60 * 1000) {
+    return "Şu an aktif";
+  }
+
+  const minutes = Math.floor(difference / 60000);
+
+  if (minutes < 60) {
+    return `${minutes} dakika önce aktifti`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+
+  if (hours < 24) {
+    return `${hours} saat önce aktifti`;
+  }
+
+  const days = Math.floor(hours / 24);
+
+  return `${days} gün önce aktifti`;
+};
+
+const isOnline = (lastSeenAt) => {
+  if (!lastSeenAt) return false;
+
+  return Date.now() - new Date(lastSeenAt).getTime() < 2 * 60 * 1000;
+};
   // Tarayıcı bildirim izni
 const requestBrowserNotificationPermission = async () => {
   if (!("Notification" in window)) {
