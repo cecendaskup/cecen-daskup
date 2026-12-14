@@ -1658,44 +1658,136 @@ useEffect(() => {
 )}
 
             {/* ANA AKIŞ */}
-            {activePage === "Akış" && (
-              <>
-                <form className="create-post" onSubmit={createPost}>
-                  <h3>Bir paylaşım yap</h3>
+           {activePage === "Akış" && (
+  <div className="feed">
+  <div
+    style={{
+      display: "flex",
+      gap: "10px",
+      marginBottom: "20px",
+      flexWrap: "wrap",
+    }}
+  >
+    <button
+      type="button"
+      onClick={() => setFeedTab("community")}
+      style={{
+        flex: 1,
+        padding: "12px 18px",
+        border: "none",
+        borderRadius: "9px",
+        cursor: "pointer",
+        fontWeight: "bold",
+        background: feedTab === "community" ? "#218838" : "#e8e8e8",
+        color: feedTab === "community" ? "#fff" : "#333",
+      }}
+    >
+      🌍 Topluluk
+      <small style={{ display: "block", fontWeight: "normal" }}>
+        Herkesin paylaşımları
+      </small>
+    </button>
 
-                  <textarea
-                    placeholder="Aklından neler geçiyor?"
-                    value={postText}
-                    onChange={(e) => setPostText(e.target.value)}
-                    required
-                  />
+    <button
+      type="button"
+      onClick={() => setFeedTab("friends")}
+      style={{
+        flex: 1,
+        padding: "12px 18px",
+        border: "none",
+        borderRadius: "9px",
+        cursor: "pointer",
+        fontWeight: "bold",
+        background: feedTab === "friends" ? "#218838" : "#e8e8e8",
+        color: feedTab === "friends" ? "#fff" : "#333",
+      }}
+    >
+      👥 Arkadaşlarım
+      <small style={{ display: "block", fontWeight: "normal" }}>
+        Sadece arkadaşların
+      </small>
+    </button>
+  </div>
+     {/* GÖNDERİ PAYLAŞMA KUTUSU */}
+  <form
+    onSubmit={createPost}
+    className="feed"
+    style={{
+      marginBottom: "20px",
+      padding: "20px",
+    }}
+  >
+    <h3 style={{ marginBottom: "12px" }}>
+      🐺 Aklından neler geçiyor?
+    </h3>
 
-                  <button
-                    type="submit"
-                    disabled={loading || !postText.trim()}
-                  >
-                    {loading ? "Paylaşılıyor..." : "📢 Paylaş"}
-                  </button>
-                </form>
+    <textarea
+      value={postText}
+      onChange={(e) => setPostText(e.target.value)}
+      placeholder="Bir şeyler paylaş..."
+      rows={4}
+      required
+      style={{
+        width: "100%",
+        padding: "14px",
+        borderRadius: "10px",
+        border: "1px solid #ddd",
+        resize: "vertical",
+        boxSizing: "border-box",
+        fontSize: "15px",
+        fontFamily: "Arial, sans-serif",
+        marginBottom: "12px",
+      }}
+    />
 
-                <div className="feed">
-                  <h3>Topluluk Paylaşımları</h3>
+    <button
+      type="submit"
+      disabled={loading || !postText.trim()}
+      style={{
+        background: "#218838",
+        color: "white",
+        border: "none",
+        borderRadius: "8px",
+        padding: "12px 24px",
+        fontWeight: "bold",
+        cursor: loading || !postText.trim()
+          ? "not-allowed"
+          : "pointer",
+        opacity: loading || !postText.trim() ? 0.6 : 1,
+      }}
+    >
+      {loading ? "Paylaşılıyor..." : "📢 Paylaş"}
+    </button>
+  </form>
 
-                  {postsLoading && <p>Gönderiler yükleniyor...</p>}
+  <h3>
+    {feedTab === "community"
+      ? "🌍 Topluluk Paylaşımları"
+      : "👥 Arkadaşlarımın Paylaşımları"}
+  </h3>
 
-                  {!postsLoading && posts.length === 0 && (
-                    <div className="empty-feed">
-                      <span>🐺</span>
-                      <h3>Henüz paylaşım yok.</h3>
-                      <p>İlk paylaşımı sen yap!</p>
-                    </div>
-                  )}
+  {postsLoading && <p>Gönderiler yükleniyor...</p>}
 
-                  {posts.map(renderPost)}
-                </div>
-              </>
-            )}
+  {!postsLoading && visiblePosts.length === 0 && (
+    <div className="empty-feed">
+      <span>🐺</span>
+      <h3>
+        {feedTab === "community"
+          ? "Henüz paylaşım yok."
+          : "Arkadaşlarının henüz paylaşımı yok."}
+      </h3>
+      <p>
+        {feedTab === "community"
+          ? "İlk paylaşımı sen yap!"
+          : "Arkadaşların paylaşım yaptığında burada görebileceksin."}
+      </p>
+    </div>
+  )}
 
+  {visiblePosts.map(renderPost)}
+ </div>
+)}
+            
             {/* PROFİLİM */}
             {activePage === "Profilim" && (
               <div className="profile-page">
