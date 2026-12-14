@@ -2902,7 +2902,10 @@ useEffect(() => {
             güçlendirmek için buradayız.
           </p>
         </section>
-
+        <section id="hakkimizda" className="home-info">
+  {hakkimizdaIcerigi}
+</section>
+        
         <section id="uyelik" className="auth-section">
           <div className="auth-card">
             <div className="auth-icon">🐺</div>
