@@ -846,23 +846,33 @@ button:disabled {
     height: 60px !important;
   }
 }
-/* Üye girişinden sonraki büyük bozkurt amblemi */
-.social-brand {
+/* Giriş sonrası büyük bozkurt logosu */
+.social-header {
+  padding: 20px;
+  min-height: 0;
+}
+
+.social-header .social-brand {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 30px 20px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
 }
 
-.social-brand .social-logo-large {
-  width: 900px !important;
+.social-header .social-brand .social-logo-large {
+  display: block;
+  width: min(900px, 95vw) !important;
   height: 700px !important;
-  max-width: 95vw;
+  max-width: 95vw !important;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
-@media (max-width: 600px) {
-  .social-brand .social-logo-large {
+/* Telefon görünümü */
+@media (max-width: 700px) {
+  .social-header .social-brand .social-logo-large {
     width: 95vw !important;
     height: 450px !important;
   }
