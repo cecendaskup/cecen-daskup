@@ -28,15 +28,14 @@ export default function App() {
   const [busyLikes, setBusyLikes] = useState({});
   const [busyComments, setBusyComments] = useState({});
   const [activePage, setActivePage] = useState("Akış");
-  // Arkadaşlık sistemi
-const [memberSearch, setMemberSearch] = useState("");
-const [searchResults, setSearchResults] = useState([]);
-const [searchLoading, setSearchLoading] = useState(false);
 
-const [friendships, setFriendships] = useState([]);
-const [friendProfiles, setFriendProfiles] = useState([]);
-const [selectedMember, setSelectedMember] = useState(null);
-const [friendActionLoading, setFriendActionLoading] = useState(false);
+  // Arkadaşlık sistemi
+  const [memberSearch, setMemberSearch] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [friendships, setFriendships] = useState([]);
+  const [friendProfiles, setFriendProfiles] = useState([]);
+  const [friendActionLoading, setFriendActionLoading] = useState(false);
 
   // Gönderi düzenleme ve menü
   const [openMenu, setOpenMenu] = useState(null);
@@ -45,19 +44,19 @@ const [friendActionLoading, setFriendActionLoading] = useState(false);
   const [savingEdit, setSavingEdit] = useState(false);
 
   const menuItems = [
-  { icon: "🏠", name: "Akış" },
-  { icon: "👤", name: "Profilim" },
-  { icon: "👥", name: "Arkadaşlar" },
-  { icon: "📷", name: "Fotoğraflar" },
-  { icon: "💬", name: "Mesajlar" },
-  { icon: "🔔", name: "Bildirimler" },
-  { icon: "🏘️", name: "Köylerimiz" },
-  { icon: "ℹ️", name: "Hakkımızda" },
-  { icon: "❤️", name: "Kültürümüz" },
-  { icon: "🖼️", name: "Fotoğraf Galerisi" },
-  { icon: "📢", name: "Duyurular" },
-  { icon: "🤝", name: "Topluluğumuz" },
-];
+    { icon: "🏠", name: "Akış" },
+    { icon: "👤", name: "Profilim" },
+    { icon: "👥", name: "Arkadaşlar" },
+    { icon: "📷", name: "Fotoğraflar" },
+    { icon: "💬", name: "Mesajlar" },
+    { icon: "🔔", name: "Bildirimler" },
+    { icon: "🏘️", name: "Köylerimiz" },
+    { icon: "ℹ️", name: "Hakkımızda" },
+    { icon: "❤️", name: "Kültürümüz" },
+    { icon: "🖼️", name: "Fotoğraf Galerisi" },
+    { icon: "📢", name: "Duyurular" },
+    { icon: "🤝", name: "Topluluğumuz" },
+  ];
 
   const getUsername = () =>
     profile?.username ||
@@ -68,139 +67,162 @@ const [friendActionLoading, setFriendActionLoading] = useState(false);
     const name = getUsername();
     return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
   };
-// Arkadaşlıkları yükle
-const loadFriendships = async () => {
-  if (!user) return;
 
-  const { data, error } = await supabase
-    .from("friendships")
-    .select("*")
-    .or(`requester_id.eq.${user.id},receiver_id.eq.${user.id}`);
+  // Arkadaşlıkları yükle
+  const loadFriendships = async () => {
+    if (!user) return;
 
-  if (error) {
-    console.error("Arkadaşlıklar yüklenemedi:", error);
-    return;
-  }
+    const { data, error } = await supabase
+      .from("friendships")
+      .select("*")
+      .or(`requester_id.eq.${user.id},receiver_id.eq.${user.id}`);
 
-  setFriendships(data || []);
+    if (error) {
+      console.error("Arkadaşlıklar yüklenemedi:", error);
+      setMessage("Arkadaşlıklar yüklenemedi: " + error.message);
+      return;
+    }
 
-  const friendIds = (data || [])
-    .filter((item) => item.status === "accepted")
-    .map((item) =>
-      item.requester_id === user.id
-        ? item.receiver_id
-        : item.requester_id
-    );
+    setFriendships(data || []);
 
-  if (friendIds.length === 0) {
-    setFriendProfiles([]);
-    return;
-  }
+    const friendIds = (data || [])
+      .filter(item => item.status === "accepted")
+      .map(item =>
+        item.requester_id === user.id
+          ? item.receiver_id
+          : item.requester_id
+      );
 
-  const { data: profiles, error: profileError } = await supabase
-    .from("profiles")
-    .select("id, username, first_name, last_name")
-    .in("id", friendIds);
+    if (friendIds.length === 0) {
+      setFriendProfiles([]);
+      return;
+    }
 
-  if (profileError) {
-    console.error("Arkadaş profilleri yüklenemedi:", profileError);
-    return;
-  }
+    const { data: profiles, error: profileError } = await supabase
+      .from("profiles")
+      .select("id, username, first_name, last_name")
+      .in("id", friendIds);
 
-  setFriendProfiles(profiles || []);
-};
+    if (profileError) {
+      console.error("Arkadaş profilleri yüklenemedi:", profileError);
+      return;
+    }
+
+    setFriendProfiles(profiles || []);
+  };
+
+  // Kullanıcı oturumu açıldığında arkadaşlıkları yükle
+  useEffect(() => {
+    if (user) {
+      loadFriendships();
+    } else {
+      setFriendships([]);
+      setFriendProfiles([]);
+    }
+  }, [user]);
+
   // Üye ara
-const searchMembers = async () => {
-  const search = memberSearch.trim();
+  const searchMembers = async () => {
+    const search = memberSearch.trim();
 
-  if (!search) {
-    setSearchResults([]);
-    return;
-  }
+    if (!search || !user) {
+      setSearchResults([]);
+      return;
+    }
 
-  setSearchLoading(true);
+    setSearchLoading(true);
 
-  const { data, error } = await supabase
-    .from("profiles")
-    .select("id, username, first_name, last_name")
-    .ilike("username", `%${search}%`)
-    .neq("id", user.id)
-    .limit(20);
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("id, username, first_name, last_name")
+      .ilike("username", `%${search}%`)
+      .neq("id", user.id)
+      .limit(20);
 
-  if (error) {
-    console.error("Üye arama hatası:", error);
-    setMessage("Üyeler aranırken bir hata oluştu.");
-  } else {
-    setSearchResults(data || []);
-  }
+    if (error) {
+      console.error("Üye arama hatası:", error);
+      setMessage("Üyeler aranırken bir hata oluştu: " + error.message);
+      setSearchResults([]);
+    } else {
+      setSearchResults(data || []);
+    }
 
-  setSearchLoading(false);
-};
+    setSearchLoading(false);
+  };
+
   // Arkadaşlık isteği gönder
-const sendFriendRequest = async (receiverId) => {
-  if (!user || friendActionLoading) return;
+  const sendFriendRequest = async (receiverId) => {
+    if (!user || friendActionLoading) return;
 
-  setFriendActionLoading(true);
-  setMessage("");
-const existing = friendships.find(
-  item =>
-    (item.requester_id === user.id &&
-      item.receiver_id === receiverId) ||
-    (item.requester_id === receiverId &&
-      item.receiver_id === user.id)
-);
+    setFriendActionLoading(true);
+    setMessage("");
 
-if (existing) {
-  setMessage(
-    existing.status === "accepted"
-      ? "Bu kişi zaten arkadaşınız."
-      : "Bu kişiyle zaten bekleyen bir arkadaşlık isteğiniz var."
-  );
-  setFriendActionLoading(false);
-  return;
-}
-  const { error } = await supabase
-    .from("friendships")
-    .insert({
-      requester_id: user.id,
-      receiver_id: receiverId,
-      status: "pending",
-    });
+    try {
+      const existing = friendships.find(
+        item =>
+          (item.requester_id === user.id &&
+            item.receiver_id === receiverId) ||
+          (item.requester_id === receiverId &&
+            item.receiver_id === user.id)
+      );
 
-  if (error) {
-    console.error("Arkadaşlık isteği hatası:", error);
-    setMessage("Arkadaşlık isteği gönderilemedi: " + error.message);
-  } else {
-    setMessage("Arkadaşlık isteği başarıyla gönderildi! 🐺");
-    await loadFriendships();
-  }
+      if (existing) {
+        setMessage(
+          existing.status === "accepted"
+            ? "Bu kişi zaten arkadaşınız."
+            : "Bu kişiyle zaten bekleyen bir arkadaşlık isteğiniz var."
+        );
+        return;
+      }
 
-  setFriendActionLoading(false);
-};
+      const { error } = await supabase
+        .from("friendships")
+        .insert({
+          requester_id: user.id,
+          receiver_id: receiverId,
+          status: "pending",
+        });
+
+      if (error) throw error;
+
+      setMessage("Arkadaşlık isteği başarıyla gönderildi! 🐺");
+      await loadFriendships();
+
+    } catch (error) {
+      console.error("Arkadaşlık isteği hatası:", error);
+      setMessage("Arkadaşlık isteği gönderilemedi: " + error.message);
+    } finally {
+      setFriendActionLoading(false);
+    }
+  };
+
   // Gönderilen arkadaşlık isteğini iptal et
-const cancelFriendRequest = async (friendshipId) => {
-  if (!user || friendActionLoading) return;
+  const cancelFriendRequest = async (friendshipId) => {
+    if (!user || friendActionLoading) return;
 
-  setFriendActionLoading(true);
-  setMessage("");
+    setFriendActionLoading(true);
+    setMessage("");
 
-  const { error } = await supabase
-    .from("friendships")
-    .delete()
-    .eq("id", friendshipId)
-    .eq("requester_id", user.id)
-    .eq("status", "pending");
+    try {
+      const { error } = await supabase
+        .from("friendships")
+        .delete()
+        .eq("id", friendshipId)
+        .eq("requester_id", user.id)
+        .eq("status", "pending");
 
-  if (error) {
-    console.error("İstek iptal hatası:", error);
-    setMessage("İstek iptal edilemedi: " + error.message);
-  } else {
-    setMessage("Arkadaşlık isteği iptal edildi.");
-    await loadFriendships();
-  }
+      if (error) throw error;
 
-  setFriendActionLoading(false);
-};
+      setMessage("Arkadaşlık isteği iptal edildi.");
+      await loadFriendships();
+
+    } catch (error) {
+      setMessage("İstek iptal edilemedi: " + error.message);
+    } finally {
+      setFriendActionLoading(false);
+    }
+  };
+
   // Oturum kontrolü
   useEffect(() => {
     let mounted = true;
@@ -264,7 +286,7 @@ const cancelFriendRequest = async (friendshipId) => {
     };
   }, [user]);
 
-  // Gönderileri, beğenileri ve yorumları veritabanından yükle
+  // Gönderileri, beğenileri ve yorumları yükle
   useEffect(() => {
     let active = true;
 
@@ -283,7 +305,6 @@ const cancelFriendRequest = async (friendshipId) => {
           .order("created_at", { ascending: false });
 
         if (error) throw error;
-        console.log("YÜKLENEN GÖNDERİLER:", postData);
         if (!active) return;
 
         const postIds = (postData || []).map(p => p.id);
@@ -443,6 +464,7 @@ const cancelFriendRequest = async (friendshipId) => {
 
         setPassword("");
         setConfirmPassword("");
+
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: cleanEmail,
@@ -451,6 +473,7 @@ const cancelFriendRequest = async (friendshipId) => {
 
         if (error) throw error;
       }
+
     } catch (error) {
       const errorText = error.message?.toLowerCase() || "";
 
@@ -479,6 +502,8 @@ const cancelFriendRequest = async (friendshipId) => {
     } else {
       setPosts([]);
       setProfile(null);
+      setFriendships([]);
+      setFriendProfiles([]);
       setActivePage("Akış");
       setMessage("");
     }
@@ -750,7 +775,6 @@ const cancelFriendRequest = async (friendshipId) => {
 
     return (
       <article className="post-card" key={post.id}>
-
         <div className="post-author">
           <div className="post-avatar">🐺</div>
 
@@ -874,7 +898,6 @@ const cancelFriendRequest = async (friendshipId) => {
 
         {openComments[post.id] && (
           <div className="comments-section">
-
             <div className="comments-list">
               {post.comments.map(comment => (
                 <div
@@ -971,19 +994,17 @@ const cancelFriendRequest = async (friendshipId) => {
   if (user) {
     return (
       <div className="social-app">
-
-<header className="social-header">
-  <div className="social-brand">
-    <img
-      src="/cecen-logo.png.png"
-      alt="ÇEÇEN DASKÜP"
-      className="social-logo-large"
-    />
-  </div>
-</header>
+        <header className="social-header">
+          <div className="social-brand">
+            <img
+              src="/cecen-logo.png.png"
+              alt="ÇEÇEN DASKÜP"
+              className="social-logo-large"
+            />
+          </div>
+        </header>
 
         <div className="social-layout">
-
           <aside className="social-sidebar">
             <div className="member-info">
               <div className="member-avatar">🐺</div>
@@ -1002,30 +1023,34 @@ const cancelFriendRequest = async (friendshipId) => {
             <h3>MENÜ</h3>
 
             {menuItems.map((item, index) => (
-  <React.Fragment key={item.name}>
-    {index === 7 && (
-      <h3 className="menu-section-title">
-        DİĞER BÖLÜMLER
-      </h3>
-    )}
+              <React.Fragment key={item.name}>
+                {index === 7 && (
+                  <h3 className="menu-section-title">
+                    DİĞER BÖLÜMLER
+                  </h3>
+                )}
 
-    <button
-      type="button"
-      className={
-        activePage === item.name
-          ? "side-link active"
-          : "side-link"
-      }
-      onClick={() => {
-        setActivePage(item.name);
-        setMessage("");
-      }}
-    >
-      <span>{item.icon}</span>
-      {item.name}
-    </button>
-  </React.Fragment>
-))}
+                <button
+                  type="button"
+                  className={
+                    activePage === item.name
+                      ? "side-link active"
+                      : "side-link"
+                  }
+                  onClick={() => {
+                    setActivePage(item.name);
+                    setMessage("");
+
+                    if (item.name === "Arkadaşlar") {
+                      loadFriendships();
+                    }
+                  }}
+                >
+                  <span>{item.icon}</span>
+                  {item.name}
+                </button>
+              </React.Fragment>
+            ))}
 
             <button
               type="button"
@@ -1038,7 +1063,6 @@ const cancelFriendRequest = async (friendshipId) => {
           </aside>
 
           <main className="social-main">
-
             <div className="social-welcome">
               <h2>
                 Hoş geldin,{" "}
@@ -1053,6 +1077,7 @@ const cancelFriendRequest = async (friendshipId) => {
               </p>
             </div>
 
+            {/* ANA AKIŞ */}
             {activePage === "Akış" && (
               <>
                 <form className="create-post" onSubmit={createPost}>
@@ -1091,6 +1116,7 @@ const cancelFriendRequest = async (friendshipId) => {
               </>
             )}
 
+            {/* PROFİLİM */}
             {activePage === "Profilim" && (
               <div className="profile-page">
                 <div className="coming-soon">
@@ -1114,98 +1140,169 @@ const cancelFriendRequest = async (friendshipId) => {
                 </div>
               </div>
             )}
-{activePage === "Arkadaşlar" && (
-  <div className="friends-page">
-    <div className="feed">
-      <h3>👥 Üye Ara</h3>
 
-      <div className="member-search">
-        <input
-          type="text"
-          placeholder="Kullanıcı adı yaz..."
-          value={memberSearch}
-          onChange={e => setMemberSearch(e.target.value)}
-          onKeyDown={e => {
-            if (e.key === "Enter") searchMembers();
-          }}
-        />
+            {/* ARKADAŞLAR */}
+            {activePage === "Arkadaşlar" && (
+              <div className="friends-page">
+                <div className="feed">
+                  <h3>👥 Üye Ara</h3>
 
-        <button
-          type="button"
-          onClick={searchMembers}
-          disabled={searchLoading}
-        >
-          {searchLoading ? "Aranıyor..." : "🔍 Ara"}
-        </button>
-      </div>
+                  <div className="member-search">
+                    <input
+                      type="text"
+                      placeholder="Kullanıcı adı yaz..."
+                      value={memberSearch}
+                      onChange={e => setMemberSearch(e.target.value)}
+                      onKeyDown={e => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          searchMembers();
+                        }
+                      }}
+                    />
 
-     <div
-  className="comment-item"
-  key={member.id}
-  style={{
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "12px",
-    flexWrap: "wrap"
-  }}
->
-  <div>
-    <strong>
-      {member.first_name} {member.last_name}
-    </strong>
-    <p>@{member.username}</p>
-  </div>
+                    <button
+                      type="button"
+                      onClick={searchMembers}
+                      disabled={searchLoading}
+                    >
+                      {searchLoading ? "Aranıyor..." : "🔍 Ara"}
+                    </button>
+                  </div>
 
-  <button
-    type="button"
-    onClick={() => sendFriendRequest(member.id)}
-    disabled={friendActionLoading}
-  >
-    ➕ Arkadaş Ekle
- </button>
-</div>
-))}
-        {!searchLoading &&
-          memberSearch.trim() &&
-          searchResults.length === 0 && (
-            <p>Üye bulunamadı.</p>
-          )}
-      </div>
-    </div>
+                  {searchLoading && <p>Üyeler aranıyor...</p>}
 
-    <div className="feed">
-      <h3>🤝 Arkadaşlarım</h3>
+                  {!searchLoading &&
+                    searchResults.map(member => {
+                      const existing = friendships.find(
+                        item =>
+                          (item.requester_id === user.id &&
+                            item.receiver_id === member.id) ||
+                          (item.requester_id === member.id &&
+                            item.receiver_id === user.id)
+                      );
 
-      {friendProfiles.length === 0 ? (
-        <p>Henüz arkadaşınız yok.</p>
-      ) : (
-        friendProfiles.map(friend => (
-          <div className="comment-item" key={friend.id}>
-            <strong>
-              {friend.first_name} {friend.last_name}
-            </strong>
-            <p>@{friend.username}</p>
-          </div>
-        ))
-      )}
-    </div>
-  </div>
-)}
-            {activePage !== "Akış" && activePage !== "Profilim" && (
-              <div className="coming-soon">
-                <div>🐺</div>
-                <h2>{activePage}</h2>
-                <p>Bu bölüm üzerinde çalışıyoruz.</p>
+                      return (
+                        <div
+                          className="comment-item"
+                          key={member.id}
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            gap: "12px",
+                            flexWrap: "wrap",
+                          }}
+                        >
+                          <div>
+                            <strong>
+                              {member.first_name} {member.last_name}
+                            </strong>
+                            <p>@{member.username}</p>
+                          </div>
 
-                <button
-                  type="button"
-                  onClick={() => setActivePage("Akış")}
-                >
-                  Ana Akışa Dön
-                </button>
+                          <button
+                            type="button"
+                            onClick={() => sendFriendRequest(member.id)}
+                            disabled={friendActionLoading || !!existing}
+                          >
+                            {existing
+                              ? existing.status === "accepted"
+                                ? "✓ Arkadaşınız"
+                                : existing.requester_id === user.id
+                                  ? "⌛ İstek Gönderildi"
+                                  : "⌛ Gelen İstek"
+                              : "➕ Arkadaş Ekle"}
+                          </button>
+                        </div>
+                      );
+                    })}
+
+                  {!searchLoading &&
+                    memberSearch.trim() &&
+                    searchResults.length === 0 && (
+                      <p>Üye bulunamadı.</p>
+                    )}
+                </div>
+
+                <div className="feed">
+                  <h3>🤝 Arkadaşlarım</h3>
+
+                  {friendProfiles.length === 0 ? (
+                    <p>Henüz arkadaşınız yok.</p>
+                  ) : (
+                    friendProfiles.map(friend => (
+                      <div className="comment-item" key={friend.id}>
+                        <strong>
+                          {friend.first_name} {friend.last_name}
+                        </strong>
+                        <p>@{friend.username}</p>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                <div className="feed">
+                  <h3>📨 Gönderdiğim İstekler</h3>
+
+                  {friendships.filter(
+                    item =>
+                      item.requester_id === user.id &&
+                      item.status === "pending"
+                  ).length === 0 ? (
+                    <p>Bekleyen gönderilmiş isteğiniz yok.</p>
+                  ) : (
+                    friendships
+                      .filter(
+                        item =>
+                          item.requester_id === user.id &&
+                          item.status === "pending"
+                      )
+                      .map(item => {
+                        const target = searchResults.find(
+                          member => member.id === item.receiver_id
+                        );
+
+                        return (
+                          <div className="comment-item" key={item.id}>
+                            <p>
+                              {target
+                                ? `@${target.username}`
+                                : "Bekleyen arkadaşlık isteği"}
+                            </p>
+
+                            <button
+                              type="button"
+                              onClick={() => cancelFriendRequest(item.id)}
+                              disabled={friendActionLoading}
+                            >
+                              İsteği İptal Et
+                            </button>
+                          </div>
+                        );
+                      })
+                  )}
+                </div>
               </div>
             )}
+
+            {/* DİĞER BÖLÜMLER */}
+            {activePage !== "Akış" &&
+              activePage !== "Profilim" &&
+              activePage !== "Arkadaşlar" && (
+                <div className="coming-soon">
+                  <div>🐺</div>
+                  <h2>{activePage}</h2>
+                  <p>Bu bölüm üzerinde çalışıyoruz.</p>
+
+                  <button
+                    type="button"
+                    onClick={() => setActivePage("Akış")}
+                  >
+                    Ana Akışa Dön
+                  </button>
+                </div>
+              )}
 
             {message && (
               <p className="auth-message">{message}</p>
@@ -1228,13 +1325,12 @@ const cancelFriendRequest = async (friendshipId) => {
               <p>Türkiye'deki tüm Çeçenleri bir araya getiriyoruz.</p>
             </div>
           </aside>
-
         </div>
       </div>
     );
   }
 
-  // Giriş ekranı
+  // GİRİŞ EKRANI
   return (
     <div>
       <header>
