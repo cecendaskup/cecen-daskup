@@ -1163,8 +1163,9 @@ const cancelFriendRequest = async (friendshipId) => {
     disabled={friendActionLoading}
   >
     ➕ Arkadaş Ekle
-  </button>
+ </button>
 </div>
+))}
         {!searchLoading &&
           memberSearch.trim() &&
           searchResults.length === 0 && (
