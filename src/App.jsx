@@ -2060,6 +2060,72 @@ useEffect(() => {
 
   </div>
 )}
+            {/* BAŞKA BİR ÜYENİN PROFİLİ */}
+{activePage === "ÜyeProfili" && (
+  <div className="profile-page">
+
+    <button
+      type="button"
+      onClick={() => {
+        setViewedProfile(null);
+        setActivePage("Akış");
+      }}
+    >
+      ← Akışa Dön
+    </button>
+
+    {viewedProfileLoading ? (
+      <p>Profil yükleniyor...</p>
+    ) : viewedProfile ? (
+      <>
+        <div className="profile-card">
+          <div className="profile-left">
+
+            <div className="profile-avatar-wrapper">
+              {viewedProfile.avatar_url ? (
+                <img
+                  src={viewedProfile.avatar_url}
+                  alt="Profil fotoğrafı"
+                />
+              ) : (
+                <div>🐺</div>
+              )}
+            </div>
+
+            <h2>
+              {viewedProfile.first_name || ""}{" "}
+              {viewedProfile.last_name || ""}
+            </h2>
+
+            <p className="profile-username">
+              @{viewedProfile.username || ""}
+            </p>
+
+          </div>
+        </div>
+
+        <div className="feed">
+          <h3>📢 Gönderileri</h3>
+
+          {posts.filter(
+            (post) => post.user_id === viewedProfile.id
+          ).length === 0 ? (
+            <p>Bu kullanıcının henüz gönderisi bulunmuyor.</p>
+          ) : (
+            posts
+              .filter(
+                (post) => post.user_id === viewedProfile.id
+              )
+              .map(renderPost)
+          )}
+        </div>
+      </>
+    ) : (
+      <p>Profil bilgileri bulunamadı.</p>
+    )}
+
+  </div>
+)}
             
             {/* ÖZEL MESAJLAR */}
             {activePage === "Mesajlar" && (
