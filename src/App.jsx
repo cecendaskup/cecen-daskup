@@ -2236,22 +2236,148 @@ useEffect(() => {
             )}
           </main>
 
-          <aside className="social-right">
-            <div className="right-card">
-              <h3>ÇEÇEN DASKÜP</h3>
-              <p>Köklerimiz Bir, Geleceğimiz Bir.</p>
-            </div>
+          <button
+  type="button"
+  className="chat-panel-toggle"
+  onClick={() => setChatPanelOpen((prev) => !prev)}
+>
+  💬 Sohbet
+  {unreadCount > 0 && (
+    <span className="chat-toggle-badge">
+      {unreadCount > 99 ? "99+" : unreadCount}
+    </span>
+  )}
+</button>
 
-            <div className="right-card">
-              <h3>📢 Duyurular</h3>
-              <p>Yakında yeni duyurular burada olacak.</p>
-            </div>
+<aside
+  className={`social-right chat-panel ${
+    chatPanelOpen ? "chat-panel-open" : "chat-panel-closed"
+  }`}
+>
+  <div className="chat-panel-header">
+    <div>
+      <h3>💬 Sohbet</h3>
+      <small>Arkadaşların</small>
+    </div>
 
-            <div className="right-card">
-              <h3>🤝 Topluluğumuz</h3>
-              <p>Türkiye'deki tüm Çeçenleri bir araya getiriyoruz.</p>
+    <button
+      type="button"
+      onClick={() => setChatPanelOpen(false)}
+      aria-label="Sohbet panelini kapat"
+    >
+      ✕
+    </button>
+  </div>
+
+  {selectedFriend ? (
+    <div className="chat-panel-conversation">
+      <button
+        type="button"
+        className="chat-back-button"
+        onClick={() => {
+          setSelectedFriend(null);
+          setMessages([]);
+        }}
+      >
+        ← Arkadaşlar
+      </button>
+
+      <div className="chat-friend-heading">
+        <strong>
+          {selectedFriend.first_name} {selectedFriend.last_name}
+        </strong>
+        <small>@{selectedFriend.username}</small>
+      </div>
+
+      <div className="chat-panel-messages">
+        {messagesLoading ? (
+          <p>Mesajlar yükleniyor...</p>
+        ) : messages.length === 0 ? (
+          <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
+        ) : (
+          messages.map((msg) => (
+            <div
+              key={msg.id}
+              className={
+                msg.sender_id === user.id
+                  ? "chat-message mine"
+                  : "chat-message theirs"
+              }
+            >
+              <p>{msg.content}</p>
+              <small>
+                {new Date(msg.created_at).toLocaleTimeString(
+                  "tr-TR",
+                  { hour: "2-digit", minute: "2-digit" }
+                )}
+                {msg.sender_id === user.id && msg.read_at ? " ✓✓" : ""}
+              </small>
             </div>
-          </aside>
+          ))
+        )}
+      </div>
+
+      <form
+        className="chat-panel-form"
+        onSubmit={sendMessage}
+      >
+        <input
+          type="text"
+          placeholder="Mesajını yaz..."
+          value={messageText}
+          onChange={(e) => setMessageText(e.target.value)}
+        />
+
+        <button
+          type="submit"
+          disabled={sendingMessage || !messageText.trim()}
+        >
+          {sendingMessage ? "..." : "➤"}
+        </button>
+      </form>
+    </div>
+  ) : (
+    <div className="chat-panel-friends">
+      {friendProfiles.length === 0 ? (
+        <p>Henüz arkadaşın bulunmuyor.</p>
+      ) : (
+        friendProfiles.map((friend) => (
+          <button
+            type="button"
+            className="chat-friend-item"
+            key={friend.id}
+            onClick={() => {
+              setSelectedFriend(friend);
+              setMessages([]);
+              loadMessages(friend.id);
+            }}
+          >
+            <span className="chat-friend-avatar">🐺</span>
+
+            <span className="chat-friend-info">
+              <strong>
+                {friend.first_name} {friend.last_name}
+              </strong>
+              <small>
+                {isOnline(friend.last_seen_at)
+                  ? "🟢 Çevrimiçi"
+                  : "⚪ " + formatLastSeen(friend.last_seen_at)}
+              </small>
+            </span>
+
+            {unreadBySender[friend.id] > 0 && (
+              <span className="chat-unread-badge">
+                {unreadBySender[friend.id] > 99
+                  ? "99+"
+                  : unreadBySender[friend.id]}
+              </span>
+            )}
+          </button>
+        ))
+      )}
+    </div>
+  )}
+</aside>
         </div>
       </div>
     );
