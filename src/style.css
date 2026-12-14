@@ -1124,7 +1124,12 @@ button:disabled {
   }
 
   .social-right.chat-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100dvh;
     width: 320px;
+    z-index: 2000;
     transform: translateX(105%);
     transition: transform .25s ease;
   }
@@ -1144,18 +1149,34 @@ button:disabled {
     display: block;
     top: auto;
     bottom: 20px;
+    z-index: 1900;
   }
 }
 
 /* Küçük telefonlar */
 @media (max-width: 700px) {
+  .social-layout {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
   .social-right.chat-panel {
     width: min(88vw, 340px);
+    height: 100dvh;
+  }
+
+  .social-right.chat-panel.chat-panel-open {
+    transform: translateX(0);
+  }
+
+  .social-right.chat-panel.chat-panel-closed {
+    transform: translateX(105%);
   }
 
   .chat-panel-toggle {
     right: 12px;
     bottom: 15px;
+    top: auto;
     padding: 12px 17px;
   }
 }
