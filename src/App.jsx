@@ -1150,8 +1150,11 @@ const cancelFriendRequest = async (friendshipId) => {
         ))}
 <button
   type="button"
-  onClick={() => sendFriendRequest(member.id)}
-  disabled={friendActionLoading}
+  onClick={() => {
+    console.log("ARKADAŞ EKLE TIKLANDI:", member.id);
+    sendFriendRequest(member.id);
+  }}
+  disabled={false}
 >
   ➕ Arkadaş Ekle
 </button>
