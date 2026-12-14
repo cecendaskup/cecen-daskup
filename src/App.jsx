@@ -1450,6 +1450,15 @@ useEffect(() => {
       </article>
     );
   }
+   // Akış sekmesine göre gönderileri filtrele
+  const visiblePosts =
+    feedTab === "community"
+      ? posts
+      : posts.filter(
+          (post) =>
+            post.user_id === user.id ||
+            friendProfiles.some((friend) => friend.id === post.user_id)
+        );
 
   const menuButtonStyle = {
     display: "block",
