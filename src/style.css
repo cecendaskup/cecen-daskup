@@ -1444,3 +1444,43 @@ button:disabled {
 .forgot-password:hover {
   text-decoration: underline;
 }
+/* =================================
+   YENİ ŞİFRE BELİRLEME EKRANI
+================================= */
+
+.auth-section:has(.auth-form) {
+  min-height: 60vh;
+  align-items: center;
+}
+
+.auth-card .auth-icon img {
+  display: block;
+  margin: 0 auto;
+}
+
+.auth-form input {
+  min-height: 46px;
+  font-size: 15px;
+}
+
+.auth-form input:focus {
+  box-shadow: 0 0 0 3px rgba(40, 115, 77, 0.10);
+}
+
+.auth-submit {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .auth-section {
+    padding: 30px 15px;
+  }
+
+  .auth-card {
+    padding: 24px 20px;
+  }
+}
