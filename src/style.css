@@ -1145,12 +1145,13 @@ button:disabled {
     background: #28734d;
   }
 }
-/* Sohbet paneli kapalıyken balonu göster */
-.social-layout:has(.chat-panel-closed) .chat-panel-toggle {
-  display: block !important;
+
+/* Panelin açık kalmasını sağla */
+.social-right.chat-panel.chat-panel-open {
+  display: flex !important;
 }
 
-/* X kapatma düğmesi */
+/* X butonu */
 .chat-panel-header button {
   display: flex;
   align-items: center;
