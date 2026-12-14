@@ -40,6 +40,7 @@ export default function App() {
   // Özel mesajlaşma sistemi
 const [selectedFriend, setSelectedFriend] = useState(null);
 const [messages, setMessages] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
 const [messageText, setMessageText] = useState("");
 const [messagesLoading, setMessagesLoading] = useState(false);
 const [sendingMessage, setSendingMessage] = useState(false);
