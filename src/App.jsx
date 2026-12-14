@@ -2686,7 +2686,12 @@ useEffect(() => {
     </div>
   </div>
 )}
-
+            
+{activePage === "Hakkımızda" && (
+  <div className="feed about-page">
+    {hakkimizdaIcerigi}
+  </div>
+)}
             {/* DİĞER BÖLÜMLER */}
             {activePage !== "Akış" &&
               activePage !== "Profilim" &&
