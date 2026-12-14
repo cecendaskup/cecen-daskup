@@ -1452,7 +1452,6 @@ useEffect(() => {
   </div>
 
           <div>
-
           {isOwner && (
             <div style={{ marginLeft: "auto", position: "relative" }}>
               <button
