@@ -47,6 +47,12 @@ export default function App() {
   const [unreadCount, setUnreadCount] = useState(0);
   const [unreadBySender, setUnreadBySender] = useState({});
   const [incomingNotice, setIncomingNotice] = useState("");
+  const [friendRequestNotice, setFriendRequestNotice] = useState("");
+const [notificationPermission, setNotificationPermission] = useState(
+  typeof window !== "undefined" && "Notification" in window
+    ? Notification.permission
+    : "unsupported"
+);
 
   // Gönderi düzenleme ve menü
   const [openMenu, setOpenMenu] = useState(null);
