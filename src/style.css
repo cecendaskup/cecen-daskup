@@ -1146,13 +1146,3 @@ button:disabled {
   }
 }
 
-/* Panel açıkken sohbet balonunu gizle */
-.chat-panel-open ~ .chat-panel-toggle {
-  display: none !important;
-}
-
-@media (max-width: 1050px) {
-  .chat-panel-open ~ .chat-panel-toggle {
-    display: none !important;
-  }
-}
