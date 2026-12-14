@@ -90,7 +90,42 @@ const [notificationPermission, setNotificationPermission] = useState(
 
   return typeof name === "string" ? name.trim() : "";
 };
-  
+ // Başka bir üyenin profilini aç
+const openUserProfile = async (profileId) => {
+  if (!profileId) return;
+
+  // Kendi profiline tıklanırsa Profilim sayfasını aç
+  if (profileId === user?.id) {
+    setViewedProfile(null);
+    setActivePage("Profilim");
+    return;
+  }
+
+  setViewedProfileLoading(true);
+
+  try {
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("id, first_name, last_name, username, avatar_url")
+      .eq("id", profileId)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      setMessage("Kullanıcı profili bulunamadı.");
+      return;
+    }
+
+    setViewedProfile(data);
+    setActivePage("ÜyeProfili");
+  } catch (error) {
+    console.error("Profil açılamadı:", error);
+    setMessage("Profil açılırken bir hata oluştu.");
+  } finally {
+    setViewedProfileLoading(false);
+  }
+}; 
 // Profil fotoğrafı yükleme
 const uploadAvatar = async (e) => {
   const file = e.target.files?.[0];
