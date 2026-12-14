@@ -1210,13 +1210,14 @@ useEffect(() => {
           email: cleanEmail,
           password,
           options: {
-            data: {
-              first_name: firstName.trim(),
-              last_name: lastName.trim(),
-              username: cleanUsername,
-              display_name: `${firstName.trim()} ${lastName.trim()}`,
-            },
-          },
+  emailRedirectTo: "https://cecen-daskup.bayammelik.workers.dev/",
+  data: {
+    first_name: firstName.trim(),
+    last_name: lastName.trim(),
+    username: cleanUsername,
+    display_name: `${firstName.trim()} ${lastName.trim()}`,
+  },
+},
         });
 
         if (error) throw error;
