@@ -725,3 +725,124 @@ button:disabled {
     height: 52px;
   }
 }
+/* =================================
+   ÇEÇEN DASKÜP ÜST ALAN BÜYÜTME
+================================= */
+
+/* Ana sayfa üst alanı */
+.site-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 25px 20px;
+}
+
+.site-brand .site-logo {
+  width: 125px !important;
+  height: 125px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.site-title h1 {
+  font-size: clamp(32px, 4vw, 48px) !important;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.site-title p {
+  font-size: 17px !important;
+  line-height: 1.6;
+}
+
+.site-brand .chechen-flag {
+  width: 115px !important;
+  height: 90px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Üye girişi sonrası sosyal platform */
+.social-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  padding: 18px 20px;
+}
+
+.social-brand > img:first-child {
+  width: 100px !important;
+  height: 100px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.social-brand h1 {
+  font-size: clamp(30px, 3.5vw, 42px) !important;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.social-brand p {
+  font-size: 19px !important;
+  margin-top: 7px;
+}
+
+.social-brand .social-flag {
+  width: 100px !important;
+  height: 85px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Mobil görünüm */
+@media (max-width: 600px) {
+  .site-brand {
+    gap: 10px;
+    padding: 18px 8px;
+  }
+
+  .site-brand .site-logo {
+    width: 70px !important;
+    height: 70px !important;
+  }
+
+  .site-title h1 {
+    font-size: 23px !important;
+  }
+
+  .site-title p {
+    font-size: 11px !important;
+  }
+
+  .site-brand .chechen-flag {
+    width: 65px !important;
+    height: 60px !important;
+  }
+
+  .social-brand {
+    gap: 9px;
+    padding: 14px 6px;
+  }
+
+  .social-brand > img:first-child {
+    width: 65px !important;
+    height: 65px !important;
+  }
+
+  .social-brand h1 {
+    font-size: 21px !important;
+  }
+
+  .social-brand p {
+    font-size: 14px !important;
+  }
+
+  .social-brand .social-flag {
+    width: 65px !important;
+    height: 60px !important;
+  }
+}
