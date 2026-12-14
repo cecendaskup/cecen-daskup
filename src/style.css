@@ -877,3 +877,268 @@ button:disabled {
     height: 225px !important;
   }
 }
+/* =================================
+   ÇEÇEN DASKÜP - SAĞ SOHBET PANELİ
+================================= */
+
+.social-layout {
+  max-width: none;
+  padding-right: 310px;
+}
+
+.social-right.chat-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 290px;
+  height: 100vh;
+  z-index: 1200;
+  background: #ffffff;
+  border-left: 1px solid #dce5dc;
+  border-radius: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 18px rgba(0,0,0,.08);
+  transition: transform .25s ease;
+}
+
+.chat-panel-closed {
+  display: none !important;
+}
+
+.chat-panel-header {
+  background: #173b2b;
+  color: white;
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-panel-header h3 {
+  color: white;
+  margin-bottom: 5px;
+}
+
+.chat-panel-header small {
+  color: #d3e2d6;
+}
+
+.chat-panel-header button {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 21px;
+}
+
+.chat-panel-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 1250;
+  background: #173b2b;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 13px 20px;
+  font-weight: bold;
+  box-shadow: 0 4px 14px rgba(0,0,0,.2);
+}
+
+.chat-toggle-badge,
+.chat-unread-badge {
+  background: #e53935;
+  color: white;
+  border-radius: 20px;
+  padding: 3px 7px;
+  font-size: 11px;
+  margin-left: 7px;
+}
+
+.chat-panel-friends {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.chat-friend-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 8px;
+  border: none;
+  border-bottom: 1px solid #edf0ed;
+  background: white;
+  text-align: left;
+  border-radius: 7px;
+}
+
+.chat-friend-item:hover {
+  background: #edf4ee;
+}
+
+.chat-friend-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #e8eee8;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.chat-friend-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-friend-info strong {
+  font-size: 13px;
+  color: #24352b;
+}
+
+.chat-friend-info small {
+  font-size: 11px;
+  color: #68746c;
+}
+
+.chat-panel-conversation {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 10px;
+}
+
+.chat-back-button {
+  background: #edf3ed;
+  border: none;
+  border-radius: 7px;
+  padding: 9px;
+  color: #205638;
+  text-align: left;
+}
+
+.chat-friend-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 5px;
+  border-bottom: 1px solid #e5e9e5;
+}
+
+.chat-friend-heading small {
+  color: #758078;
+}
+
+.chat-panel-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 2px;
+  background: #f5f7f4;
+  border-radius: 8px;
+}
+
+.chat-message {
+  max-width: 88%;
+  padding: 9px 11px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.chat-message p {
+  line-height: 1.4;
+  font-size: 13px;
+}
+
+.chat-message small {
+  display: block;
+  text-align: right;
+  margin-top: 5px;
+  font-size: 10px;
+  color: #68746c;
+}
+
+.chat-message.mine {
+  align-self: flex-end;
+  background: #d7ebff;
+}
+
+.chat-message.theirs {
+  align-self: flex-start;
+  background: white;
+}
+
+.chat-panel-form {
+  display: flex;
+  gap: 6px;
+  padding-top: 10px;
+}
+
+.chat-panel-form input {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  border: 1px solid #dce2dc;
+  border-radius: 20px;
+  padding: 11px;
+  outline: none;
+}
+
+.chat-panel-form button {
+  width: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #205638;
+  color: white;
+}
+
+/* Orta ekranlar */
+@media (max-width: 1050px) {
+  .social-layout {
+    padding-right: 20px;
+  }
+
+  .social-right.chat-panel {
+    display: flex;
+    width: 320px;
+    transform: translateX(105%);
+  }
+
+  .social-right.chat-panel.chat-panel-open {
+    transform: translateX(0);
+  }
+
+  .social-right.chat-panel.chat-panel-closed {
+    display: flex !important;
+    transform: translateX(105%);
+    pointer-events: none;
+  }
+
+  .chat-panel-toggle {
+    display: block;
+  }
+}
+
+/* Telefon */
+@media (max-width: 700px) {
+  .social-right.chat-panel {
+    width: min(88vw, 340px);
+  }
+
+  .chat-panel-toggle {
+    right: 12px;
+    bottom: 15px;
+    padding: 12px 17px;
+  }
+}
