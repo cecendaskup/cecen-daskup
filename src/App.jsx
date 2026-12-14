@@ -1139,25 +1139,32 @@ const cancelFriendRequest = async (friendshipId) => {
         </button>
       </div>
 
-      <div className="search-results">
-        {searchResults.map(member => (
-          <div className="comment-item" key={member.id}>
-            <strong>
-              {member.first_name} {member.last_name}
-            </strong>
-            <p>@{member.username}</p>
-          </div>
-        ))}
-<button
-  type="button"
-  onClick={() => {
-    console.log("ARKADAŞ EKLE TIKLANDI:", member.id);
-    sendFriendRequest(member.id);
+     <div
+  className="comment-item"
+  key={member.id}
+  style={{
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "12px",
+    flexWrap: "wrap"
   }}
-  disabled={false}
 >
-  ➕ Arkadaş Ekle
-</button>
+  <div>
+    <strong>
+      {member.first_name} {member.last_name}
+    </strong>
+    <p>@{member.username}</p>
+  </div>
+
+  <button
+    type="button"
+    onClick={() => sendFriendRequest(member.id)}
+    disabled={friendActionLoading}
+  >
+    ➕ Arkadaş Ekle
+  </button>
+</div>
         {!searchLoading &&
           memberSearch.trim() &&
           searchResults.length === 0 && (
