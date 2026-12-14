@@ -2892,7 +2892,15 @@ useEffect(() => {
 
         <nav>
           <a href="#anasayfa">Ana Sayfa</a>
-          <a href="#hakkimizda">Hakkımızda</a>
+          <a
+  href="#hakkimizda"
+  onClick={(e) => {
+    e.preventDefault();
+    setShowAbout(true);
+  }}
+>
+  Hakkımızda
+</a>
           <a href="#kultur">Kültürümüz</a>
           <a href="#galeri">Galeri</a>
           <a href="#iletisim">İletişim</a>
