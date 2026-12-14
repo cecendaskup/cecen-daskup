@@ -375,7 +375,7 @@ const interval = setInterval(() => {
 
     const { data: profiles, error: profileError } = await supabase
       .from("profiles")
-      .select("id, username, first_name, last_name")
+      .select("id, username, first_name, last_name, last_seen_at")
       .in("id", allIds);
 
     if (profileError) {
