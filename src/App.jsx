@@ -74,6 +74,69 @@ const [sendingMessage, setSendingMessage] = useState(false);
     const name = getUsername();
     return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
   };
+  // Mesajları yükle
+  const loadMessages = async (friendId) => {
+    if (!user || !friendId) return;
+
+    setMessagesLoading(true);
+
+    const { data, error } = await supabase
+      .from("direct_messages")
+      .select("*")
+      .or(
+        `and(sender_id.eq.${user.id},receiver_id.eq.${friendId}),and(sender_id.eq.${friendId},receiver_id.eq.${user.id})`
+      )
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      console.error("Mesajlar yüklenemedi:", error);
+      setMessage("Mesajlar yüklenemedi: " + error.message);
+    } else {
+      setMessages(data || []);
+
+      // Gelen okunmamış mesajları okundu olarak işaretle
+      await supabase
+        .from("direct_messages")
+        .update({ read_at: new Date().toISOString() })
+        .eq("sender_id", friendId)
+        .eq("receiver_id", user.id)
+        .is("read_at", null);
+    }
+
+    setMessagesLoading(false);
+  };
+
+  // Mesaj gönder
+  const sendMessage = async (e) => {
+    e.preventDefault();
+
+    if (!user || !selectedFriend || !messageText.trim() || sendingMessage) {
+      return;
+    }
+
+    setSendingMessage(true);
+
+    const content = messageText.trim();
+
+    const { data, error } = await supabase
+      .from("direct_messages")
+      .insert({
+        sender_id: user.id,
+        receiver_id: selectedFriend.id,
+        content: content
+      })
+      .select()
+      .single();
+
+    if (error) {
+      setMessage("Mesaj gönderilemedi: " + error.message);
+    } else {
+      setMessages(prev => [...prev, data]);
+      setMessageText("");
+    }
+
+    setSendingMessage(false);
+  };
 
   // Arkadaşlıkları yükle
   const loadFriendships = async () => {
