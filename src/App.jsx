@@ -177,6 +177,30 @@ if (existing) {
 
   setFriendActionLoading(false);
 };
+  // Gönderilen arkadaşlık isteğini iptal et
+const cancelFriendRequest = async (friendshipId) => {
+  if (!user || friendActionLoading) return;
+
+  setFriendActionLoading(true);
+  setMessage("");
+
+  const { error } = await supabase
+    .from("friendships")
+    .delete()
+    .eq("id", friendshipId)
+    .eq("requester_id", user.id)
+    .eq("status", "pending");
+
+  if (error) {
+    console.error("İstek iptal hatası:", error);
+    setMessage("İstek iptal edilemedi: " + error.message);
+  } else {
+    setMessage("Arkadaşlık isteği iptal edildi.");
+    await loadFriendships();
+  }
+
+  setFriendActionLoading(false);
+};
   // Oturum kontrolü
   useEffect(() => {
     let mounted = true;
