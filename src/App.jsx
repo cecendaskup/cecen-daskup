@@ -1427,14 +1427,29 @@ useEffect(() => {
 
     return (
       <article className="post-card" key={post.id}>
-        <div className="post-author">
-          <div className="post-avatar">
-  {post.avatar_url ? (
-    <img src={post.avatar_url} alt="Profil fotoğrafı" />
-  ) : (
-    "🐺"
-  )}
-</div>
+       <div className="post-author">
+  <button
+    type="button"
+    className="post-avatar profile-link"
+    onClick={() => openUserProfile(post.user_id)}
+  >
+    {post.avatar_url ? (
+      <img src={post.avatar_url} alt="Profil fotoğrafı" />
+    ) : (
+      "🐺"
+    )}
+  </button>
+
+  <div>
+    <button
+      type="button"
+      className="profile-name-link"
+      onClick={() => openUserProfile(post.user_id)}
+    >
+      <strong>{post.author}</strong>
+    </button>
+    <small>{post.date}</small>
+  </div>
 
           <div>
             <strong>{post.author}</strong>
