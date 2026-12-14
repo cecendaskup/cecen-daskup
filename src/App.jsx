@@ -233,6 +233,7 @@ const interval = setInterval(() => {
       }
 
       await fetchUnreadCount();
+      await fetchUnreadBySender();
     }
 
     setMessagesLoading(false);
