@@ -1830,8 +1830,13 @@ useEffect(() => {
                       : "side-link"
                   }
                   onClick={async () => {
-                    setActivePage(item.name);
-                    setMessage("");
+  if (item.name === "Kültürümüz") {
+    setShowCulture(true);
+    return;
+  }
+
+  setActivePage(item.name);
+  setMessage("");
 
                     if (item.name === "Arkadaşlar") {
                       loadFriendships();
