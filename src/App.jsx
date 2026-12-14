@@ -1153,6 +1153,7 @@ useEffect(() => {
         user_id: data.user_id,
         text: data.content,
         author: getAuthor(),
+        avatar_url: profile?.avatar_url || null,
         date: new Date(data.created_at).toLocaleString("tr-TR"),
         likes: 0,
         liked: false,
