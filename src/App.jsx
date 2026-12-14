@@ -2697,6 +2697,7 @@ useEffect(() => {
               activePage !== "Profilim" &&
               activePage !== "Arkadaşlar" &&
               activePage !== "Mesajlar" && (
+                activePage !== "Hakkımızda" &&
                 <div className="coming-soon">
                   <div>🐺</div>
                   <h2>{activePage}</h2>
