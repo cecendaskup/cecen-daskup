@@ -79,11 +79,15 @@ const [notificationPermission, setNotificationPermission] = useState(
     { icon: "🤝", name: "Topluluğumuz" },
   ];
 
- const getUsername = () =>
-  profile?.username ||
-  user?.user_metadata?.username ||
-  "";
+ const getUsername = () => {
+  const name =
+    profile?.username ||
+    user?.user_metadata?.username ||
+    "";
 
+  return typeof name === "string" ? name.trim() : "";
+};
+  
 // Profil fotoğrafı yükleme
 const uploadAvatar = async (e) => {
   const file = e.target.files?.[0];
