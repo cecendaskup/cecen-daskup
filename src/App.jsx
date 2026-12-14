@@ -1368,7 +1368,13 @@ useEffect(() => {
     return (
       <article className="post-card" key={post.id}>
         <div className="post-author">
-          <div className="post-avatar">🐺</div>
+          <div className="post-avatar">
+  {post.avatar_url ? (
+    <img src={post.avatar_url} alt="Profil fotoğrafı" />
+  ) : (
+    "🐺"
+  )}
+</div>
 
           <div>
             <strong>{post.author}</strong>
