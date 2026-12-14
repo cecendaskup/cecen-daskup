@@ -1640,8 +1640,9 @@ const [sendingMessage, setSendingMessage] = useState(false);
 
             {/* DİĞER BÖLÜMLER */}
             {activePage !== "Akış" &&
-              activePage !== "Profilim" &&
-              activePage !== "Arkadaşlar" && (
+  activePage !== "Profilim" &&
+  activePage !== "Arkadaşlar" &&
+  activePage !== "Mesajlar" && (
                 <div className="coming-soon">
                   <div>🐺</div>
                   <h2>{activePage}</h2>
