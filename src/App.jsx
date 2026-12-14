@@ -36,14 +36,19 @@ export default function App() {
   const [savingEdit, setSavingEdit] = useState(false);
 
   const menuItems = [
-    { icon: "🏠", name: "Akış" },
-    { icon: "👤", name: "Profilim" },
-    { icon: "👥", name: "Arkadaşlar" },
-    { icon: "📷", name: "Fotoğraflar" },
-    { icon: "💬", name: "Mesajlar" },
-    { icon: "🔔", name: "Bildirimler" },
-    { icon: "🏘️", name: "Köylerimiz" },
-  ];
+  { icon: "🏠", name: "Akış" },
+  { icon: "👤", name: "Profilim" },
+  { icon: "👥", name: "Arkadaşlar" },
+  { icon: "📷", name: "Fotoğraflar" },
+  { icon: "💬", name: "Mesajlar" },
+  { icon: "🔔", name: "Bildirimler" },
+  { icon: "🏘️", name: "Köylerimiz" },
+  { icon: "ℹ️", name: "Hakkımızda" },
+  { icon: "❤️", name: "Kültürümüz" },
+  { icon: "🖼️", name: "Fotoğraf Galerisi" },
+  { icon: "📢", name: "Duyurular" },
+  { icon: "🤝", name: "Topluluğumuz" },
+];
 
   const getUsername = () =>
     profile?.username ||
