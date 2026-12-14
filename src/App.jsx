@@ -1452,9 +1452,6 @@ useEffect(() => {
   </div>
 
           <div>
-            <strong>{post.author}</strong>
-            <small>{post.date}</small>
-          </div>
 
           {isOwner && (
             <div style={{ marginLeft: "auto", position: "relative" }}>
