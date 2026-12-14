@@ -22,7 +22,27 @@ header {
   background: #173b2b;
   color: white;
 }
+/* Çeçen bayrağı renklerinde sol kenar şeridi */
+.social-app {
+  position: relative;
+}
 
+.social-app::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    #008000 0%,
+    #ffffff 50%,
+    #e32636 100%
+  );
+  z-index: 1000;
+  pointer-events: none;
+}
 .site-brand {
   display: flex;
   align-items: center;
