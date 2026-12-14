@@ -1290,7 +1290,6 @@ button:disabled {
   background: #e8eee8;
   font-size: 55px;
 }
-
 /* =================================
    GÖNDERİLERDE KULLANICI FOTOĞRAFI
 ================================= */
@@ -1316,48 +1315,18 @@ button:disabled {
   object-fit: cover;
   border-radius: 50%;
   display: block;
+}
 
-  .profile-details {
+/* =================================
+   PROFİL SAYFASI YENİ TASARIM
+================================= */
+
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   width: 100%;
-  max-width: 550px;
-  margin: 25px auto 0;
-  border: 1px solid #e2e2e2;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #fff;
 }
-
-.profile-detail-row {
-  display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 15px;
-  padding: 15px 18px;
-  border-bottom: 1px solid #eeeeee;
-  text-align: left;
-}
-
-.profile-detail-row:last-child {
-  border-bottom: none;
-}
-
-.profile-detail-row span {
-  color: #777;
-  font-weight: 500;
-}
-
-.profile-detail-row strong {
-  color: #222;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 480px) {
-  .profile-detail-row {
-    grid-template-columns: 110px 1fr;
-    gap: 10px;
-    padding: 13px;
-  }
-}
-/* PROFİL SAYFASI YENİ TASARIM */
 
 .profile-card {
   display: flex;
@@ -1371,7 +1340,6 @@ button:disabled {
   background: #ffffff;
   border-radius: 18px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-  box-sizing: border-box;
 }
 
 .profile-avatar-wrapper {
@@ -1435,6 +1403,7 @@ button:disabled {
   border: 1px solid #e5e7eb;
   border-radius: 12px;
   overflow: hidden;
+  background: white;
 }
 
 .profile-detail-row {
@@ -1472,10 +1441,7 @@ button:disabled {
     width: 100%;
   }
 
-  .profile-info-area h2 {
-    text-align: center;
-  }
-
+  .profile-info-area h2,
   .profile-username {
     text-align: center;
   }
