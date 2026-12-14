@@ -1294,6 +1294,146 @@ const [sendingMessage, setSendingMessage] = useState(false);
                 </div>
               </div>
             )}
+            {/* ÖZEL MESAJLAR */}
+{activePage === "Mesajlar" && (
+  <div className="friends-page">
+    <div className="feed">
+      <h3>💬 Özel Mesajlar</h3>
+
+      <p>Arkadaşlarından biriyle sohbet etmeye başla.</p>
+
+      {friendProfiles.length === 0 ? (
+        <p>Henüz arkadaşın bulunmuyor.</p>
+      ) : (
+        friendProfiles.map(friend => (
+          <div
+            className="comment-item"
+            key={friend.id}
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "10px"
+            }}
+          >
+            <div>
+              <strong>
+                {friend.first_name} {friend.last_name}
+              </strong>
+              <p>@{friend.username}</p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedFriend(friend);
+                setMessages([]);
+                loadMessages(friend.id);
+              }}
+            >
+              💬 Mesaj Gönder
+            </button>
+          </div>
+        ))
+      )}
+    </div>
+
+    {selectedFriend && (
+      <div className="feed" style={{ marginTop: "20px" }}>
+        <h3>
+          💬 {selectedFriend.first_name} {selectedFriend.last_name}
+        </h3>
+
+        <button
+          type="button"
+          onClick={() => setSelectedFriend(null)}
+        >
+          ← Sohbeti Kapat
+        </button>
+
+        <div
+          style={{
+            minHeight: "250px",
+            maxHeight: "400px",
+            overflowY: "auto",
+            padding: "12px",
+            background: "#f4f5f7",
+            borderRadius: "10px",
+            marginTop: "15px"
+          }}
+        >
+          {messagesLoading ? (
+            <p>Mesajlar yükleniyor...</p>
+          ) : messages.length === 0 ? (
+            <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
+          ) : (
+            messages.map(msg => (
+              <div
+                key={msg.id}
+                style={{
+                  display: "flex",
+                  justifyContent:
+                    msg.sender_id === user.id
+                      ? "flex-end"
+                      : "flex-start",
+                  marginBottom: "10px"
+                }}
+              >
+                <div
+                  style={{
+                    background:
+                      msg.sender_id === user.id
+                        ? "#d7ebff"
+                        : "#ffffff",
+                    padding: "10px 14px",
+                    borderRadius: "12px",
+                    maxWidth: "75%",
+                    overflowWrap: "anywhere"
+                  }}
+                >
+                  <p style={{ margin: 0 }}>{msg.content}</p>
+                  <small>
+                    {new Date(msg.created_at).toLocaleTimeString(
+                      "tr-TR",
+                      { hour: "2-digit", minute: "2-digit" }
+                    )}
+                    {msg.sender_id === user.id && msg.read_at
+                      ? " ✓✓"
+                      : ""}
+                  </small>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        <form
+          onSubmit={sendMessage}
+          style={{
+            display: "flex",
+            gap: "8px",
+            marginTop: "12px"
+          }}
+        >
+          <input
+            type="text"
+            placeholder="Mesajını yaz..."
+            value={messageText}
+            onChange={e => setMessageText(e.target.value)}
+            style={{ flex: 1, minWidth: 0 }}
+          />
+
+          <button
+            type="submit"
+            disabled={sendingMessage || !messageText.trim()}
+          >
+            {sendingMessage ? "..." : "📩 Gönder"}
+          </button>
+        </form>
+      </div>
+    )}
+  </div>
+)}
 
             {/* ARKADAŞLAR */}
             {activePage === "Arkadaşlar" && (
