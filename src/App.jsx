@@ -1108,7 +1108,13 @@ const sendFriendRequest = async (receiverId) => {
             <p>@{member.username}</p>
           </div>
         ))}
-
+<button
+  type="button"
+  onClick={() => sendFriendRequest(member.id)}
+  disabled={friendActionLoading}
+>
+  ➕ Arkadaş Ekle
+</button>
         {!searchLoading &&
           memberSearch.trim() &&
           searchResults.length === 0 && (
