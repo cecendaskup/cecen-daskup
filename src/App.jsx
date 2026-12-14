@@ -952,61 +952,27 @@ useEffect(() => {
 
         if (!active) return;
 
-        const displayAuthor = (userId, oldAuthor) => {
-          const name =
-            profileMap.get(userId) ||
-            (userId === user.id ? getUsername() : "");
+       const displayAuthor = (userId, oldAuthor) => {
+  const authorProfile = profileMap.get(userId);
 
-          if (name) return "@" + name;
+  const name =
+    authorProfile?.username ||
+    (userId === user.id ? getUsername() : "");
 
-          if (oldAuthor && !oldAuthor.includes("@")) {
-            return oldAuthor;
-          }
+  if (typeof name === "string" && name.trim()) {
+    return "@" + name.trim().replace(/^@/, "");
+  }
 
-          return "ÇEÇEN DASKÜP Üyesi";
-        };
+  if (
+    typeof oldAuthor === "string" &&
+    oldAuthor.trim() &&
+    !oldAuthor.includes("[object Object]")
+  ) {
+    return oldAuthor;
+  }
 
-        const formattedPosts = (postData || []).map((post) => ({
-          id: post.id,
-          text: post.content,
-          user_id: post.user_id,
-          author: displayAuthor(post.user_id, post.author),
-          date: new Date(post.created_at).toLocaleString("tr-TR"),
-
-          likes: likes.filter(
-            (like) => like.post_id === post.id
-          ).length,
-
-          liked: likes.some(
-            (like) =>
-              like.post_id === post.id &&
-              like.user_id === user.id
-          ),
-
-          comments: comments
-            .filter((c) => c.post_id === post.id)
-            .map((c) => ({
-              ...c,
-              author: displayAuthor(c.user_id, c.author),
-            })),
-        }));
-
-        setPosts(formattedPosts);
-      } catch (error) {
-        if (active) {
-          setMessage("Gönderiler yüklenemedi: " + error.message);
-        }
-      } finally {
-        if (active) setPostsLoading(false);
-      }
-    }
-
-    loadPosts();
-
-    return () => {
-      active = false;
-    };
-  }, [user, profile]);
+  return "ÇEÇEN DASKÜP Üyesi";
+};
 
   // Üye olma ve giriş
   async function handleAuth(e) {
