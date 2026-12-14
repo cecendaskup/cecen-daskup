@@ -1913,8 +1913,6 @@ const handleUpdatePassword = async (e) => {
 
   // Giriş yapılmış ekran
   if (user) {
-  // Giriş yapılmış ekran
-  if (user) {
     return (
       <div className="social-app">
         <header className="social-header">
