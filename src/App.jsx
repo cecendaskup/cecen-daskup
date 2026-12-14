@@ -68,7 +68,47 @@ const [friendActionLoading, setFriendActionLoading] = useState(false);
     const name = getUsername();
     return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
   };
+// Arkadaşlıkları yükle
+const loadFriendships = async () => {
+  if (!user) return;
 
+  const { data, error } = await supabase
+    .from("friendships")
+    .select("*")
+    .or(`requester_id.eq.${user.id},receiver_id.eq.${user.id}`);
+
+  if (error) {
+    console.error("Arkadaşlıklar yüklenemedi:", error);
+    return;
+  }
+
+  setFriendships(data || []);
+
+  const friendIds = (data || [])
+    .filter((item) => item.status === "accepted")
+    .map((item) =>
+      item.requester_id === user.id
+        ? item.receiver_id
+        : item.requester_id
+    );
+
+  if (friendIds.length === 0) {
+    setFriendProfiles([]);
+    return;
+  }
+
+  const { data: profiles, error: profileError } = await supabase
+    .from("profiles")
+    .select("id, username, first_name, last_name")
+    .in("id", friendIds);
+
+  if (profileError) {
+    console.error("Arkadaş profilleri yüklenemedi:", profileError);
+    return;
+  }
+
+  setFriendProfiles(profiles || []);
+};
   // Oturum kontrolü
   useEffect(() => {
     let mounted = true;
