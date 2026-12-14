@@ -2908,6 +2908,59 @@ useEffect(() => {
         </nav>
       </header>
 
+       {showAbout && (
+        <div
+          onClick={() => setShowAbout(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0, 0, 0, 0.7)",
+            zIndex: 9999,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "20px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "relative",
+              background: "#fff",
+              width: "100%",
+              maxWidth: "850px",
+              maxHeight: "85vh",
+              overflowY: "auto",
+              borderRadius: "16px",
+              padding: "30px",
+              boxSizing: "border-box",
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setShowAbout(false)}
+              style={{
+                position: "sticky",
+                top: 0,
+                float: "right",
+                background: "#c62828",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                padding: "9px 15px",
+                cursor: "pointer",
+                fontWeight: "bold",
+                zIndex: 2,
+              }}
+            >
+              ✕ Kapat
+            </button>
+
+            {hakkimizdaIcerigi}
+          </div>
+        </div>
+      )}
+      
       <main>
         <section id="anasayfa">
           <h2>Birlikte Daha Güçlüyüz</h2>
