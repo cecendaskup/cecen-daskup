@@ -480,30 +480,50 @@ useEffect(() => {
 }, [user]);
 
   // Arkadaşlık isteğini kabul et veya reddet
-  const respondFriendRequest = async (requesterId, status) => {
-    if (!user) return;
+const respondFriendRequest = async (requesterId, status) => {
+  if (!user) return;
 
-    const { error } = await supabase
+  if (status === "rejected") {
+    const { data, error } = await supabase
       .from("friendships")
-      .update({ status })
+      .delete()
       .eq("requester_id", requesterId)
       .eq("receiver_id", user.id)
-      .eq("status", "pending");
+      .eq("status", "pending")
+      .select("id");
 
     if (error) {
-      console.error("İşlem başarısız:", error);
-      setMessage("İşlem başarısız: " + error.message);
+      console.error("İstek reddedilemedi:", error);
+      setMessage("İstek reddedilemedi: " + error.message);
       return;
     }
 
-    setMessage(
-      status === "accepted"
-        ? "Arkadaşlık isteği kabul edildi! 🐺"
-        : "Arkadaşlık isteği reddedildi."
-    );
+    if (!data || data.length === 0) {
+      setMessage("İstek silinemedi. Yetki veya RLS ayarlarını kontrol edin.");
+      return;
+    }
 
+    setMessage("Arkadaşlık isteği reddedildi.");
     await loadFriendships();
-  };
+    return;
+  }
+
+  const { error } = await supabase
+    .from("friendships")
+    .update({ status: "accepted" })
+    .eq("requester_id", requesterId)
+    .eq("receiver_id", user.id)
+    .eq("status", "pending");
+
+  if (error) {
+    console.error("İşlem başarısız:", error);
+    setMessage("İşlem başarısız: " + error.message);
+    return;
+  }
+
+  setMessage("Arkadaşlık isteği kabul edildi! 🐺");
+  await loadFriendships();
+};
 
   // Arkadaşı sil
   const removeFriend = async (friendId) => {
