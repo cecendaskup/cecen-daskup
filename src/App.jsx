@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { supabase } from "./supabase";
+import "./style.css";
 
 export default function App() {
   const [mode, setMode] = useState("login");
