@@ -71,91 +71,129 @@ export default function App() {
 
   // Arkadaşlıkları yükle
   const loadFriendships = async () => {
-  if (!user) return;
+    if (!user) return;
 
-  const { data, error } = await supabase
-    .from("friendships")
-    .select("*")
-    .or(`requester_id.eq.${user.id},receiver_id.eq.${user.id}`);
+    const { data, error } = await supabase
+      .from("friendships")
+      .select("*")
+      .or(`requester_id.eq.${user.id},receiver_id.eq.${user.id}`);
 
-  if (error) {
-    console.error("Arkadaşlıklar yüklenemedi:", error);
-    setMessage("Arkadaşlıklar yüklenemedi: " + error.message);
-    return;
-  }
+    if (error) {
+      console.error("Arkadaşlıklar yüklenemedi:", error);
+      setMessage("Arkadaşlıklar yüklenemedi: " + error.message);
+      return;
+    }
 
-  const records = data || [];
-  setFriendships(records);
+    const records = data || [];
+    setFriendships(records);
 
-  const friendIds = records
-    .filter(item => item.status === "accepted")
-    .map(item =>
-      item.requester_id === user.id
-        ? item.receiver_id
-        : item.requester_id
+    const friendIds = records
+      .filter(item => item.status === "accepted")
+      .map(item =>
+        item.requester_id === user.id
+          ? item.receiver_id
+          : item.requester_id
+      );
+
+    const incomingIds = records
+      .filter(
+        item =>
+          item.receiver_id === user.id &&
+          item.status === "pending"
+      )
+      .map(item => item.requester_id);
+
+    const allIds = [...new Set([...friendIds, ...incomingIds])];
+
+    if (allIds.length === 0) {
+      setFriendProfiles([]);
+      setIncomingProfiles([]);
+      return;
+    }
+
+    const { data: profiles, error: profileError } = await supabase
+      .from("profiles")
+      .select("id, username, first_name, last_name")
+      .in("id", allIds);
+
+    if (profileError) {
+      console.error("Üye profilleri yüklenemedi:", profileError);
+      return;
+    }
+
+    const profileList = profiles || [];
+
+    setFriendProfiles(
+      profileList.filter(profile => friendIds.includes(profile.id))
     );
 
-  const incomingIds = records
-    .filter(
-      item =>
-        item.receiver_id === user.id &&
-        item.status === "pending"
-    )
-    .map(item => item.requester_id);
+    setIncomingProfiles(
+      profileList.filter(profile => incomingIds.includes(profile.id))
+    );
+  };
 
-  const allIds = [...new Set([...friendIds, ...incomingIds])];
-
-  if (allIds.length === 0) {
-    setFriendProfiles([]);
-    setIncomingProfiles([]);
-    return;
-  }
-
-  const { data: profiles, error: profileError } = await supabase
-    .from("profiles")
-    .select("id, username, first_name, last_name")
-    .in("id", allIds);
-
-  if (profileError) {
-    console.error("Üye profilleri yüklenemedi:", profileError);
-    return;
-  }
-
-  const profileList = profiles || [];
-
-  setFriendProfiles(
-    profileList.filter(profile => friendIds.includes(profile.id))
-  );
-
-  setIncomingProfiles(
-    profileList.filter(profile => incomingIds.includes(profile.id))
-  );
-};
   // Arkadaşlık isteğini kabul et veya reddet
-const respondFriendRequest = async (requesterId, status) => {
-  if (!user) return;
+  const respondFriendRequest = async (requesterId, status) => {
+    if (!user) return;
 
-  const { error } = await supabase
-    .from("friendships")
-    .update({ status })
-    .eq("requester_id", requesterId)
-    .eq("receiver_id", user.id)
-    .eq("status", "pending");
+    const { error } = await supabase
+      .from("friendships")
+      .update({ status })
+      .eq("requester_id", requesterId)
+      .eq("receiver_id", user.id)
+      .eq("status", "pending");
 
-  if (error) {
-    console.error("İşlem başarısız:", error);
-    setMessage("İşlem başarısız: " + error.message);
-    return;
-  }
+    if (error) {
+      console.error("İşlem başarısız:", error);
+      setMessage("İşlem başarısız: " + error.message);
+      return;
+    }
 
-  setMessage(
-    status === "accepted"
-      ? "Arkadaşlık isteği kabul edildi! 🐺"
-      : "Arkadaşlık isteği reddedildi."
-  );
+    setMessage(
+      status === "accepted"
+        ? "Arkadaşlık isteği kabul edildi! 🐺"
+        : "Arkadaşlık isteği reddedildi."
+    );
 
-  await loadFriendships();
-};
+    await loadFriendships();
+  };
+
+  // Arkadaşı sil
+  const removeFriend = async (friendId) => {
+    if (!user) return;
+
+    const confirmed = window.confirm(
+      "Bu kişiyi arkadaşlarından silmek istediğine emin misin?"
+    );
+
+    if (!confirmed) return;
+
+    const { data, error } = await supabase
+      .from("friendships")
+      .delete()
+      .eq("status", "accepted")
+      .or(
+        `and(requester_id.eq.${user.id},receiver_id.eq.${friendId}),and(requester_id.eq.${friendId},receiver_id.eq.${user.id})`
+      )
+      .select("id");
+
+    if (error) {
+      console.error("Arkadaş silinemedi:", error);
+      setMessage("Arkadaş silinemedi: " + error.message);
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      setMessage(
+        "Arkadaş silinemedi. Yetki veya RLS ayarlarını kontrol edin."
+      );
+      return;
+    }
+
+    setMessage("Arkadaş listenden kaldırıldı. 🐺");
+    await loadFriendships();
+  };
+
   // Kullanıcı oturumu açıldığında arkadaşlıkları yükle
   useEffect(() => {
     if (user) {
@@ -163,6 +201,7 @@ const respondFriendRequest = async (requesterId, status) => {
     } else {
       setFriendships([]);
       setFriendProfiles([]);
+      setIncomingProfiles([]);
     }
   }, [user]);
 
@@ -549,6 +588,7 @@ const respondFriendRequest = async (requesterId, status) => {
       setProfile(null);
       setFriendships([]);
       setFriendProfiles([]);
+      setIncomingProfiles([]);
       setActivePage("Akış");
       setMessage("");
     }
@@ -1270,6 +1310,7 @@ const respondFriendRequest = async (requesterId, status) => {
                     )}
                 </div>
 
+                {/* ARKADAŞLARIM */}
                 <div className="feed">
                   <h3>🤝 Arkadaşlarım</h3>
 
@@ -1281,41 +1322,58 @@ const respondFriendRequest = async (requesterId, status) => {
                         <strong>
                           {friend.first_name} {friend.last_name}
                         </strong>
+
                         <p>@{friend.username}</p>
+
+                        <button
+                          type="button"
+                          onClick={() => removeFriend(friend.id)}
+                        >
+                          🗑️ Arkadaşı Sil
+                        </button>
                       </div>
                     ))
                   )}
                 </div>
-                <h3>📩 Gelen Arkadaşlık İstekleri</h3>
 
-{incomingProfiles.length === 0 ? (
-  <p>Bekleyen arkadaşlık isteğiniz yok.</p>
-) : (
-  incomingProfiles.map(profile => (
-    <div className="comment-item" key={profile.id}>
-      <strong>
-        {profile.first_name} {profile.last_name}
-      </strong>
+                {/* GELEN ARKADAŞLIK İSTEKLERİ */}
+                <div className="feed">
+                  <h3>📩 Gelen Arkadaşlık İstekleri</h3>
 
-      <p>@{profile.username}</p>
+                  {incomingProfiles.length === 0 ? (
+                    <p>Bekleyen arkadaşlık isteğiniz yok.</p>
+                  ) : (
+                    incomingProfiles.map(profile => (
+                      <div className="comment-item" key={profile.id}>
+                        <strong>
+                          {profile.first_name} {profile.last_name}
+                        </strong>
 
-      <button
-        type="button"
-        onClick={() => respondFriendRequest(profile.id, "accepted")}
-      >
-        ✅ Kabul Et
-      </button>
+                        <p>@{profile.username}</p>
 
-      <button
-        type="button"
-        onClick={() => respondFriendRequest(profile.id, "rejected")}
-      >
-        ❌ Reddet
-      </button>
-    </div>
-  ))
-)}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            respondFriendRequest(profile.id, "accepted")
+                          }
+                        >
+                          ✅ Kabul Et
+                        </button>
 
+                        <button
+                          type="button"
+                          onClick={() =>
+                            respondFriendRequest(profile.id, "rejected")
+                          }
+                        >
+                          ❌ Reddet
+                        </button>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                {/* GÖNDERDİĞİM İSTEKLER */}
                 <div className="feed">
                   <h3>📨 Gönderdiğim İstekler</h3>
 
