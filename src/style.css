@@ -1116,66 +1116,32 @@ button:disabled {
   color: white;
 }
 
-/* TABLET VE TELEFON SOHBET AYARLARI */
+/* TABLET VE TELEFON SOHBET BALONU */
 @media (max-width: 1050px) {
-  .social-layout {
-    padding-right: 20px;
-    grid-template-columns: 210px minmax(0, 1fr);
-  }
-
-  .social-right.chat-panel {
-    position: fixed;
-    top: 0;
-    right: 0;
-    height: 100dvh;
-    width: 320px;
-    z-index: 2000;
-    transform: translateX(105%);
-    transition: transform .25s ease;
-  }
-
-  .social-right.chat-panel.chat-panel-open {
-    display: flex;
-    transform: translateX(0);
-  }
-
-  .social-right.chat-panel.chat-panel-closed {
-    display: flex !important;
-    transform: translateX(105%);
-    pointer-events: none;
-  }
-
-  /* Tablet ve telefonda sağ üstte büyük sohbet balonu */
   .chat-panel-toggle {
     position: fixed;
     right: 15px;
     top: 15px;
     bottom: auto;
-    padding: 16px 23px;
-    font-size: 17px;
-    border-radius: 30px;
+    padding: 19px 28px;
+    font-size: 19px;
+    font-weight: 800;
+    border-radius: 35px;
+    background: #28734d;
+    color: white;
     z-index: 1900;
-    display: block;
+    box-shadow: 0 5px 16px rgba(0,0,0,.22);
   }
 }
 
 /* KÜÇÜK TELEFONLAR */
 @media (max-width: 700px) {
-  .social-layout {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-
-  .social-right.chat-panel {
-    width: min(88vw, 340px);
-    height: 100dvh;
-  }
-
   .chat-panel-toggle {
     right: 12px;
     top: 12px;
     bottom: auto;
-    padding: 16px 21px;
-    font-size: 17px;
+    padding: 17px 24px;
+    font-size: 18px;
+    background: #28734d;
   }
 }
