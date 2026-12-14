@@ -1316,3 +1316,44 @@ button:disabled {
   object-fit: cover;
   border-radius: 50%;
   display: block;
+
+  .profile-details {
+  width: 100%;
+  max-width: 550px;
+  margin: 25px auto 0;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.profile-detail-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 15px;
+  padding: 15px 18px;
+  border-bottom: 1px solid #eeeeee;
+  text-align: left;
+}
+
+.profile-detail-row:last-child {
+  border-bottom: none;
+}
+
+.profile-detail-row span {
+  color: #777;
+  font-weight: 500;
+}
+
+.profile-detail-row strong {
+  color: #222;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .profile-detail-row {
+    grid-template-columns: 110px 1fr;
+    gap: 10px;
+    padding: 13px;
+  }
+}
