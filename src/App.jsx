@@ -1049,7 +1049,67 @@ const searchMembers = async () => {
                 </div>
               </div>
             )}
+{activePage === "Arkadaşlar" && (
+  <div className="friends-page">
+    <div className="feed">
+      <h3>👥 Üye Ara</h3>
 
+      <div className="member-search">
+        <input
+          type="text"
+          placeholder="Kullanıcı adı yaz..."
+          value={memberSearch}
+          onChange={e => setMemberSearch(e.target.value)}
+          onKeyDown={e => {
+            if (e.key === "Enter") searchMembers();
+          }}
+        />
+
+        <button
+          type="button"
+          onClick={searchMembers}
+          disabled={searchLoading}
+        >
+          {searchLoading ? "Aranıyor..." : "🔍 Ara"}
+        </button>
+      </div>
+
+      <div className="search-results">
+        {searchResults.map(member => (
+          <div className="comment-item" key={member.id}>
+            <strong>
+              {member.first_name} {member.last_name}
+            </strong>
+            <p>@{member.username}</p>
+          </div>
+        ))}
+
+        {!searchLoading &&
+          memberSearch.trim() &&
+          searchResults.length === 0 && (
+            <p>Üye bulunamadı.</p>
+          )}
+      </div>
+    </div>
+
+    <div className="feed">
+      <h3>🤝 Arkadaşlarım</h3>
+
+      {friendProfiles.length === 0 ? (
+        <p>Henüz arkadaşınız yok.</p>
+      ) : (
+        friendProfiles.map(friend => (
+          <div className="comment-item" key={friend.id}>
+            <strong>
+              {friend.first_name} {friend.last_name}
+            </strong>
+            <p>@{friend.username}</p>
+          </div>
+        ))
+      )}
+    </div>
+  </div>
+)}
             {activePage !== "Akış" && activePage !== "Profilim" && (
               <div className="coming-soon">
                 <div>🐺</div>
