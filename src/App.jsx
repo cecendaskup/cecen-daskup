@@ -79,15 +79,103 @@ const [notificationPermission, setNotificationPermission] = useState(
     { icon: "🤝", name: "Topluluğumuz" },
   ];
 
-  const getUsername = () =>
-    profile?.username ||
-    user?.user_metadata?.username ||
-    "";
+ const getUsername = () =>
+  profile?.username ||
+  user?.user_metadata?.username ||
+  "";
 
-  const getAuthor = () => {
-    const name = getUsername();
-    return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
-  };
+// Profil fotoğrafı yükleme
+const uploadAvatar = async (e) => {
+  const file = e.target.files?.[0];
+
+  if (!file || !user) return;
+
+  if (!file.type.startsWith("image/")) {
+    setMessage("Lütfen bir fotoğraf dosyası seçin.");
+    e.target.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    setMessage("Fotoğraf boyutu en fazla 5 MB olabilir.");
+    e.target.value = "";
+    return;
+  }
+
+  setAvatarLoading(true);
+  setMessage("");
+
+  try {
+    const extension = file.name.split(".").pop().toLowerCase();
+    const filePath = `${user.id}/${Date.now()}.${extension}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from("avatars")
+      .upload(filePath, file, { contentType: file.type });
+
+    if (uploadError) throw uploadError;
+
+    const { data } = supabase.storage.from("avatars").getPublicUrl(filePath);
+    const avatarUrl = data.publicUrl;
+
+    const { error: updateError } = await supabase
+      .from("profiles")
+      .update({ avatar_url: avatarUrl })
+      .eq("id", user.id);
+
+    if (updateError) {
+      await supabase.storage.from("avatars").remove([filePath]);
+      throw updateError;
+    }
+
+    setProfile((prev) => ({ ...prev, avatar_url: avatarUrl }));
+    setMessage("Profil fotoğrafın başarıyla güncellendi! 🐺");
+  } catch (error) {
+    setMessage("Fotoğraf yüklenemedi: " + error.message);
+  } finally {
+    setAvatarLoading(false);
+    e.target.value = "";
+  }
+};
+
+// Profil fotoğrafını kaldır
+const removeAvatar = async () => {
+  if (!user || !profile?.avatar_url || avatarLoading) return;
+
+  if (!window.confirm("Profil fotoğrafını kaldırmak istiyor musun?")) return;
+
+  setAvatarLoading(true);
+
+  try {
+    const oldPath = profile.avatar_url.split("/avatars/")[1];
+
+    const { error } = await supabase
+      .from("profiles")
+      .update({ avatar_url: null })
+      .eq("id", user.id);
+
+    if (error) throw error;
+
+    setProfile((prev) => ({ ...prev, avatar_url: null }));
+
+    if (oldPath) {
+      await supabase.storage.from("avatars").remove([
+        decodeURIComponent(oldPath.split("?")[0]),
+      ]);
+    }
+
+    setMessage("Profil fotoğrafın kaldırıldı.");
+  } catch (error) {
+    setMessage("Fotoğraf kaldırılamadı: " + error.message);
+  } finally {
+    setAvatarLoading(false);
+  }
+};
+
+const getAuthor = () => {
+  const name = getUsername();
+  return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
+};
   // Son aktiflik zamanını göster
 const formatLastSeen = (lastSeenAt) => {
   if (!lastSeenAt) return "Henüz aktiflik bilgisi yok";
