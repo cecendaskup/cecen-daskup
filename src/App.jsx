@@ -4,6 +4,7 @@ import "./style.css";
 
 export default function App() {
   const [mode, setMode] = useState("login");
+  const [showAbout, setShowAbout] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
