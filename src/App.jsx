@@ -2951,7 +2951,15 @@ useEffect(() => {
 >
   Hakkımızda
 </a>
-          <a href="#kultur">Kültürümüz</a>
+          <a
+  href="#kultur"
+  onClick={(e) => {
+    e.preventDefault();
+    setShowCulture(true);
+  }}
+>
+  Kültürümüz
+</a>
           <a href="#galeri">Galeri</a>
           <a href="#iletisim">İletişim</a>
           <a href="#uyelik">Üye Girişi</a>
