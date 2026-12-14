@@ -1145,3 +1145,14 @@ button:disabled {
     background: #28734d;
   }
 }
+
+/* Panel açıkken sohbet balonunu gizle */
+.chat-panel-open ~ .chat-panel-toggle {
+  display: none !important;
+}
+
+@media (max-width: 1050px) {
+  .chat-panel-open ~ .chat-panel-toggle {
+    display: none !important;
+  }
+}
