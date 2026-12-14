@@ -952,27 +952,78 @@ useEffect(() => {
 
         if (!active) return;
 
-       const displayAuthor = (userId, oldAuthor) => {
-  const authorProfile = profileMap.get(userId);
+        if (!active) return;
 
-  const name =
-    authorProfile?.username ||
-    (userId === user.id ? getUsername() : "");
+        // Gönderi ve yorum sahiplerinin adını ve fotoğrafını bul
+        const displayAuthor = (userId, oldAuthor) => {
+          const authorProfile = profileMap.get(userId);
 
-  if (typeof name === "string" && name.trim()) {
-    return "@" + name.trim().replace(/^@/, "");
-  }
+          const name =
+            authorProfile?.username ||
+            (userId === user.id ? getUsername() : "");
 
-  if (
-    typeof oldAuthor === "string" &&
-    oldAuthor.trim() &&
-    !oldAuthor.includes("[object Object]")
-  ) {
-    return oldAuthor;
-  }
+          if (typeof name === "string" && name.trim()) {
+            return "@" + name.trim().replace(/^@/, "");
+          }
 
-  return "ÇEÇEN DASKÜP Üyesi";
-};
+          if (
+            typeof oldAuthor === "string" &&
+            oldAuthor.trim() &&
+            !oldAuthor.includes("[object Object]")
+          ) {
+            return oldAuthor;
+          }
+
+          return "ÇEÇEN DASKÜP Üyesi";
+        };
+
+        const formattedPosts = (postData || []).map((post) => {
+          const postLikes = likes.filter(
+            (like) => like.post_id === post.id
+          );
+
+          const postComments = comments
+            .filter((comment) => comment.post_id === post.id)
+            .map((comment) => ({
+              ...comment,
+              author: displayAuthor(comment.user_id, comment.author),
+              avatar_url:
+                profileMap.get(comment.user_id)?.avatar_url || null,
+            }));
+
+          return {
+            id: post.id,
+            text: post.content,
+            user_id: post.user_id,
+            author: displayAuthor(post.user_id, post.author),
+            avatar_url:
+              profileMap.get(post.user_id)?.avatar_url || null,
+            date: new Date(post.created_at).toLocaleString("tr-TR"),
+            likes: postLikes.length,
+            liked: postLikes.some(
+              (like) => like.user_id === user.id
+            ),
+            comments: postComments,
+          };
+        });
+
+        setPosts(formattedPosts);
+      } catch (error) {
+        console.error("Gönderiler yüklenemedi:", error);
+        setMessage("Gönderiler yüklenemedi: " + error.message);
+      } finally {
+        if (active) {
+          setPostsLoading(false);
+        }
+      }
+    }
+
+    loadPosts();
+
+    return () => {
+      active = false;
+    };
+  }, [user]);
 
   // Üye olma ve giriş
   async function handleAuth(e) {
