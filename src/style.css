@@ -1166,3 +1166,74 @@ button:disabled {
 .chat-panel-header button:hover {
   background: rgba(255,255,255,0.15);
 }
+
+/* =====================================
+   ÇEÇEN DASKÜP - TELEFON SOHBET GÖRÜNÜMÜ
+===================================== */
+
+@media (max-width: 700px) {
+
+  /* Topluluk alanı telefonda tam genişlik */
+  .social-layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 10px;
+    margin: 12px auto;
+    gap: 12px;
+  }
+
+  .social-main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Sohbet açılınca topluluk ve sol menüyü gizle */
+  .social-app:has(.chat-panel-open) .social-main,
+  .social-app:has(.chat-panel-open) .social-sidebar {
+    display: none !important;
+  }
+
+  /* Sohbet açma düğmesini panel açıkken gizle */
+  .social-app:has(.chat-panel-open) .chat-panel-toggle {
+    display: none !important;
+  }
+
+  /* Sohbet ekranını telefonun tamamına yay */
+  .social-right.chat-panel.chat-panel-open {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-width: 100% !important;
+    z-index: 2000 !important;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Arkadaş listesi ve mesajlar geniş alan kullansın */
+  .chat-panel-friends {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+  }
+
+  .chat-panel-conversation {
+    flex: 1;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .chat-panel-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+}
