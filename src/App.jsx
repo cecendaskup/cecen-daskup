@@ -18,6 +18,9 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
+  // Başka üyelerin profilini görüntüleme
+const [viewedProfile, setViewedProfile] = useState(null);
+const [viewedProfileLoading, setViewedProfileLoading] = useState(false);
   const [avatarLoading, setAvatarLoading] = useState(false);
 const avatarInputRef = useRef(null);
   const [authReady, setAuthReady] = useState(false);
