@@ -37,15 +37,15 @@ export default function App() {
   const [friendProfiles, setFriendProfiles] = useState([]);
   const [friendActionLoading, setFriendActionLoading] = useState(false);
   const [incomingProfiles, setIncomingProfiles] = useState([]);
+
   // Özel mesajlaşma sistemi
-const [selectedFriend, setSelectedFriend] = useState(null);
-const [messages, setMessages] = useState([]);
+  const [selectedFriend, setSelectedFriend] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [messageText, setMessageText] = useState("");
+  const [messagesLoading, setMessagesLoading] = useState(false);
+  const [sendingMessage, setSendingMessage] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
-const [messageText, setMessageText] = useState("");
-const [messagesLoading, setMessagesLoading] = useState(false);
-const [sendingMessage, setSendingMessage] = useState(false);
-  const [unreadMessageCount, setUnreadMessageCount] = useState(0);
-const [incomingNotice, setIncomingNotice] = useState("");
+  const [incomingNotice, setIncomingNotice] = useState("");
 
   // Gönderi düzenleme ve menü
   const [openMenu, setOpenMenu] = useState(null);
@@ -77,6 +77,99 @@ const [incomingNotice, setIncomingNotice] = useState("");
     const name = getUsername();
     return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
   };
+
+  // Okunmamış mesaj sayısını getir
+  const fetchUnreadCount = async () => {
+    const {
+      data: { user: currentUser },
+    } = await supabase.auth.getUser();
+
+    if (!currentUser) {
+      setUnreadCount(0);
+      return;
+    }
+
+    const { count, error } = await supabase
+      .from("direct_messages")
+      .select("*", { count: "exact", head: true })
+      .eq("receiver_id", currentUser.id)
+      .is("read_at", null);
+
+    if (error) {
+      console.error("Okunmamış mesaj sayısı alınamadı:", error);
+      return;
+    }
+
+    setUnreadCount(count || 0);
+  };
+
+  // Mesaj sayacını düzenli güncelle
+  useEffect(() => {
+    if (!user) {
+      setUnreadCount(0);
+      return;
+    }
+
+    fetchUnreadCount();
+
+    const interval = setInterval(() => {
+      fetchUnreadCount();
+    }, 10000);
+
+    return () => clearInterval(interval);
+  }, [user]);
+
+  // Supabase Realtime ile yeni mesajları takip et
+  useEffect(() => {
+    if (!user) return;
+
+    const channel = supabase
+      .channel(`direct-messages-${user.id}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "direct_messages",
+          filter: `receiver_id=eq.${user.id}`,
+        },
+        async (payload) => {
+          await fetchUnreadCount();
+
+          if (
+            payload.eventType === "INSERT" &&
+            selectedFriend &&
+            selectedFriend.id === payload.new.sender_id
+          ) {
+            loadMessages(payload.new.sender_id);
+          }
+
+          if (
+            payload.eventType === "INSERT" &&
+            (!selectedFriend ||
+              selectedFriend.id !== payload.new.sender_id)
+          ) {
+            setIncomingNotice("Yeni bir özel mesajın var! 💬");
+
+            if (
+              "Notification" in window &&
+              Notification.permission === "granted"
+            ) {
+              new Notification("ÇEÇEN DASKÜP", {
+                body: "Yeni bir özel mesajın var! 💬",
+                icon: "/cecen-logo.png.png",
+              });
+            }
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user, selectedFriend]);
+
   // Mesajları yükle
   const loadMessages = async (friendId) => {
     if (!user || !friendId) return;
@@ -98,12 +191,18 @@ const [incomingNotice, setIncomingNotice] = useState("");
       setMessages(data || []);
 
       // Gelen okunmamış mesajları okundu olarak işaretle
-      await supabase
+      const { error: readError } = await supabase
         .from("direct_messages")
         .update({ read_at: new Date().toISOString() })
         .eq("sender_id", friendId)
         .eq("receiver_id", user.id)
         .is("read_at", null);
+
+      if (readError) {
+        console.error("Mesajlar okundu olarak işaretlenemedi:", readError);
+      }
+
+      await fetchUnreadCount();
     }
 
     setMessagesLoading(false);
@@ -126,7 +225,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
       .insert({
         sender_id: user.id,
         receiver_id: selectedFriend.id,
-        content: content
+        content: content,
       })
       .select()
       .single();
@@ -134,7 +233,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
     if (error) {
       setMessage("Mesaj gönderilemedi: " + error.message);
     } else {
-      setMessages(prev => [...prev, data]);
+      setMessages((prev) => [...prev, data]);
       setMessageText("");
     }
 
@@ -160,8 +259,8 @@ const [incomingNotice, setIncomingNotice] = useState("");
     setFriendships(records);
 
     const friendIds = records
-      .filter(item => item.status === "accepted")
-      .map(item =>
+      .filter((item) => item.status === "accepted")
+      .map((item) =>
         item.requester_id === user.id
           ? item.receiver_id
           : item.requester_id
@@ -169,11 +268,11 @@ const [incomingNotice, setIncomingNotice] = useState("");
 
     const incomingIds = records
       .filter(
-        item =>
+        (item) =>
           item.receiver_id === user.id &&
           item.status === "pending"
       )
-      .map(item => item.requester_id);
+      .map((item) => item.requester_id);
 
     const allIds = [...new Set([...friendIds, ...incomingIds])];
 
@@ -196,11 +295,11 @@ const [incomingNotice, setIncomingNotice] = useState("");
     const profileList = profiles || [];
 
     setFriendProfiles(
-      profileList.filter(profile => friendIds.includes(profile.id))
+      profileList.filter((profile) => friendIds.includes(profile.id))
     );
 
     setIncomingProfiles(
-      profileList.filter(profile => incomingIds.includes(profile.id))
+      profileList.filter((profile) => incomingIds.includes(profile.id))
     );
   };
 
@@ -315,7 +414,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
 
     try {
       const existing = friendships.find(
-        item =>
+        (item) =>
           (item.requester_id === user.id &&
             item.receiver_id === receiverId) ||
           (item.requester_id === receiverId &&
@@ -343,7 +442,6 @@ const [incomingNotice, setIncomingNotice] = useState("");
 
       setMessage("Arkadaşlık isteği başarıyla gönderildi! 🐺");
       await loadFriendships();
-
     } catch (error) {
       console.error("Arkadaşlık isteği hatası:", error);
       setMessage("Arkadaşlık isteği gönderilemedi: " + error.message);
@@ -371,7 +469,6 @@ const [incomingNotice, setIncomingNotice] = useState("");
 
       setMessage("Arkadaşlık isteği iptal edildi.");
       await loadFriendships();
-
     } catch (error) {
       setMessage("İstek iptal edilemedi: " + error.message);
     } finally {
@@ -463,7 +560,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
         if (error) throw error;
         if (!active) return;
 
-        const postIds = (postData || []).map(p => p.id);
+        const postIds = (postData || []).map((p) => p.id);
 
         if (postIds.length === 0) {
           setPosts([]);
@@ -491,8 +588,8 @@ const [incomingNotice, setIncomingNotice] = useState("");
 
         const authorIds = [
           ...new Set([
-            ...(postData || []).map(p => p.user_id),
-            ...comments.map(c => c.user_id),
+            ...(postData || []).map((p) => p.user_id),
+            ...comments.map((c) => c.user_id),
           ]),
         ].filter(Boolean);
 
@@ -508,7 +605,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
           if (profileError) throw profileError;
 
           profileMap = new Map(
-            (authorProfiles || []).map(p => [p.id, p.username])
+            (authorProfiles || []).map((p) => [p.id, p.username])
           );
         }
 
@@ -528,7 +625,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
           return "ÇEÇEN DASKÜP Üyesi";
         };
 
-        const formattedPosts = (postData || []).map(post => ({
+        const formattedPosts = (postData || []).map((post) => ({
           id: post.id,
           text: post.content,
           user_id: post.user_id,
@@ -536,25 +633,24 @@ const [incomingNotice, setIncomingNotice] = useState("");
           date: new Date(post.created_at).toLocaleString("tr-TR"),
 
           likes: likes.filter(
-            like => like.post_id === post.id
+            (like) => like.post_id === post.id
           ).length,
 
           liked: likes.some(
-            like =>
+            (like) =>
               like.post_id === post.id &&
               like.user_id === user.id
           ),
 
           comments: comments
-            .filter(c => c.post_id === post.id)
-            .map(c => ({
+            .filter((c) => c.post_id === post.id)
+            .map((c) => ({
               ...c,
               author: displayAuthor(c.user_id, c.author),
             })),
         }));
 
         setPosts(formattedPosts);
-
       } catch (error) {
         if (active) {
           setMessage("Gönderiler yüklenemedi: " + error.message);
@@ -620,7 +716,6 @@ const [incomingNotice, setIncomingNotice] = useState("");
 
         setPassword("");
         setConfirmPassword("");
-
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: cleanEmail,
@@ -629,7 +724,6 @@ const [incomingNotice, setIncomingNotice] = useState("");
 
         if (error) throw error;
       }
-
     } catch (error) {
       const errorText = error.message?.toLowerCase() || "";
 
@@ -661,6 +755,11 @@ const [incomingNotice, setIncomingNotice] = useState("");
       setFriendships([]);
       setFriendProfiles([]);
       setIncomingProfiles([]);
+      setSelectedFriend(null);
+      setMessages([]);
+      setUnreadCount(0);
+      setMessageText("");
+      setIncomingNotice("");
       setActivePage("Akış");
       setMessage("");
     }
@@ -701,10 +800,9 @@ const [incomingNotice, setIncomingNotice] = useState("");
         comments: [],
       };
 
-      setPosts(prev => [newPost, ...prev]);
+      setPosts((prev) => [newPost, ...prev]);
       setPostText("");
       setMessage("Paylaşımın başarıyla yayınlandı!");
-
     } catch (error) {
       setMessage("Paylaşım yapılamadı: " + error.message);
     } finally {
@@ -730,8 +828,8 @@ const [incomingNotice, setIncomingNotice] = useState("");
 
       if (error) throw error;
 
-      setPosts(prev =>
-        prev.map(post =>
+      setPosts((prev) =>
+        prev.map((post) =>
           post.id === postId
             ? { ...post, text: data.content }
             : post
@@ -742,7 +840,6 @@ const [incomingNotice, setIncomingNotice] = useState("");
       setEditingText("");
       setOpenMenu(null);
       setMessage("Gönderin güncellendi.");
-
     } catch (error) {
       setMessage("Düzenleme yapılamadı: " + error.message);
     } finally {
@@ -769,13 +866,14 @@ const [incomingNotice, setIncomingNotice] = useState("");
       if (error) throw error;
 
       if (!data || data.length === 0) {
-        throw new Error("Gönderi silinemedi. Yetkinizi veya RLS ayarlarını kontrol edin.");
+        throw new Error(
+          "Gönderi silinemedi. Yetkinizi veya RLS ayarlarını kontrol edin."
+        );
       }
 
-      setPosts(prev => prev.filter(post => post.id !== postId));
+      setPosts((prev) => prev.filter((post) => post.id !== postId));
       setOpenMenu(null);
       setMessage("Gönderi silindi.");
-
     } catch (error) {
       setMessage("Silme işlemi başarısız: " + error.message);
     }
@@ -796,16 +894,18 @@ const [incomingNotice, setIncomingNotice] = useState("");
       if (error) throw error;
 
       if (!data || data.length === 0) {
-        throw new Error("Yorum silinemedi. Yalnızca kendi yorumunuzu silebilirsiniz.");
+        throw new Error(
+          "Yorum silinemedi. Yalnızca kendi yorumunuzu silebilirsiniz."
+        );
       }
 
-      setPosts(prev =>
-        prev.map(post =>
+      setPosts((prev) =>
+        prev.map((post) =>
           post.id === postId
             ? {
                 ...post,
                 comments: post.comments.filter(
-                  c => c.id !== commentId
+                  (c) => c.id !== commentId
                 ),
               }
             : post
@@ -813,7 +913,6 @@ const [incomingNotice, setIncomingNotice] = useState("");
       );
 
       setMessage("Yorum silindi.");
-
     } catch (error) {
       setMessage("Yorum silinemedi: " + error.message);
     }
@@ -823,7 +922,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
   async function likePost(postId) {
     if (!user || busyLikes[postId]) return;
 
-    setBusyLikes(prev => ({ ...prev, [postId]: true }));
+    setBusyLikes((prev) => ({ ...prev, [postId]: true }));
 
     try {
       const { data: existingLike, error: checkError } = await supabase
@@ -861,22 +960,21 @@ const [incomingNotice, setIncomingNotice] = useState("");
 
       if (likesError) throw likesError;
 
-      setPosts(prev =>
-        prev.map(post =>
+      setPosts((prev) =>
+        prev.map((post) =>
           post.id === postId
             ? {
                 ...post,
                 likes: likes.length,
-                liked: likes.some(l => l.user_id === user.id),
+                liked: likes.some((l) => l.user_id === user.id),
               }
             : post
         )
       );
-
     } catch (error) {
       setMessage(error.message);
     } finally {
-      setBusyLikes(prev => ({ ...prev, [postId]: false }));
+      setBusyLikes((prev) => ({ ...prev, [postId]: false }));
     }
   }
 
@@ -886,7 +984,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
 
     if (!content || !user || busyComments[postId]) return;
 
-    setBusyComments(prev => ({ ...prev, [postId]: true }));
+    setBusyComments((prev) => ({ ...prev, [postId]: true }));
 
     try {
       const { data, error } = await supabase
@@ -902,8 +1000,8 @@ const [incomingNotice, setIncomingNotice] = useState("");
 
       if (error) throw error;
 
-      setPosts(prev =>
-        prev.map(post =>
+      setPosts((prev) =>
+        prev.map((post) =>
           post.id === postId
             ? {
                 ...post,
@@ -916,13 +1014,12 @@ const [incomingNotice, setIncomingNotice] = useState("");
         )
       );
 
-      setCommentTexts(prev => ({ ...prev, [postId]: "" }));
+      setCommentTexts((prev) => ({ ...prev, [postId]: "" }));
       setMessage("Yorumun başarıyla gönderildi.");
-
     } catch (error) {
       setMessage("Yorum gönderilemedi: " + error.message);
     } finally {
-      setBusyComments(prev => ({ ...prev, [postId]: false }));
+      setBusyComments((prev) => ({ ...prev, [postId]: false }));
     }
   }
 
@@ -1003,7 +1100,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
           <div style={{ marginTop: "12px" }}>
             <textarea
               value={editingText}
-              onChange={e => setEditingText(e.target.value)}
+              onChange={(e) => setEditingText(e.target.value)}
               rows={4}
               style={{ width: "100%", boxSizing: "border-box" }}
             />
@@ -1043,7 +1140,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
           <button
             type="button"
             onClick={() =>
-              setOpenComments(prev => ({
+              setOpenComments((prev) => ({
                 ...prev,
                 [post.id]: !prev[post.id],
               }))
@@ -1056,7 +1153,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
         {openComments[post.id] && (
           <div className="comments-section">
             <div className="comments-list">
-              {post.comments.map(comment => (
+              {post.comments.map((comment) => (
                 <div
                   key={comment.id}
                   className="comment-item"
@@ -1092,7 +1189,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
             </div>
 
             <form
-              onSubmit={e => {
+              onSubmit={(e) => {
                 e.preventDefault();
                 addComment(post.id);
               }}
@@ -1101,8 +1198,8 @@ const [incomingNotice, setIncomingNotice] = useState("");
                 type="text"
                 placeholder="Yorumunu yaz..."
                 value={commentTexts[post.id] || ""}
-                onChange={e =>
-                  setCommentTexts(prev => ({
+                onChange={(e) =>
+                  setCommentTexts((prev) => ({
                     ...prev,
                     [post.id]: e.target.value,
                   }))
@@ -1194,17 +1291,56 @@ const [incomingNotice, setIncomingNotice] = useState("");
                       ? "side-link active"
                       : "side-link"
                   }
-                  onClick={() => {
+                  onClick={async () => {
                     setActivePage(item.name);
                     setMessage("");
 
                     if (item.name === "Arkadaşlar") {
                       loadFriendships();
                     }
+
+                    if (item.name === "Mesajlar") {
+                      setIncomingNotice("");
+
+                      if (
+                        "Notification" in window &&
+                        Notification.permission === "default"
+                      ) {
+                        try {
+                          await Notification.requestPermission();
+                        } catch (error) {
+                          console.error("Bildirim izni alınamadı:", error);
+                        }
+                      }
+
+                      fetchUnreadCount();
+                    }
                   }}
                 >
                   <span>{item.icon}</span>
-                  {item.name}
+                  <span>{item.name}</span>
+
+                  {item.name === "Mesajlar" && unreadCount > 0 && (
+                    <span
+                      style={{
+                        background: "#e53935",
+                        color: "#fff",
+                        borderRadius: "50%",
+                        minWidth: "21px",
+                        height: "21px",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: "12px",
+                        fontWeight: "bold",
+                        marginLeft: "auto",
+                        padding: "0 4px",
+                        boxSizing: "border-box",
+                      }}
+                    >
+                      {unreadCount > 99 ? "99+" : unreadCount}
+                    </span>
+                  )}
                 </button>
               </React.Fragment>
             ))}
@@ -1243,7 +1379,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
                   <textarea
                     placeholder="Aklından neler geçiyor?"
                     value={postText}
-                    onChange={e => setPostText(e.target.value)}
+                    onChange={(e) => setPostText(e.target.value)}
                     required
                   />
 
@@ -1289,154 +1425,170 @@ const [incomingNotice, setIncomingNotice] = useState("");
                 <div className="feed">
                   <h3>📢 Paylaşımlarım</h3>
 
-                  {posts.filter(p => p.user_id === user.id).length === 0
+                  {posts.filter((p) => p.user_id === user.id).length === 0
                     ? <p>Henüz bir paylaşım yapmadınız.</p>
                     : posts
-                        .filter(p => p.user_id === user.id)
+                        .filter((p) => p.user_id === user.id)
                         .map(renderPost)}
                 </div>
               </div>
             )}
+
             {/* ÖZEL MESAJLAR */}
-{activePage === "Mesajlar" && (
-  <div className="friends-page">
-    <div className="feed">
-      <h3>💬 Özel Mesajlar</h3>
+            {activePage === "Mesajlar" && (
+              <div className="friends-page">
+                <div className="feed">
+                  <h3>💬 Özel Mesajlar</h3>
 
-      <p>Arkadaşlarından biriyle sohbet etmeye başla.</p>
+                  {incomingNotice && (
+                    <div
+                      style={{
+                        background: "#e8f5e9",
+                        color: "#2e7d32",
+                        padding: "10px",
+                        borderRadius: "8px",
+                        marginBottom: "12px",
+                      }}
+                    >
+                      {incomingNotice}
+                    </div>
+                  )}
 
-      {friendProfiles.length === 0 ? (
-        <p>Henüz arkadaşın bulunmuyor.</p>
-      ) : (
-        friendProfiles.map(friend => (
-          <div
-            className="comment-item"
-            key={friend.id}
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: "10px"
-            }}
-          >
-            <div>
-              <strong>
-                {friend.first_name} {friend.last_name}
-              </strong>
-              <p>@{friend.username}</p>
-            </div>
+                  <p>Arkadaşlarından biriyle sohbet etmeye başla.</p>
 
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedFriend(friend);
-                setMessages([]);
-                loadMessages(friend.id);
-              }}
-            >
-              💬 Mesaj Gönder
-            </button>
-          </div>
-        ))
-      )}
-    </div>
+                  {friendProfiles.length === 0 ? (
+                    <p>Henüz arkadaşın bulunmuyor.</p>
+                  ) : (
+                    friendProfiles.map((friend) => (
+                      <div
+                        className="comment-item"
+                        key={friend.id}
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "10px",
+                        }}
+                      >
+                        <div>
+                          <strong>
+                            {friend.first_name} {friend.last_name}
+                          </strong>
+                          <p>@{friend.username}</p>
+                        </div>
 
-    {selectedFriend && (
-      <div className="feed" style={{ marginTop: "20px" }}>
-        <h3>
-          💬 {selectedFriend.first_name} {selectedFriend.last_name}
-        </h3>
-
-        <button
-          type="button"
-          onClick={() => setSelectedFriend(null)}
-        >
-          ← Sohbeti Kapat
-        </button>
-
-        <div
-          style={{
-            minHeight: "250px",
-            maxHeight: "400px",
-            overflowY: "auto",
-            padding: "12px",
-            background: "#f4f5f7",
-            borderRadius: "10px",
-            marginTop: "15px"
-          }}
-        >
-          {messagesLoading ? (
-            <p>Mesajlar yükleniyor...</p>
-          ) : messages.length === 0 ? (
-            <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
-          ) : (
-            messages.map(msg => (
-              <div
-                key={msg.id}
-                style={{
-                  display: "flex",
-                  justifyContent:
-                    msg.sender_id === user.id
-                      ? "flex-end"
-                      : "flex-start",
-                  marginBottom: "10px"
-                }}
-              >
-                <div
-                  style={{
-                    background:
-                      msg.sender_id === user.id
-                        ? "#d7ebff"
-                        : "#ffffff",
-                    padding: "10px 14px",
-                    borderRadius: "12px",
-                    maxWidth: "75%",
-                    overflowWrap: "anywhere"
-                  }}
-                >
-                  <p style={{ margin: 0 }}>{msg.content}</p>
-                  <small>
-                    {new Date(msg.created_at).toLocaleTimeString(
-                      "tr-TR",
-                      { hour: "2-digit", minute: "2-digit" }
-                    )}
-                    {msg.sender_id === user.id && msg.read_at
-                      ? " ✓✓"
-                      : ""}
-                  </small>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedFriend(friend);
+                            setMessages([]);
+                            setIncomingNotice("");
+                            loadMessages(friend.id);
+                          }}
+                        >
+                          💬 Mesaj Gönder
+                        </button>
+                      </div>
+                    ))
+                  )}
                 </div>
+
+                {selectedFriend && (
+                  <div className="feed" style={{ marginTop: "20px" }}>
+                    <h3>
+                      💬 {selectedFriend.first_name} {selectedFriend.last_name}
+                    </h3>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedFriend(null)}
+                    >
+                      ← Sohbeti Kapat
+                    </button>
+
+                    <div
+                      style={{
+                        minHeight: "250px",
+                        maxHeight: "400px",
+                        overflowY: "auto",
+                        padding: "12px",
+                        background: "#f4f5f7",
+                        borderRadius: "10px",
+                        marginTop: "15px",
+                      }}
+                    >
+                      {messagesLoading ? (
+                        <p>Mesajlar yükleniyor...</p>
+                      ) : messages.length === 0 ? (
+                        <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
+                      ) : (
+                        messages.map((msg) => (
+                          <div
+                            key={msg.id}
+                            style={{
+                              display: "flex",
+                              justifyContent:
+                                msg.sender_id === user.id
+                                  ? "flex-end"
+                                  : "flex-start",
+                              marginBottom: "10px",
+                            }}
+                          >
+                            <div
+                              style={{
+                                background:
+                                  msg.sender_id === user.id
+                                    ? "#d7ebff"
+                                    : "#ffffff",
+                                padding: "10px 14px",
+                                borderRadius: "12px",
+                                maxWidth: "75%",
+                                overflowWrap: "anywhere",
+                              }}
+                            >
+                              <p style={{ margin: 0 }}>{msg.content}</p>
+                              <small>
+                                {new Date(msg.created_at).toLocaleTimeString(
+                                  "tr-TR",
+                                  { hour: "2-digit", minute: "2-digit" }
+                                )}
+                                {msg.sender_id === user.id && msg.read_at
+                                  ? " ✓✓"
+                                  : ""}
+                              </small>
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+
+                    <form
+                      onSubmit={sendMessage}
+                      style={{
+                        display: "flex",
+                        gap: "8px",
+                        marginTop: "12px",
+                      }}
+                    >
+                      <input
+                        type="text"
+                        placeholder="Mesajını yaz..."
+                        value={messageText}
+                        onChange={(e) => setMessageText(e.target.value)}
+                        style={{ flex: 1, minWidth: 0 }}
+                      />
+
+                      <button
+                        type="submit"
+                        disabled={sendingMessage || !messageText.trim()}
+                      >
+                        {sendingMessage ? "..." : "📩 Gönder"}
+                      </button>
+                    </form>
+                  </div>
+                )}
               </div>
-            ))
-          )}
-        </div>
-
-        <form
-          onSubmit={sendMessage}
-          style={{
-            display: "flex",
-            gap: "8px",
-            marginTop: "12px"
-          }}
-        >
-          <input
-            type="text"
-            placeholder="Mesajını yaz..."
-            value={messageText}
-            onChange={e => setMessageText(e.target.value)}
-            style={{ flex: 1, minWidth: 0 }}
-          />
-
-          <button
-            type="submit"
-            disabled={sendingMessage || !messageText.trim()}
-          >
-            {sendingMessage ? "..." : "📩 Gönder"}
-          </button>
-        </form>
-      </div>
-    )}
-  </div>
-)}
+            )}
 
             {/* ARKADAŞLAR */}
             {activePage === "Arkadaşlar" && (
@@ -1449,8 +1601,8 @@ const [incomingNotice, setIncomingNotice] = useState("");
                       type="text"
                       placeholder="Kullanıcı adı yaz..."
                       value={memberSearch}
-                      onChange={e => setMemberSearch(e.target.value)}
-                      onKeyDown={e => {
+                      onChange={(e) => setMemberSearch(e.target.value)}
+                      onKeyDown={(e) => {
                         if (e.key === "Enter") {
                           e.preventDefault();
                           searchMembers();
@@ -1470,9 +1622,9 @@ const [incomingNotice, setIncomingNotice] = useState("");
                   {searchLoading && <p>Üyeler aranıyor...</p>}
 
                   {!searchLoading &&
-                    searchResults.map(member => {
+                    searchResults.map((member) => {
                       const existing = friendships.find(
-                        item =>
+                        (item) =>
                           (item.requester_id === user.id &&
                             item.receiver_id === member.id) ||
                           (item.requester_id === member.id &&
@@ -1522,43 +1674,44 @@ const [incomingNotice, setIncomingNotice] = useState("");
                     )}
                 </div>
 
-               {/* ARKADAŞLARIM */}
-<div className="feed">
-  <h3>👥 Arkadaşlarım</h3>
+                {/* ARKADAŞLARIM */}
+                <div className="feed">
+                  <h3>👥 Arkadaşlarım</h3>
 
-  {friendProfiles.length === 0 ? (
-    <p>Henüz arkadaşınız bulunmuyor.</p>
-  ) : (
-    friendProfiles.map(friend => (
-      <div
-        className="comment-item"
-        key={friend.id}
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: "10px",
-          flexWrap: "wrap"
-        }}
-      >
-        <div>
-          <strong>
-            {friend.first_name} {friend.last_name}
-          </strong>
+                  {friendProfiles.length === 0 ? (
+                    <p>Henüz arkadaşınız bulunmuyor.</p>
+                  ) : (
+                    friendProfiles.map((friend) => (
+                      <div
+                        className="comment-item"
+                        key={friend.id}
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "10px",
+                          flexWrap: "wrap",
+                        }}
+                      >
+                        <div>
+                          <strong>
+                            {friend.first_name} {friend.last_name}
+                          </strong>
 
-          <p>@{friend.username}</p>
-        </div>
+                          <p>@{friend.username}</p>
+                        </div>
 
-        <button
-          type="button"
-          onClick={() => removeFriend(friend.id)}
-        >
-          🗑️ Arkadaşı Sil
-        </button>
-      </div>
-    ))
-  )}
-</div>
+                        <button
+                          type="button"
+                          onClick={() => removeFriend(friend.id)}
+                        >
+                          🗑️ Arkadaşı Sil
+                        </button>
+                      </div>
+                    ))
+                  )}
+                </div>
+
                 {/* GELEN ARKADAŞLIK İSTEKLERİ */}
                 <div className="feed">
                   <h3>📩 Gelen Arkadaşlık İstekleri</h3>
@@ -1566,7 +1719,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
                   {incomingProfiles.length === 0 ? (
                     <p>Bekleyen arkadaşlık isteğiniz yok.</p>
                   ) : (
-                    incomingProfiles.map(profile => (
+                    incomingProfiles.map((profile) => (
                       <div className="comment-item" key={profile.id}>
                         <strong>
                           {profile.first_name} {profile.last_name}
@@ -1601,7 +1754,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
                   <h3>📨 Gönderdiğim İstekler</h3>
 
                   {friendships.filter(
-                    item =>
+                    (item) =>
                       item.requester_id === user.id &&
                       item.status === "pending"
                   ).length === 0 ? (
@@ -1609,13 +1762,13 @@ const [incomingNotice, setIncomingNotice] = useState("");
                   ) : (
                     friendships
                       .filter(
-                        item =>
+                        (item) =>
                           item.requester_id === user.id &&
                           item.status === "pending"
                       )
-                      .map(item => {
+                      .map((item) => {
                         const target = searchResults.find(
-                          member => member.id === item.receiver_id
+                          (member) => member.id === item.receiver_id
                         );
 
                         return (
@@ -1643,9 +1796,9 @@ const [incomingNotice, setIncomingNotice] = useState("");
 
             {/* DİĞER BÖLÜMLER */}
             {activePage !== "Akış" &&
-  activePage !== "Profilim" &&
-  activePage !== "Arkadaşlar" &&
-  activePage !== "Mesajlar" && (
+              activePage !== "Profilim" &&
+              activePage !== "Arkadaşlar" &&
+              activePage !== "Mesajlar" && (
                 <div className="coming-soon">
                   <div>🐺</div>
                   <h2>{activePage}</h2>
@@ -1753,7 +1906,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
                     type="text"
                     placeholder="Adınız"
                     value={firstName}
-                    onChange={e => setFirstName(e.target.value)}
+                    onChange={(e) => setFirstName(e.target.value)}
                     required
                   />
 
@@ -1761,7 +1914,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
                     type="text"
                     placeholder="Soyadınız"
                     value={lastName}
-                    onChange={e => setLastName(e.target.value)}
+                    onChange={(e) => setLastName(e.target.value)}
                     required
                   />
 
@@ -1769,7 +1922,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
                     type="text"
                     placeholder="Kullanıcı adı (3-20 karakter)"
                     value={username}
-                    onChange={e =>
+                    onChange={(e) =>
                       setUsername(
                         e.target.value.toLowerCase()
                           .replace(/[^a-z0-9_]/g, "")
@@ -1791,7 +1944,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
                 type="email"
                 placeholder="E-posta adresiniz"
                 value={email}
-                onChange={e => setEmail(e.target.value)}
+                onChange={(e) => setEmail(e.target.value)}
                 required
               />
 
@@ -1800,14 +1953,14 @@ const [incomingNotice, setIncomingNotice] = useState("");
                   type={showPassword ? "text" : "password"}
                   placeholder="Şifreniz (en az 6 karakter)"
                   value={password}
-                  onChange={e => setPassword(e.target.value)}
+                  onChange={(e) => setPassword(e.target.value)}
                   minLength={6}
                   required
                 />
 
                 <button
                   type="button"
-                  onClick={() => setShowPassword(prev => !prev)}
+                  onClick={() => setShowPassword((prev) => !prev)}
                 >
                   {showPassword ? "🙈" : "👁️"}
                 </button>
@@ -1819,7 +1972,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
                     type={showConfirmPassword ? "text" : "password"}
                     placeholder="Şifrenizi tekrar girin"
                     value={confirmPassword}
-                    onChange={e => setConfirmPassword(e.target.value)}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
                     minLength={6}
                     required
                   />
@@ -1827,7 +1980,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
                   <button
                     type="button"
                     onClick={() =>
-                      setShowConfirmPassword(prev => !prev)
+                      setShowConfirmPassword((prev) => !prev)
                     }
                   >
                     {showConfirmPassword ? "🙈" : "👁️"}
@@ -1858,7 +2011,7 @@ const [incomingNotice, setIncomingNotice] = useState("");
               <button
                 type="button"
                 onClick={() => {
-                  setMode(prev =>
+                  setMode((prev) =>
                     prev === "login" ? "register" : "login"
                   );
                   setMessage("");
