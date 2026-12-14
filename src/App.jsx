@@ -1261,6 +1261,35 @@ export default function App() {
                     ))
                   )}
                 </div>
+                <h3>📩 Gelen Arkadaşlık İstekleri</h3>
+
+{incomingProfiles.length === 0 ? (
+  <p>Bekleyen arkadaşlık isteğiniz yok.</p>
+) : (
+  incomingProfiles.map(profile => (
+    <div className="comment-item" key={profile.id}>
+      <strong>
+        {profile.first_name} {profile.last_name}
+      </strong>
+
+      <p>@{profile.username}</p>
+
+      <button
+        type="button"
+        onClick={() => respondFriendRequest(profile.id, "accepted")}
+      >
+        ✅ Kabul Et
+      </button>
+
+      <button
+        type="button"
+        onClick={() => respondFriendRequest(profile.id, "rejected")}
+      >
+        ❌ Reddet
+      </button>
+    </div>
+  ))
+)}
 
                 <div className="feed">
                   <h3>📨 Gönderdiğim İstekler</h3>
