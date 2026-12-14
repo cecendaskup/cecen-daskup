@@ -1899,29 +1899,86 @@ useEffect(() => {
 )}
             
             {/* PROFİLİM */}
-            {activePage === "Profilim" && (
-              <div className="profile-page">
-                <div className="coming-soon">
-                  <div>🐺</div>
-                  <h2>Profilim</h2>
+{activePage === "Profilim" && (
+  <div className="profile-page">
 
-                  <p>Ad: {profile?.first_name || user.user_metadata?.first_name}</p>
-                  <p>Soyad: {profile?.last_name || user.user_metadata?.last_name}</p>
-                  <p>Kullanıcı adı: @{getUsername()}</p>
-                  <p>E-posta: {user.email}</p>
-                </div>
+    <div className="profile-card">
 
-                <div className="feed">
-                  <h3>📢 Paylaşımlarım</h3>
+      <div className="profile-avatar-wrapper">
+        {profile?.avatar_url ? (
+          <img
+            src={profile.avatar_url}
+            alt="Profil fotoğrafı"
+            className="profile-avatar-image"
+          />
+        ) : (
+          <div className="profile-avatar-placeholder">
+            🐺
+          </div>
+        )}
+      </div>
 
-                  {posts.filter((p) => p.user_id === user.id).length === 0
-                    ? <p>Henüz bir paylaşım yapmadınız.</p>
-                    : posts
-                        .filter((p) => p.user_id === user.id)
-                        .map(renderPost)}
-                </div>
-              </div>
-            )}
+      <h2>
+        {profile?.first_name || user.user_metadata?.first_name}{" "}
+        {profile?.last_name || user.user_metadata?.last_name}
+      </h2>
+
+      <p>@{getUsername()}</p>
+
+      <div className="avatar-controls">
+
+        <input
+          ref={avatarInputRef}
+          type="file"
+          accept="image/*"
+          onChange={uploadAvatar}
+          style={{ display: "none" }}
+        />
+
+        <button
+          type="button"
+          onClick={() => avatarInputRef.current?.click()}
+          disabled={avatarLoading}
+        >
+          {avatarLoading
+            ? "İşleniyor..."
+            : profile?.avatar_url
+              ? "📷 Fotoğrafı Değiştir"
+              : "📷 Fotoğraf Ekle"}
+        </button>
+
+        {profile?.avatar_url && (
+          <button
+            type="button"
+            onClick={removeAvatar}
+            disabled={avatarLoading}
+          >
+            🗑️ Fotoğrafı Kaldır
+          </button>
+        )}
+      </div>
+
+      <div className="profile-details">
+        <p>Ad: {profile?.first_name}</p>
+        <p>Soyad: {profile?.last_name}</p>
+        <p>Kullanıcı adı: @{getUsername()}</p>
+        <p>E-posta: {user.email}</p>
+      </div>
+
+    </div>
+
+    <div className="feed">
+      <h3>📢 Paylaşımlarım</h3>
+
+      {posts.filter((p) => p.user_id === user.id).length === 0
+        ? <p>Henüz bir paylaşım yapmadınız.</p>
+        : posts
+            .filter((p) => p.user_id === user.id)
+            .map(renderPost)}
+    </div>
+
+  </div>
+)}
 
             {/* ÖZEL MESAJLAR */}
             {activePage === "Mesajlar" && (
