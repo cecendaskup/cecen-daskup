@@ -1997,7 +1997,32 @@ useEffect(() => {
                           </strong>
 
                           <p>@{friend.username}</p>
-                        </div>
+                        <div
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "6px",
+    marginTop: "5px",
+    fontSize: "12px",
+    color: isOnline(friend.last_seen_at)
+      ? "#16a34a"
+      : "#888",
+  }}
+>
+  <span
+    style={{
+      width: "9px",
+      height: "9px",
+      borderRadius: "50%",
+      background: isOnline(friend.last_seen_at)
+        ? "#22c55e"
+        : "#9ca3af",
+      display: "inline-block",
+    }}
+  />
+
+  {formatLastSeen(friend.last_seen_at)}
+</div>
 
                         <button
                           type="button"
