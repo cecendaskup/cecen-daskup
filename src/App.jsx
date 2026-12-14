@@ -43,6 +43,8 @@ const [messages, setMessages] = useState([]);
 const [messageText, setMessageText] = useState("");
 const [messagesLoading, setMessagesLoading] = useState(false);
 const [sendingMessage, setSendingMessage] = useState(false);
+  const [unreadMessageCount, setUnreadMessageCount] = useState(0);
+const [incomingNotice, setIncomingNotice] = useState("");
 
   // Gönderi düzenleme ve menü
   const [openMenu, setOpenMenu] = useState(null);
