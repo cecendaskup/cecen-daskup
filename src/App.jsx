@@ -131,6 +131,31 @@ export default function App() {
     profileList.filter(profile => incomingIds.includes(profile.id))
   );
 };
+  // Arkadaşlık isteğini kabul et veya reddet
+const respondFriendRequest = async (requesterId, status) => {
+  if (!user) return;
+
+  const { error } = await supabase
+    .from("friendships")
+    .update({ status })
+    .eq("requester_id", requesterId)
+    .eq("receiver_id", user.id)
+    .eq("status", "pending");
+
+  if (error) {
+    console.error("İşlem başarısız:", error);
+    setMessage("İşlem başarısız: " + error.message);
+    return;
+  }
+
+  setMessage(
+    status === "accepted"
+      ? "Arkadaşlık isteği kabul edildi! 🐺"
+      : "Arkadaşlık isteği reddedildi."
+  );
+
+  await loadFriendships();
+};
   // Kullanıcı oturumu açıldığında arkadaşlıkları yükle
   useEffect(() => {
     if (user) {
