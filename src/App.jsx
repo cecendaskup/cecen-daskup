@@ -359,6 +359,89 @@ const interval = setInterval(() => {
       profileList.filter((profile) => incomingIds.includes(profile.id))
     );
   };
+  // Yeni arkadaşlık isteklerini anlık takip et
+useEffect(() => {
+  if (!user) return;
+
+  const channel = supabase
+    .channel(`friendship-notifications-${user.id}`)
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "friendships",
+        filter: `receiver_id=eq.${user.id}`,
+      },
+      async (payload) => {
+        const request = payload.new;
+
+        if (request.status !== "pending") return;
+
+        // Gönderen kişinin profilini getir
+        const { data: sender, error } = await supabase
+          .from("profiles")
+          .select("id, username, first_name, last_name")
+          .eq("id", request.requester_id)
+          .maybeSingle();
+
+        if (error) {
+          console.error("Bildirim profili alınamadı:", error);
+        }
+
+        const senderName = sender
+          ? `${sender.first_name || ""} ${sender.last_name || ""}`.trim()
+          : "Bir kullanıcı";
+
+        // Site içi bildirim
+        setFriendRequestNotice(
+          `${senderName} sana arkadaşlık isteği gönderdi! 🐺`
+        );
+
+        // Gelen istek listesini güncelle
+        if (sender) {
+          setIncomingProfiles((prev) => {
+            if (prev.some((item) => item.id === sender.id)) {
+              return prev;
+            }
+
+            return [...prev, sender];
+          });
+        }
+
+        setFriendships((prev) => {
+          if (prev.some((item) => item.id === request.id)) {
+            return prev;
+          }
+
+          return [...prev, request];
+        });
+
+        // Tarayıcı bildirimi
+        if (
+          "Notification" in window &&
+          Notification.permission === "granted"
+        ) {
+          const notification = new Notification("ÇEÇEN DASKÜP 🐺", {
+            body: `${senderName} sana arkadaşlık isteği gönderdi.`,
+            icon: "/cecen-logo.png.png",
+            tag: `friend-request-${request.id}`,
+          });
+
+          notification.onclick = () => {
+            window.focus();
+            setActivePage("Arkadaşlar");
+            notification.close();
+          };
+        }
+      }
+    )
+    .subscribe();
+
+  return () => {
+    supabase.removeChannel(channel);
+  };
+}, [user]);
 
   // Arkadaşlık isteğini kabul et veya reddet
   const respondFriendRequest = async (requesterId, status) => {
