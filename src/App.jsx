@@ -103,6 +103,32 @@ export default function App() {
 
     setUnreadCount(count || 0);
   };
+  // Kişi bazında okunmamış mesajları getir
+const fetchUnreadBySender = async () => {
+  if (!user) {
+    setUnreadBySender({});
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from("direct_messages")
+    .select("sender_id")
+    .eq("receiver_id", user.id)
+    .is("read_at", null);
+
+  if (error) {
+    console.error("Kişi bazlı mesaj sayısı alınamadı:", error);
+    return;
+  }
+
+  const counts = {};
+
+  (data || []).forEach((msg) => {
+    counts[msg.sender_id] = (counts[msg.sender_id] || 0) + 1;
+  });
+
+  setUnreadBySender(counts);
+};
 
   // Mesaj sayacını düzenli güncelle
   useEffect(() => {
