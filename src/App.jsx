@@ -936,7 +936,7 @@ useEffect(() => {
           const { data: authorProfiles, error: profileError } =
             await supabase
               .from("profiles")
-              .select("id,username")
+              .select("id,username,avatar_url")
               .in("id", authorIds);
 
           if (profileError) throw profileError;
