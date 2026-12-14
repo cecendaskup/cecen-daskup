@@ -1501,12 +1501,37 @@ const interval = setInterval(() => {
                           gap: "10px",
                         }}
                       >
-                        <div>
-                          <strong>
-                            {friend.first_name} {friend.last_name}
-                          </strong>
-                          <p>@{friend.username}</p>
-                        </div>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+  <strong>
+    {friend.first_name} {friend.last_name}
+  </strong>
+
+  <p>@{friend.username}</p>
+</div>
+
+{unreadBySender[friend.id] > 0 && (
+  <span
+    style={{
+      background: "#e53935",
+      color: "#fff",
+      borderRadius: "20px",
+      minWidth: "24px",
+      height: "24px",
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      fontSize: "12px",
+      fontWeight: "bold",
+      padding: "0 7px",
+      boxSizing: "border-box",
+      flexShrink: 0,
+    }}
+  >
+    {unreadBySender[friend.id] > 99
+      ? "99+"
+      : unreadBySender[friend.id]}
+  </span>
+)}
 
                         <button
                           type="button"
