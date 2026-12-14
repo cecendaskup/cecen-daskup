@@ -136,6 +136,31 @@ const searchMembers = async () => {
 
   setSearchLoading(false);
 };
+  // Arkadaşlık isteği gönder
+const sendFriendRequest = async (receiverId) => {
+  if (!user || friendActionLoading) return;
+
+  setFriendActionLoading(true);
+  setMessage("");
+
+  const { error } = await supabase
+    .from("friendships")
+    .insert({
+      requester_id: user.id,
+      receiver_id: receiverId,
+      status: "pending",
+    });
+
+  if (error) {
+    console.error("Arkadaşlık isteği hatası:", error);
+    setMessage("Arkadaşlık isteği gönderilemedi: " + error.message);
+  } else {
+    setMessage("Arkadaşlık isteği başarıyla gönderildi! 🐺");
+    await loadFriendships();
+  }
+
+  setFriendActionLoading(false);
+};
   // Oturum kontrolü
   useEffect(() => {
     let mounted = true;
