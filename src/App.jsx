@@ -2802,9 +2802,10 @@ useEffect(() => {
 )}
             {/* DİĞER BÖLÜMLER */}
             {activePage !== "Akış" &&
-              activePage !== "Profilim" &&
-              activePage !== "Arkadaşlar" &&
-              activePage !== "Mesajlar" && (
+  activePage !== "Profilim" &&
+  activePage !== "Arkadaşlar" &&
+  activePage !== "Mesajlar" &&
+  activePage !== "Kültürümüz" && (
                 activePage !== "Hakkımızda" &&
                 <div className="coming-soon">
                   <div>🐺</div>
