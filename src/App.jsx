@@ -1311,30 +1311,31 @@ export default function App() {
                 </div>
 
                 {/* ARKADAŞLARIM */}
-                <div className="feed">
-                  <h3>🤝 Arkadaşlarım</h3>
+                <div
+  className="comment-item"
+  key={friend.id}
+  style={{
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: "10px"
+  }}
+>
+  <div>
+    <strong>
+      {friend.first_name} {friend.last_name}
+    </strong>
 
-                  {friendProfiles.length === 0 ? (
-                    <p>Henüz arkadaşınız yok.</p>
-                  ) : (
-                    friendProfiles.map(friend => (
-                      <div className="comment-item" key={friend.id}>
-                        <strong>
-                          {friend.first_name} {friend.last_name}
-                        </strong>
+    <p>@{friend.username}</p>
+  </div>
 
-                        <p>@{friend.username}</p>
-
-                        <button
-                          type="button"
-                          onClick={() => removeFriend(friend.id)}
-                        >
-                          🗑️ Arkadaşı Sil
-                        </button>
-                      </div>
-                    ))
-                  )}
-                </div>
+  <button
+    type="button"
+    onClick={() => removeFriend(friend.id)}
+  >
+    🗑️ Arkadaşı Sil
+  </button>
+</div>
 
                 {/* GELEN ARKADAŞLIK İSTEKLERİ */}
                 <div className="feed">
