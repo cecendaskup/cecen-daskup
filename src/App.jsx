@@ -3498,8 +3498,9 @@ const handleUpdatePassword = async (e) => {
             className="koy-card"
             key={index}
            onClick={() => {
-  setShowVillages(false);
-  setShowVillageNotice(true);
+  setShowCulture(false);
+  setShowVillageNotice(false);
+  setShowCultureNotice(true);
 }}
           >
             <div className="koy-card-image">📷</div>
