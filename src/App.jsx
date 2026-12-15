@@ -3222,58 +3222,63 @@ const handleUpdatePassword = async (e) => {
       ÇEÇEN DAYANIŞMA, SOSYAL VE KÜLTÜREL PLATFORM
     </p>
   </div>
+<header>
+  <div className="site-brand">
+    <img
+      src="/cecen-logo.png.png"
+      alt="ÇEÇEN DASKÜP"
+      className="site-logo"
+    />
+
+    <p className="site-tagline">
+      ÇEÇEN DAYANIŞMA, SOSYAL VE KÜLTÜREL PLATFORM
+    </p>
+  </div>
+
+  <nav>
+    <a
+      href="#hakkimizda"
+      onClick={(e) => {
+        e.preventDefault();
+        setShowAbout(true);
+      }}
+    >
+      Hakkımızda
+    </a>
+
+    <a
+      href="#kultur"
+      onClick={(e) => {
+        e.preventDefault();
+        setShowCulture(true);
+      }}
+    >
+      Kültürümüz
+    </a>
+
+    <a
+      href="#koylerimiz"
+      onClick={(e) => {
+        e.preventDefault();
+        setShowVillages(true);
+      }}
+    >
+      Köylerimiz
+    </a>
+
+    <a
+      href="#iletisim"
+      onClick={(e) => {
+        e.preventDefault();
+        setShowContact(true);
+      }}
+    >
+      İletişim
+    </a>
+  </nav>
 </header>
 
-          <img
-            src="/cecen%20bayrak.jpeg"
-            alt="Çeçenistan bayrağı"
-            className="chechen-flag"
-          />
-        </div>
-
-       <nav>
-  
-  <a
-    href="#hakkimizda"
-    onClick={(e) => {
-      e.preventDefault();
-      setShowAbout(true);
-    }}
-  >
-    Hakkımızda
-  </a>
-
-  <a
-    href="#kultur"
-    onClick={(e) => {
-      e.preventDefault();
-      setShowCulture(true);
-    }}
-  >
-    Kültürümüz
-  </a>
-
-  <a
-    href="#koylerimiz"
-    onClick={(e) => {
-      e.preventDefault();
-      setShowVillages(true);
-    }}
-  >
-    Köylerimiz
-  </a>
-
- <a
-  href="#iletisim"
-  onClick={(e) => {
-    e.preventDefault();
-    setShowContact(true);
-  }}
->
-  İletişim
-</a>
-</nav>
-      </header>
+    
 
        {showAbout && (
         <div
