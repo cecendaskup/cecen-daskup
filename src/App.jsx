@@ -40,6 +40,27 @@ const avatarInputRef = useRef(null);
   const [busyComments, setBusyComments] = useState({});
   const [activePage, setActivePage] = useState("Akış");
   const [selectedVillage, setSelectedVillage] = useState("");
+  const villages = [
+  { name: "Anavarza", province: "Adana", district: "Ceyhan" },
+  { name: "Dikilitaş", province: "Adana", district: "Ceyhan" },
+  { name: "Karamezar", province: "Adana", district: "Ceyhan" },
+  { name: "Çamlıköy", province: "Giresun", district: "İlçe bilgisi araştırılacak" },
+  { name: "Çardak", province: "Kahramanmaraş", district: "Göksun" },
+  { name: "Küçüksu", province: "Kahramanmaraş", district: "Göksun" },
+  { name: "Sisne", province: "Kahramanmaraş", district: "Göksun" },
+  { name: "Aşağıborandere", province: "Kayseri", district: "Pınarbaşı" },
+  { name: "Çöğürlü (Arınç)", province: "Muş", district: "Varto" },
+  { name: "Eski Şaskan", province: "Muş", district: "Varto" },
+  { name: "Tepeköy", province: "Muş", district: "Varto" },
+  { name: "Ulusırt", province: "Muş", district: "Varto" },
+  { name: "Yukarıhöyük", province: "Sivas", district: "Kangal" },
+  { name: "Alaçayır", province: "Sivas", district: "Şarkışla" },
+  { name: "Bozkurt", province: "Sivas", district: "Şarkışla" },
+  { name: "Canaptal", province: "Sivas", district: "Şarkışla" },
+  { name: "Kazancık", province: "Sivas", district: "Şarkışla" },
+  { name: "Kızıldon", province: "Sivas", district: "Şarkışla" },
+  { name: "Ayvalı", province: "Yozgat", district: "Sorgun" },
+];
   const [feedTab, setFeedTab] = useState("community");
 
   // Arkadaşlık sistemi
