@@ -3510,37 +3510,24 @@ export default function App() {
             </div>
           </div>
 
-          {/* ALT 4 ÇEÇEN KÜLTÜRÜ FOTOĞRAF VİTRİNİ (YAZISIZ) */}
-            <div className="daskup-photo-cards">
-              <div
-                className="daskup-photo-card"
-                style={{
-                  backgroundImage: `url("https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=600")`
-                }}
-                aria-label="Kafkas dağları ve taş kuleler"
-              />
-              <div
-                className="daskup-photo-card"
-                style={{
-                  backgroundImage: `url("https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&q=80&w=600")`
-                }}
-                aria-label="Geleneksel Kafkas dansı ve kültürü"
-              />
-              <div
-                className="daskup-photo-card"
-                style={{
-                  backgroundImage: `url("https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=600")`
-                }}
-                aria-label="Topluluk dayanışması"
-              />
-              <div
-                className="daskup-photo-card"
-                style={{
-                  backgroundImage: `url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=600")`
-                }}
-                aria-label="Kültürel miras ve birliktelik"
-              />
-            </div>
+          {/* ALT 3 ÇEÇEN KÜLTÜRÜ FOTOĞRAF KARTI (YAZISIZ) */}
+<div className="daskup-photo-cards daskup-photo-cards--three">
+  <div
+    className="daskup-photo-card"
+    style={{ backgroundImage: `url("${encodeURI("/cecendansı.webp")}")` }}
+    aria-label="Çeçen halk dansı"
+  />
+  <div
+    className="daskup-photo-card"
+    style={{ backgroundImage: `url("${encodeURI("/manzara.webp")}")` }}
+    aria-label="Kafkas dağları ve manzara"
+  />
+  <div
+    className="daskup-photo-card"
+    style={{ backgroundImage: `url("${encodeURI("/seyhşamil.webp")}")` }}
+    aria-label="Şeyh Şamil, kurt ve Çeçen bayrağı"
+  />
+</div>
         </section>
       </main>
     </div>
