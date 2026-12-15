@@ -1768,3 +1768,47 @@ button:disabled {
     font-size: 0.85rem;
   }
 }
+/* Akıştaki gönderi kartları için modern profil fotoğrafı görünümü */
+.post-author {
+  gap: 14px;
+  align-items: center;
+}
+
+.post-avatar {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  min-height: 58px;
+  border-radius: 50%;
+  border: 2px solid #205638;
+  box-shadow: 0 4px 12px rgba(23, 59, 43, 0.16);
+  background: linear-gradient(135deg, #e7efe8 0%, #d8e5da 100%);
+  font-size: 28px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.post-avatar:hover {
+  transform: scale(1.06);
+  border-color: #143b27;
+  box-shadow: 0 6px 16px rgba(23, 59, 43, 0.24);
+}
+
+.post-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
+
+.profile-name-link strong {
+  font-size: 1rem;
+  color: #173b2b;
+  letter-spacing: 0.15px;
+}
+
+@media (max-width: 640px) {
+  .post-avatar {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
