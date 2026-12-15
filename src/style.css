@@ -992,11 +992,11 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 28px;
   min-height: 236px;
-  padding: 14px 32px;
-  background: linear-gradient(90deg, #071d10 0%, #0d361d 55%, #154728 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 16px 32px;
+  background: linear-gradient(90deg, #061b0f 0%, #0c331b 55%, #134225 100%);
+  border-bottom: 1px solid rgba(216, 196, 140, 0.22);
 }
 
 .daskup-brand-left {
@@ -1012,35 +1012,44 @@ button:disabled {
   width: 220px;
   object-fit: contain;
   flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
 }
 
 .daskup-brand-text {
-  max-width: 440px;
+  max-width: 460px;
+  padding-left: 18px;
+  border-left: 2px solid rgba(216, 196, 140, 0.45);
 }
 
-.daskup-brand-text p,
 .daskup-brand-subtitle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   margin: 0;
-  font-size: 1.28rem;
+  font-size: 1.32rem;
   font-weight: 700;
-  font-style: normal;
-  line-height: 1.45;
-  letter-spacing: 0.3px;
-  color: #ffffff;
-  opacity: 0.96;
+  line-height: 1.38;
+  letter-spacing: 0.25px;
+  color: #f4f8f5;
 }
 
-/* Üst menüyü belirgin ve şık buton haline getirme */
+.daskup-brand-subtitle span:last-child {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #e8dbb4;
+}
+
+/* Üst menüyü belirgin ve modern buton haline getirme */
 .daskup-top-nav {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  background: rgba(5, 22, 12, 0.55);
+  background: rgba(5, 20, 11, 0.65);
   padding: 10px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(216, 196, 140, 0.35);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  border-radius: 16px;
+  border: 1px solid rgba(216, 196, 140, 0.32);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
 }
 
 .daskup-nav-item {
@@ -1048,29 +1057,41 @@ button:disabled {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-width: 82px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  gap: 6px;
+  min-width: 90px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 700;
-  letter-spacing: 0.2px;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  letter-spacing: 0.25px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .daskup-nav-item:hover {
-  background: rgba(216, 196, 140, 0.22);
-  border-color: #d8c48c;
-  color: #fff8e1;
+  background: rgba(216, 196, 140, 0.18);
+  border-color: rgba(216, 196, 140, 0.75);
+  color: #fff9e6;
   transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.daskup-nav-login {
+  background: linear-gradient(135deg, rgba(40, 115, 77, 0.55), rgba(20, 59, 39, 0.75));
+  border-color: rgba(216, 196, 140, 0.45);
+}
+
+.daskup-nav-login:hover {
+  background: linear-gradient(135deg, rgba(52, 142, 96, 0.75), rgba(25, 76, 50, 0.9));
+  border-color: #e8dbb4;
 }
 
 .daskup-nav-icon {
-  font-size: 1.3rem;
+  font-size: 1.32rem;
+  line-height: 1;
 }
 
 .daskup-hero {
@@ -1273,32 +1294,42 @@ button:disabled {
     min-height: auto;
     flex-direction: column;
     align-items: flex-start;
+    gap: 16px;
     padding: 14px 16px;
   }
 
+  .daskup-brand-left {
+    gap: 14px;
+  }
+
   .daskup-brand-logo {
-    height: 150px;
-    width: 150px;
+    height: 136px;
+    width: 136px;
   }
 
   .daskup-brand-text {
     max-width: 100%;
+    padding-left: 12px;
   }
 
-  .daskup-brand-text p,
   .daskup-brand-subtitle {
-    font-size: 1.02rem;
-    line-height: 1.4;
+    font-size: 1.04rem;
+  }
+
+  .daskup-brand-subtitle span:last-child {
+    font-size: 0.96rem;
   }
 
   .daskup-top-nav {
+    width: 100%;
     gap: 8px;
     padding: 8px;
   }
 
   .daskup-nav-item {
-    min-width: 70px;
-    padding: 8px 10px;
+    flex: 1 1 calc(33.333% - 8px);
+    min-width: 72px;
+    padding: 9px 10px;
     font-size: 0.8rem;
   }
 
