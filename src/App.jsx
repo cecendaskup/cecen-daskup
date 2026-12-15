@@ -3612,19 +3612,15 @@ const handleUpdatePassword = async (e) => {
 )}
       <main>
   <section id="anasayfa" className="welcome-section">
-    <div className="welcome-card">
-
-      <div className="welcome-content">
+   <div className="welcome-content">
         <span className="welcome-label">
-          ÇEÇEN DASKÜP AİLESİ
+          ÇEÇEN DASKÜP'E HOŞ GELDİNİZ
         </span>
 
-        <h2>Birlikte Daha Güçlüyüz</h2>
-
         <p>
-          Kültürümüzü yaşatmak, köklerimizi unutmamak
-          ve dayanışmamızı gelecek nesillere taşımak
-          için aynı çatı altında buluşuyoruz.
+          Kültürümüzü yaşatmak ve dayanışmamızı güçlendirmek için buradayız.
+          Paylaşımlarda bulunun, arkadaşlarınızı ekleyin ve köylerimizden
+          haberdar olun.
         </p>
       </div>
 
