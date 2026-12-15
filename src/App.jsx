@@ -2711,12 +2711,17 @@ export default function App() {
                   className="chat-panel-form"
                   onSubmit={sendMessage}
                 >
-                  <input
-                    type="text"
-                    placeholder="Mesajını yaz..."
-                    value={messageText}
-                    onChange={(e) => setMessageText(e.target.value)}
-                  />
+                 <input
+  type="text"
+  placeholder="Mesajını yaz..."
+  value={messageText}
+  onChange={(e) => setMessageText(e.target.value)}
+  onFocus={(e) => {
+    setTimeout(() => {
+      e.target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 250);
+  }}
+/>
                   <button
                     type="submit"
                     disabled={sendingMessage || !messageText.trim()}
