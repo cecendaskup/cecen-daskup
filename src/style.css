@@ -1175,7 +1175,11 @@ button:disabled {
 .daskup-landing #hakkimizda,
 .daskup-landing #iletisim,
 .daskup-landing #kultur,
-.daskup-landing #koyler {
+.daskup-landing #koyler,
+.daskup-landing [id*="hakkimizda"],
+.daskup-landing [id*="iletisim"],
+.daskup-landing [id*="kultur"],
+.daskup-landing [id*="koyler"] {
   background: #ffffff;
   color: #1c2e23;
   border-radius: 18px;
@@ -1186,25 +1190,67 @@ button:disabled {
   text-align: left;
 }
 
+.daskup-landing .coming-soon h1,
 .daskup-landing .coming-soon h2,
 .daskup-landing .coming-soon h3,
+.daskup-landing .coming-soon h4,
+.daskup-landing #hakkimizda h1,
 .daskup-landing #hakkimizda h2,
+.daskup-landing #hakkimizda h3,
+.daskup-landing #hakkimizda h4,
+.daskup-landing #iletisim h1,
 .daskup-landing #iletisim h2,
+.daskup-landing #iletisim h3,
+.daskup-landing #iletisim h4,
+.daskup-landing #kultur h1,
 .daskup-landing #kultur h2,
-.daskup-landing #koyler h2 {
+.daskup-landing #kultur h3,
+.daskup-landing #kultur h4,
+.daskup-landing #koyler h1,
+.daskup-landing #koyler h2,
+.daskup-landing #koyler h3,
+.daskup-landing #koyler h4 {
   color: #143824;
   margin-bottom: 14px;
 }
 
 .daskup-landing .coming-soon p,
 .daskup-landing .coming-soon li,
+.daskup-landing .coming-soon span,
+.daskup-landing .coming-soon label,
+.daskup-landing .coming-soon small,
 .daskup-landing #hakkimizda p,
+.daskup-landing #hakkimizda li,
+.daskup-landing #hakkimizda span,
+.daskup-landing #hakkimizda label,
+.daskup-landing #hakkimizda small,
 .daskup-landing #iletisim p,
+.daskup-landing #iletisim li,
+.daskup-landing #iletisim span,
+.daskup-landing #iletisim label,
+.daskup-landing #iletisim small,
 .daskup-landing #kultur p,
-.daskup-landing #koyler p {
+.daskup-landing #kultur li,
+.daskup-landing #kultur span,
+.daskup-landing #kultur label,
+.daskup-landing #kultur small,
+.daskup-landing #koyler p,
+.daskup-landing #koyler li,
+.daskup-landing #koyler span,
+.daskup-landing #koyler label,
+.daskup-landing #koyler small {
   color: #2c4135;
   line-height: 1.75;
   font-size: 1rem;
+}
+
+.daskup-landing #hakkimizda a,
+.daskup-landing #iletisim a,
+.daskup-landing #kultur a,
+.daskup-landing #koyler a,
+.daskup-landing .coming-soon a {
+  color: #1b5e37;
+  font-weight: 700;
 }
 
 @media (max-width: 1050px) {
