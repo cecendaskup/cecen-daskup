@@ -3221,8 +3221,8 @@ const handleUpdatePassword = async (e) => {
           <div className="site-title">
             <h1>ÇEÇEN DASKÜP</h1>
             <p>
-              Çeçen Bozkurt Köyü Dayanışma,
-              Sosyal ve Kültürel Platformu
+              Çeçen Dayanışma,
+              Sosyal ve Kültürel Platform
             </p>
           </div>
 
