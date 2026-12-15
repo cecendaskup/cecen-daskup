@@ -1170,164 +1170,66 @@ button:disabled {
   height: 185px;
 }
 
-/* Üst menüdeki Hakkımızda / İletişim / Kültürümüz / Köylerimiz içerikleri için yüksek okunaklılık */
-.daskup-landing .coming-soon,
-.daskup-landing #hakkimizda,
-.daskup-landing #iletisim,
-.daskup-landing #kultur,
-.daskup-landing #koyler,
-.daskup-landing [id*="hakkimizda"],
-.daskup-landing [id*="iletisim"],
-.daskup-landing [id*="kultur"],
-.daskup-landing [id*="koyler"] {
+/* Modern ve okunaklı Hakkımızda / Kültürümüz / İletişim modal içeriği */
+.about-content {
   background: #ffffff;
-  color: #1c2e23;
-  border-radius: 18px;
-  padding: 28px 32px;
-  max-width: 1100px;
-  margin: 24px auto;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
-  text-align: left;
-}
-
-.daskup-landing .coming-soon h1,
-.daskup-landing .coming-soon h2,
-.daskup-landing .coming-soon h3,
-.daskup-landing .coming-soon h4,
-.daskup-landing #hakkimizda h1,
-.daskup-landing #hakkimizda h2,
-.daskup-landing #hakkimizda h3,
-.daskup-landing #hakkimizda h4,
-.daskup-landing #iletisim h1,
-.daskup-landing #iletisim h2,
-.daskup-landing #iletisim h3,
-.daskup-landing #iletisim h4,
-.daskup-landing #kultur h1,
-.daskup-landing #kultur h2,
-.daskup-landing #kultur h3,
-.daskup-landing #kultur h4,
-.daskup-landing #koyler h1,
-.daskup-landing #koyler h2,
-.daskup-landing #koyler h3,
-.daskup-landing #koyler h4,
-.daskup-landing [id*="hakkimizda"] h1,
-.daskup-landing [id*="hakkimizda"] h2,
-.daskup-landing [id*="hakkimizda"] h3,
-.daskup-landing [id*="hakkimizda"] h4,
-.daskup-landing [id*="iletisim"] h1,
-.daskup-landing [id*="iletisim"] h2,
-.daskup-landing [id*="iletisim"] h3,
-.daskup-landing [id*="iletisim"] h4,
-.daskup-landing [id*="kultur"] h1,
-.daskup-landing [id*="kultur"] h2,
-.daskup-landing [id*="kultur"] h3,
-.daskup-landing [id*="kultur"] h4,
-.daskup-landing [id*="koyler"] h1,
-.daskup-landing [id*="koyler"] h2,
-.daskup-landing [id*="koyler"] h3,
-.daskup-landing [id*="koyler"] h4 {
-  color: #143824;
-  margin-bottom: 14px;
-}
-
-.daskup-landing .coming-soon p,
-.daskup-landing .coming-soon li,
-.daskup-landing .coming-soon span,
-.daskup-landing .coming-soon label,
-.daskup-landing .coming-soon small,
-.daskup-landing #hakkimizda p,
-.daskup-landing #hakkimizda li,
-.daskup-landing #hakkimizda span,
-.daskup-landing #hakkimizda label,
-.daskup-landing #hakkimizda small,
-.daskup-landing #iletisim p,
-.daskup-landing #iletisim li,
-.daskup-landing #iletisim span,
-.daskup-landing #iletisim label,
-.daskup-landing #iletisim small,
-.daskup-landing #kultur p,
-.daskup-landing #kultur li,
-.daskup-landing #kultur span,
-.daskup-landing #kultur label,
-.daskup-landing #kultur small,
-.daskup-landing #koyler p,
-.daskup-landing #koyler li,
-.daskup-landing #koyler span,
-.daskup-landing #koyler label,
-.daskup-landing #koyler small,
-.daskup-landing [id*="hakkimizda"] p,
-.daskup-landing [id*="hakkimizda"] li,
-.daskup-landing [id*="hakkimizda"] span,
-.daskup-landing [id*="hakkimizda"] label,
-.daskup-landing [id*="hakkimizda"] small,
-.daskup-landing [id*="iletisim"] p,
-.daskup-landing [id*="iletisim"] li,
-.daskup-landing [id*="iletisim"] span,
-.daskup-landing [id*="iletisim"] label,
-.daskup-landing [id*="iletisim"] small,
-.daskup-landing [id*="kultur"] p,
-.daskup-landing [id*="kultur"] li,
-.daskup-landing [id*="kultur"] span,
-.daskup-landing [id*="kultur"] label,
-.daskup-landing [id*="kultur"] small,
-.daskup-landing [id*="koyler"] p,
-.daskup-landing [id*="koyler"] li,
-.daskup-landing [id*="koyler"] span,
-.daskup-landing [id*="koyler"] label,
-.daskup-landing [id*="koyler"] small {
   color: #1f3327;
   line-height: 1.75;
   font-size: 1rem;
+  text-align: left;
 }
 
-.daskup-landing #hakkimizda a,
-.daskup-landing #iletisim a,
-.daskup-landing #kultur a,
-.daskup-landing #koyler a,
-.daskup-landing .coming-soon a {
-  color: #1b5e37;
+.about-content h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #143824;
+  margin-bottom: 6px;
+  letter-spacing: 0.4px;
+}
+
+.about-content h2 {
+  font-size: 1.25rem;
   font-weight: 700;
+  color: #174c2d;
+  margin-top: 24px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e3ebe5;
 }
 
-/* Hakkımızda ve İletişim metinlerinin yüksek kontrastlı okunaklılığı */
-.daskup-landing .coming-soon,
-.daskup-landing #hakkimizda,
-.daskup-landing #iletisim,
-.daskup-landing [id*="hakkimizda"],
-.daskup-landing [id*="iletisim"] {
-  background-color: #ffffff !important;
-  color: #1f3327 !important;
+.about-content h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #2b593f;
+  margin-top: 6px;
+  margin-bottom: 18px;
 }
 
-.daskup-landing .coming-soon *,
-.daskup-landing #hakkimizda *,
-.daskup-landing #iletisim *,
-.daskup-landing [id*="hakkimizda"] *,
-.daskup-landing [id*="iletisim"] * {
-  color: #1f3327 !important;
+.about-content p {
+  color: #1f3327;
+  margin-bottom: 14px;
 }
 
-.daskup-landing .coming-soon h1,
-.daskup-landing .coming-soon h2,
-.daskup-landing .coming-soon h3,
-.daskup-landing .coming-soon h4,
-.daskup-landing #hakkimizda h1,
-.daskup-landing #hakkimizda h2,
-.daskup-landing #hakkimizda h3,
-.daskup-landing #hakkimizda h4,
-.daskup-landing #iletisim h1,
-.daskup-landing #iletisim h2,
-.daskup-landing #iletisim h3,
-.daskup-landing #iletisim h4,
-.daskup-landing [id*="hakkimizda"] h1,
-.daskup-landing [id*="hakkimizda"] h2,
-.daskup-landing [id*="hakkimizda"] h3,
-.daskup-landing [id*="hakkimizda"] h4,
-.daskup-landing [id*="iletisim"] h1,
-.daskup-landing [id*="iletisim"] h2,
-.daskup-landing [id*="iletisim"] h3,
-.daskup-landing [id*="iletisim"] h4 {
-  color: #143824 !important;
+.about-content ul {
+  margin: 10px 0 18px 0;
+  padding-left: 22px;
+}
+
+.about-content li {
+  color: #1f3327;
+  margin-bottom: 8px;
+  line-height: 1.65;
+}
+
+.about-content a {
+  color: #175c35;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(23, 92, 53, 0.35);
+}
+
+.about-content a:hover {
+  border-bottom-color: #175c35;
 }
 
 @media (max-width: 1050px) {
