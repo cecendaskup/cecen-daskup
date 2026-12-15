@@ -3356,32 +3356,7 @@ const handleUpdatePassword = async (e) => {
           </p>
         </section>
         
-         <section id="koylerimiz">
-          <h2>Köylerimiz</h2>
-          <p>
-            Köylerimizi keşfedin, kültürümüzü ve
-            ortak değerlerimizi yaşatın.
-          </p>
-
-          <div className="koyler-grid">
-  {villages.map((village, index) => (
-    <div
-      className="koy-card"
-      key={index}
-      onClick={() => {
-        setActivePage("Üyelik");
-        document.getElementById("uyelik")?.scrollIntoView({
-          behavior: "smooth",
-        });
-      }}
-    >
-      <h3>{village.name}</h3>
-      <p>{village.district} / {village.province}</p>
-      <span>Köyü Keşfet →</span>
-    </div>
-  ))}
-</div>
-        </section>
+       
         
         <section id="uyelik" className="auth-section">
           <div className="auth-card">
