@@ -995,7 +995,7 @@ button:disabled {
   gap: 24px;
   padding: 14px 32px;
   background: linear-gradient(90deg, #071d10 0%, #0d361d 55%, #154728 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .daskup-brand-left {
@@ -1026,30 +1026,47 @@ button:disabled {
   opacity: 0.92;
 }
 
+/* Üst menüyü belirgin ve şık buton haline getirme */
 .daskup-top-nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 12px;
   flex-wrap: wrap;
+  background: rgba(5, 22, 12, 0.55);
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 196, 140, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
 }
 
 .daskup-nav-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
+  min-width: 82px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #ffffff;
   text-decoration: none;
-  font-size: 0.86rem;
-  font-weight: 500;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .daskup-nav-item:hover {
-  color: #d8c48c;
+  background: rgba(216, 196, 140, 0.22);
+  border-color: #d8c48c;
+  color: #fff8e1;
+  transform: translateY(-2px);
 }
 
 .daskup-nav-icon {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
 }
 
 .daskup-hero {
@@ -1091,7 +1108,7 @@ button:disabled {
   color: rgba(255, 255, 255, 0.94);
 }
 
-/* Alt 4 kart - görselli ve yüksek kontrastlı katmanlı düzen */
+/* Alt 4 fotoğraf kartı - yazısız sade kültür galerisi */
 .daskup-photo-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1103,110 +1120,57 @@ button:disabled {
 
 .daskup-photo-card {
   position: relative;
-  height: 155px;
+  height: 165px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.24);
   background-color: #103820;
   background-size: cover;
   background-position: center;
-  color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 18px;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  font-size: 1rem;
-  font-weight: 700;
   overflow: hidden;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-}
-
-.daskup-photo-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(5, 22, 12, 0.90) 0%,
-    rgba(5, 22, 12, 0.45) 55%,
-    rgba(5, 22, 12, 0.16) 100%
-  );
-  z-index: 1;
-}
-
-.daskup-photo-card > * {
-  position: relative;
-  z-index: 2;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 .daskup-photo-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+  border-color: rgba(216, 196, 140, 0.75);
 }
 
-.daskup-photo-card-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #ffffff;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-}
-
-.daskup-photo-card-sub {
-  font-size: 0.82rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.88);
-  line-height: 1.35;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-}
-
-/* Hakkımızda & İletişim - modern ve okunaklı kartlar */
-.daskup-info-section {
-  max-width: 1240px;
-  width: 100%;
-  margin: 28px auto 0;
-  padding: 0 32px 48px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.daskup-info-card {
+/* Üst menüdeki Hakkımızda / İletişim / Kültürümüz / Köylerimiz içerikleri için yüksek okunaklılık */
+.daskup-landing .coming-soon,
+.daskup-landing #hakkimizda,
+.daskup-landing #iletisim,
+.daskup-landing #kultur,
+.daskup-landing #koyler {
   background: #ffffff;
   color: #1c2e23;
   border-radius: 18px;
-  padding: 28px 30px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  padding: 28px 32px;
+  max-width: 1100px;
+  margin: 24px auto;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  text-align: left;
 }
 
-.daskup-info-card h2,
-.daskup-info-card h3 {
+.daskup-landing .coming-soon h2,
+.daskup-landing .coming-soon h3,
+.daskup-landing #hakkimizda h2,
+.daskup-landing #iletisim h2,
+.daskup-landing #kultur h2,
+.daskup-landing #koyler h2 {
   color: #143824;
-  margin-bottom: 12px;
-  font-weight: 800;
+  margin-bottom: 14px;
 }
 
-.daskup-info-card p,
-.daskup-info-card li {
+.daskup-landing .coming-soon p,
+.daskup-landing .coming-soon li,
+.daskup-landing #hakkimizda p,
+.daskup-landing #iletisim p,
+.daskup-landing #kultur p,
+.daskup-landing #koyler p {
   color: #2c4135;
-  font-size: 0.98rem;
   line-height: 1.75;
-  margin-bottom: 10px;
-}
-
-.daskup-info-card a {
-  color: #1b5e38;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.daskup-info-card a:hover {
-  text-decoration: underline;
+  font-size: 1rem;
 }
 
 @media (max-width: 1050px) {
@@ -1234,11 +1198,6 @@ button:disabled {
 
   .daskup-photo-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .daskup-info-section {
-    grid-template-columns: 1fr;
-    padding: 0 20px 36px;
   }
 }
 
@@ -1302,11 +1261,18 @@ button:disabled {
     width: 76px;
   }
 
-  .daskup-photo-cards {
-    grid-template-columns: 1fr;
+  .daskup-top-nav {
+    gap: 8px;
+    padding: 8px;
   }
 
-  .daskup-info-card {
-    padding: 20px;
+  .daskup-nav-item {
+    min-width: 70px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .daskup-photo-cards {
+    grid-template-columns: 1fr;
   }
 }
