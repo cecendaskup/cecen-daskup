@@ -3611,166 +3611,174 @@ const handleUpdatePassword = async (e) => {
   </div>
 )}
       <main>
-        <section id="anasayfa">
-          <h2>Birlikte Daha Güçlüyüz</h2>
-          <p>
-            Çeçen DASKÜP'e hoş geldiniz.
-            Kültürümüzü yaşatmak ve dayanışmamızı
-            güçlendirmek için buradayız.
-          </p>
-        </section>
-        
-       
-        
-        <section id="uyelik" className="auth-section">
-          <div className="auth-card">
-            <div className="auth-icon">🐺</div>
+  <section id="anasayfa" className="welcome-section">
+    <div className="welcome-card">
 
-            <h2>
-              {mode === "login" ? "Üye Girişi" : "Aramıza Katıl"}
-            </h2>
+      <div className="welcome-content">
+        <span className="welcome-label">
+          ÇEÇEN DASKÜP AİLESİ
+        </span>
 
-            <p className="auth-description">
-              {mode === "login"
-                ? "ÇEÇEN DASKÜP üyelik hesabınıza giriş yapın."
-                : "ÇEÇEN DASKÜP ailesine katılın."}
-            </p>
+        <h2>Birlikte Daha Güçlüyüz</h2>
 
-            <form onSubmit={handleAuth} className="auth-form">
-              {mode === "register" && (
-                <>
-                  <input
-                    type="text"
-                    placeholder="Adınız"
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    required
-                  />
+        <p>
+          Kültürümüzü yaşatmak, köklerimizi unutmamak
+          ve dayanışmamızı gelecek nesillere taşımak
+          için aynı çatı altında buluşuyoruz.
+        </p>
+      </div>
 
-                  <input
-                    type="text"
-                    placeholder="Soyadınız"
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    required
-                  />
+      <div id="uyelik" className="auth-card">
+        <div className="auth-icon">🐺</div>
 
-                  <input
-                    type="text"
-                    placeholder="Kullanıcı adı (3-20 karakter)"
-                    value={username}
-                    onChange={(e) =>
-                      setUsername(
-                        e.target.value.toLowerCase()
-                          .replace(/[^a-z0-9_]/g, "")
-                      )
-                    }
-                    minLength={3}
-                    maxLength={20}
-                    required
-                  />
+        <h2>
+          {mode === "login" ? "Hoş Geldiniz" : "Aramıza Katıl"}
+        </h2>
 
-                  <small>
-                    Kullanıcı adınız size özel olacaktır.
-                    İngilizce harf, rakam ve alt çizgi kullanabilirsiniz.
-                  </small>
-                </>
-              )}
+        <p className="auth-description">
+          {mode === "login"
+            ? "Hesabınıza giriş yaparak topluluğumuza katılın."
+            : "ÇEÇEN DASKÜP ailesine ücretsiz katılın."}
+        </p>
 
+        <form onSubmit={handleAuth} className="auth-form">
+
+          {mode === "register" && (
+            <>
               <input
-                type="email"
-                placeholder="E-posta adresiniz"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                type="text"
+                placeholder="Adınız"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
                 required
               />
 
-              <div className="password-field">
-                <input
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Şifreniz (en az 6 karakter)"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  minLength={6}
-                  required
-                />
+              <input
+                type="text"
+                placeholder="Soyadınız"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                required
+              />
 
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                >
-                  {showPassword ? "🙈" : "👁️"}
-                </button>
-              </div>
+              <input
+                type="text"
+                placeholder="Kullanıcı adı (3-20 karakter)"
+                value={username}
+                onChange={(e) =>
+                  setUsername(
+                    e.target.value.toLowerCase()
+                      .replace(/[^a-z0-9_]/g, "")
+                  )
+                }
+                minLength={3}
+                maxLength={20}
+                required
+              />
 
-              {mode === "register" && (
-                <div className="password-field">
-                  <input
-                    type={showConfirmPassword ? "text" : "password"}
-                    placeholder="Şifrenizi tekrar girin"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    minLength={6}
-                    required
-                  />
+              <small>
+                Kullanıcı adınız size özel olacaktır.
+                İngilizce harf, rakam ve alt çizgi kullanabilirsiniz.
+              </small>
+            </>
+          )}
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setShowConfirmPassword((prev) => !prev)
-                    }
-                  >
-                    {showConfirmPassword ? "🙈" : "👁️"}
-                  </button>
-                </div>
-              )}
+          <input
+            type="email"
+            placeholder="E-posta adresiniz"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="auth-submit"
-              >
-                {loading
-                  ? "İşleniyor..."
-                  : mode === "login" ? "GİRİŞ YAP" : "ÜYE OL"}
-              </button>
-            </form>
+          <div className="password-field">
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="Şifreniz (en az 6 karakter)"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              minLength={6}
+              required
+            />
 
-            {message && (
-              <p className="auth-message">{message}</p>
-            )}
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+            >
+              {showPassword ? "🙈" : "👁️"}
+            </button>
+          </div>
 
-            <div className="auth-switch">
-              {mode === "login"
-                ? "Henüz üye değil misiniz?"
-                : "Zaten hesabınız var mı?"}
+          {mode === "register" && (
+            <div className="password-field">
+              <input
+                type={showConfirmPassword ? "text" : "password"}
+                placeholder="Şifrenizi tekrar girin"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                minLength={6}
+                required
+              />
 
               <button
                 type="button"
-                onClick={() => {
-                  setMode((prev) =>
-                    prev === "login" ? "register" : "login"
-                  );
-                  setMessage("");
-                  setPassword("");
-                  setConfirmPassword("");
-                }}
+                onClick={() =>
+                  setShowConfirmPassword((prev) => !prev)
+                }
               >
-                {mode === "login" ? "Üye Ol" : "Giriş Yap"}
+                {showConfirmPassword ? "🙈" : "👁️"}
               </button>
             </div>
-            {mode === "login" && (
-  <button
-    type="button"
-    className="forgot-password"
-    onClick={handlePasswordReset}
-  >
-    Şifreni mi Unuttun?
-  </button>
-)}
-          </div>
-        </section>
-      </main>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="auth-submit"
+          >
+            {loading
+              ? "İşleniyor..."
+              : mode === "login" ? "GİRİŞ YAP" : "ÜYE OL"}
+          </button>
+        </form>
+
+        {message && (
+          <p className="auth-message">{message}</p>
+        )}
+
+        <div className="auth-switch">
+          {mode === "login"
+            ? "Henüz üye değil misiniz?"
+            : "Zaten hesabınız var mı?"}
+
+          <button
+            type="button"
+            onClick={() => {
+              setMode((prev) =>
+                prev === "login" ? "register" : "login"
+              );
+              setMessage("");
+              setPassword("");
+              setConfirmPassword("");
+            }}
+          >
+            {mode === "login" ? "Ücretsiz Üye Ol" : "Giriş Yap"}
+          </button>
+        </div>
+
+        {mode === "login" && (
+          <button
+            type="button"
+            className="forgot-password"
+            onClick={handlePasswordReset}
+          >
+            Şifremi Unuttum
+          </button>
+        )}
+      </div>
     </div>
-  );
+  </section>
+</main>
+</div>
+);
 }
