@@ -2313,77 +2313,71 @@ export default function App() {
             {activePage === "Arkadaşlar" && (
               <div className="friends-page">
                 <div className="feed">
-                  <h3>👥 Üye Ara</h3>
-                  <div className="member-search">
-                    <input
-                      type="text"
-                      placeholder="Kullanıcı adı yaz..."
-                      value={memberSearch}
-                      onChange={(e) => setMemberSearch(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") {
-                          e.preventDefault();
-                          searchMembers();
-                        }
-                      }}
-                    />
-                    <button
-                      type="button"
-                      onClick={searchMembers}
-                      disabled={searchLoading}
-                    >
-                      {searchLoading ? "Aranıyor..." : "🔍 Ara"}
-                    </button>
-                  </div>
-                  {searchLoading && <p>Üyeler aranıyor...</p>}
-                  {!searchLoading &&
-                    searchResults.map((member) => {
-                      const existing = friendships.find(
-                        (item) =>
-                          (item.requester_id === user.id &&
-                            item.receiver_id === member.id) ||
-                          (item.requester_id === member.id &&
-                            item.receiver_id === user.id)
-                      );
-                      return (
-                        <div
-                          className="comment-item"
-                          key={member.id}
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            gap: "12px",
-                            flexWrap: "wrap",
-                          }}
-                        >
-                          <div>
-                            <strong>
-                              {member.first_name} {member.last_name}
-                            </strong>
-                            <p>@{member.username}</p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => sendFriendRequest(member.id)}
-                            disabled={friendActionLoading || !!existing}
-                          >
-                            {existing
-                              ? existing.status === "accepted"
-                                ? "✓ Arkadaşınız"
-                                : existing.requester_id === user.id
-                                  ? "⌛ İstek Gönderildi"
-                                  : "⌛ Gelen İstek"
-                              : "➕ Arkadaş Ekle"}
-                          </button>
+                <h3>👥 Üye Ara</h3>
+                <div className="member-search-box">
+                  <input
+                    type="text"
+                    placeholder="Kullanıcı adı yaz..."
+                    value={memberSearch}
+                    onChange={(e) => setMemberSearch(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        searchMembers();
+                      }
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="member-search-btn"
+                    onClick={searchMembers}
+                    disabled={searchLoading}
+                  >
+                    {searchLoading ? "Aranıyor..." : "🔍 Ara"}
+                  </button>
+                </div>
+                {searchLoading && <p>Üyeler aranıyor...</p>}
+                {!searchLoading &&
+                  searchResults.map((member) => {
+                    const existing = friendships.find(
+                      (item) =>
+                        (item.requester_id === user.id &&
+                          item.receiver_id === member.id) ||
+                        (item.requester_id === member.id &&
+                          item.receiver_id === user.id)
+                    );
+                    return (
+                      <div className="member-result-card" key={member.id}>
+                        <div className="member-result-meta">
+                          <strong>
+                            {member.first_name} {member.last_name}
+                          </strong>
+                          <p style={{ margin: "2px 0 0", color: "#68746c" }}>
+                            @{member.username}
+                          </p>
                         </div>
-                      );
-                    })}
-                  {!searchLoading &&
-                    memberSearch.trim() &&
-                    searchResults.length === 0 && (
-                      <p>Üye bulunamadı.</p>
-                    )}
+                        <button
+                          type="button"
+                          className="member-action-btn"
+                          onClick={() => sendFriendRequest(member.id)}
+                          disabled={friendActionLoading || !!existing}
+                        >
+                          {existing
+                            ? existing.status === "accepted"
+                              ? "✓ Arkadaşınız"
+                              : existing.requester_id === user.id
+                                ? "⌛ İstek Gönderildi"
+                                : "⌛ Gelen İstek"
+                            : "➕ Arkadaş Ekle"}
+                        </button>
+                      </div>
+                    );
+                  })}
+                {!searchLoading &&
+                  memberSearch.trim() &&
+                  searchResults.length === 0 && (
+                    <p style={{ color: "#68746c" }}>Üye bulunamadı.</p>
+                  )}
                 </div>
 
                 {/* ARKADAŞLARIM */}
