@@ -2305,26 +2305,36 @@ export default function App() {
                         <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
                       ) : (
                         messages.map((msg) => (
-                          <div
-                            key={msg.id}
-                            className={`dm-bubble ${
-                              msg.sender_id === user.id ? "mine" : "theirs"
-                            }`}
-                          >
-                            <p>{msg.content}</p>
-                            <small>
-                              {new Date(msg.created_at).toLocaleTimeString(
-                                "tr-TR",
-                                { hour: "2-digit", minute: "2-digit" }
-                              )}
-                              {msg.sender_id === user.id && msg.read_at
-                                ? " ✓✓"
-                                : ""}
-                            </small>
-                          </div>
-                        ))
-                      )}
-                    </div>
+                         <div
+  key={msg.id}
+  className={`dm-bubble ${
+    msg.sender_id === user.id ? "mine" : "theirs"
+  }`}
+>
+  <p>{msg.content}</p>
+  <div className="msg-meta-row">
+    <small>
+      {new Date(msg.created_at).toLocaleTimeString(
+        "tr-TR",
+        { hour: "2-digit", minute: "2-digit" }
+      )}
+      {msg.sender_id === user.id && msg.read_at
+        ? " ✓✓"
+        : ""}
+    </small>
+    {msg.sender_id === user.id && (
+      <button
+        type="button"
+        className="msg-delete-btn"
+        onClick={() => deleteMessage(msg.id)}
+        title="Mesajı sil"
+        aria-label="Mesajı sil"
+      >
+        🗑️
+      </button>
+    )}
+  </div>
+</div>
 
                     <form onSubmit={sendMessage} className="dm-input-bar">
                       <input
