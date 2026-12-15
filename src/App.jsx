@@ -3421,6 +3421,102 @@ const handleUpdatePassword = async (e) => {
     </div>
   </div>
 )}
+      {showVillageNotice && (
+  <div
+    onClick={() => setShowVillageNotice(false)}
+    style={{
+      position: "fixed",
+      inset: 0,
+      background: "rgba(0, 0, 0, 0.75)",
+      zIndex: 10000,
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      padding: "20px",
+    }}
+  >
+    <div
+      onClick={(e) => e.stopPropagation()}
+      style={{
+        background: "#fff",
+        width: "100%",
+        maxWidth: "550px",
+        borderRadius: "18px",
+        padding: "30px",
+        boxSizing: "border-box",
+        textAlign: "center",
+        boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
+      }}
+    >
+      <div style={{ fontSize: "42px", marginBottom: "12px" }}>
+        🐺
+      </div>
+
+      <h2 style={{ color: "#245c36", marginBottom: "16px" }}>
+        Köylerimizi Keşfedin
+      </h2>
+
+      <p style={{ lineHeight: "1.8", color: "#444" }}>
+        Köylerimiz hakkında detaylı bilgilere ulaşmak,
+        köyünüzün tarihini, kültürünü ve diğer bilgilere
+        erişmek için platformumuza giriş yapmanız gerekmektedir.
+      </p>
+
+      <p style={{ lineHeight: "1.8", color: "#444" }}>
+        Henüz üyemiz değilseniz endişelenmeyin!
+        Üyeliğinizi tamamen ücretsiz oluşturabilir,
+        aramıza katılarak köylerimizi keşfedebilir ve
+        ÇEÇEN DASKÜP ailesinin bir parçası olabilirsiniz.
+      </p>
+
+      <h3 style={{ color: "#245c36", margin: "18px 0" }}>
+        Aramıza katılın, köklerinizi keşfedin!
+      </h3>
+
+      <button
+        type="button"
+        onClick={() => {
+          setShowVillageNotice(false);
+          setMode("login");
+          setMessage("");
+          document.getElementById("uyelik")?.scrollIntoView({
+            behavior: "smooth",
+          });
+        }}
+        style={{
+          width: "100%",
+          padding: "14px",
+          background: "#218838",
+          color: "#fff",
+          border: "none",
+          borderRadius: "9px",
+          fontWeight: "bold",
+          fontSize: "16px",
+          cursor: "pointer",
+          marginTop: "10px",
+        }}
+      >
+        Giriş Yap / Ücretsiz Üye Ol
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setShowVillageNotice(false)}
+        style={{
+          marginTop: "12px",
+          padding: "10px 20px",
+          background: "#eee",
+          color: "#444",
+          border: "none",
+          borderRadius: "8px",
+          cursor: "pointer",
+        }}
+      >
+        Daha Sonra
+      </button>
+    </div>
+  </div>
+)}
       <main>
         <section id="anasayfa">
           <h2>Birlikte Daha Güçlüyüz</h2>
