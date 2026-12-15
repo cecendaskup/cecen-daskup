@@ -3618,14 +3618,14 @@ const handleUpdatePassword = async (e) => {
         <span className="welcome-label">
           ÇEÇEN DASKÜP'E HOŞGELDİNİZ
         </span>
-
-        <h2>Birlikte Daha Güçlüyüz</h2>
-
+        
         <p>
          Kültürümüzü yaşatmak ve dayanışmamızı güçlendirmek için buradayız.
           Paylaşımlarda bulunun, arkadaşlarınızı ekleyin ve köylerimizden
           haberdar olun.
         </p>
+        
+        <h2>Birlikte Daha Güçlüyüz</h2>
       </div>
 
       <div id="uyelik" className="auth-card">
