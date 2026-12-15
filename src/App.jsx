@@ -3751,16 +3751,15 @@ const handleUpdatePassword = async (e) => {
               >
                 {mode === "login" ? "Üye Ol" : "Giriş Yap"}
               </button>
-            </div>
             {mode === "login" && (
-  <button
-    type="button"
-    className="forgot-password"
-    onClick={handlePasswordReset}
-  >
-    Şifreni mi Unuttun?
-  </button>
-)}
+              <button
+                type="button"
+                className="forgot-password"
+                onClick={handlePasswordReset}
+              >
+                Şifreni mi Unuttun?
+              </button>
+            )}
           </div>
         </section>
       </div>
