@@ -3201,30 +3201,43 @@ const handleUpdatePassword = async (e) => {
           />
         </div>
 
-        <nav>
-          <a href="#anasayfa">Ana Sayfa</a>
-          <a
-  href="#hakkimizda"
-  onClick={(e) => {
-    e.preventDefault();
-    setShowAbout(true);
-  }}
->
-  Hakkımızda
-</a>
-          <a
-  href="#kultur"
-  onClick={(e) => {
-    e.preventDefault();
-    setShowCulture(true);
-  }}
->
-  Kültürümüz
-</a>
-          <a href="#galeri">Galeri</a>
-          <a href="#iletisim">İletişim</a>
-          <a href="#uyelik">Üye Girişi</a>
-        </nav>
+       <nav>
+  <a href="#anasayfa">Ana Sayfa</a>
+
+  <a
+    href="#hakkimizda"
+    onClick={(e) => {
+      e.preventDefault();
+      setShowAbout(true);
+    }}
+  >
+    Hakkımızda
+  </a>
+
+  <a
+    href="#kultur"
+    onClick={(e) => {
+      e.preventDefault();
+      setShowCulture(true);
+    }}
+  >
+    Kültürümüz
+  </a>
+
+  <a
+    href="#koylerimiz"
+    onClick={(e) => {
+      e.preventDefault();
+      setShowVillages(true);
+    }}
+  >
+    Köylerimiz
+  </a>
+
+  <a href="#galeri">Galeri</a>
+  <a href="#iletisim">İletişim</a>
+  <a href="#uyelik">Üye Girişi</a>
+</nav>
       </header>
 
        {showAbout && (
