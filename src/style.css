@@ -993,6 +993,7 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  min-height: 236px;
   padding: 14px 32px;
   background: linear-gradient(90deg, #071d10 0%, #0d361d 55%, #154728 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -1001,30 +1002,32 @@ button:disabled {
 .daskup-brand-left {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 22px;
   text-decoration: none;
   color: #ffffff;
 }
 
 .daskup-brand-logo {
-  height: 128px;
-  width: 128px;
+  height: 220px;
+  width: 220px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
-.daskup-brand-text h1 {
-  margin: 0;
-  font-size: 2.15rem;
-  font-weight: 800;
-  letter-spacing: 0.6px;
+.daskup-brand-text {
+  max-width: 440px;
 }
 
-.daskup-brand-text p {
-  margin: 6px 0 0;
-  font-size: 1.08rem;
-  font-style: italic;
-  opacity: 0.94;
+.daskup-brand-text p,
+.daskup-brand-subtitle {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.45;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+  opacity: 0.96;
 }
 
 /* Üst menüyü belirgin ve şık buton haline getirme */
@@ -1071,7 +1074,7 @@ button:disabled {
 }
 
 .daskup-hero {
-  min-height: calc(100vh - 132px);
+  min-height: calc(100vh - 236px);
   background-color: #0b2c18;
   background-size: cover;
   background-position: center;
@@ -1267,22 +1270,25 @@ button:disabled {
   }
 
   .daskup-topbar {
+    min-height: auto;
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px 16px;
+    padding: 14px 16px;
   }
 
   .daskup-brand-logo {
-    height: 92px;
-    width: 92px;
+    height: 150px;
+    width: 150px;
   }
 
-  .daskup-brand-text h1 {
-    font-size: 1.55rem;
+  .daskup-brand-text {
+    max-width: 100%;
   }
 
-  .daskup-brand-text p {
-    font-size: 0.92rem;
+  .daskup-brand-text p,
+  .daskup-brand-subtitle {
+    font-size: 1.02rem;
+    line-height: 1.4;
   }
 
   .daskup-top-nav {
