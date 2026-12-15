@@ -2873,7 +2873,7 @@ export default function App() {
         </div>
       </aside>
 
-     {/* SOL LOGO + ÜST İKONLU MENÜ */}
+   {/* SOL LOGO + ÜST İKONLU MENÜ */}
 <header className="daskup-topbar">
   <a href="#anasayfa" className="daskup-brand-left">
     <img
@@ -2883,7 +2883,8 @@ export default function App() {
     />
     <div className="daskup-brand-text">
       <p className="daskup-brand-subtitle">
-        Çeçen Dayanışma, Sosyal ve Kültürel Platform
+        <span>Çeçen Dayanışma,</span>
+        <span>Sosyal ve Kültürel Platform</span>
       </p>
     </div>
   </a>
