@@ -3236,7 +3236,15 @@ const handleUpdatePassword = async (e) => {
   </a>
 
   <a href="#galeri">Galeri</a>
-  <a href="#iletisim">İletişim</a>
+ <a
+  href="#iletisim"
+  onClick={(e) => {
+    e.preventDefault();
+    setShowContact(true);
+  }}
+>
+  İletişim
+</a>
   <a href="#uyelik">Üye Girişi</a>
 </nav>
       </header>
