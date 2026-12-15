@@ -1737,6 +1737,9 @@ export default function App() {
               <p>Çeçen Dayanışma, Sosyal ve Kültürel Platform</p>
             </div>
           </div>
+          <div className="social-header-motif" aria-hidden="true">
+            ◈  ✦  ◈  ✦  ◈
+          </div>
         </header>
         {showCulture && (
           <div
