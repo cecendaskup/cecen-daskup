@@ -3749,17 +3749,19 @@ const handleUpdatePassword = async (e) => {
                   setConfirmPassword("");
                 }}
               >
-                {mode === "login" ? "Üye Ol" : "Giriş Yap"}
+                  {mode === "login" ? "Üye Ol" : "Giriş Yap"}
               </button>
-            {mode === "login" && (
-              <button
-                type="button"
-                className="forgot-password"
-                onClick={handlePasswordReset}
-              >
-                Şifreni mi Unuttun?
-              </button>
-            )}
+            </div>
+
+          {mode === "login" && (
+  <button
+    type="button"
+    className="forgot-password"
+    onClick={handlePasswordReset}
+  >
+    Şifreni mi Unuttun?
+  </button>
+)}
           </div>
         </section>
       </div>
