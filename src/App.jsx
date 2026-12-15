@@ -3498,6 +3498,7 @@ const handleUpdatePassword = async (e) => {
             className="koy-card"
             key={index}
            onClick={() => {
+  alert("Kültür kartına tıklandı!");
   setShowCulture(false);
   setShowVillageNotice(false);
   setShowCultureNotice(true);
