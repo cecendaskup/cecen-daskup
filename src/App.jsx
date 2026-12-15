@@ -3345,19 +3345,50 @@ const handleUpdatePassword = async (e) => {
           </div>
         </div>
       )}
-      {showVillages && (
+     {showVillages && (
   <div
     onClick={() => setShowVillages(false)}
-    className="villages-modal-overlay"
+    style={{
+      position: "fixed",
+      inset: 0,
+      background: "rgba(0, 0, 0, 0.7)",
+      zIndex: 9999,
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      padding: "20px",
+    }}
   >
     <div
       onClick={(e) => e.stopPropagation()}
-      className="villages-modal"
+      style={{
+        position: "relative",
+        background: "#fff",
+        width: "100%",
+        maxWidth: "1000px",
+        maxHeight: "85vh",
+        overflowY: "auto",
+        borderRadius: "16px",
+        padding: "30px",
+        boxSizing: "border-box",
+      }}
     >
       <button
         type="button"
         onClick={() => setShowVillages(false)}
-        className="villages-close"
+        style={{
+          position: "sticky",
+          top: 0,
+          float: "right",
+          background: "#c62828",
+          color: "#fff",
+          border: "none",
+          borderRadius: "8px",
+          padding: "9px 15px",
+          cursor: "pointer",
+          fontWeight: "bold",
+          zIndex: 2,
+        }}
       >
         ✕ Kapat
       </button>
@@ -3381,16 +3412,9 @@ const handleUpdatePassword = async (e) => {
               });
             }}
           >
-            <div className="koy-card-image">
-              📷
-            </div>
-
+            <div className="koy-card-image">📷</div>
             <h3>{village.name}</h3>
-
-            <p>
-              {village.district} / {village.province}
-            </p>
-
+            <p>{village.district} / {village.province}</p>
             <span>Köyü Keşfet →</span>
           </div>
         ))}
