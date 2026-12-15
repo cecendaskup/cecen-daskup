@@ -3345,7 +3345,59 @@ const handleUpdatePassword = async (e) => {
           </div>
         </div>
       )}
-      
+      {showVillages && (
+  <div
+    onClick={() => setShowVillages(false)}
+    className="villages-modal-overlay"
+  >
+    <div
+      onClick={(e) => e.stopPropagation()}
+      className="villages-modal"
+    >
+      <button
+        type="button"
+        onClick={() => setShowVillages(false)}
+        className="villages-close"
+      >
+        ✕ Kapat
+      </button>
+
+      <h2>Köylerimiz</h2>
+
+      <p>
+        Köylerimizi keşfedin, kültürümüzü ve
+        ortak değerlerimizi yaşatın.
+      </p>
+
+      <div className="koyler-grid">
+        {villages.map((village, index) => (
+          <div
+            className="koy-card"
+            key={index}
+            onClick={() => {
+              setShowVillages(false);
+              document.getElementById("uyelik")?.scrollIntoView({
+                behavior: "smooth",
+              });
+            }}
+          >
+            <div className="koy-card-image">
+              📷
+            </div>
+
+            <h3>{village.name}</h3>
+
+            <p>
+              {village.district} / {village.province}
+            </p>
+
+            <span>Köyü Keşfet →</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
       <main>
         <section id="anasayfa">
           <h2>Birlikte Daha Güçlüyüz</h2>
