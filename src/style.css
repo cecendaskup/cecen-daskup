@@ -2077,3 +2077,41 @@ button:disabled {
     border-radius: 14px;
   }
 }
+/* Mobilde mesaj yazma kutusunun telefon alt menüsü / çubuğu altında kalmasını önleme */
+@media (max-width: 700px) {
+  .social-right.chat-panel.chat-panel-open {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing: border-box !important;
+  }
+
+  .chat-panel-conversation {
+    min-height: 0 !important;
+    overflow: hidden !important;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .chat-panel-messages {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+  }
+
+  .chat-panel-form {
+    flex-shrink: 0 !important;
+    padding-top: 10px !important;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    background: #f8faf8;
+    position: relative;
+    z-index: 5;
+  }
+
+  .dm-shell {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .dm-input-bar {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
