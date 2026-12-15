@@ -3217,9 +3217,6 @@ const handleUpdatePassword = async (e) => {
       className="site-logo"
     />
 
-    <p className="site-tagline">
-      ÇEÇEN DAYANIŞMA, SOSYAL VE KÜLTÜREL PLATFORM
-    </p>
   </div>
 
   <nav>
