@@ -1559,3 +1559,269 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+/* =========================================
+   ÇEÇEN DASKÜP - YENİ MODERN GİRİŞ TASARIMI
+========================================= */
+
+#anasayfa.welcome-section {
+  padding: 65px 25px;
+  background: linear-gradient(135deg, #e7eee6, #f5f5f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 520px;
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(350px, 440px);
+  align-items: center;
+  gap: 55px;
+  padding: 45px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(23, 59, 43, 0.10);
+}
+
+/* Karşılama alanı */
+
+.welcome-content {
+  padding: 15px;
+}
+
+.welcome-label {
+  display: inline-block;
+  color: #28734d;
+  background: #e8f1e9;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin-bottom: 22px;
+}
+
+#anasayfa.welcome-section .welcome-content h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+  color: #173b2b;
+  margin-bottom: 20px;
+  font-weight: 800;
+}
+
+#anasayfa.welcome-section .welcome-content p {
+  max-width: 480px;
+  margin: 0;
+  color: #68746c;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* Giriş kartı */
+
+#anasayfa.welcome-section .auth-card {
+  width: 100%;
+  max-width: none;
+  padding: 35px 30px;
+  background: #ffffff;
+  border: 1px solid #e8eee8;
+  border-radius: 18px;
+  box-shadow: 0 5px 22px rgba(23, 59, 43, 0.08);
+  text-align: center;
+}
+
+#anasayfa.welcome-section .auth-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  background: #edf4ed;
+  border-radius: 50%;
+  font-size: 34px;
+}
+
+#anasayfa.welcome-section .auth-card h2 {
+  color: #173b2b;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+#anasayfa.welcome-section .auth-description {
+  color: #758078;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+/* Giriş kutuları */
+
+#anasayfa.welcome-section .auth-form {
+  gap: 15px;
+}
+
+#anasayfa.welcome-section .auth-form input,
+#anasayfa.welcome-section .password-field input {
+  min-width: 0;
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 16px;
+  background: #f8faf8;
+  border: 1px solid #dce5dc;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #24352b;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#anasayfa.welcome-section .auth-form input:focus,
+#anasayfa.welcome-section .password-field input:focus {
+  border-color: #28734d;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(40, 115, 77, 0.10);
+  outline: none;
+}
+
+#anasayfa.welcome-section .password-field {
+  gap: 8px;
+}
+
+#anasayfa.welcome-section .password-field button {
+  flex-shrink: 0;
+  min-width: 48px;
+  border: 1px solid #dce5dc;
+  border-radius: 10px;
+  background: #f1f5f1;
+}
+
+/* Giriş butonu */
+
+#anasayfa.welcome-section .auth-submit {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 5px;
+  padding: 14px;
+  background: #173b2b;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+#anasayfa.welcome-section .auth-submit:hover:not(:disabled) {
+  background: #28734d;
+  transform: translateY(-2px);
+}
+
+/* Üye ol bağlantısı */
+
+#anasayfa.welcome-section .auth-switch {
+  margin-top: 23px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #68746c;
+}
+
+#anasayfa.welcome-section .auth-switch button {
+  color: #205638;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#anasayfa.welcome-section .auth-switch button:hover {
+  text-decoration: underline;
+}
+
+/* Şifremi unuttum */
+
+#anasayfa.welcome-section .forgot-password {
+  margin: 12px auto 0;
+  color: #547b65;
+  font-size: 13px;
+}
+
+#anasayfa.welcome-section .forgot-password:hover {
+  color: #173b2b;
+}
+
+/* Kayıt açıklaması */
+
+#anasayfa.welcome-section .auth-form small {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #758078;
+}
+
+/* Mesaj alanı */
+
+#anasayfa.welcome-section .auth-message {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+/* =========================================
+   MOBİL GİRİŞ TASARIMI
+========================================= */
+
+@media (max-width: 800px) {
+
+  #anasayfa.welcome-section {
+    padding: 30px 15px;
+    min-height: auto;
+  }
+
+  .welcome-card {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 25px 18px;
+    border-radius: 18px;
+  }
+
+  .welcome-content {
+    padding: 10px 5px;
+    text-align: center;
+  }
+
+  #anasayfa.welcome-section .welcome-content h2 {
+    font-size: 30px;
+  }
+
+  #anasayfa.welcome-section .welcome-content p {
+    font-size: 15px;
+    margin: 0 auto;
+  }
+
+  #anasayfa.welcome-section .auth-card {
+    padding: 28px 20px;
+  }
+}
+
+@media (max-width: 400px) {
+
+  #anasayfa.welcome-section {
+    padding: 20px 10px;
+  }
+
+  .welcome-card {
+    padding: 20px 12px;
+    gap: 20px;
+  }
+
+  #anasayfa.welcome-section .welcome-content h2 {
+    font-size: 25px;
+  }
+
+  #anasayfa.welcome-section .auth-card {
+    padding: 24px 15px;
+  }
+
+  #anasayfa.welcome-section .auth-card h2 {
+    font-size: 23px;
+  }
+}
