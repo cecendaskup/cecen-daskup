@@ -1721,12 +1721,16 @@ export default function App() {
     return (
       <div className="social-app">
         <header className="social-header">
-          <div className="social-brand">
+          <div className="social-brand social-brand--left">
             <img
               src="/cecen-logo.png.png"
               alt="ÇEÇEN DASKÜP"
               className="social-logo-large"
             />
+            <div className="social-header-title">
+              <h1>ÇEÇEN DASKÜP</h1>
+              <p>Çeçen Dayanışma, Sosyal ve Kültürel Platform</p>
+            </div>
           </div>
         </header>
         {showCulture && (
