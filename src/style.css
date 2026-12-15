@@ -1007,23 +1007,24 @@ button:disabled {
 }
 
 .daskup-brand-logo {
-  height: 104px;
-  width: 104px;
+  height: 128px;
+  width: 128px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
 .daskup-brand-text h1 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: 2.15rem;
+  font-weight: 800;
   letter-spacing: 0.6px;
 }
 
 .daskup-brand-text p {
-  margin: 4px 0 0;
-  font-size: 0.96rem;
+  margin: 6px 0 0;
+  font-size: 1.08rem;
   font-style: italic;
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 /* Üst menüyü belirgin ve şık buton haline getirme */
@@ -1108,7 +1109,7 @@ button:disabled {
   color: rgba(255, 255, 255, 0.94);
 }
 
-/* Alt 4 fotoğraf kartı - yazısız sade kültür galerisi */
+/* Alt fotoğraf kartları - yazısız sade kültür galerisi */
 .daskup-photo-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1134,6 +1135,15 @@ button:disabled {
 .daskup-photo-card:hover {
   transform: translateY(-4px);
   border-color: rgba(216, 196, 140, 0.75);
+}
+
+.daskup-photo-cards--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.daskup-photo-cards--three .daskup-photo-card {
+  height: 185px;
 }
 
 /* Üst menüdeki Hakkımızda / İletişim / Kültürümüz / Köylerimiz içerikleri için yüksek okunaklılık */
@@ -1201,6 +1211,12 @@ button:disabled {
   }
 }
 
+@media (max-width: 900px) {
+  .daskup-photo-cards--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 700px) {
   .koyler-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1257,8 +1273,16 @@ button:disabled {
   }
 
   .daskup-brand-logo {
-    height: 76px;
-    width: 76px;
+    height: 92px;
+    width: 92px;
+  }
+
+  .daskup-brand-text h1 {
+    font-size: 1.55rem;
+  }
+
+  .daskup-brand-text p {
+    font-size: 0.92rem;
   }
 
   .daskup-top-nav {
@@ -1272,26 +1296,7 @@ button:disabled {
     font-size: 0.8rem;
   }
 
-  .daskup-photo-cards {
-    grid-template-columns: 1fr;
-  }
-}
-.daskup-photo-cards--three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.daskup-photo-cards--three .daskup-photo-card {
-  height: 185px;
-}
-
-@media (max-width: 900px) {
-  .daskup-photo-cards--three {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
+  .daskup-photo-cards,
   .daskup-photo-cards--three {
     grid-template-columns: 1fr;
   }
