@@ -2874,18 +2874,19 @@ export default function App() {
       </aside>
 
       {/* SOL LOGO + ÜST İKONLU MENÜ */}
-      <header className="daskup-topbar">
-        <a href="#anasayfa" className="daskup-brand-left">
-          <img
-            src="/cecen-logo.png.png"
-            alt="ÇEÇEN DASKÜP Bozkurt Logosu"
-            className="daskup-brand-logo"
-          />
-          <div className="daskup-brand-text">
-            <h1>ÇEÇEN DASKÜP</h1>
-            <p>“Kültürümüz, Kimliğimizdir”</p>
-          </div>
-        </a>
+<header className="daskup-topbar">
+  <a href="#anasayfa" className="daskup-brand-left">
+    <img
+      src="/cecen-logo.png.png"
+      alt="ÇEÇEN DASKÜP Bozkurt Logosu"
+      className="daskup-brand-logo"
+    />
+    <div className="daskup-brand-text">
+      <p className="daskup-brand-subtitle">
+        Çeçen Dayanışma, Sosyal ve Kültürel Platform
+      </p>
+    </div>
+  </a>
 
         <nav className="daskup-top-nav" aria-label="Ana Menü">
           <a href="#anasayfa" className="daskup-nav-item">
