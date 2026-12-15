@@ -2182,63 +2182,43 @@ export default function App() {
               </div>
             )}
 
-            {/* ÖZEL MESAJLAR */}
+           {/* ÖZEL MESAJLAR */}
             {activePage === "Mesajlar" && (
-              <div className="friends-page">
-                <div className="feed">
+              <div className="dm-shell">
+                <div className="dm-card">
                   <h3>💬 Özel Mesajlar</h3>
                   {incomingNotice && (
                     <div
                       style={{
                         background: "#e8f5e9",
                         color: "#2e7d32",
-                        padding: "10px",
-                        borderRadius: "8px",
+                        padding: "10px 14px",
+                        borderRadius: "10px",
                         marginBottom: "12px",
+                        fontWeight: 600,
                       }}
                     >
                       {incomingNotice}
                     </div>
                   )}
-                  <p>Arkadaşlarından biriyle sohbet etmeye başla.</p>
+                  <p style={{ marginBottom: "14px", color: "#68746c" }}>
+                    Arkadaşlarından biriyle sohbet etmeye başla.
+                  </p>
                   {friendProfiles.length === 0 ? (
                     <p>Henüz arkadaşın bulunmuyor.</p>
                   ) : (
                     friendProfiles.map((friend) => (
-                      <div
-                        className="comment-item"
-                        key={friend.id}
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          gap: "10px",
-                        }}
-                      >
+                      <div className="dm-friend-row" key={friend.id}>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <strong>
                             {friend.first_name} {friend.last_name}
                           </strong>
-                          <p>@{friend.username}</p>
+                          <p style={{ margin: "2px 0 0", color: "#68746c" }}>
+                            @{friend.username}
+                          </p>
                         </div>
                         {unreadBySender[friend.id] > 0 && (
-                          <span
-                            style={{
-                              background: "#e53935",
-                              color: "#fff",
-                              borderRadius: "20px",
-                              minWidth: "24px",
-                              height: "24px",
-                              display: "inline-flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              fontSize: "12px",
-                              fontWeight: "bold",
-                              padding: "0 7px",
-                              boxSizing: "border-box",
-                              flexShrink: 0,
-                            }}
-                          >
+                          <span className="chat-unread-badge">
                             {unreadBySender[friend.id] > 99
                               ? "99+"
                               : unreadBySender[friend.id]}
@@ -2246,6 +2226,7 @@ export default function App() {
                         )}
                         <button
                           type="button"
+                          className="dm-open-btn"
                           onClick={() => {
                             setSelectedFriend(friend);
                             setMessages([]);
@@ -2259,28 +2240,29 @@ export default function App() {
                     ))
                   )}
                 </div>
+
                 {selectedFriend && (
-                  <div className="feed" style={{ marginTop: "20px" }}>
-                    <h3>
-                      💬 {selectedFriend.first_name} {selectedFriend.last_name}
-                    </h3>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedFriend(null)}
-                    >
-                      ← Sohbeti Kapat
-                    </button>
-                    <div
-                      style={{
-                        minHeight: "250px",
-                        maxHeight: "400px",
-                        overflowY: "auto",
-                        padding: "12px",
-                        background: "#f4f5f7",
-                        borderRadius: "10px",
-                        marginTop: "15px",
-                      }}
-                    >
+                  <div className="dm-card">
+                    <div className="dm-thread-header">
+                      <div>
+                        <h3 style={{ margin: 0 }}>
+                          💬 {selectedFriend.first_name}{" "}
+                          {selectedFriend.last_name}
+                        </h3>
+                        <small style={{ color: "#68746c" }}>
+                          @{selectedFriend.username}
+                        </small>
+                      </div>
+                      <button
+                        type="button"
+                        className="chat-back-button"
+                        onClick={() => setSelectedFriend(null)}
+                      >
+                        ← Sohbeti Kapat
+                      </button>
+                    </div>
+
+                    <div className="dm-messages-box">
                       {messagesLoading ? (
                         <p>Mesajlar yükleniyor...</p>
                       ) : messages.length === 0 ? (
@@ -2289,56 +2271,31 @@ export default function App() {
                         messages.map((msg) => (
                           <div
                             key={msg.id}
-                            style={{
-                              display: "flex",
-                              justifyContent:
-                                msg.sender_id === user.id
-                                  ? "flex-end"
-                                  : "flex-start",
-                              marginBottom: "10px",
-                            }}
+                            className={`dm-bubble ${
+                              msg.sender_id === user.id ? "mine" : "theirs"
+                            }`}
                           >
-                            <div
-                              style={{
-                                background:
-                                  msg.sender_id === user.id
-                                    ? "#d7ebff"
-                                    : "#ffffff",
-                                padding: "10px 14px",
-                                borderRadius: "12px",
-                                maxWidth: "75%",
-                                overflowWrap: "anywhere",
-                              }}
-                            >
-                              <p style={{ margin: 0 }}>{msg.content}</p>
-                              <small>
-                                {new Date(msg.created_at).toLocaleTimeString(
-                                  "tr-TR",
-                                  { hour: "2-digit", minute: "2-digit" }
-                                )}
-                                {msg.sender_id === user.id && msg.read_at
-                                  ? " ✓✓"
-                                  : ""}
-                              </small>
-                            </div>
+                            <p>{msg.content}</p>
+                            <small>
+                              {new Date(msg.created_at).toLocaleTimeString(
+                                "tr-TR",
+                                { hour: "2-digit", minute: "2-digit" }
+                              )}
+                              {msg.sender_id === user.id && msg.read_at
+                                ? " ✓✓"
+                                : ""}
+                            </small>
                           </div>
                         ))
                       )}
                     </div>
-                    <form
-                      onSubmit={sendMessage}
-                      style={{
-                        display: "flex",
-                        gap: "8px",
-                        marginTop: "12px",
-                      }}
-                    >
+
+                    <form onSubmit={sendMessage} className="dm-input-bar">
                       <input
                         type="text"
                         placeholder="Mesajını yaz..."
                         value={messageText}
                         onChange={(e) => setMessageText(e.target.value)}
-                        style={{ flex: 1, minWidth: 0 }}
                       />
                       <button
                         type="submit"
