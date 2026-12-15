@@ -3234,8 +3234,7 @@ const handleUpdatePassword = async (e) => {
         </div>
 
        <nav>
-  <a href="#anasayfa">Ana Sayfa</a>
-
+  
   <a
     href="#hakkimizda"
     onClick={(e) => {
@@ -3266,7 +3265,6 @@ const handleUpdatePassword = async (e) => {
     Köylerimiz
   </a>
 
-  <a href="#galeri">Galeri</a>
  <a
   href="#iletisim"
   onClick={(e) => {
@@ -3276,7 +3274,6 @@ const handleUpdatePassword = async (e) => {
 >
   İletişim
 </a>
-  <a href="#uyelik">Üye Girişi</a>
 </nav>
       </header>
 
