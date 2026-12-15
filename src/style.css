@@ -951,51 +951,41 @@ button:disabled {
   width: 76px;
   height: 100vh;
   z-index: 60;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: #0b5d23;
   box-shadow: -4px 0 18px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
 
+/* Sağdan sola: yeşil, beyaz, kırmızı, beyaz, yeşil */
 .daskup-flag-stripes {
-  position: absolute;
-  inset: 0;
+  width: 100%;
+  height: 100%;
   display: flex;
-  flex-direction: row;
+  flex-direction: row-reverse;
 }
 
-.flag-stripe-green {
-  flex: 1.1;
+.flag-stripe-green-edge {
+  flex: 1.05;
   background: #0b5d23;
 }
 
-.flag-stripe-red {
-  flex: 0.45;
-  background: #d62828;
-}
-
-.flag-stripe-white {
-  flex: 0.25;
+.flag-stripe-white-outer {
+  flex: 0.24;
   background: #ffffff;
 }
 
-.flag-stripe-green-wide {
-  flex: 4.2;
-  background: #0b5d23;
+.flag-stripe-red {
+  flex: 0.52;
+  background: #d62828;
 }
 
-.daskup-flag-wolf {
-  position: relative;
-  z-index: 2;
-  margin-top: auto;
-  margin-bottom: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+.flag-stripe-white-inner {
+  flex: 0.24;
+  background: #ffffff;
+}
+
+.flag-stripe-green-main {
+  flex: 3.95;
+  background: #0b5d23;
 }
 
 .daskup-topbar {
@@ -1011,27 +1001,27 @@ button:disabled {
 .daskup-brand-left {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   text-decoration: none;
   color: #ffffff;
 }
 
 .daskup-brand-logo {
-  height: 84px;
-  width: 84px;
+  height: 104px;
+  width: 104px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
 .daskup-brand-text h1 {
   margin: 0;
-  font-size: 1.65rem;
+  font-size: 1.75rem;
   letter-spacing: 0.6px;
 }
 
 .daskup-brand-text p {
   margin: 4px 0 0;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-style: italic;
   opacity: 0.92;
 }
@@ -1063,7 +1053,7 @@ button:disabled {
 }
 
 .daskup-hero {
-  min-height: calc(100vh - 114px);
+  min-height: calc(100vh - 132px);
   background-color: #0b2c18;
   background-size: cover;
   background-position: center;
@@ -1147,11 +1137,6 @@ button:disabled {
     width: 44px;
   }
 
-  .daskup-flag-wolf {
-    font-size: 20px;
-    margin-bottom: 24px;
-  }
-
   .daskup-topbar {
     flex-direction: column;
     align-items: flex-start;
@@ -1159,8 +1144,8 @@ button:disabled {
   }
 
   .daskup-brand-logo {
-    height: 64px;
-    width: 64px;
+    height: 76px;
+    width: 76px;
   }
 
   .daskup-photo-cards {
