@@ -2862,13 +2862,17 @@ export default function App() {
   // GİRİŞ / VİTRİN EKRANI (YENİ DÜZEN)
   return (
     <div className="daskup-landing">
-      {/* SAĞ DİKEY ÇEÇEN BAYRAĞI ŞERİDİ */}
+     {/* SAĞ DİKEY ÇEÇEN BAYRAĞI ŞERİDİ */}
       <aside className="daskup-flag-rail" aria-label="Çeçenistan Bayrağı Şeridi">
-        <img
-          src="/cecen%20bayrak.jpeg"
-          alt="Çeçenistan bayrağı"
-          className="daskup-flag-rail-img"
-        />
+        <div className="daskup-flag-stripes">
+          <span className="flag-stripe-green" />
+          <span className="flag-stripe-red" />
+          <span className="flag-stripe-white" />
+          <span className="flag-stripe-green-wide" />
+        </div>
+        <div className="daskup-flag-wolf" aria-hidden="true">
+          🐺
+        </div>
       </aside>
 
       {/* SOL LOGO + ÜST İKONLU MENÜ */}
@@ -3364,11 +3368,9 @@ export default function App() {
         >
           <div className="daskup-hero-grid">
             <div className="daskup-hero-copy">
-              <span className="daskup-hero-badge">
+              <h2 className="daskup-welcome-heading">
                 ÇEÇEN DASKÜP'E HOŞGELDİNİZ
-              </span>
-              <h2>Çeçen Dasküp</h2>
-              <p className="daskup-hero-quote">“Kültürümüz, Kimliğimizdir”</p>
+              </h2>
               <p className="daskup-hero-desc">
                 Kültürümüzü yaşatmak ve dayanışmamızı güçlendirmek için buradayız.
                 Paylaşımlarda bulunun, arkadaşlarınızı ekleyin ve köylerimizden
