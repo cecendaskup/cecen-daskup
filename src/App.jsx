@@ -1437,13 +1437,18 @@ export default function App() {
     return (
       <article className="post-card" key={post.id}>
         <div className="post-author">
-          <button
+         <button
             type="button"
-            className="post-avatar profile-link"
+            className={`post-avatar profile-link ${
+              post.avatar_url ? "has-photo" : "is-emoji"
+            }`}
             onClick={() => openUserProfile(post.user_id)}
           >
             {post.avatar_url ? (
-              <img src={post.avatar_url} alt="Profil fotoğrafı" />
+              <img
+                src={post.avatar_url}
+                alt={`${post.author} profil fotoğrafı`}
+              />
             ) : (
               "🐺"
             )}
