@@ -1637,3 +1637,77 @@ button:disabled {
     max-width: 88%;
   }
 }
+/* Modern Üye Arama Alanı ve Sonuç Kartları */
+.member-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  margin-bottom: 16px;
+  background: #f6f8f6;
+  border: 1px solid #dce5de;
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.member-search-box:focus-within {
+  background: #ffffff;
+  border-color: #205638;
+  box-shadow: 0 0 0 3px rgba(32, 86, 56, 0.12);
+}
+
+.member-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  color: #1f3327;
+  outline: none;
+  font-size: 0.96rem;
+}
+
+.member-search-btn {
+  background: linear-gradient(135deg, #173b2b 0%, #205638 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.member-search-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.member-result-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 15px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  border: 1px solid #e4eae5;
+  background: #fafcfb;
+}
+
+.member-result-meta small {
+  color: #68746c;
+}
+
+.member-action-btn {
+  background: #205638;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-weight: 600;
+}
+
+.member-action-btn:hover:not(:disabled) {
+  background: #143b27;
+}
