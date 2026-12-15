@@ -1825,3 +1825,22 @@ button:disabled {
     font-size: 23px;
   }
 }
+/* KARŞILAMA ALANI YAZILARI */
+
+/* ÇEÇEN DASKÜP'E HOŞGELDİNİZ */
+#anasayfa.welcome-section .welcome-label {
+  font-size: 26px !important;
+  font-weight: bold !important;
+}
+
+/* Birlikte Daha Güçlüyüz */
+#anasayfa.welcome-section .welcome-content h2 {
+  font-size: 19px !important;
+  font-weight: normal !important;
+}
+
+/* Kültürümüzü yaşatmak... */
+#anasayfa.welcome-section .welcome-content p {
+  font-size: 19px !important;
+  font-weight: bold !important;
+}
