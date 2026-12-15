@@ -3510,55 +3510,36 @@ export default function App() {
             </div>
           </div>
 
-          {/* ALT 4 GÖRSELLİ KART */}
+          {/* ALT 4 ÇEÇEN KÜLTÜRÜ FOTOĞRAF VİTRİNİ (YAZISIZ) */}
             <div className="daskup-photo-cards">
-              <button
-                type="button"
+              <div
                 className="daskup-photo-card"
                 style={{
-                  backgroundImage: `linear-gradient(to top, rgba(5, 22, 12, 0.9) 0%, rgba(5, 22, 12, 0.3) 60%), url("https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=600")`
+                  backgroundImage: `url("https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=600")`
                 }}
-                onClick={() => handleCardClick("koyler")}
-              >
-                <span className="daskup-photo-card-title">🏡 Köylerimiz</span>
-                <span className="daskup-photo-card-sub">Geleneksel Çeçen köyleri ve taş kuleleri</span>
-              </button>
-
-              <button
-                type="button"
+                aria-label="Kafkas dağları ve taş kuleler"
+              />
+              <div
                 className="daskup-photo-card"
                 style={{
-                  backgroundImage: `linear-gradient(to top, rgba(5, 22, 12, 0.9) 0%, rgba(5, 22, 12, 0.3) 60%), url("https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&q=80&w=600")`
+                  backgroundImage: `url("https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&q=80&w=600")`
                 }}
-                onClick={() => handleCardClick("kultur")}
-              >
-                <span className="daskup-photo-card-title">🏛️ Kültürümüz</span>
-                <span className="daskup-photo-card-sub">Kafkas dansları, tarih ve gelenekler</span>
-              </button>
-
-              <button
-                type="button"
+                aria-label="Geleneksel Kafkas dansı ve kültürü"
+              />
+              <div
                 className="daskup-photo-card"
                 style={{
-                  backgroundImage: `linear-gradient(to top, rgba(5, 22, 12, 0.9) 0%, rgba(5, 22, 12, 0.3) 60%), url("https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=600")`
+                  backgroundImage: `url("https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=600")`
                 }}
-                onClick={() => handleCardClick("topluluk")}
-              >
-                <span className="daskup-photo-card-title">👥 Topluluk</span>
-                <span className="daskup-photo-card-sub">Dayanışma, yardımlaşma ve sohbet</span>
-              </button>
-
-              <button
-                type="button"
+                aria-label="Topluluk dayanışması"
+              />
+              <div
                 className="daskup-photo-card"
                 style={{
-                  backgroundImage: `linear-gradient(to top, rgba(5, 22, 12, 0.9) 0%, rgba(5, 22, 12, 0.3) 60%), url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=600")`
+                  backgroundImage: `url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=600")`
                 }}
-                onClick={() => handleCardClick("hakkimizda")}
-              >
-                <span className="daskup-photo-card-title">ℹ️ Hakkımızda</span>
-                <span className="daskup-photo-card-sub">Biz kimiz, amacımız ve misyonumuz</span>
-              </button>
+                aria-label="Kültürel miras ve birliktelik"
+              />
             </div>
         </section>
       </main>
