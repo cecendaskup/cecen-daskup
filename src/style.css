@@ -1,3 +1,4 @@
+body { outline: 5px solid red !important; }
 * {
   margin: 0;
   padding: 0;
