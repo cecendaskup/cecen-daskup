@@ -177,53 +177,50 @@ const hakkimizdaIcerigi = (
     <h3>ÇEÇEN DASKÜP – Köklerimiz Bir, Geleceğimiz Bir.</h3>
   </div>
 );
-  const kulturumuzIcerigi = (
+ const kulturumuzIcerigi = (
   <div className="about-content">
     <h1>ÇEÇEN KÜLTÜRÜ</h1>
     <h3>Geçmişten Geleceğe Taşınan Bir Miras</h3>
 
     <p>
-      Çeçen kültürü, Kuzey Kafkasya'nın tarihsel birikimi içerisinde
-      şekillenmiş; aile, toplumsal dayanışma, gelenek, dil ve ortak
-      hafıza etrafında gelişmiştir.
+      Kültürümüzü tanıyın, geleneklerimizi ve ortak
+      değerlerimizi birlikte yaşatalım.
     </p>
 
-    <p>
-      Çeçen toplumunda büyüklerine saygı, misafirperverlik,
-      yardımlaşma, aile bağları ve toplumsal sorumluluk önemli
-      değerler arasında yer alır.
-    </p>
-
-    <h3>Dilimiz</h3>
-    <p>
-      Çeçence, halkımızın tarihini ve kültürel kimliğini taşıyan
-      en önemli unsurlardan biridir. Dilin korunması ve yeni
-      nesillere aktarılması, kültürel mirasımızın devamlılığı
-      açısından büyük önem taşır.
-    </p>
-
-    <h3>Geleneklerimiz</h3>
-    <p>
-      Çeçen gelenekleri, toplumsal yaşamın birçok alanında
-      kendisini gösterir. Misafir ağırlama, büyüklere saygı,
-      düğünler, aile ilişkileri ve toplumsal dayanışma bu
-      kültürel yapının önemli parçalarıdır.
-    </p>
-
-    <h3>Tarihimiz ve hafızamız</h3>
-    <p>
-      Göçler, savaşlar ve farklı coğrafyalarda kurulan yeni
-      yaşamlar Çeçen halkının ortak hafızasında önemli bir
-      yere sahiptir. Anadolu'ya yerleşen ailelerin hikâyeleri,
-      köylerimizin geçmişi ve büyüklerimizden dinlediğimiz
-      hatıralar bu hafızanın değerli parçalarıdır.
-    </p>
-
-    <p>
-      Kültürümüzü yaşatmak, yalnızca geçmişi anlatmak değil;
-      onu günlük hayatımızda korumak ve gelecek nesillere
-      aktarmaktır.
-    </p>
+    <div className="koyler-grid">
+      {[
+        {
+          name: "Geleneksel Kıyafetler",
+          description: "Çeçen kültürünün geleneksel giyim mirası."
+        },
+        {
+          name: "Düğünler ve Danslar",
+          description: "Geleneksel düğünlerimiz ve danslarımız."
+        },
+        {
+          name: "Tarihimiz",
+          description: "Geçmişimizden günümüze uzanan ortak hafızamız."
+        },
+        {
+          name: "Yemek Kültürümüz",
+          description: "Geleneksel mutfağımız ve yöresel lezzetlerimiz."
+        }
+      ].map((culture, index) => (
+        <div
+          className="koy-card"
+          key={index}
+          onClick={() => {
+            setShowCulture(false);
+            setShowCultureNotice(true);
+          }}
+        >
+          <div className="koy-card-image">📷</div>
+          <h3>{culture.name}</h3>
+          <p>{culture.description}</p>
+          <span>Keşfet →</span>
+        </div>
+      ))}
+    </div>
   </div>
 );
   const iletisimIcerigi = (
