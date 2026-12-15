@@ -3385,7 +3385,7 @@ const handleUpdatePassword = async (e) => {
           </div>
         </div>
       )}
-     {showVillages && (
+     
         {showContact && (
         <div
           onClick={() => setShowContact(false)}
@@ -3438,7 +3438,9 @@ const handleUpdatePassword = async (e) => {
           </div>
         </div>
       )}
-  <div
+      
+  {showVillages && (
+      <div
     onClick={() => setShowVillages(false)}
     style={{
       position: "fixed",
