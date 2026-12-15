@@ -9,6 +9,7 @@ export default function App() {
   const [showContact, setShowContact] = useState(false);
   const [showVillages, setShowVillages] = useState(false);
   const [showVillageNotice, setShowVillageNotice] = useState(false);
+  const [showCultureNotice, setShowCultureNotice] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
