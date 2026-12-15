@@ -2890,7 +2890,6 @@ export default function App() {
         <nav className="daskup-top-nav" aria-label="Ana Menü">
           <a href="#anasayfa" className="daskup-nav-item">
             <span className="daskup-nav-icon">🏠</span>
-            <span>Ana Sayfa</span>
           </a>
           <a
             href="#koylerimiz"
@@ -2945,7 +2944,6 @@ export default function App() {
             }}
           >
             <span className="daskup-nav-icon">🔐</span>
-            <span>Üye Girişi</span>
           </a>
         </nav>
       </header>
