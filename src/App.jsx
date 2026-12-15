@@ -3208,21 +3208,20 @@ const handleUpdatePassword = async (e) => {
   }
 
   // GİRİŞ EKRANI
-  return (
+return (
     <div>
-     <header>
-  <div className="site-brand">
-    <img
-      src="/cecen-logo.png.png"
-      alt="ÇEÇEN DASKÜP"
-      className="site-logo"
-    />
+      <header>
+        <div className="site-brand">
+          <img
+            src="/cecen-logo.png.png"
+            alt="ÇEÇEN DASKÜP"
+            className="site-logo"
+          />
 
-    <p className="site-tagline">
-      ÇEÇEN DAYANIŞMA, SOSYAL VE KÜLTÜREL PLATFORM
-    </p>
-  </div>
-<header>
+          <p className="site-tagline">
+            ÇEÇEN DAYANIŞMA, SOSYAL VE KÜLTÜREL PLATFORM
+          </p>
+        </div>
   <div className="site-brand">
     <img
       src="/cecen-logo.png.png"
