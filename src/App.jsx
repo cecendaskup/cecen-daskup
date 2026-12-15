@@ -39,6 +39,7 @@ const avatarInputRef = useRef(null);
   const [busyLikes, setBusyLikes] = useState({});
   const [busyComments, setBusyComments] = useState({});
   const [activePage, setActivePage] = useState("Akış");
+  const [selectedVillage, setSelectedVillage] = useState("");
   const [feedTab, setFeedTab] = useState("community");
 
   // Arkadaşlık sistemi
