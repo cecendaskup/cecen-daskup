@@ -6,6 +6,7 @@ export default function App() {
   const [mode, setMode] = useState("login");
   const [showAbout, setShowAbout] = useState(false);
   const [showCulture, setShowCulture] = useState(false);
+  const [showVillages, setShowVillages] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
