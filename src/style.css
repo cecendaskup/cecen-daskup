@@ -1825,8 +1825,3 @@ button:disabled {
     font-size: 23px;
   }
 }
-#anasayfa.welcome-section .welcome-label {
-  font-size: 17px;
-  padding: 12px 20px;
-  letter-spacing: 1.5px;
-}
