@@ -1986,104 +1986,52 @@ export default function App() {
                 </button>
               </div>
             )}
-            {/* ANA AKIŞ */}
+           {/* ANA AKIŞ */}
             {activePage === "Akış" && (
               <div className="feed">
-                <div
-                  style={{
-                    display: "flex",
-                    gap: "10px",
-                    marginBottom: "20px",
-                    flexWrap: "wrap",
-                  }}
-                >
+                <div className="feed-tabs-bar">
                   <button
                     type="button"
                     onClick={() => setFeedTab("community")}
-                    style={{
-                      flex: 1,
-                      padding: "12px 18px",
-                      border: "none",
-                      borderRadius: "9px",
-                      cursor: "pointer",
-                      fontWeight: "bold",
-                      background: feedTab === "community" ? "#218838" : "#e8e8e8",
-                      color: feedTab === "community" ? "#fff" : "#333",
-                    }}
+                    className={`feed-tab-btn ${
+                      feedTab === "community" ? "active" : ""
+                    }`}
                   >
-                    🌍 Topluluk
-                    <small style={{ display: "block", fontWeight: "normal" }}>
-                      Herkesin paylaşımları
-                    </small>
+                    <span>🌍 Topluluk</span>
+                    <small>Herkesin paylaşımları</small>
                   </button>
                   <button
                     type="button"
                     onClick={() => setFeedTab("friends")}
-                    style={{
-                      flex: 1,
-                      padding: "12px 18px",
-                      border: "none",
-                      borderRadius: "9px",
-                      cursor: "pointer",
-                      fontWeight: "bold",
-                      background: feedTab === "friends" ? "#218838" : "#e8e8e8",
-                      color: feedTab === "friends" ? "#fff" : "#333",
-                    }}
+                    className={`feed-tab-btn ${
+                      feedTab === "friends" ? "active" : ""
+                    }`}
                   >
-                    👥 Arkadaşlarım
-                    <small style={{ display: "block", fontWeight: "normal" }}>
-                      Sadece arkadaşların
-                    </small>
+                    <span>👥 Arkadaşlarım</span>
+                    <small>Sadece arkadaşların</small>
                   </button>
                 </div>
-                <form
-                  onSubmit={createPost}
-                  className="feed"
-                  style={{
-                    marginBottom: "20px",
-                    padding: "20px",
-                  }}
-                >
-                  <h3 style={{ marginBottom: "12px" }}>
-                    🐺 Aklından neler geçiyor?
-                  </h3>
+
+                <form onSubmit={createPost} className="composer-card">
+                  <h3>🐺 Aklından neler geçiyor?</h3>
                   <textarea
                     value={postText}
                     onChange={(e) => setPostText(e.target.value)}
                     placeholder="Bir şeyler paylaş..."
                     rows={4}
                     required
-                    style={{
-                      width: "100%",
-                      padding: "14px",
-                      borderRadius: "10px",
-                      border: "1px solid #ddd",
-                      resize: "vertical",
-                      boxSizing: "border-box",
-                      fontSize: "15px",
-                      fontFamily: "Arial, sans-serif",
-                      marginBottom: "12px",
-                    }}
                   />
-                  <button
-                    type="submit"
-                    disabled={loading || !postText.trim()}
-                    style={{
-                      background: "#218838",
-                      color: "white",
-                      border: "none",
-                      borderRadius: "8px",
-                      padding: "12px 24px",
-                      fontWeight: "bold",
-                      cursor: loading || !postText.trim()
-                        ? "not-allowed"
-                        : "pointer",
-                      opacity: loading || !postText.trim() ? 0.6 : 1,
-                    }}
-                  >
-                    {loading ? "Paylaşılıyor..." : "📢 Paylaş"}
-                  </button>
+                  <div className="composer-footer">
+                    <button
+                      type="submit"
+                      disabled={loading || !postText.trim()}
+                      className="composer-submit"
+                    >
+                      {loading ? "Paylaşılıyor..." : "📢 Paylaş"}
+                    </button>
+                  </div>
                 </form>
+
                 <h3>
                   {feedTab === "community"
                     ? "🌍 Topluluk Paylaşımları"
