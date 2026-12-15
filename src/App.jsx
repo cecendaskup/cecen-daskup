@@ -3341,7 +3341,18 @@ const handleUpdatePassword = async (e) => {
             güçlendirmek için buradayız.
           </p>
         </section>
+        
+         <section id="koylerimiz">
+          <h2>Köylerimiz</h2>
+          <p>
+            Köylerimizi keşfedin, kültürümüzü ve
+            ortak değerlerimizi yaşatın.
+          </p>
 
+          <div className="koyler-grid">
+            {/* Köy kartlarını burada oluşturacağız */}
+          </div>
+        </section>
         
         <section id="uyelik" className="auth-section">
           <div className="auth-card">
