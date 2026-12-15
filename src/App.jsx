@@ -2865,13 +2865,11 @@ export default function App() {
      {/* SAĞ DİKEY ÇEÇEN BAYRAĞI ŞERİDİ */}
       <aside className="daskup-flag-rail" aria-label="Çeçenistan Bayrağı Şeridi">
         <div className="daskup-flag-stripes">
-          <span className="flag-stripe-green" />
+          <span className="flag-stripe-green-main" />
+          <span className="flag-stripe-white-inner" />
           <span className="flag-stripe-red" />
-          <span className="flag-stripe-white" />
-          <span className="flag-stripe-green-wide" />
-        </div>
-        <div className="daskup-flag-wolf" aria-hidden="true">
-          🐺
+          <span className="flag-stripe-white-outer" />
+          <span className="flag-stripe-green-edge" />
         </div>
       </aside>
 
