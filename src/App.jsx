@@ -3608,16 +3608,27 @@ const handleUpdatePassword = async (e) => {
   </div>
 )}
       <main>
-        <section id="anasayfa">
-          <h2>Birlikte Daha Güçlüyüz</h2>
-          <p>
-            Çeçen DASKÜP'e hoş geldiniz.
-            Kültürümüzü yaşatmak ve dayanışmamızı
-            güçlendirmek için buradayız.
-          </p>
-        </section>
-        
-       
+  <div className="home-layout">
+
+    <section id="anasayfa" className="welcome-card">
+      <h2>Birlikte Daha Güçlüyüz</h2>
+
+      <h3>Çeçen DASKÜP'e Hoş Geldiniz</h3>
+
+      <p>
+        Çeçen köylerini keşfedin, yeni arkadaşlıklar kurun,
+        özel mesajlarla iletişimde kalın. Paylaşımlara katılın,
+        düşüncelerinizi paylaşın ve topluluğumuzla sosyalleşin.
+      </p>
+
+      <h3>
+        Kültürümüz, köylerimiz ve insanlarımız burada buluşuyor!
+      </h3>
+
+      <p className="welcome-join">
+        Ücretsiz üye olun!
+      </p>
+    </section>
         
         <section id="uyelik" className="auth-section">
           <div className="auth-card">
