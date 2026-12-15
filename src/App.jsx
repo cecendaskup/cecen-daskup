@@ -225,6 +225,36 @@ const hakkimizdaIcerigi = (
     </p>
   </div>
 );
+  const iletisimIcerigi = (
+  <div className="about-content">
+    <h1>BİZİMLE İLETİŞİME GEÇİN</h1>
+    <h3>ÇEÇEN DASKÜP – Köklerimiz Bir, Geleceğimiz Bir.</h3>
+
+    <p>
+      ÇEÇEN DASKÜP ile ilgili görüş, öneri, soru ve taleplerinizi
+      bize iletebilirsiniz.
+    </p>
+
+    <p>
+      Köylerimiz, kültürümüz ve dijital platformumuz hakkındaki
+      düşünceleriniz bizim için değerlidir.
+    </p>
+
+    <h2>İletişim Bilgilerimiz</h2>
+
+    <p>
+      <strong>E-posta:</strong>{" "}
+      <a href="mailto:cecendaskup@gmail.com">
+        cecendaskup@gmail.com
+      </a>
+    </p>
+
+    <p>
+      Mesajlarınızı bekliyoruz. İlginiz ve katkılarınız için
+      teşekkür ederiz.
+    </p>
+  </div>
+);
   
  const getUsername = () => {
   const name =
