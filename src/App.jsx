@@ -45,7 +45,7 @@ const avatarInputRef = useRef(null);
   { name: "Anavarza", province: "Adana", district: "Ceyhan" },
   { name: "Dikilitaş", province: "Adana", district: "Ceyhan" },
   { name: "Karamezar", province: "Adana", district: "Ceyhan" },
-  { name: "Çamlıköy", province: "Giresun", district: "İlçe bilgisi araştırılacak" },
+ { name: "Çamlıköy", province: "Giresun", district: "Tirebolu" },
   { name: "Çardak", province: "Kahramanmaraş", district: "Göksun" },
   { name: "Küçüksu", province: "Kahramanmaraş", district: "Göksun" },
   { name: "Sisne", province: "Kahramanmaraş", district: "Göksun" },
