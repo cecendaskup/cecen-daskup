@@ -3778,6 +3778,7 @@ const handleUpdatePassword = async (e) => {
 )}
           </div>
         </section>
+      </div>
       </main>
     </div>
   );
