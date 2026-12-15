@@ -3209,6 +3209,7 @@ const handleUpdatePassword = async (e) => {
 
  // GİRİŞ EKRANI
   return (
+    <>
 <header>
   <div className="site-brand">
     <img
@@ -3765,5 +3766,6 @@ const handleUpdatePassword = async (e) => {
       </div>
       </main>
     </div>
+    </>
   );
 }
