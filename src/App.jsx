@@ -3406,12 +3406,10 @@ const handleUpdatePassword = async (e) => {
           <div
             className="koy-card"
             key={index}
-            onClick={() => {
-              setShowVillages(false);
-              document.getElementById("uyelik")?.scrollIntoView({
-                behavior: "smooth",
-              });
-            }}
+           onClick={() => {
+  setShowVillages(false);
+  setShowVillageNotice(true);
+}}
           >
             <div className="koy-card-image">📷</div>
             <h3>{village.name}</h3>
