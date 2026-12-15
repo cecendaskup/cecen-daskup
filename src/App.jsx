@@ -2873,7 +2873,7 @@ export default function App() {
         </div>
       </aside>
 
-      {/* SOL LOGO + ÜST İKONLU MENÜ */}
+     {/* SOL LOGO + ÜST İKONLU MENÜ */}
 <header className="daskup-topbar">
   <a href="#anasayfa" className="daskup-brand-left">
     <img
@@ -2888,66 +2888,64 @@ export default function App() {
     </div>
   </a>
 
-        <nav className="daskup-top-nav" aria-label="Ana Menü">
-          <a href="#anasayfa" className="daskup-nav-item">
-            <span className="daskup-nav-icon">🏠</span>
-          </a>
-          <a
-            href="#koylerimiz"
-            className="daskup-nav-item"
-            onClick={(e) => {
-              e.preventDefault();
-              setShowVillages(true);
-            }}
-          >
-            <span className="daskup-nav-icon">🏘️</span>
-            <span>Köylerimiz</span>
-          </a>
-          <a
-            href="#kultur"
-            className="daskup-nav-item"
-            onClick={(e) => {
-              e.preventDefault();
-              setShowCulture(true);
-            }}
-          >
-            <span className="daskup-nav-icon">🏛️</span>
-            <span>Kültürümüz</span>
-          </a>
-          <a
-            href="#hakkimizda"
-            className="daskup-nav-item"
-            onClick={(e) => {
-              e.preventDefault();
-              setShowAbout(true);
-            }}
-          >
-            <span className="daskup-nav-icon">ℹ️</span>
-            <span>Hakkımızda</span>
-          </a>
-          <a
-            href="#iletisim"
-            className="daskup-nav-item"
-            onClick={(e) => {
-              e.preventDefault();
-              setShowContact(true);
-            }}
-          >
-            <span className="daskup-nav-icon">✉️</span>
-            <span>İletişim</span>
-          </a>
-          <a
-            href="#uyelik"
-            className="daskup-nav-item daskup-nav-login"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToAuth("login");
-            }}
-          >
-            <span className="daskup-nav-icon">🔐</span>
-          </a>
-        </nav>
-      </header>
+  <nav className="daskup-top-nav" aria-label="Ana Menü">
+    <a
+      href="#koylerimiz"
+      className="daskup-nav-item"
+      onClick={(e) => {
+        e.preventDefault();
+        setShowVillages(true);
+      }}
+    >
+      <span className="daskup-nav-icon">🏘️</span>
+      <span>Köylerimiz</span>
+    </a>
+    <a
+      href="#kultur"
+      className="daskup-nav-item"
+      onClick={(e) => {
+        e.preventDefault();
+        setShowCulture(true);
+      }}
+    >
+      <span className="daskup-nav-icon">🏛️</span>
+      <span>Kültürümüz</span>
+    </a>
+    <a
+      href="#hakkimizda"
+      className="daskup-nav-item"
+      onClick={(e) => {
+        e.preventDefault();
+        setShowAbout(true);
+      }}
+    >
+      <span className="daskup-nav-icon">ℹ️</span>
+      <span>Hakkımızda</span>
+    </a>
+    <a
+      href="#iletisim"
+      className="daskup-nav-item"
+      onClick={(e) => {
+        e.preventDefault();
+        setShowContact(true);
+      }}
+    >
+      <span className="daskup-nav-icon">✉️</span>
+      <span>İletişim</span>
+    </a>
+    <a
+      href="#uyelik"
+      className="daskup-nav-item daskup-nav-login"
+      onClick={(e) => {
+        e.preventDefault();
+        scrollToAuth("login");
+      }}
+    >
+      <span className="daskup-nav-icon">🔐</span>
+      <span>Üye Girişi</span>
+    </a>
+  </nav>
+</header>
 
       {showAbout && (
         <div
