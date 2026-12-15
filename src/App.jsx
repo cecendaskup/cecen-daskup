@@ -2,6 +2,14 @@ import React, { useState, useEffect, useRef } from "react";
 import { supabase } from "./supabase";
 import "./style.css";
 
+const HERO_IMAGES = {
+  banner: "/hero-kafkasya.jpg",
+  villages: "/kart-koyler.jpg",
+  culture: "/kart-kultur.jpg",
+  community: "/kart-topluluk.jpg",
+  about: "/kart-hakkimizda.jpg",
+};
+
 export default function App() {
   const [mode, setMode] = useState("login");
   const [showAbout, setShowAbout] = useState(false);
@@ -19,22 +27,19 @@ export default function App() {
   const [isResettingPassword, setIsResettingPassword] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
-
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [username, setUsername] = useState("");
-
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   // Başka üyelerin profilini görüntüleme
-const [viewedProfile, setViewedProfile] = useState(null);
-const [viewedProfileLoading, setViewedProfileLoading] = useState(false);
+  const [viewedProfile, setViewedProfile] = useState(null);
+  const [viewedProfileLoading, setViewedProfileLoading] = useState(false);
   const [avatarLoading, setAvatarLoading] = useState(false);
-const avatarInputRef = useRef(null);
+  const avatarInputRef = useRef(null);
   const [authReady, setAuthReady] = useState(false);
-
   const [posts, setPosts] = useState([]);
   const [postsLoading, setPostsLoading] = useState(false);
   const [postText, setPostText] = useState("");
@@ -45,28 +50,27 @@ const avatarInputRef = useRef(null);
   const [activePage, setActivePage] = useState("Akış");
   const [selectedVillage, setSelectedVillage] = useState("");
   const villages = [
-  { name: "Anavarza", province: "Adana", district: "Ceyhan" },
-  { name: "Dikilitaş", province: "Adana", district: "Ceyhan" },
-  { name: "Karamezar", province: "Adana", district: "Ceyhan" },
- { name: "Çamlıköy", province: "Giresun", district: "Tirebolu" },
-  { name: "Çardak", province: "Kahramanmaraş", district: "Göksun" },
-  { name: "Küçüksu", province: "Kahramanmaraş", district: "Göksun" },
-  { name: "Sisne", province: "Kahramanmaraş", district: "Göksun" },
-  { name: "Aşağıborandere", province: "Kayseri", district: "Pınarbaşı" },
-  { name: "Çöğürlü (Arınç)", province: "Muş", district: "Varto" },
-  { name: "Eski Şaskan", province: "Muş", district: "Varto" },
-  { name: "Tepeköy", province: "Muş", district: "Varto" },
-  { name: "Ulusırt", province: "Muş", district: "Varto" },
-  { name: "Yukarıhöyük", province: "Sivas", district: "Kangal" },
-  { name: "Alaçayır", province: "Sivas", district: "Şarkışla" },
-  { name: "Bozkurt", province: "Sivas", district: "Şarkışla" },
-  { name: "Canaptal", province: "Sivas", district: "Şarkışla" },
-  { name: "Kazancık", province: "Sivas", district: "Şarkışla" },
-  { name: "Kızıldon", province: "Sivas", district: "Şarkışla" },
-  { name: "Ayvalı", province: "Yozgat", district: "Sorgun" },
-];
+    { name: "Anavarza", province: "Adana", district: "Ceyhan" },
+    { name: "Dikilitaş", province: "Adana", district: "Ceyhan" },
+    { name: "Karamezar", province: "Adana", district: "Ceyhan" },
+    { name: "Çamlıköy", province: "Giresun", district: "Tirebolu" },
+    { name: "Çardak", province: "Kahramanmaraş", district: "Göksun" },
+    { name: "Küçüksu", province: "Kahramanmaraş", district: "Göksun" },
+    { name: "Sisne", province: "Kahramanmaraş", district: "Göksun" },
+    { name: "Aşağıborandere", province: "Kayseri", district: "Pınarbaşı" },
+    { name: "Çöğürlü (Arınç)", province: "Muş", district: "Varto" },
+    { name: "Eski Şaskan", province: "Muş", district: "Varto" },
+    { name: "Tepeköy", province: "Muş", district: "Varto" },
+    { name: "Ulusırt", province: "Muş", district: "Varto" },
+    { name: "Yukarıhöyük", province: "Sivas", district: "Kangal" },
+    { name: "Alaçayır", province: "Sivas", district: "Şarkışla" },
+    { name: "Bozkurt", province: "Sivas", district: "Şarkışla" },
+    { name: "Canaptal", province: "Sivas", district: "Şarkışla" },
+    { name: "Kazancık", province: "Sivas", district: "Şarkışla" },
+    { name: "Kızıldon", province: "Sivas", district: "Şarkışla" },
+    { name: "Ayvalı", province: "Yozgat", district: "Sorgun" },
+  ];
   const [feedTab, setFeedTab] = useState("community");
-
   // Arkadaşlık sistemi
   const [memberSearch, setMemberSearch] = useState("");
   const [searchResults, setSearchResults] = useState([]);
@@ -75,7 +79,6 @@ const avatarInputRef = useRef(null);
   const [friendProfiles, setFriendProfiles] = useState([]);
   const [friendActionLoading, setFriendActionLoading] = useState(false);
   const [incomingProfiles, setIncomingProfiles] = useState([]);
-
   // Özel mesajlaşma sistemi
   const [selectedFriend, setSelectedFriend] = useState(null);
   const [chatPanelOpen, setChatPanelOpen] = useState(false);
@@ -87,18 +90,16 @@ const avatarInputRef = useRef(null);
   const [unreadBySender, setUnreadBySender] = useState({});
   const [incomingNotice, setIncomingNotice] = useState("");
   const [friendRequestNotice, setFriendRequestNotice] = useState("");
-const [notificationPermission, setNotificationPermission] = useState(
-  typeof window !== "undefined" && "Notification" in window
-    ? Notification.permission
-    : "unsupported"
-);
-
+  const [notificationPermission, setNotificationPermission] = useState(
+    typeof window !== "undefined" && "Notification" in window
+      ? Notification.permission
+      : "unsupported"
+  );
   // Gönderi düzenleme ve menü
   const [openMenu, setOpenMenu] = useState(null);
   const [editingPost, setEditingPost] = useState(null);
   const [editingText, setEditingText] = useState("");
   const [savingEdit, setSavingEdit] = useState(false);
-
   const menuItems = [
     { icon: "🏠", name: "Akış" },
     { icon: "👤", name: "Profilim" },
@@ -113,388 +114,347 @@ const [notificationPermission, setNotificationPermission] = useState(
     { icon: "📢", name: "Duyurular" },
     { icon: "🤝", name: "Topluluğumuz" },
   ];
-const hakkimizdaIcerigi = (
-  <div className="about-content">
-    <h1>ÇEÇEN DASKÜP</h1>
-    <h3>Köklerimiz Bir, Geleceğimiz Bir.</h3>
 
-    <h2>Biz kimiz?</h2>
-    <p>
-      ÇEÇEN DASKÜP, Çeçen halkının tarihini, kültürünü, geleneklerini ve
-      toplumsal bağlarını yaşatmak; Türkiye'de ve dünyanın farklı bölgelerinde
-      yaşayan Çeçenleri ortak bir platformda buluşturmak amacıyla oluşturulmuş
-      bir dijital topluluk platformudur.
-    </p>
-    <p>
-      Bizleri bir araya getiren yalnızca ortak bir geçmiş değil; aynı zamanda
-      dilimiz, kültürümüz, geleneklerimiz, aile bağlarımız ve gelecek nesillere
-      bırakmak istediğimiz ortak mirasımızdır.
-    </p>
-
-    <h2>Tarihimiz ve köklerimiz</h2>
-    <p>
-      Kökenleri Kuzey Kafkasya'ya dayanan Çeçen halkı, tarih boyunca zorlu
-      mücadelelerden ve büyük göçlerden geçmiştir. Özellikle 19. yüzyılda
-      yaşanan savaşlar ve siyasi gelişmeler sonucunda çok sayıda Çeçen,
-      yurdunu terk ederek Osmanlı topraklarına göç etmek zorunda kalmıştır.
-    </p>
-    <p>
-      Anadolu'nun farklı bölgelerine yerleşen Çeçen aileler, yeni yaşam
-      alanlarında zamanla köyler kurmuş, toplumsal bağlarını korumuş ve
-      kültürel değerlerini kuşaktan kuşağa aktarmıştır.
-    </p>
-    <p>
-      Bugün Türkiye'nin farklı şehirlerinde yaşayan Çeçen toplulukları,
-      geçmişten gelen bu ortak hafızanın önemli bir parçasıdır.
-    </p>
-
-    <h2>Amacımız</h2>
-    <p>
-      ÇEÇEN DASKÜP olarak amacımız, geçmişimizle geleceğimiz arasında
-      güçlü bir bağ kurmaktır.
-    </p>
-    <ul>
-      <li>Çeçen tarihini ve kültürünü tanıtmak.</li>
-      <li>Türkiye'deki Çeçen köylerini tanımak ve tanıtmak.</li>
-      <li>Köylerimizin tarihlerini, fotoğraflarını ve hatıralarını gelecek nesillere aktarmak.</li>
-      <li>Farklı şehirlerde yaşayan Çeçenler arasındaki iletişimi güçlendirmek.</li>
-      <li>Kültürel değerlerimizi, geleneklerimizi ve dilimizi yaşatmak.</li>
-      <li>Genç nesillerin kendi köklerini tanımasına katkı sağlamak.</li>
-      <li>Toplumsal dayanışmayı ve birlik ruhunu geliştirmek.</li>
-    </ul>
-
-    <h2>Geleceğe bakışımız</h2>
-    <p>
-      Geçmişimizi unutmadan geleceğe yürümek istiyoruz. Büyüklerimizin
-      hatıralarını, köylerimizin hikâyelerini ve kültürel mirasımızı yalnızca
-      bugün için değil, bizden sonraki nesiller için de korumayı önemsiyoruz.
-    </p>
-    <p>
-      Çünkü biliyoruz ki bir halkı yaşatan yalnızca geçmişi değil,
-      geçmişinden aldığı değerleri geleceğe taşıyabilmesidir.
-    </p>
-
-    <h3>ÇEÇEN DASKÜP – Köklerimiz Bir, Geleceğimiz Bir.</h3>
-  </div>
-);
- const kulturumuzIcerigi = (
-  <div className="about-content">
-    <h1>ÇEÇEN KÜLTÜRÜ</h1>
-    <h3>Geçmişten Geleceğe Taşınan Bir Miras</h3>
-
-    <p>
-      Kültürümüzü tanıyın, geleneklerimizi ve ortak
-      değerlerimizi birlikte yaşatalım.
-    </p>
-
-    <div className="koyler-grid">
-      {[
-        {
-          name: "Geleneksel Kıyafetler",
-          description: "Çeçen kültürünün geleneksel giyim mirası."
-        },
-        {
-          name: "Düğünler ve Danslar",
-          description: "Geleneksel düğünlerimiz ve danslarımız."
-        },
-        {
-          name: "Tarihimiz",
-          description: "Geçmişimizden günümüze uzanan ortak hafızamız."
-        },
-        {
-          name: "Yemek Kültürümüz",
-          description: "Geleneksel mutfağımız ve yöresel lezzetlerimiz."
-        }
-      ].map((culture, index) => (
-        <div
-          className="koy-card"
-          key={index}
-          onClick={() => {
-            setShowCulture(false);
-            setShowCultureNotice(true);
-          }}
-        >
-          <div className="koy-card-image">📷</div>
-          <h3>{culture.name}</h3>
-          <p>{culture.description}</p>
-          <span>Keşfet →</span>
-        </div>
-      ))}
+  const hakkimizdaIcerigi = (
+    <div className="about-content">
+      <h1>ÇEÇEN DASKÜP</h1>
+      <h3>Köklerimiz Bir, Geleceğimiz Bir.</h3>
+      <h2>Biz kimiz?</h2>
+      <p>
+        ÇEÇEN DASKÜP, Çeçen halkının tarihini, kültürünü, geleneklerini ve
+        toplumsal bağlarını yaşatmak; Türkiye'de ve dünyanın farklı bölgelerinde
+        yaşayan Çeçenleri ortak bir platformda buluşturmak amacıyla oluşturulmuş
+        bir dijital topluluk platformudur.
+      </p>
+      <p>
+        Bizleri bir araya getiren yalnızca ortak bir geçmiş değil; aynı zamanda
+        dilimiz, kültürümüz, geleneklerimiz, aile bağlarımız ve gelecek nesillere
+        bırakmak istediğimiz ortak mirasımızdır.
+      </p>
+      <h2>Tarihimiz ve köklerimiz</h2>
+      <p>
+        Kökenleri Kuzey Kafkasya'ya dayanan Çeçen halkı, tarih boyunca zorlu
+        mücadelelerden ve büyük göçlerden geçmiştir. Özellikle 19. yüzyılda
+        yaşanan savaşlar ve siyasi gelişmeler sonucunda çok sayıda Çeçen,
+        yurdunu terk ederek Osmanlı topraklarına göç etmek zorunda kalmıştır.
+      </p>
+      <p>
+        Anadolu'nun farklı bölgelerine yerleşen Çeçen aileler, yeni yaşam
+        alanlarında zamanla köyler kurmuş, toplumsal bağlarını korumuş ve
+        kültürel değerlerini kuşaktan kuşağa aktarmıştır.
+      </p>
+      <p>
+        Bugün Türkiye'nin farklı şehirlerinde yaşayan Çeçen toplulukları,
+        geçmişten gelen bu ortak hafızanın önemli bir parçasıdır.
+      </p>
+      <h2>Amacımız</h2>
+      <p>
+        ÇEÇEN DASKÜP olarak amacımız, geçmişimizle geleceğimiz arasında
+        güçlü bir bağ kurmaktır.
+      </p>
+      <ul>
+        <li>Çeçen tarihini ve kültürünü tanıtmak.</li>
+        <li>Türkiye'deki Çeçen köylerini tanımak ve tanıtmak.</li>
+        <li>Köylerimizin tarihlerini, fotoğraflarını ve hatıralarını gelecek nesillere aktarmak.</li>
+        <li>Farklı şehirlerde yaşayan Çeçenler arasındaki iletişimi güçlendirmek.</li>
+        <li>Kültürel değerlerimizi, geleneklerimizi ve dilimizi yaşatmak.</li>
+        <li>Genç nesillerin kendi köklerini tanımasına katkı sağlamak.</li>
+        <li>Toplumsal dayanışmayı ve birlik ruhunu geliştirmek.</li>
+      </ul>
+      <h2>Geleceğe bakışımız</h2>
+      <p>
+        Geçmişimizi unutmadan geleceğe yürümek istiyoruz. Büyüklerimizin
+        hatıralarını, köylerimizin hikâyelerini ve kültürel mirasımızı yalnızca
+        bugün için değil, bizden sonraki nesiller için de korumayı önemsiyoruz.
+      </p>
+      <p>
+        Çünkü biliyoruz ki bir halkı yaşatan yalnızca geçmişi değil,
+        geçmişinden aldığı değerleri geleceğe taşıyabilmesidir.
+      </p>
+      <h3>ÇEÇEN DASKÜP – Köklerimiz Bir, Geleceğimiz Bir.</h3>
     </div>
-  </div>
-);
+  );
+
+  const kulturumuzIcerigi = (
+    <div className="about-content">
+      <h1>ÇEÇEN KÜLTÜRÜ</h1>
+      <h3>Geçmişten Geleceğe Taşınan Bir Miras</h3>
+      <p>
+        Kültürümüzü tanıyın, geleneklerimizi ve ortak
+        değerlerimizi birlikte yaşatalım.
+      </p>
+      <div className="koyler-grid">
+        {[
+          {
+            name: "Geleneksel Kıyafetler",
+            description: "Çeçen kültürünün geleneksel giyim mirası.",
+          },
+          {
+            name: "Düğünler ve Danslar",
+            description: "Geleneksel düğünlerimiz ve danslarımız.",
+          },
+          {
+            name: "Tarihimiz",
+            description: "Geçmişimizden günümüze uzanan ortak hafızamız.",
+          },
+          {
+            name: "Yemek Kültürümüz",
+            description: "Geleneksel mutfağımız ve yöresel lezzetlerimiz.",
+          },
+        ].map((culture, index) => (
+          <div
+            className="koy-card"
+            key={index}
+            onClick={() => {
+              setShowCulture(false);
+              setShowCultureNotice(true);
+            }}
+          >
+            <div className="koy-card-image">📷</div>
+            <h3>{culture.name}</h3>
+            <p>{culture.description}</p>
+            <span>Keşfet →</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
   const iletisimIcerigi = (
-  <div className="about-content">
-    <h1>BİZİMLE İLETİŞİME GEÇİN</h1>
-    <h3>ÇEÇEN DASKÜP – Köklerimiz Bir, Geleceğimiz Bir.</h3>
+    <div className="about-content">
+      <h1>BİZİMLE İLETİŞİME GEÇİN</h1>
+      <h3>ÇEÇEN DASKÜP – Köklerimiz Bir, Geleceğimiz Bir.</h3>
+      <p>
+        ÇEÇEN DASKÜP ile ilgili görüş, öneri, soru ve taleplerinizi
+        bize iletebilirsiniz.
+      </p>
+      <p>
+        Köylerimiz, kültürümüz ve dijital platformumuz hakkındaki
+        düşünceleriniz bizim için değerlidir.
+      </p>
+      <h2>İletişim Bilgilerimiz</h2>
+      <p>
+        <strong>E-posta:</strong>{" "}
+        <a href="mailto:cecendaskup@gmail.com">
+          cecendaskup@gmail.com
+        </a>
+      </p>
+      <p>
+        Mesajlarınızı bekliyoruz. İlginiz ve katkılarınız için
+        teşekkür ederiz.
+      </p>
+    </div>
+  );
 
-    <p>
-      ÇEÇEN DASKÜP ile ilgili görüş, öneri, soru ve taleplerinizi
-      bize iletebilirsiniz.
-    </p>
+  const scrollToAuth = (nextMode = "login") => {
+    setMode(nextMode);
+    setMessage("");
+    setTimeout(() => {
+      document.getElementById("uyelik")?.scrollIntoView({
+        behavior: "smooth",
+      });
+    }, 30);
+  };
 
-    <p>
-      Köylerimiz, kültürümüz ve dijital platformumuz hakkındaki
-      düşünceleriniz bizim için değerlidir.
-    </p>
+  const getUsername = () => {
+    const name =
+      profile?.username ||
+      user?.user_metadata?.username ||
+      "";
+    return typeof name === "string" ? name.trim() : "";
+  };
 
-    <h2>İletişim Bilgilerimiz</h2>
-
-    <p>
-      <strong>E-posta:</strong>{" "}
-      <a href="mailto:cecendaskup@gmail.com">
-        cecendaskup@gmail.com
-      </a>
-    </p>
-
-    <p>
-      Mesajlarınızı bekliyoruz. İlginiz ve katkılarınız için
-      teşekkür ederiz.
-    </p>
-  </div>
-);
-  
- const getUsername = () => {
-  const name =
-    profile?.username ||
-    user?.user_metadata?.username ||
-    "";
-
-  return typeof name === "string" ? name.trim() : "";
-};
- // Başka bir üyenin profilini aç
-const openUserProfile = async (profileId) => {
-  if (!profileId) return;
-
-  // Kendi profiline tıklanırsa Profilim sayfasını aç
-  if (profileId === user?.id) {
-    setViewedProfile(null);
-    setActivePage("Profilim");
-    return;
-  }
-
-  setViewedProfileLoading(true);
-
-  try {
-    const { data, error } = await supabase
-      .from("profiles")
-      .select("id, first_name, last_name, username, avatar_url")
-      .eq("id", profileId)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    if (!data) {
-      setMessage("Kullanıcı profili bulunamadı.");
+  // Başka bir üyenin profilini aç
+  const openUserProfile = async (profileId) => {
+    if (!profileId) return;
+    if (profileId === user?.id) {
+      setViewedProfile(null);
+      setActivePage("Profilim");
       return;
     }
-
-    setViewedProfile(data);
-    setActivePage("ÜyeProfili");
-  } catch (error) {
-    console.error("Profil açılamadı:", error);
-    setMessage("Profil açılırken bir hata oluştu.");
-  } finally {
-    setViewedProfileLoading(false);
-  }
-}; 
-// Profil fotoğrafı yükleme
-const uploadAvatar = async (e) => {
-  const file = e.target.files?.[0];
-
-  if (!file || !user) return;
-
-  if (!file.type.startsWith("image/")) {
-    setMessage("Lütfen bir fotoğraf dosyası seçin.");
-    e.target.value = "";
-    return;
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    setMessage("Fotoğraf boyutu en fazla 5 MB olabilir.");
-    e.target.value = "";
-    return;
-  }
-
-  setAvatarLoading(true);
-  setMessage("");
-
-  try {
-    const extension = file.name.split(".").pop().toLowerCase();
-    const filePath = `${user.id}/${Date.now()}.${extension}`;
-
-    const { error: uploadError } = await supabase.storage
-      .from("avatars")
-      .upload(filePath, file, { contentType: file.type });
-
-    if (uploadError) throw uploadError;
-
-    const { data } = supabase.storage.from("avatars").getPublicUrl(filePath);
-    const avatarUrl = data.publicUrl;
-
-    const { error: updateError } = await supabase
-      .from("profiles")
-      .update({ avatar_url: avatarUrl })
-      .eq("id", user.id);
-
-    if (updateError) {
-      await supabase.storage.from("avatars").remove([filePath]);
-      throw updateError;
+    setViewedProfileLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("id, first_name, last_name, username, avatar_url")
+        .eq("id", profileId)
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        setMessage("Kullanıcı profili bulunamadı.");
+        return;
+      }
+      setViewedProfile(data);
+      setActivePage("ÜyeProfili");
+    } catch (error) {
+      console.error("Profil açılamadı:", error);
+      setMessage("Profil açılırken bir hata oluştu.");
+    } finally {
+      setViewedProfileLoading(false);
     }
+  };
 
-    setProfile((prev) => ({ ...prev, avatar_url: avatarUrl }));
-    setMessage("Profil fotoğrafın başarıyla güncellendi! 🐺");
-  } catch (error) {
-    setMessage("Fotoğraf yüklenemedi: " + error.message);
-  } finally {
-    setAvatarLoading(false);
-    e.target.value = "";
-  }
-};
-
-// Profil fotoğrafını kaldır
-const removeAvatar = async () => {
-  if (!user || !profile?.avatar_url || avatarLoading) return;
-
-  if (!window.confirm("Profil fotoğrafını kaldırmak istiyor musun?")) return;
-
-  setAvatarLoading(true);
-
-  try {
-    const oldPath = profile.avatar_url.split("/avatars/")[1];
-
-    const { error } = await supabase
-      .from("profiles")
-      .update({ avatar_url: null })
-      .eq("id", user.id);
-
-    if (error) throw error;
-
-    setProfile((prev) => ({ ...prev, avatar_url: null }));
-
-    if (oldPath) {
-      await supabase.storage.from("avatars").remove([
-        decodeURIComponent(oldPath.split("?")[0]),
-      ]);
+  // Profil fotoğrafı yükleme
+  const uploadAvatar = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file || !user) return;
+    if (!file.type.startsWith("image/")) {
+      setMessage("Lütfen bir fotoğraf dosyası seçin.");
+      e.target.value = "";
+      return;
     }
+    if (file.size > 5 * 1024 * 1024) {
+      setMessage("Fotoğraf boyutu en fazla 5 MB olabilir.");
+      e.target.value = "";
+      return;
+    }
+    setAvatarLoading(true);
+    setMessage("");
+    try {
+      const extension = file.name.split(".").pop().toLowerCase();
+      const filePath = `${user.id}/${Date.now()}.${extension}`;
+      const { error: uploadError } = await supabase.storage
+        .from("avatars")
+        .upload(filePath, file, { contentType: file.type });
+      if (uploadError) throw uploadError;
+      const { data } = supabase.storage.from("avatars").getPublicUrl(filePath);
+      const avatarUrl = data.publicUrl;
+      const { error: updateError } = await supabase
+        .from("profiles")
+        .update({ avatar_url: avatarUrl })
+        .eq("id", user.id);
+      if (updateError) {
+        await supabase.storage.from("avatars").remove([filePath]);
+        throw updateError;
+      }
+      setProfile((prev) => ({ ...prev, avatar_url: avatarUrl }));
+      setMessage("Profil fotoğrafın başarıyla güncellendi! 🐺");
+    } catch (error) {
+      setMessage("Fotoğraf yüklenemedi: " + error.message);
+    } finally {
+      setAvatarLoading(false);
+      e.target.value = "";
+    }
+  };
 
-    setMessage("Profil fotoğrafın kaldırıldı.");
-  } catch (error) {
-    setMessage("Fotoğraf kaldırılamadı: " + error.message);
-  } finally {
-    setAvatarLoading(false);
-  }
-};
+  // Profil fotoğrafını kaldır
+  const removeAvatar = async () => {
+    if (!user || !profile?.avatar_url || avatarLoading) return;
+    if (!window.confirm("Profil fotoğrafını kaldırmak istiyor musun?")) return;
+    setAvatarLoading(true);
+    try {
+      const oldPath = profile.avatar_url.split("/avatars/")[1];
+      const { error } = await supabase
+        .from("profiles")
+        .update({ avatar_url: null })
+        .eq("id", user.id);
+      if (error) throw error;
+      setProfile((prev) => ({ ...prev, avatar_url: null }));
+      if (oldPath) {
+        await supabase.storage.from("avatars").remove([
+          decodeURIComponent(oldPath.split("?")[0]),
+        ]);
+      }
+      setMessage("Profil fotoğrafın kaldırıldı.");
+    } catch (error) {
+      setMessage("Fotoğraf kaldırılamadı: " + error.message);
+    } finally {
+      setAvatarLoading(false);
+    }
+  };
 
-const getAuthor = () => {
-  const name = getUsername();
-  return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
-};
+  const getAuthor = () => {
+    const name = getUsername();
+    return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
+  };
+
   // Son aktiflik zamanını göster
-const formatLastSeen = (lastSeenAt) => {
-  if (!lastSeenAt) return "Henüz aktiflik bilgisi yok";
-
-  const lastSeen = new Date(lastSeenAt).getTime();
-  const now = Date.now();
-  const difference = Math.max(0, now - lastSeen);
-
-  if (difference < 2 * 60 * 1000) {
-    return "Şu an aktif";
-  }
-
-  const minutes = Math.floor(difference / 60000);
-
-  if (minutes < 60) {
-    return `${minutes} dakika önce aktifti`;
-  }
-
-  const hours = Math.floor(minutes / 60);
-
-  if (hours < 24) {
-    return `${hours} saat önce aktifti`;
-  }
-
-  const days = Math.floor(hours / 24);
-
-  return `${days} gün önce aktifti`;
-};
-
-const isOnline = (lastSeenAt) => {
-  if (!lastSeenAt) return false;
-
-  return Date.now() - new Date(lastSeenAt).getTime() < 2 * 60 * 1000;
-};
-  // Tarayıcı bildirim izni
-const requestBrowserNotificationPermission = async () => {
-  if (!("Notification" in window)) {
-    setNotificationPermission("unsupported");
-    return;
-  }
-
-  try {
-    const permission = await Notification.requestPermission();
-    setNotificationPermission(permission);
-
-    if (permission === "granted") {
-      setMessage("Tarayıcı bildirimleri etkinleştirildi! 🐺");
-    } else {
-      setMessage("Tarayıcı bildirim izni verilmedi.");
+  const formatLastSeen = (lastSeenAt) => {
+    if (!lastSeenAt) return "Henüz aktiflik bilgisi yok";
+    const lastSeen = new Date(lastSeenAt).getTime();
+    const now = Date.now();
+    const difference = Math.max(0, now - lastSeen);
+    if (difference < 2 * 60 * 1000) {
+      return "Şu an aktif";
     }
-  } catch (error) {
-    console.error("Bildirim izni hatası:", error);
-  }
-};
+    const minutes = Math.floor(difference / 60000);
+    if (minutes < 60) {
+      return `${minutes} dakika önce aktifti`;
+    }
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) {
+      return `${hours} saat önce aktifti`;
+    }
+    const days = Math.floor(hours / 24);
+    return `${days} gün önce aktifti`;
+  };
+
+  const isOnline = (lastSeenAt) => {
+    if (!lastSeenAt) return false;
+    return Date.now() - new Date(lastSeenAt).getTime() < 2 * 60 * 1000;
+  };
+
+  // Tarayıcı bildirim izni
+  const requestBrowserNotificationPermission = async () => {
+    if (!("Notification" in window)) {
+      setNotificationPermission("unsupported");
+      return;
+    }
+    try {
+      const permission = await Notification.requestPermission();
+      setNotificationPermission(permission);
+      if (permission === "granted") {
+        setMessage("Tarayıcı bildirimleri etkinleştirildi! 🐺");
+      } else {
+        setMessage("Tarayıcı bildirim izni verilmedi.");
+      }
+    } catch (error) {
+      console.error("Bildirim izni hatası:", error);
+    }
+  };
 
   // Okunmamış mesaj sayısını getir
   const fetchUnreadCount = async () => {
     const {
       data: { user: currentUser },
     } = await supabase.auth.getUser();
-
     if (!currentUser) {
       setUnreadCount(0);
       return;
     }
-
     const { count, error } = await supabase
       .from("direct_messages")
       .select("*", { count: "exact", head: true })
       .eq("receiver_id", currentUser.id)
       .is("read_at", null);
-
     if (error) {
       console.error("Okunmamış mesaj sayısı alınamadı:", error);
       return;
     }
-
     setUnreadCount(count || 0);
   };
+
   // Kişi bazında okunmamış mesajları getir
-const fetchUnreadBySender = async () => {
-  if (!user) {
-    setUnreadBySender({});
-    return;
-  }
-
-  const { data, error } = await supabase
-    .from("direct_messages")
-    .select("sender_id")
-    .eq("receiver_id", user.id)
-    .is("read_at", null);
-
-  if (error) {
-    console.error("Kişi bazlı mesaj sayısı alınamadı:", error);
-    return;
-  }
-
-  const counts = {};
-
-  (data || []).forEach((msg) => {
-    counts[msg.sender_id] = (counts[msg.sender_id] || 0) + 1;
-  });
-
-  setUnreadBySender(counts);
-};
+  const fetchUnreadBySender = async () => {
+    if (!user) {
+      setUnreadBySender({});
+      return;
+    }
+    const { data, error } = await supabase
+      .from("direct_messages")
+      .select("sender_id")
+      .eq("receiver_id", user.id)
+      .is("read_at", null);
+    if (error) {
+      console.error("Kişi bazlı mesaj sayısı alınamadı:", error);
+      return;
+    }
+    const counts = {};
+    (data || []).forEach((msg) => {
+      counts[msg.sender_id] = (counts[msg.sender_id] || 0) + 1;
+    });
+    setUnreadBySender(counts);
+  };
 
   // Mesaj sayacını düzenli güncelle
   useEffect(() => {
@@ -502,22 +462,19 @@ const fetchUnreadBySender = async () => {
       setUnreadCount(0);
       return;
     }
-
     fetchUnreadCount();
-fetchUnreadBySender();
+    fetchUnreadBySender();
+    const interval = setInterval(() => {
+      fetchUnreadCount();
+      fetchUnreadBySender();
+    }, 10000);
 
-const interval = setInterval(() => {
-  fetchUnreadCount();
-  fetchUnreadBySender();
-}, 10000);
-    
     return () => clearInterval(interval);
   }, [user]);
 
   // Supabase Realtime ile yeni mesajları takip et
   useEffect(() => {
     if (!user) return;
-
     const channel = supabase
       .channel(`direct-messages-${user.id}`)
       .on(
@@ -531,7 +488,6 @@ const interval = setInterval(() => {
         async (payload) => {
           await fetchUnreadCount();
           await fetchUnreadBySender();
-
           if (
             payload.eventType === "INSERT" &&
             selectedFriend &&
@@ -539,14 +495,12 @@ const interval = setInterval(() => {
           ) {
             loadMessages(payload.new.sender_id);
           }
-
           if (
             payload.eventType === "INSERT" &&
             (!selectedFriend ||
               selectedFriend.id !== payload.new.sender_id)
           ) {
             setIncomingNotice("Yeni bir özel mesajın var! 💬");
-
             if (
               "Notification" in window &&
               Notification.permission === "granted"
@@ -560,7 +514,6 @@ const interval = setInterval(() => {
         }
       )
       .subscribe();
-
     return () => {
       supabase.removeChannel(channel);
     };
@@ -569,9 +522,7 @@ const interval = setInterval(() => {
   // Mesajları yükle
   const loadMessages = async (friendId) => {
     if (!user || !friendId) return;
-
     setMessagesLoading(true);
-
     const { data, error } = await supabase
       .from("direct_messages")
       .select("*")
@@ -579,44 +530,34 @@ const interval = setInterval(() => {
         `and(sender_id.eq.${user.id},receiver_id.eq.${friendId}),and(sender_id.eq.${friendId},receiver_id.eq.${user.id})`
       )
       .order("created_at", { ascending: true });
-
     if (error) {
       console.error("Mesajlar yüklenemedi:", error);
       setMessage("Mesajlar yüklenemedi: " + error.message);
     } else {
       setMessages(data || []);
-
-      // Gelen okunmamış mesajları okundu olarak işaretle
       const { error: readError } = await supabase
         .from("direct_messages")
         .update({ read_at: new Date().toISOString() })
         .eq("sender_id", friendId)
         .eq("receiver_id", user.id)
         .is("read_at", null);
-
       if (readError) {
         console.error("Mesajlar okundu olarak işaretlenemedi:", readError);
       }
-
       await fetchUnreadCount();
       await fetchUnreadBySender();
     }
-
     setMessagesLoading(false);
   };
 
   // Mesaj gönder
   const sendMessage = async (e) => {
     e.preventDefault();
-
     if (!user || !selectedFriend || !messageText.trim() || sendingMessage) {
       return;
     }
-
     setSendingMessage(true);
-
     const content = messageText.trim();
-
     const { data, error } = await supabase
       .from("direct_messages")
       .insert({
@@ -626,35 +567,29 @@ const interval = setInterval(() => {
       })
       .select()
       .single();
-
     if (error) {
       setMessage("Mesaj gönderilemedi: " + error.message);
     } else {
       setMessages((prev) => [...prev, data]);
       setMessageText("");
     }
-
     setSendingMessage(false);
   };
 
   // Arkadaşlıkları yükle
   const loadFriendships = async () => {
     if (!user) return;
-
     const { data, error } = await supabase
       .from("friendships")
       .select("*")
       .or(`requester_id.eq.${user.id},receiver_id.eq.${user.id}`);
-
     if (error) {
       console.error("Arkadaşlıklar yüklenemedi:", error);
       setMessage("Arkadaşlıklar yüklenemedi: " + error.message);
       return;
     }
-
     const records = data || [];
     setFriendships(records);
-
     const friendIds = records
       .filter((item) => item.status === "accepted")
       .map((item) =>
@@ -662,7 +597,6 @@ const interval = setInterval(() => {
           ? item.receiver_id
           : item.requester_id
       );
-
     const incomingIds = records
       .filter(
         (item) =>
@@ -670,175 +604,142 @@ const interval = setInterval(() => {
           item.status === "pending"
       )
       .map((item) => item.requester_id);
-
     const allIds = [...new Set([...friendIds, ...incomingIds])];
-
     if (allIds.length === 0) {
       setFriendProfiles([]);
       setIncomingProfiles([]);
       return;
     }
-
     const { data: profiles, error: profileError } = await supabase
       .from("profiles")
       .select("id, username, first_name, last_name, last_seen_at")
       .in("id", allIds);
-
     if (profileError) {
       console.error("Üye profilleri yüklenemedi:", profileError);
       return;
     }
-
     const profileList = profiles || [];
-
     setFriendProfiles(
       profileList.filter((profile) => friendIds.includes(profile.id))
     );
-
     setIncomingProfiles(
       profileList.filter((profile) => incomingIds.includes(profile.id))
     );
   };
+
   // Yeni arkadaşlık isteklerini anlık takip et
-useEffect(() => {
-  if (!user) return;
-
-  const channel = supabase
-    .channel(`friendship-notifications-${user.id}`)
-    .on(
-      "postgres_changes",
-      {
-        event: "INSERT",
-        schema: "public",
-        table: "friendships",
-        filter: `receiver_id=eq.${user.id}`,
-      },
-      async (payload) => {
-        const request = payload.new;
-
-        if (request.status !== "pending") return;
-
-        // Gönderen kişinin profilini getir
-        const { data: sender, error } = await supabase
-          .from("profiles")
-          .select("id, username, first_name, last_name")
-          .eq("id", request.requester_id)
-          .maybeSingle();
-
-        if (error) {
-          console.error("Bildirim profili alınamadı:", error);
-        }
-
-        const senderName = sender
-          ? `${sender.first_name || ""} ${sender.last_name || ""}`.trim()
-          : "Bir kullanıcı";
-
-        // Site içi bildirim
-        setFriendRequestNotice(
-          `${senderName} sana arkadaşlık isteği gönderdi! 🐺`
-        );
-
-        // Gelen istek listesini güncelle
-        if (sender) {
-          setIncomingProfiles((prev) => {
-            if (prev.some((item) => item.id === sender.id)) {
+  useEffect(() => {
+    if (!user) return;
+    const channel = supabase
+      .channel(`friendship-notifications-${user.id}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "friendships",
+          filter: `receiver_id=eq.${user.id}`,
+        },
+        async (payload) => {
+          const request = payload.new;
+          if (request.status !== "pending") return;
+          const { data: sender, error } = await supabase
+            .from("profiles")
+            .select("id, username, first_name, last_name")
+            .eq("id", request.requester_id)
+            .maybeSingle();
+          if (error) {
+            console.error("Bildirim profili alınamadı:", error);
+          }
+          const senderName = sender
+            ? `${sender.first_name || ""} ${sender.last_name || ""}`.trim()
+            : "Bir kullanıcı";
+          setFriendRequestNotice(
+            `${senderName} sana arkadaşlık isteği gönderdi! 🐺`
+          );
+          if (sender) {
+            setIncomingProfiles((prev) => {
+              if (prev.some((item) => item.id === sender.id)) {
+                return prev;
+              }
+              return [...prev, sender];
+            });
+          }
+          setFriendships((prev) => {
+            if (prev.some((item) => item.id === request.id)) {
               return prev;
             }
-
-            return [...prev, sender];
+            return [...prev, request];
           });
-        }
-
-        setFriendships((prev) => {
-          if (prev.some((item) => item.id === request.id)) {
-            return prev;
+          if (
+            "Notification" in window &&
+            Notification.permission === "granted"
+          ) {
+            const notification = new Notification("ÇEÇEN DASKÜP 🐺", {
+              body: `${senderName} sana arkadaşlık isteği gönderdi.`,
+              icon: "/cecen-logo.png.png",
+              tag: `friend-request-${request.id}`,
+            });
+            notification.onclick = () => {
+              window.focus();
+              setActivePage("Arkadaşlar");
+              notification.close();
+            };
           }
-
-          return [...prev, request];
-        });
-
-        // Tarayıcı bildirimi
-        if (
-          "Notification" in window &&
-          Notification.permission === "granted"
-        ) {
-          const notification = new Notification("ÇEÇEN DASKÜP 🐺", {
-            body: `${senderName} sana arkadaşlık isteği gönderdi.`,
-            icon: "/cecen-logo.png.png",
-            tag: `friend-request-${request.id}`,
-          });
-
-          notification.onclick = () => {
-            window.focus();
-            setActivePage("Arkadaşlar");
-            notification.close();
-          };
         }
-      }
-    )
-    .subscribe();
-
-  return () => {
-    supabase.removeChannel(channel);
-  };
-}, [user]);
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user]);
 
   // Arkadaşlık isteğini kabul et veya reddet
-const respondFriendRequest = async (requesterId, status) => {
-  if (!user) return;
-
-  if (status === "rejected") {
-    const { data, error } = await supabase
+  const respondFriendRequest = async (requesterId, status) => {
+    if (!user) return;
+    if (status === "rejected") {
+      const { data, error } = await supabase
+        .from("friendships")
+        .delete()
+        .eq("requester_id", requesterId)
+        .eq("receiver_id", user.id)
+        .eq("status", "pending")
+        .select("id");
+      if (error) {
+        console.error("İstek reddedilemedi:", error);
+        setMessage("İstek reddedilemedi: " + error.message);
+        return;
+      }
+      if (!data || data.length === 0) {
+        setMessage("İstek silinemedi. Yetki veya RLS ayarlarını kontrol edin.");
+        return;
+      }
+      setMessage("Arkadaşlık isteği reddedildi.");
+      await loadFriendships();
+      return;
+    }
+    const { error } = await supabase
       .from("friendships")
-      .delete()
+      .update({ status: "accepted" })
       .eq("requester_id", requesterId)
       .eq("receiver_id", user.id)
-      .eq("status", "pending")
-      .select("id");
-
+      .eq("status", "pending");
     if (error) {
-      console.error("İstek reddedilemedi:", error);
-      setMessage("İstek reddedilemedi: " + error.message);
+      console.error("İşlem başarısız:", error);
+      setMessage("İşlem başarısız: " + error.message);
       return;
     }
-
-    if (!data || data.length === 0) {
-      setMessage("İstek silinemedi. Yetki veya RLS ayarlarını kontrol edin.");
-      return;
-    }
-
-    setMessage("Arkadaşlık isteği reddedildi.");
+    setMessage("Arkadaşlık isteği kabul edildi! 🐺");
     await loadFriendships();
-    return;
-  }
-
-  const { error } = await supabase
-    .from("friendships")
-    .update({ status: "accepted" })
-    .eq("requester_id", requesterId)
-    .eq("receiver_id", user.id)
-    .eq("status", "pending");
-
-  if (error) {
-    console.error("İşlem başarısız:", error);
-    setMessage("İşlem başarısız: " + error.message);
-    return;
-  }
-
-  setMessage("Arkadaşlık isteği kabul edildi! 🐺");
-  await loadFriendships();
-};
+  };
 
   // Arkadaşı sil
   const removeFriend = async (friendId) => {
     if (!user) return;
-
     const confirmed = window.confirm(
       "Bu kişiyi arkadaşlarından silmek istediğine emin misin?"
     );
-
     if (!confirmed) return;
-
     const { data, error } = await supabase
       .from("friendships")
       .delete()
@@ -847,20 +748,17 @@ const respondFriendRequest = async (requesterId, status) => {
         `and(requester_id.eq.${user.id},receiver_id.eq.${friendId}),and(requester_id.eq.${friendId},receiver_id.eq.${user.id})`
       )
       .select("id");
-
     if (error) {
       console.error("Arkadaş silinemedi:", error);
       setMessage("Arkadaş silinemedi: " + error.message);
       return;
     }
-
     if (!data || data.length === 0) {
       setMessage(
         "Arkadaş silinemedi. Yetki veya RLS ayarlarını kontrol edin."
       );
       return;
     }
-
     setMessage("Arkadaş listenden kaldırıldı. 🐺");
     await loadFriendships();
   };
@@ -879,21 +777,17 @@ const respondFriendRequest = async (requesterId, status) => {
   // Üye ara
   const searchMembers = async () => {
     const search = memberSearch.trim();
-
     if (!search || !user) {
       setSearchResults([]);
       return;
     }
-
     setSearchLoading(true);
-
     const { data, error } = await supabase
       .from("profiles")
       .select("id, username, first_name, last_name")
       .ilike("username", `%${search}%`)
       .neq("id", user.id)
       .limit(20);
-
     if (error) {
       console.error("Üye arama hatası:", error);
       setMessage("Üyeler aranırken bir hata oluştu: " + error.message);
@@ -901,17 +795,14 @@ const respondFriendRequest = async (requesterId, status) => {
     } else {
       setSearchResults(data || []);
     }
-
     setSearchLoading(false);
   };
 
   // Arkadaşlık isteği gönder
   const sendFriendRequest = async (receiverId) => {
     if (!user || friendActionLoading) return;
-
     setFriendActionLoading(true);
     setMessage("");
-
     try {
       const existing = friendships.find(
         (item) =>
@@ -920,7 +811,6 @@ const respondFriendRequest = async (requesterId, status) => {
           (item.requester_id === receiverId &&
             item.receiver_id === user.id)
       );
-
       if (existing) {
         setMessage(
           existing.status === "accepted"
@@ -929,7 +819,6 @@ const respondFriendRequest = async (requesterId, status) => {
         );
         return;
       }
-
       const { error } = await supabase
         .from("friendships")
         .insert({
@@ -937,9 +826,7 @@ const respondFriendRequest = async (requesterId, status) => {
           receiver_id: receiverId,
           status: "pending",
         });
-
       if (error) throw error;
-
       setMessage("Arkadaşlık isteği başarıyla gönderildi! 🐺");
       await loadFriendships();
     } catch (error) {
@@ -953,10 +840,8 @@ const respondFriendRequest = async (requesterId, status) => {
   // Gönderilen arkadaşlık isteğini iptal et
   const cancelFriendRequest = async (friendshipId) => {
     if (!user || friendActionLoading) return;
-
     setFriendActionLoading(true);
     setMessage("");
-
     try {
       const { error } = await supabase
         .from("friendships")
@@ -964,9 +849,7 @@ const respondFriendRequest = async (requesterId, status) => {
         .eq("id", friendshipId)
         .eq("requester_id", user.id)
         .eq("status", "pending");
-
       if (error) throw error;
-
       setMessage("Arkadaşlık isteği iptal edildi.");
       await loadFriendships();
     } catch (error) {
@@ -979,117 +862,92 @@ const respondFriendRequest = async (requesterId, status) => {
   // Oturum kontrolü
   useEffect(() => {
     let mounted = true;
-
     async function checkSession() {
       const { data, error } = await supabase.auth.getSession();
-
       if (!mounted) return;
-
       if (error) setMessage(error.message);
-
       setUser(data?.session?.user ?? null);
       setAuthReady(true);
     }
-
     checkSession();
-
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
-  setUser(session?.user ?? null);
-  setAuthReady(true);
-
-  if (event === "PASSWORD_RECOVERY") {
-    setIsResettingPassword(true);
-    setMessage("Yeni şifrenizi belirleyebilirsiniz.");
-  }
-});
-
+      setUser(session?.user ?? null);
+      setAuthReady(true);
+      if (event === "PASSWORD_RECOVERY") {
+        setIsResettingPassword(true);
+        setMessage("Yeni şifrenizi belirleyebilirsiniz.");
+      }
+    });
     return () => {
       mounted = false;
       subscription.unsubscribe();
     };
   }, []);
+
   // Kullanıcının son aktiflik zamanını güncelle
-useEffect(() => {
-  if (!user) return;
-
-  let updating = false;
-
-  const updateLastSeen = async () => {
-    if (updating) return;
-
-    updating = true;
-
-    const { error } = await supabase
-      .from("profiles")
-      .update({
-        last_seen_at: new Date().toISOString(),
-      })
-      .eq("id", user.id);
-
-   if (error) {
-  console.error(
-    "Aktiflik güncellenemedi:",
-    JSON.stringify(error, null, 2)
-  );
-}
-
-    updating = false;
-  };
-
-  updateLastSeen();
-
-  const interval = setInterval(updateLastSeen, 30000);
-
-  const handleVisibilityChange = () => {
-    if (document.visibilityState === "visible") {
-      updateLastSeen();
-    }
-  };
-
-  document.addEventListener(
-    "visibilitychange",
-    handleVisibilityChange
-  );
-
-  return () => {
-    clearInterval(interval);
-    document.removeEventListener(
+  useEffect(() => {
+    if (!user) return;
+    let updating = false;
+    const updateLastSeen = async () => {
+      if (updating) return;
+      updating = true;
+      const { error } = await supabase
+        .from("profiles")
+        .update({
+          last_seen_at: new Date().toISOString(),
+        })
+        .eq("id", user.id);
+      if (error) {
+        console.error(
+          "Aktiflik güncellenemedi:",
+          JSON.stringify(error, null, 2)
+        );
+      }
+      updating = false;
+    };
+    updateLastSeen();
+    const interval = setInterval(updateLastSeen, 30000);
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        updateLastSeen();
+      }
+    };
+    document.addEventListener(
       "visibilitychange",
       handleVisibilityChange
     );
-  };
-}, [user]);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
+    };
+  }, [user]);
 
   // Profil yükleme
   useEffect(() => {
     let active = true;
-
     async function loadProfile() {
       if (!user) {
         setProfile(null);
         return;
       }
-
       const { data, error } = await supabase
         .from("profiles")
         .select("*")
         .eq("id", user.id)
         .maybeSingle();
-
       if (!active) return;
-
       if (error) {
         setMessage("Profil yüklenemedi: " + error.message);
         return;
       }
-
       setProfile(data);
     }
-
     loadProfile();
-
     return () => {
       active = false;
     };
@@ -1098,89 +956,66 @@ useEffect(() => {
   // Gönderileri, beğenileri ve yorumları yükle
   useEffect(() => {
     let active = true;
-
     async function loadPosts() {
       if (!user) {
         setPosts([]);
         return;
       }
-
       setPostsLoading(true);
-
       try {
         const { data: postData, error } = await supabase
           .from("posts")
           .select("*")
           .order("created_at", { ascending: false });
-
         if (error) throw error;
         if (!active) return;
-
         const postIds = (postData || []).map((p) => p.id);
-
         if (postIds.length === 0) {
           setPosts([]);
           return;
         }
-
         const [likesResult, commentsResult] = await Promise.all([
           supabase
             .from("likes")
             .select("post_id,user_id")
             .in("post_id", postIds),
-
           supabase
             .from("comments")
             .select("*")
             .in("post_id", postIds)
             .order("created_at", { ascending: true }),
         ]);
-
         if (likesResult.error) throw likesResult.error;
         if (commentsResult.error) throw commentsResult.error;
-
         const likes = likesResult.data || [];
         const comments = commentsResult.data || [];
-
         const authorIds = [
           ...new Set([
             ...(postData || []).map((p) => p.user_id),
             ...comments.map((c) => c.user_id),
           ]),
         ].filter(Boolean);
-
         let profileMap = new Map();
-
         if (authorIds.length > 0) {
           const { data: authorProfiles, error: profileError } =
             await supabase
               .from("profiles")
               .select("id,username,avatar_url")
               .in("id", authorIds);
-
           if (profileError) throw profileError;
-
           profileMap = new Map(
             (authorProfiles || []).map((p) => [p.id, p])
           );
         }
-
         if (!active) return;
-
-        if (!active) return;
-
-        // Gönderi ve yorum sahiplerinin adını ve fotoğrafını bul
         const displayAuthor = (userId, oldAuthor) => {
           const authorProfile = profileMap.get(userId);
-
           const name =
             authorProfile?.username ||
             (userId === user.id ? getUsername() : "");
-
           if (typeof name === "string" && name.trim()) {
             return "@" + name.trim().replace(/^@/, "");
           }
-
           if (
             typeof oldAuthor === "string" &&
             oldAuthor.trim() &&
@@ -1188,15 +1023,12 @@ useEffect(() => {
           ) {
             return oldAuthor;
           }
-
           return "ÇEÇEN DASKÜP Üyesi";
         };
-
         const formattedPosts = (postData || []).map((post) => {
           const postLikes = likes.filter(
             (like) => like.post_id === post.id
           );
-
           const postComments = comments
             .filter((comment) => comment.post_id === post.id)
             .map((comment) => ({
@@ -1205,7 +1037,6 @@ useEffect(() => {
               avatar_url:
                 profileMap.get(comment.user_id)?.avatar_url || null,
             }));
-
           return {
             id: post.id,
             text: post.content,
@@ -1221,7 +1052,6 @@ useEffect(() => {
             comments: postComments,
           };
         });
-
         setPosts(formattedPosts);
       } catch (error) {
         console.error("Gönderiler yüklenemedi:", error);
@@ -1232,9 +1062,7 @@ useEffect(() => {
         }
       }
     }
-
     loadPosts();
-
     return () => {
       active = false;
     };
@@ -1245,49 +1073,39 @@ useEffect(() => {
     e.preventDefault();
     setMessage("");
     setLoading(true);
-
     try {
       const cleanEmail = email.trim();
-
       if (mode === "register") {
         const cleanUsername = username.trim().toLowerCase();
-
         if (!firstName.trim() || !lastName.trim()) {
           throw new Error("Ad ve soyad alanlarını doldurun.");
         }
-
         if (password !== confirmPassword) {
           throw new Error("Şifreler eşleşmiyor!");
         }
-
         if (password.length < 6) {
           throw new Error("Şifreniz en az 6 karakter olmalıdır.");
         }
-
         if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
           throw new Error("Kullanıcı adı 3-20 karakter olmalıdır.");
         }
-
         const { error } = await supabase.auth.signUp({
           email: cleanEmail,
           password,
           options: {
-  emailRedirectTo: "https://cecen-daskup.bayammelik.workers.dev/",
-  data: {
-    first_name: firstName.trim(),
-    last_name: lastName.trim(),
-    username: cleanUsername,
-    display_name: `${firstName.trim()} ${lastName.trim()}`,
-  },
-},
+            emailRedirectTo: "https://cecen-daskup.bayammelik.workers.dev/",
+            data: {
+              first_name: firstName.trim(),
+              last_name: lastName.trim(),
+              username: cleanUsername,
+              display_name: `${firstName.trim()} ${lastName.trim()}`,
+            },
+          },
         });
-
         if (error) throw error;
-
         setMessage(
           "Kayıt başarılı! E-posta doğrulama bağlantısını kontrol edin."
         );
-
         setPassword("");
         setConfirmPassword("");
       } else {
@@ -1295,12 +1113,10 @@ useEffect(() => {
           email: cleanEmail,
           password,
         });
-
         if (error) throw error;
       }
     } catch (error) {
       const errorText = error.message?.toLowerCase() || "";
-
       if (
         errorText.includes("duplicate") ||
         errorText.includes("unique") ||
@@ -1314,74 +1130,66 @@ useEffect(() => {
       setLoading(false);
     }
   }
-const handlePasswordReset = async () => {
-  if (!email.trim()) {
-    setMessage("Önce e-posta adresinizi yazın.");
-    return;
-  }
 
-  setLoading(true);
-  setMessage("");
-
-  try {
-    const { error } = await supabase.auth.resetPasswordForEmail(
-      email,
-      {
-        redirectTo: window.location.origin,
-      }
-    );
-
-    if (error) {
-      setMessage(error.message);
-    } else {
-      setMessage("Şifre yenileme bağlantısı e-posta adresinize gönderildi.");
+  const handlePasswordReset = async () => {
+    if (!email.trim()) {
+      setMessage("Önce e-posta adresinizi yazın.");
+      return;
     }
-  } catch (error) {
-    setMessage(error.message);
-  } finally {
-    setLoading(false);
-  }
-};
+    setLoading(true);
+    setMessage("");
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(
+        email,
+        {
+          redirectTo: window.location.origin,
+        }
+      );
+      if (error) {
+        setMessage(error.message);
+      } else {
+        setMessage("Şifre yenileme bağlantısı e-posta adresinize gönderildi.");
+      }
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   // Yeni şifreyi kaydet
-const handleUpdatePassword = async (e) => {
-  e.preventDefault();
-  setMessage("");
+  const handleUpdatePassword = async (e) => {
+    e.preventDefault();
+    setMessage("");
+    if (newPassword.length < 6) {
+      setMessage("Şifreniz en az 6 karakter olmalıdır.");
+      return;
+    }
+    if (newPassword !== confirmNewPassword) {
+      setMessage("Şifreler eşleşmiyor.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+      if (error) throw error;
+      setNewPassword("");
+      setConfirmNewPassword("");
+      setIsResettingPassword(false);
+      setMessage("Şifreniz başarıyla güncellendi. Yeni şifrenizle giriş yapabilirsiniz.");
+    } catch (error) {
+      setMessage(error.message || "Şifre güncellenemedi.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  if (newPassword.length < 6) {
-    setMessage("Şifreniz en az 6 karakter olmalıdır.");
-    return;
-  }
-
-  if (newPassword !== confirmNewPassword) {
-    setMessage("Şifreler eşleşmiyor.");
-    return;
-  }
-
-  setLoading(true);
-
-  try {
-    const { error } = await supabase.auth.updateUser({
-      password: newPassword,
-    });
-
-    if (error) throw error;
-
-    setNewPassword("");
-    setConfirmNewPassword("");
-    setIsResettingPassword(false);
-    setMessage("Şifreniz başarıyla güncellendi. Yeni şifrenizle giriş yapabilirsiniz.");
-  } catch (error) {
-    setMessage(error.message || "Şifre güncellenemedi.");
-  } finally {
-    setLoading(false);
-  }
-};
   // Çıkış
   async function handleLogout() {
     setLoading(true);
-
     const { error } = await supabase.auth.signOut();
-
     if (error) {
       setMessage(error.message);
     } else {
@@ -1399,19 +1207,15 @@ const handleUpdatePassword = async (e) => {
       setActivePage("Akış");
       setMessage("");
     }
-
     setLoading(false);
   }
 
   // Gönderi oluştur
   async function createPost(e) {
     e.preventDefault();
-
     if (!postText.trim() || !user || loading) return;
-
     setLoading(true);
     setMessage("");
-
     try {
       const { data, error } = await supabase
         .from("posts")
@@ -1422,9 +1226,7 @@ const handleUpdatePassword = async (e) => {
         })
         .select()
         .single();
-
       if (error) throw error;
-
       const newPost = {
         id: data.id,
         user_id: data.user_id,
@@ -1436,7 +1238,6 @@ const handleUpdatePassword = async (e) => {
         liked: false,
         comments: [],
       };
-
       setPosts((prev) => [newPost, ...prev]);
       setPostText("");
       setMessage("Paylaşımın başarıyla yayınlandı!");
@@ -1450,10 +1251,8 @@ const handleUpdatePassword = async (e) => {
   // Gönderi düzenleme
   async function savePostEdit(postId) {
     if (!editingText.trim() || savingEdit) return;
-
     setSavingEdit(true);
     setMessage("");
-
     try {
       const { data, error } = await supabase
         .from("posts")
@@ -1462,9 +1261,7 @@ const handleUpdatePassword = async (e) => {
         .eq("user_id", user.id)
         .select()
         .single();
-
       if (error) throw error;
-
       setPosts((prev) =>
         prev.map((post) =>
           post.id === postId
@@ -1472,7 +1269,6 @@ const handleUpdatePassword = async (e) => {
             : post
         )
       );
-
       setEditingPost(null);
       setEditingText("");
       setOpenMenu(null);
@@ -1489,9 +1285,7 @@ const handleUpdatePassword = async (e) => {
     if (!window.confirm("Bu gönderiyi ve yorumlarını silmek istiyor musun?")) {
       return;
     }
-
     setMessage("");
-
     try {
       const { data, error } = await supabase
         .from("posts")
@@ -1499,15 +1293,12 @@ const handleUpdatePassword = async (e) => {
         .eq("id", postId)
         .eq("user_id", user.id)
         .select("id");
-
       if (error) throw error;
-
       if (!data || data.length === 0) {
         throw new Error(
           "Gönderi silinemedi. Yetkinizi veya RLS ayarlarını kontrol edin."
         );
       }
-
       setPosts((prev) => prev.filter((post) => post.id !== postId));
       setOpenMenu(null);
       setMessage("Gönderi silindi.");
@@ -1519,7 +1310,6 @@ const handleUpdatePassword = async (e) => {
   // Yorum silme
   async function deleteComment(postId, commentId) {
     if (!window.confirm("Bu yorumu silmek istiyor musun?")) return;
-
     try {
       const { data, error } = await supabase
         .from("comments")
@@ -1527,15 +1317,12 @@ const handleUpdatePassword = async (e) => {
         .eq("id", commentId)
         .eq("user_id", user.id)
         .select("id");
-
       if (error) throw error;
-
       if (!data || data.length === 0) {
         throw new Error(
           "Yorum silinemedi. Yalnızca kendi yorumunuzu silebilirsiniz."
         );
       }
-
       setPosts((prev) =>
         prev.map((post) =>
           post.id === postId
@@ -1548,7 +1335,6 @@ const handleUpdatePassword = async (e) => {
             : post
         )
       );
-
       setMessage("Yorum silindi.");
     } catch (error) {
       setMessage("Yorum silinemedi: " + error.message);
@@ -1558,9 +1344,7 @@ const handleUpdatePassword = async (e) => {
   // Beğeni
   async function likePost(postId) {
     if (!user || busyLikes[postId]) return;
-
     setBusyLikes((prev) => ({ ...prev, [postId]: true }));
-
     try {
       const { data: existingLike, error: checkError } = await supabase
         .from("likes")
@@ -1568,16 +1352,13 @@ const handleUpdatePassword = async (e) => {
         .eq("post_id", postId)
         .eq("user_id", user.id)
         .maybeSingle();
-
       if (checkError) throw checkError;
-
       if (existingLike) {
         const { error } = await supabase
           .from("likes")
           .delete()
           .eq("post_id", postId)
           .eq("user_id", user.id);
-
         if (error) throw error;
       } else {
         const { error } = await supabase
@@ -1586,17 +1367,13 @@ const handleUpdatePassword = async (e) => {
             post_id: postId,
             user_id: user.id,
           });
-
         if (error) throw error;
       }
-
       const { data: likes, error: likesError } = await supabase
         .from("likes")
         .select("post_id,user_id")
         .eq("post_id", postId);
-
       if (likesError) throw likesError;
-
       setPosts((prev) =>
         prev.map((post) =>
           post.id === postId
@@ -1618,11 +1395,8 @@ const handleUpdatePassword = async (e) => {
   // Yorum ekleme
   async function addComment(postId) {
     const content = commentTexts[postId]?.trim();
-
     if (!content || !user || busyComments[postId]) return;
-
     setBusyComments((prev) => ({ ...prev, [postId]: true }));
-
     try {
       const { data, error } = await supabase
         .from("comments")
@@ -1634,9 +1408,7 @@ const handleUpdatePassword = async (e) => {
         })
         .select()
         .single();
-
       if (error) throw error;
-
       setPosts((prev) =>
         prev.map((post) =>
           post.id === postId
@@ -1650,7 +1422,6 @@ const handleUpdatePassword = async (e) => {
             : post
         )
       );
-
       setCommentTexts((prev) => ({ ...prev, [postId]: "" }));
       setMessage("Yorumun başarıyla gönderildi.");
     } catch (error) {
@@ -1663,33 +1434,30 @@ const handleUpdatePassword = async (e) => {
   // Gönderi kartı
   function renderPost(post) {
     const isOwner = post.user_id === user.id;
-
     return (
       <article className="post-card" key={post.id}>
-       <div className="post-author">
-  <button
-    type="button"
-    className="post-avatar profile-link"
-    onClick={() => openUserProfile(post.user_id)}
-  >
-    {post.avatar_url ? (
-      <img src={post.avatar_url} alt="Profil fotoğrafı" />
-    ) : (
-      "🐺"
-    )}
-  </button>
-
-  <div>
-    <button
-      type="button"
-      className="profile-name-link"
-      onClick={() => openUserProfile(post.user_id)}
-    >
-      <strong>{post.author}</strong>
-    </button>
-    <small>{post.date}</small>
-  </div>
-
+        <div className="post-author">
+          <button
+            type="button"
+            className="post-avatar profile-link"
+            onClick={() => openUserProfile(post.user_id)}
+          >
+            {post.avatar_url ? (
+              <img src={post.avatar_url} alt="Profil fotoğrafı" />
+            ) : (
+              "🐺"
+            )}
+          </button>
+          <div>
+            <button
+              type="button"
+              className="profile-name-link"
+              onClick={() => openUserProfile(post.user_id)}
+            >
+              <strong>{post.author}</strong>
+            </button>
+            <small>{post.date}</small>
+          </div>
           {isOwner && (
             <div style={{ marginLeft: "auto", position: "relative" }}>
               <button
@@ -1708,7 +1476,6 @@ const handleUpdatePassword = async (e) => {
               >
                 ⋮
               </button>
-
               {openMenu === post.id && (
                 <div
                   style={{
@@ -1735,7 +1502,6 @@ const handleUpdatePassword = async (e) => {
                   >
                     ✏️ Düzenle
                   </button>
-
                   <button
                     type="button"
                     style={{ ...menuButtonStyle, color: "#c62828" }}
@@ -1748,7 +1514,6 @@ const handleUpdatePassword = async (e) => {
             </div>
           )}
         </div>
-
         {editingPost === post.id ? (
           <div style={{ marginTop: "12px" }}>
             <textarea
@@ -1757,7 +1522,6 @@ const handleUpdatePassword = async (e) => {
               rows={4}
               style={{ width: "100%", boxSizing: "border-box" }}
             />
-
             <button
               type="button"
               disabled={savingEdit || !editingText.trim()}
@@ -1765,7 +1529,6 @@ const handleUpdatePassword = async (e) => {
             >
               {savingEdit ? "Kaydediliyor..." : "Kaydet"}
             </button>
-
             <button
               type="button"
               onClick={() => {
@@ -1779,7 +1542,6 @@ const handleUpdatePassword = async (e) => {
         ) : (
           <p>{post.text}</p>
         )}
-
         <div className="post-actions">
           <button
             type="button"
@@ -1789,7 +1551,6 @@ const handleUpdatePassword = async (e) => {
             {post.liked ? "❤️ Beğeniyi Geri Çek" : "🤍 Beğen"}
             {" "}({post.likes})
           </button>
-
           <button
             type="button"
             onClick={() =>
@@ -1802,7 +1563,6 @@ const handleUpdatePassword = async (e) => {
             💬 Yorum ({post.comments.length})
           </button>
         </div>
-
         {openComments[post.id] && (
           <div className="comments-section">
             <div className="comments-list">
@@ -1814,7 +1574,6 @@ const handleUpdatePassword = async (e) => {
                 >
                   <strong>{comment.author}</strong>
                   <p>{comment.content}</p>
-
                   {comment.user_id === user.id && (
                     <button
                       type="button"
@@ -1835,12 +1594,10 @@ const handleUpdatePassword = async (e) => {
                   )}
                 </div>
               ))}
-
               {post.comments.length === 0 && (
                 <p>Henüz yorum yapılmamış.</p>
               )}
             </div>
-
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -1859,7 +1616,6 @@ const handleUpdatePassword = async (e) => {
                 }
                 required
               />
-
               <button
                 type="submit"
                 disabled={
@@ -1875,7 +1631,8 @@ const handleUpdatePassword = async (e) => {
       </article>
     );
   }
-   // Akış sekmesine göre gönderileri filtrele
+
+  // Akış sekmesine göre gönderileri filtrele
   const visiblePosts =
     feedTab === "community"
       ? posts
@@ -1905,7 +1662,8 @@ const handleUpdatePassword = async (e) => {
       </div>
     );
   }
- // Yeni şifre belirleme ekranı
+
+  // Yeni şifre belirleme ekranı
   if (isResettingPassword) {
     return (
       <section id="uyelik" className="auth-section">
@@ -1921,13 +1679,10 @@ const handleUpdatePassword = async (e) => {
               }}
             />
           </div>
-
           <h2>Yeni Şifre Belirle</h2>
-
           <p className="auth-description">
             Hesabınız için yeni bir şifre oluşturun.
           </p>
-
           <form onSubmit={handleUpdatePassword} className="auth-form">
             <input
               type="password"
@@ -1937,7 +1692,6 @@ const handleUpdatePassword = async (e) => {
               minLength={6}
               required
             />
-
             <input
               type="password"
               placeholder="Yeni şifrenizi tekrar yazın"
@@ -1946,7 +1700,6 @@ const handleUpdatePassword = async (e) => {
               minLength={6}
               required
             />
-
             <button
               type="submit"
               disabled={loading}
@@ -1955,7 +1708,6 @@ const handleUpdatePassword = async (e) => {
               {loading ? "Kaydediliyor..." : "YENİ ŞİFREMİ KAYDET"}
             </button>
           </form>
-
           {message && (
             <p className="auth-message">{message}</p>
           )}
@@ -1978,127 +1730,121 @@ const handleUpdatePassword = async (e) => {
           </div>
         </header>
         {showCulture && (
-  <div
-    onClick={() => setShowCulture(false)}
-    style={{
-      position: "fixed",
-      inset: 0,
-      background: "rgba(0, 0, 0, 0.7)",
-      zIndex: 9999,
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      padding: "20px",
-    }}
-  >
-    <div
-      onClick={(e) => e.stopPropagation()}
-      style={{
-        position: "relative",
-        background: "#fff",
-        width: "100%",
-        maxWidth: "850px",
-        maxHeight: "85vh",
-        overflowY: "auto",
-        borderRadius: "16px",
-        padding: "30px",
-        boxSizing: "border-box",
-      }}
-    >
-      <button
-        type="button"
-        onClick={() => setShowCulture(false)}
-        style={{
-          position: "sticky",
-          top: 0,
-          float: "right",
-          background: "#c62828",
-          color: "#fff",
-          border: "none",
-          borderRadius: "8px",
-          padding: "9px 15px",
-          cursor: "pointer",
-          fontWeight: "bold",
-          zIndex: 2,
-        }}
-      >
-        ✕ Kapat
-      </button>
-
-      {kulturumuzIcerigi}
-    </div>
-  </div>
-)}
-{showAbout && (
-  <div
-    onClick={() => setShowAbout(false)}
-    style={{
-      position: "fixed",
-      inset: 0,
-      background: "rgba(0, 0, 0, 0.7)",
-      zIndex: 9999,
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      padding: "20px",
-    }}
-  >
-    <div
-      onClick={(e) => e.stopPropagation()}
-      style={{
-        position: "relative",
-        background: "#fff",
-        width: "100%",
-        maxWidth: "850px",
-        maxHeight: "85vh",
-        overflowY: "auto",
-        borderRadius: "16px",
-        padding: "30px",
-        boxSizing: "border-box",
-      }}
-    >
-      <button
-        type="button"
-        onClick={() => setShowAbout(false)}
-        style={{
-          position: "sticky",
-          top: 0,
-          float: "right",
-          background: "#c62828",
-          color: "#fff",
-          border: "none",
-          borderRadius: "8px",
-          padding: "9px 15px",
-          cursor: "pointer",
-          fontWeight: "bold",
-          zIndex: 2,
-        }}
-      >
-        ✕ Kapat
-      </button>
-
-      {hakkimizdaIcerigi}
-    </div>
-  </div>
-)}
+          <div
+            onClick={() => setShowCulture(false)}
+            style={{
+              position: "fixed",
+              inset: 0,
+              background: "rgba(0, 0, 0, 0.7)",
+              zIndex: 9999,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              padding: "20px",
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                position: "relative",
+                background: "#fff",
+                width: "100%",
+                maxWidth: "850px",
+                maxHeight: "85vh",
+                overflowY: "auto",
+                borderRadius: "16px",
+                padding: "30px",
+                boxSizing: "border-box",
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setShowCulture(false)}
+                style={{
+                  position: "sticky",
+                  top: 0,
+                  float: "right",
+                  background: "#c62828",
+                  color: "#fff",
+                  border: "none",
+                  borderRadius: "8px",
+                  padding: "9px 15px",
+                  cursor: "pointer",
+                  fontWeight: "bold",
+                  zIndex: 2,
+                }}
+              >
+                ✕ Kapat
+              </button>
+              {kulturumuzIcerigi}
+            </div>
+          </div>
+        )}
+        {showAbout && (
+          <div
+            onClick={() => setShowAbout(false)}
+            style={{
+              position: "fixed",
+              inset: 0,
+              background: "rgba(0, 0, 0, 0.7)",
+              zIndex: 9999,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              padding: "20px",
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                position: "relative",
+                background: "#fff",
+                width: "100%",
+                maxWidth: "850px",
+                maxHeight: "85vh",
+                overflowY: "auto",
+                borderRadius: "16px",
+                padding: "30px",
+                boxSizing: "border-box",
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setShowAbout(false)}
+                style={{
+                  position: "sticky",
+                  top: 0,
+                  float: "right",
+                  background: "#c62828",
+                  color: "#fff",
+                  border: "none",
+                  borderRadius: "8px",
+                  padding: "9px 15px",
+                  cursor: "pointer",
+                  fontWeight: "bold",
+                  zIndex: 2,
+                }}
+              >
+                ✕ Kapat
+              </button>
+              {hakkimizdaIcerigi}
+            </div>
+          </div>
+        )}
         <div className="social-layout">
           <aside className="social-sidebar">
             <div className="member-info">
               <div className="member-avatar">🐺</div>
-
               <strong>
                 {profile?.first_name ||
                   user.user_metadata?.first_name || "Üye"}{" "}
                 {profile?.last_name ||
                   user.user_metadata?.last_name || ""}
               </strong>
-
               <small>@{getUsername() || "üye"}</small>
               <small>{user.email}</small>
             </div>
-
             <h3>MENÜ</h3>
-
             {menuItems.map((item, index) => (
               <React.Fragment key={item.name}>
                 {index === 7 && (
@@ -2106,7 +1852,6 @@ const handleUpdatePassword = async (e) => {
                     DİĞER BÖLÜMLER
                   </h3>
                 )}
-
                 <button
                   type="button"
                   className={
@@ -2114,27 +1859,22 @@ const handleUpdatePassword = async (e) => {
                       ? "side-link active"
                       : "side-link"
                   }
-                 onClick={async () => {
-  if (item.name === "Kültürümüz") {
-    setShowCulture(true);
-    return;
-  }
-
-  if (item.name === "Hakkımızda") {
-    setShowAbout(true);
-    return;
-  }
-
-  setActivePage(item.name);
-  setMessage("");
-
+                  onClick={async () => {
+                    if (item.name === "Kültürümüz") {
+                      setShowCulture(true);
+                      return;
+                    }
+                    if (item.name === "Hakkımızda") {
+                      setShowAbout(true);
+                      return;
+                    }
+                    setActivePage(item.name);
+                    setMessage("");
                     if (item.name === "Arkadaşlar") {
                       loadFriendships();
                     }
-
                     if (item.name === "Mesajlar") {
                       setIncomingNotice("");
-
                       if (
                         "Notification" in window &&
                         Notification.permission === "default"
@@ -2145,14 +1885,12 @@ const handleUpdatePassword = async (e) => {
                           console.error("Bildirim izni alınamadı:", error);
                         }
                       }
-
                       fetchUnreadCount();
                     }
                   }}
                 >
                   <span>{item.icon}</span>
                   <span>{item.name}</span>
-
                   {item.name === "Mesajlar" && unreadCount > 0 && (
                     <span
                       style={{
@@ -2175,32 +1913,31 @@ const handleUpdatePassword = async (e) => {
                     </span>
                   )}
                   {item.name === "Bildirimler" && incomingProfiles.length > 0 && (
-  <span
-    style={{
-      background: "#e53935",
-      color: "#fff",
-      borderRadius: "50%",
-      minWidth: "21px",
-      height: "21px",
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
-      fontSize: "12px",
-      fontWeight: "bold",
-      marginLeft: "auto",
-      padding: "0 4px",
-      boxSizing: "border-box",
-    }}
-  >
-    {incomingProfiles.length > 99
-      ? "99+"
-      : incomingProfiles.length}
-  </span>
-)}
+                    <span
+                      style={{
+                        background: "#e53935",
+                        color: "#fff",
+                        borderRadius: "50%",
+                        minWidth: "21px",
+                        height: "21px",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: "12px",
+                        fontWeight: "bold",
+                        marginLeft: "auto",
+                        padding: "0 4px",
+                        boxSizing: "border-box",
+                      }}
+                    >
+                      {incomingProfiles.length > 99
+                        ? "99+"
+                        : incomingProfiles.length}
+                    </span>
+                  )}
                 </button>
               </React.Fragment>
             ))}
-
             <button
               type="button"
               className="side-logout"
@@ -2210,7 +1947,6 @@ const handleUpdatePassword = async (e) => {
               🚪 Çıkış Yap
             </button>
           </aside>
-
           <main className="social-main">
             <div className="social-welcome">
               <h2>
@@ -2219,325 +1955,290 @@ const handleUpdatePassword = async (e) => {
                   user.user_metadata?.first_name ||
                   "ÇEÇEN DASKÜP üyesi"}! 🐺
               </h2>
-
               <p>
                 ÇEÇEN DASKÜP ailesine hoş geldin.
                 Birlikte daha güçlüyüz!
               </p>
             </div>
             {friendRequestNotice && (
-  <div
-    style={{
-      background: "#e8f5e9",
-      color: "#256b35",
-      padding: "14px",
-      borderRadius: "10px",
-      marginBottom: "15px",
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      gap: "10px",
-    }}
-  >
-    <strong>🔔 {friendRequestNotice}</strong>
-
-    <button
-      type="button"
-      onClick={() => {
-        setFriendRequestNotice("");
-        setActivePage("Arkadaşlar");
-      }}
-    >
-      Görüntüle
-    </button>
-  </div>
-)}
-
+              <div
+                style={{
+                  background: "#e8f5e9",
+                  color: "#256b35",
+                  padding: "14px",
+                  borderRadius: "10px",
+                  marginBottom: "15px",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "10px",
+                }}
+              >
+                <strong>🔔 {friendRequestNotice}</strong>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFriendRequestNotice("");
+                    setActivePage("Arkadaşlar");
+                  }}
+                >
+                  Görüntüle
+                </button>
+              </div>
+            )}
             {/* ANA AKIŞ */}
-           {activePage === "Akış" && (
-  <div className="feed">
-  <div
-    style={{
-      display: "flex",
-      gap: "10px",
-      marginBottom: "20px",
-      flexWrap: "wrap",
-    }}
-  >
-    <button
-      type="button"
-      onClick={() => setFeedTab("community")}
-      style={{
-        flex: 1,
-        padding: "12px 18px",
-        border: "none",
-        borderRadius: "9px",
-        cursor: "pointer",
-        fontWeight: "bold",
-        background: feedTab === "community" ? "#218838" : "#e8e8e8",
-        color: feedTab === "community" ? "#fff" : "#333",
-      }}
-    >
-      🌍 Topluluk
-      <small style={{ display: "block", fontWeight: "normal" }}>
-        Herkesin paylaşımları
-      </small>
-    </button>
+            {activePage === "Akış" && (
+              <div className="feed">
+                <div
+                  style={{
+                    display: "flex",
+                    gap: "10px",
+                    marginBottom: "20px",
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setFeedTab("community")}
+                    style={{
+                      flex: 1,
+                      padding: "12px 18px",
+                      border: "none",
+                      borderRadius: "9px",
+                      cursor: "pointer",
+                      fontWeight: "bold",
+                      background: feedTab === "community" ? "#218838" : "#e8e8e8",
+                      color: feedTab === "community" ? "#fff" : "#333",
+                    }}
+                  >
+                    🌍 Topluluk
+                    <small style={{ display: "block", fontWeight: "normal" }}>
+                      Herkesin paylaşımları
+                    </small>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFeedTab("friends")}
+                    style={{
+                      flex: 1,
+                      padding: "12px 18px",
+                      border: "none",
+                      borderRadius: "9px",
+                      cursor: "pointer",
+                      fontWeight: "bold",
+                      background: feedTab === "friends" ? "#218838" : "#e8e8e8",
+                      color: feedTab === "friends" ? "#fff" : "#333",
+                    }}
+                  >
+                    👥 Arkadaşlarım
+                    <small style={{ display: "block", fontWeight: "normal" }}>
+                      Sadece arkadaşların
+                    </small>
+                  </button>
+                </div>
+                <form
+                  onSubmit={createPost}
+                  className="feed"
+                  style={{
+                    marginBottom: "20px",
+                    padding: "20px",
+                  }}
+                >
+                  <h3 style={{ marginBottom: "12px" }}>
+                    🐺 Aklından neler geçiyor?
+                  </h3>
+                  <textarea
+                    value={postText}
+                    onChange={(e) => setPostText(e.target.value)}
+                    placeholder="Bir şeyler paylaş..."
+                    rows={4}
+                    required
+                    style={{
+                      width: "100%",
+                      padding: "14px",
+                      borderRadius: "10px",
+                      border: "1px solid #ddd",
+                      resize: "vertical",
+                      boxSizing: "border-box",
+                      fontSize: "15px",
+                      fontFamily: "Arial, sans-serif",
+                      marginBottom: "12px",
+                    }}
+                  />
+                  <button
+                    type="submit"
+                    disabled={loading || !postText.trim()}
+                    style={{
+                      background: "#218838",
+                      color: "white",
+                      border: "none",
+                      borderRadius: "8px",
+                      padding: "12px 24px",
+                      fontWeight: "bold",
+                      cursor: loading || !postText.trim()
+                        ? "not-allowed"
+                        : "pointer",
+                      opacity: loading || !postText.trim() ? 0.6 : 1,
+                    }}
+                  >
+                    {loading ? "Paylaşılıyor..." : "📢 Paylaş"}
+                  </button>
+                </form>
+                <h3>
+                  {feedTab === "community"
+                    ? "🌍 Topluluk Paylaşımları"
+                    : "👥 Arkadaşlarımın Paylaşımları"}
+                </h3>
+                {postsLoading && <p>Gönderiler yükleniyor...</p>}
+                {!postsLoading && visiblePosts.length === 0 && (
+                  <div className="empty-feed">
+                    <span>🐺</span>
+                    <h3>
+                      {feedTab === "community"
+                        ? "Henüz paylaşım yok."
+                        : "Arkadaşlarının henüz paylaşımı yok."}
+                    </h3>
+                    <p>
+                      {feedTab === "community"
+                        ? "İlk paylaşımı sen yap!"
+                        : "Arkadaşların paylaşım yaptığında burada görebileceksin."}
+                    </p>
+                  </div>
+                )}
+                {visiblePosts.map(renderPost)}
+              </div>
+            )}
 
-    <button
-      type="button"
-      onClick={() => setFeedTab("friends")}
-      style={{
-        flex: 1,
-        padding: "12px 18px",
-        border: "none",
-        borderRadius: "9px",
-        cursor: "pointer",
-        fontWeight: "bold",
-        background: feedTab === "friends" ? "#218838" : "#e8e8e8",
-        color: feedTab === "friends" ? "#fff" : "#333",
-      }}
-    >
-      👥 Arkadaşlarım
-      <small style={{ display: "block", fontWeight: "normal" }}>
-        Sadece arkadaşların
-      </small>
-    </button>
-  </div>
-     {/* GÖNDERİ PAYLAŞMA KUTUSU */}
-  <form
-    onSubmit={createPost}
-    className="feed"
-    style={{
-      marginBottom: "20px",
-      padding: "20px",
-    }}
-  >
-    <h3 style={{ marginBottom: "12px" }}>
-      🐺 Aklından neler geçiyor?
-    </h3>
+            {/* PROFİLİM */}
+            {activePage === "Profilim" && (
+              <div className="profile-page">
+                <div className="profile-card">
+                  <div className="profile-left">
+                    <div className="profile-avatar-wrapper">
+                      {profile?.avatar_url ? (
+                        <img
+                          src={profile.avatar_url}
+                          alt="Profil fotoğrafı"
+                          className="profile-avatar-image"
+                        />
+                      ) : (
+                        <div className="profile-avatar-placeholder">
+                          🐺
+                        </div>
+                      )}
+                    </div>
+                    <h2>
+                      {profile?.first_name || user.user_metadata?.first_name}{" "}
+                      {profile?.last_name || user.user_metadata?.last_name}
+                    </h2>
+                    <p className="profile-username">
+                      @{getUsername()}
+                    </p>
+                  </div>
+                  <div className="avatar-controls">
+                    <input
+                      ref={avatarInputRef}
+                      type="file"
+                      accept="image/*"
+                      onChange={uploadAvatar}
+                      style={{ display: "none" }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => avatarInputRef.current?.click()}
+                      disabled={avatarLoading}
+                    >
+                      {avatarLoading
+                        ? "İşleniyor..."
+                        : profile?.avatar_url
+                          ? "📷 Fotoğrafı Değiştir"
+                          : "📷 Fotoğraf Ekle"}
+                    </button>
+                    {profile?.avatar_url && (
+                      <button
+                        type="button"
+                        onClick={removeAvatar}
+                        disabled={avatarLoading}
+                      >
+                        🗑️ Fotoğrafı Kaldır
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="feed">
+                  <h3>📢 Paylaşımlarım</h3>
+                  {posts.filter((p) => p.user_id === user.id).length === 0
+                    ? <p>Henüz bir paylaşım yapmadınız.</p>
+                    : posts
+                        .filter((p) => p.user_id === user.id)
+                        .map(renderPost)}
+                </div>
+              </div>
+            )}
 
-    <textarea
-      value={postText}
-      onChange={(e) => setPostText(e.target.value)}
-      placeholder="Bir şeyler paylaş..."
-      rows={4}
-      required
-      style={{
-        width: "100%",
-        padding: "14px",
-        borderRadius: "10px",
-        border: "1px solid #ddd",
-        resize: "vertical",
-        boxSizing: "border-box",
-        fontSize: "15px",
-        fontFamily: "Arial, sans-serif",
-        marginBottom: "12px",
-      }}
-    />
-
-    <button
-      type="submit"
-      disabled={loading || !postText.trim()}
-      style={{
-        background: "#218838",
-        color: "white",
-        border: "none",
-        borderRadius: "8px",
-        padding: "12px 24px",
-        fontWeight: "bold",
-        cursor: loading || !postText.trim()
-          ? "not-allowed"
-          : "pointer",
-        opacity: loading || !postText.trim() ? 0.6 : 1,
-      }}
-    >
-      {loading ? "Paylaşılıyor..." : "📢 Paylaş"}
-    </button>
-  </form>
-
-  <h3>
-    {feedTab === "community"
-      ? "🌍 Topluluk Paylaşımları"
-      : "👥 Arkadaşlarımın Paylaşımları"}
-  </h3>
-
-  {postsLoading && <p>Gönderiler yükleniyor...</p>}
-
-  {!postsLoading && visiblePosts.length === 0 && (
-    <div className="empty-feed">
-      <span>🐺</span>
-      <h3>
-        {feedTab === "community"
-          ? "Henüz paylaşım yok."
-          : "Arkadaşlarının henüz paylaşımı yok."}
-      </h3>
-      <p>
-        {feedTab === "community"
-          ? "İlk paylaşımı sen yap!"
-          : "Arkadaşların paylaşım yaptığında burada görebileceksin."}
-      </p>
-    </div>
-  )}
-
-  {visiblePosts.map(renderPost)}
- </div>
-)}
-            
-         {/* PROFİLİM */}
-{activePage === "Profilim" && (
-  <div className="profile-page">
-
-    <div className="profile-card">
-
-      <div className="profile-left">
-
-        <div className="profile-avatar-wrapper">
-          {profile?.avatar_url ? (
-            <img
-              src={profile.avatar_url}
-              alt="Profil fotoğrafı"
-              className="profile-avatar-image"
-            />
-          ) : (
-            <div className="profile-avatar-placeholder">
-              🐺
-            </div>
-          )}
-        </div>
-
-        <h2>
-          {profile?.first_name || user.user_metadata?.first_name}{" "}
-          {profile?.last_name || user.user_metadata?.last_name}
-        </h2>
-
-        <p className="profile-username">
-          @{getUsername()}
-        </p>
-
-      </div>
-
-      <div className="avatar-controls">
-
-        <input
-          ref={avatarInputRef}
-          type="file"
-          accept="image/*"
-          onChange={uploadAvatar}
-          style={{ display: "none" }}
-        />
-
-        <button
-          type="button"
-          onClick={() => avatarInputRef.current?.click()}
-          disabled={avatarLoading}
-        >
-          {avatarLoading
-            ? "İşleniyor..."
-            : profile?.avatar_url
-              ? "📷 Fotoğrafı Değiştir"
-              : "📷 Fotoğraf Ekle"}
-        </button>
-
-        {profile?.avatar_url && (
-          <button
-            type="button"
-            onClick={removeAvatar}
-            disabled={avatarLoading}
-          >
-            🗑️ Fotoğrafı Kaldır
-          </button>
-        )}
-
-      </div>
-
-    </div>
-
-    <div className="feed">
-      <h3>📢 Paylaşımlarım</h3>
-
-      {posts.filter((p) => p.user_id === user.id).length === 0
-        ? <p>Henüz bir paylaşım yapmadınız.</p>
-        : posts
-            .filter((p) => p.user_id === user.id)
-            .map(renderPost)}
-    </div>
-
-  </div>
-)}
             {/* BAŞKA BİR ÜYENİN PROFİLİ */}
-{activePage === "ÜyeProfili" && (
-  <div className="profile-page">
+            {activePage === "ÜyeProfili" && (
+              <div className="profile-page">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setViewedProfile(null);
+                    setActivePage("Akış");
+                  }}
+                >
+                  ← Akışa Dön
+                </button>
+                {viewedProfileLoading ? (
+                  <p>Profil yükleniyor...</p>
+                ) : viewedProfile ? (
+                  <>
+                    <div className="profile-card">
+                      <div className="profile-left">
+                        <div className="profile-avatar-wrapper">
+                          {viewedProfile.avatar_url ? (
+                            <img
+                              src={viewedProfile.avatar_url}
+                              alt="Profil fotoğrafı"
+                            />
+                          ) : (
+                            <div>🐺</div>
+                          )}
+                        </div>
+                        <h2>
+                          {viewedProfile.first_name || ""}{" "}
+                          {viewedProfile.last_name || ""}
+                        </h2>
+                        <p className="profile-username">
+                          @{viewedProfile.username || ""}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="feed">
+                      <h3>📢 Gönderileri</h3>
+                      {posts.filter(
+                        (post) => post.user_id === viewedProfile.id
+                      ).length === 0 ? (
+                        <p>Bu kullanıcının henüz gönderisi bulunmuyor.</p>
+                      ) : (
+                        posts
+                          .filter(
+                            (post) => post.user_id === viewedProfile.id
+                          )
+                          .map(renderPost)
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <p>Profil bilgileri bulunamadı.</p>
+                )}
+              </div>
+            )}
 
-    <button
-      type="button"
-      onClick={() => {
-        setViewedProfile(null);
-        setActivePage("Akış");
-      }}
-    >
-      ← Akışa Dön
-    </button>
-
-    {viewedProfileLoading ? (
-      <p>Profil yükleniyor...</p>
-    ) : viewedProfile ? (
-      <>
-        <div className="profile-card">
-          <div className="profile-left">
-
-            <div className="profile-avatar-wrapper">
-              {viewedProfile.avatar_url ? (
-                <img
-                  src={viewedProfile.avatar_url}
-                  alt="Profil fotoğrafı"
-                />
-              ) : (
-                <div>🐺</div>
-              )}
-            </div>
-
-            <h2>
-              {viewedProfile.first_name || ""}{" "}
-              {viewedProfile.last_name || ""}
-            </h2>
-
-            <p className="profile-username">
-              @{viewedProfile.username || ""}
-            </p>
-
-          </div>
-        </div>
-
-        <div className="feed">
-          <h3>📢 Gönderileri</h3>
-
-          {posts.filter(
-            (post) => post.user_id === viewedProfile.id
-          ).length === 0 ? (
-            <p>Bu kullanıcının henüz gönderisi bulunmuyor.</p>
-          ) : (
-            posts
-              .filter(
-                (post) => post.user_id === viewedProfile.id
-              )
-              .map(renderPost)
-          )}
-        </div>
-      </>
-    ) : (
-      <p>Profil bilgileri bulunamadı.</p>
-    )}
-
-  </div>
-)}
-            
             {/* ÖZEL MESAJLAR */}
             {activePage === "Mesajlar" && (
               <div className="friends-page">
                 <div className="feed">
                   <h3>💬 Özel Mesajlar</h3>
-
                   {incomingNotice && (
                     <div
                       style={{
@@ -2551,9 +2252,7 @@ const handleUpdatePassword = async (e) => {
                       {incomingNotice}
                     </div>
                   )}
-
                   <p>Arkadaşlarından biriyle sohbet etmeye başla.</p>
-
                   {friendProfiles.length === 0 ? (
                     <p>Henüz arkadaşın bulunmuyor.</p>
                   ) : (
@@ -2569,37 +2268,34 @@ const handleUpdatePassword = async (e) => {
                         }}
                       >
                         <div style={{ flex: 1, minWidth: 0 }}>
-  <strong>
-    {friend.first_name} {friend.last_name}
-  </strong>
-
-  <p>@{friend.username}</p>
-</div>
-
-{unreadBySender[friend.id] > 0 && (
-  <span
-    style={{
-      background: "#e53935",
-      color: "#fff",
-      borderRadius: "20px",
-      minWidth: "24px",
-      height: "24px",
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
-      fontSize: "12px",
-      fontWeight: "bold",
-      padding: "0 7px",
-      boxSizing: "border-box",
-      flexShrink: 0,
-    }}
-  >
-    {unreadBySender[friend.id] > 99
-      ? "99+"
-      : unreadBySender[friend.id]}
-  </span>
-)}
-
+                          <strong>
+                            {friend.first_name} {friend.last_name}
+                          </strong>
+                          <p>@{friend.username}</p>
+                        </div>
+                        {unreadBySender[friend.id] > 0 && (
+                          <span
+                            style={{
+                              background: "#e53935",
+                              color: "#fff",
+                              borderRadius: "20px",
+                              minWidth: "24px",
+                              height: "24px",
+                              display: "inline-flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              fontSize: "12px",
+                              fontWeight: "bold",
+                              padding: "0 7px",
+                              boxSizing: "border-box",
+                              flexShrink: 0,
+                            }}
+                          >
+                            {unreadBySender[friend.id] > 99
+                              ? "99+"
+                              : unreadBySender[friend.id]}
+                          </span>
+                        )}
                         <button
                           type="button"
                           onClick={() => {
@@ -2615,20 +2311,17 @@ const handleUpdatePassword = async (e) => {
                     ))
                   )}
                 </div>
-
                 {selectedFriend && (
                   <div className="feed" style={{ marginTop: "20px" }}>
                     <h3>
                       💬 {selectedFriend.first_name} {selectedFriend.last_name}
                     </h3>
-
                     <button
                       type="button"
                       onClick={() => setSelectedFriend(null)}
                     >
                       ← Sohbeti Kapat
                     </button>
-
                     <div
                       style={{
                         minHeight: "250px",
@@ -2684,7 +2377,6 @@ const handleUpdatePassword = async (e) => {
                         ))
                       )}
                     </div>
-
                     <form
                       onSubmit={sendMessage}
                       style={{
@@ -2700,7 +2392,6 @@ const handleUpdatePassword = async (e) => {
                         onChange={(e) => setMessageText(e.target.value)}
                         style={{ flex: 1, minWidth: 0 }}
                       />
-
                       <button
                         type="submit"
                         disabled={sendingMessage || !messageText.trim()}
@@ -2718,7 +2409,6 @@ const handleUpdatePassword = async (e) => {
               <div className="friends-page">
                 <div className="feed">
                   <h3>👥 Üye Ara</h3>
-
                   <div className="member-search">
                     <input
                       type="text"
@@ -2732,7 +2422,6 @@ const handleUpdatePassword = async (e) => {
                         }
                       }}
                     />
-
                     <button
                       type="button"
                       onClick={searchMembers}
@@ -2741,9 +2430,7 @@ const handleUpdatePassword = async (e) => {
                       {searchLoading ? "Aranıyor..." : "🔍 Ara"}
                     </button>
                   </div>
-
                   {searchLoading && <p>Üyeler aranıyor...</p>}
-
                   {!searchLoading &&
                     searchResults.map((member) => {
                       const existing = friendships.find(
@@ -2753,7 +2440,6 @@ const handleUpdatePassword = async (e) => {
                           (item.requester_id === member.id &&
                             item.receiver_id === user.id)
                       );
-
                       return (
                         <div
                           className="comment-item"
@@ -2772,7 +2458,6 @@ const handleUpdatePassword = async (e) => {
                             </strong>
                             <p>@{member.username}</p>
                           </div>
-
                           <button
                             type="button"
                             onClick={() => sendFriendRequest(member.id)}
@@ -2789,7 +2474,6 @@ const handleUpdatePassword = async (e) => {
                         </div>
                       );
                     })}
-
                   {!searchLoading &&
                     memberSearch.trim() &&
                     searchResults.length === 0 && (
@@ -2798,74 +2482,68 @@ const handleUpdatePassword = async (e) => {
                 </div>
 
                 {/* ARKADAŞLARIM */}
-<div className="feed">
-  <h3>👥 Arkadaşlarım</h3>
+                <div className="feed">
+                  <h3>👥 Arkadaşlarım</h3>
+                  {friendProfiles.length === 0 ? (
+                    <p>Henüz arkadaşınız bulunmuyor.</p>
+                  ) : (
+                    friendProfiles.map((friend) => (
+                      <div
+                        className="comment-item"
+                        key={friend.id}
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          gap: "10px",
+                          flexWrap: "wrap",
+                        }}
+                      >
+                        <div>
+                          <strong>
+                            {friend.first_name} {friend.last_name}
+                          </strong>
+                          <p>@{friend.username}</p>
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "6px",
+                              marginTop: "5px",
+                              fontSize: "12px",
+                              color: isOnline(friend.last_seen_at)
+                                ? "#16a34a"
+                                : "#888",
+                            }}
+                          >
+                            <span
+                              style={{
+                                width: "9px",
+                                height: "9px",
+                                borderRadius: "50%",
+                                background: isOnline(friend.last_seen_at)
+                                  ? "#22c55e"
+                                  : "#9ca3af",
+                                display: "inline-block",
+                              }}
+                            />
+                            {formatLastSeen(friend.last_seen_at)}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => removeFriend(friend.id)}
+                        >
+                          🗑️ Arkadaşı Sil
+                        </button>
+                      </div>
+                    ))
+                  )}
+                </div>
 
-  {friendProfiles.length === 0 ? (
-    <p>Henüz arkadaşınız bulunmuyor.</p>
-  ) : (
-    friendProfiles.map((friend) => (
-      <div
-        className="comment-item"
-        key={friend.id}
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: "10px",
-          flexWrap: "wrap",
-        }}
-      >
-        <div>
-          <strong>
-            {friend.first_name} {friend.last_name}
-          </strong>
-
-          <p>@{friend.username}</p>
-
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              marginTop: "5px",
-              fontSize: "12px",
-              color: isOnline(friend.last_seen_at)
-                ? "#16a34a"
-                : "#888",
-            }}
-          >
-            <span
-              style={{
-                width: "9px",
-                height: "9px",
-                borderRadius: "50%",
-                background: isOnline(friend.last_seen_at)
-                  ? "#22c55e"
-                  : "#9ca3af",
-                display: "inline-block",
-              }}
-            />
-
-            {formatLastSeen(friend.last_seen_at)}
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => removeFriend(friend.id)}
-        >
-          🗑️ Arkadaşı Sil
-        </button>
-      </div>
-    ))
-  )}
-</div>
-                
-            {/* GELEN ARKADAŞLIK İSTEKLERİ */}
+                {/* GELEN ARKADAŞLIK İSTEKLERİ */}
                 <div className="feed">
                   <h3>📩 Gelen Arkadaşlık İstekleri</h3>
-
                   {incomingProfiles.length === 0 ? (
                     <p>Bekleyen arkadaşlık isteğiniz yok.</p>
                   ) : (
@@ -2874,9 +2552,7 @@ const handleUpdatePassword = async (e) => {
                         <strong>
                           {profile.first_name} {profile.last_name}
                         </strong>
-
                         <p>@{profile.username}</p>
-
                         <button
                           type="button"
                           onClick={() =>
@@ -2885,7 +2561,6 @@ const handleUpdatePassword = async (e) => {
                         >
                           ✅ Kabul Et
                         </button>
-
                         <button
                           type="button"
                           onClick={() =>
@@ -2902,7 +2577,6 @@ const handleUpdatePassword = async (e) => {
                 {/* GÖNDERDİĞİM İSTEKLER */}
                 <div className="feed">
                   <h3>📨 Gönderdiğim İstekler</h3>
-
                   {friendships.filter(
                     (item) =>
                       item.requester_id === user.id &&
@@ -2920,7 +2594,6 @@ const handleUpdatePassword = async (e) => {
                         const target = searchResults.find(
                           (member) => member.id === item.receiver_id
                         );
-
                         return (
                           <div className="comment-item" key={item.id}>
                             <p>
@@ -2928,7 +2601,6 @@ const handleUpdatePassword = async (e) => {
                                 ? `@${target.username}`
                                 : "Bekleyen arkadaşlık isteği"}
                             </p>
-
                             <button
                               type="button"
                               onClick={() => cancelFriendRequest(item.id)}
@@ -2943,108 +2615,101 @@ const handleUpdatePassword = async (e) => {
                 </div>
               </div>
             )}
+
             {/* BİLDİRİMLER */}
-{activePage === "Bildirimler" && (
-  <div className="friends-page">
-    <div className="feed">
-      <h3>🔔 Bildirimler</h3>
+            {activePage === "Bildirimler" && (
+              <div className="friends-page">
+                <div className="feed">
+                  <h3>🔔 Bildirimler</h3>
+                  <div
+                    style={{
+                      padding: "15px",
+                      background: "#f4f5f7",
+                      borderRadius: "10px",
+                      marginBottom: "15px",
+                    }}
+                  >
+                    <h4>🖥️ Tarayıcı Bildirimleri</h4>
+                    <p>
+                      Arkadaşlık istekleri geldiğinde tarayıcından
+                      bildirim almak için izin verebilirsin.
+                    </p>
+                    {notificationPermission === "granted" ? (
+                      <p style={{ color: "green" }}>
+                        ✅ Tarayıcı bildirimleri etkin.
+                      </p>
+                    ) : notificationPermission === "denied" ? (
+                      <p>
+                        Tarayıcı bildirimleri engellenmiş.
+                        Tarayıcı ayarlarından izin vermen gerekiyor.
+                      </p>
+                    ) : notificationPermission === "unsupported" ? (
+                      <p>Bu tarayıcı bildirimleri desteklemiyor.</p>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={requestBrowserNotificationPermission}
+                      >
+                        🔔 Bildirimleri Etkinleştir
+                      </button>
+                    )}
+                  </div>
+                  <h3>📩 Arkadaşlık İstekleri</h3>
+                  {incomingProfiles.length === 0 ? (
+                    <p>Şu anda yeni bir arkadaşlık isteğin yok. 🐺</p>
+                  ) : (
+                    incomingProfiles.map((person) => (
+                      <div
+                        className="comment-item"
+                        key={person.id}
+                      >
+                        <strong>
+                          {person.first_name} {person.last_name}
+                        </strong>
+                        <p>@{person.username}</p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            respondFriendRequest(person.id, "accepted")
+                          }
+                        >
+                          ✅ Kabul Et
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            respondFriendRequest(person.id, "rejected")
+                          }
+                        >
+                          ❌ Reddet
+                        </button>
+                      </div>
+                    ))
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setActivePage("Arkadaşlar")}
+                    style={{ marginTop: "15px" }}
+                  >
+                    👥 Arkadaşlar Sayfasına Git
+                  </button>
+                </div>
+              </div>
+            )}
 
-      <div
-        style={{
-          padding: "15px",
-          background: "#f4f5f7",
-          borderRadius: "10px",
-          marginBottom: "15px",
-        }}
-      >
-        <h4>🖥️ Tarayıcı Bildirimleri</h4>
-
-        <p>
-          Arkadaşlık istekleri geldiğinde tarayıcından
-          bildirim almak için izin verebilirsin.
-        </p>
-
-        {notificationPermission === "granted" ? (
-          <p style={{ color: "green" }}>
-            ✅ Tarayıcı bildirimleri etkin.
-          </p>
-        ) : notificationPermission === "denied" ? (
-          <p>
-            Tarayıcı bildirimleri engellenmiş.
-            Tarayıcı ayarlarından izin vermen gerekiyor.
-          </p>
-        ) : notificationPermission === "unsupported" ? (
-          <p>Bu tarayıcı bildirimleri desteklemiyor.</p>
-        ) : (
-          <button
-            type="button"
-            onClick={requestBrowserNotificationPermission}
-          >
-            🔔 Bildirimleri Etkinleştir
-          </button>
-        )}
-      </div>
-
-      <h3>📩 Arkadaşlık İstekleri</h3>
-
-      {incomingProfiles.length === 0 ? (
-        <p>Şu anda yeni bir arkadaşlık isteğin yok. 🐺</p>
-      ) : (
-        incomingProfiles.map((person) => (
-          <div
-            className="comment-item"
-            key={person.id}
-          >
-            <strong>
-              {person.first_name} {person.last_name}
-            </strong>
-
-            <p>@{person.username}</p>
-
-            <button
-              type="button"
-              onClick={() =>
-                respondFriendRequest(person.id, "accepted")
-              }
-            >
-              ✅ Kabul Et
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                respondFriendRequest(person.id, "rejected")
-              }
-            >
-              ❌ Reddet
-            </button>
-          </div>
-        ))
-      )}
-
-      <button
-        type="button"
-        onClick={() => setActivePage("Arkadaşlar")}
-        style={{ marginTop: "15px" }}
-      >
-        👥 Arkadaşlar Sayfasına Git
-      </button>
-    </div>
-  </div>
-)}
-            
             {/* DİĞER BÖLÜMLER */}
             {activePage !== "Akış" &&
-  activePage !== "Profilim" &&
-  activePage !== "Arkadaşlar" &&
-  activePage !== "Mesajlar" &&
-  activePage !== "Kültürümüz" && (
-                activePage !== "Hakkımızda" &&
+              activePage !== "Profilim" &&
+              activePage !== "Arkadaşlar" &&
+              activePage !== "Mesajlar" &&
+              activePage !== "Bildirimler" &&
+              activePage !== "ÜyeProfili" &&
+              activePage !== "Kültürümüz" &&
+              activePage !== "Hakkımızda" && (
                 <div className="coming-soon">
                   <div>🐺</div>
                   <h2>{activePage}</h2>
                   <p>Bu bölüm üzerinde çalışıyoruz.</p>
-
                   <button
                     type="button"
                     onClick={() => setActivePage("Akış")}
@@ -3053,232 +2718,237 @@ const handleUpdatePassword = async (e) => {
                   </button>
                 </div>
               )}
-
             {message && (
               <p className="auth-message">{message}</p>
             )}
           </main>
-
-          <button
-  type="button"
-  className="chat-panel-toggle"
-  onClick={() => setChatPanelOpen((prev) => !prev)}
->
-  💬 Sohbet
-  {unreadCount > 0 && (
-    <span className="chat-toggle-badge">
-      {unreadCount > 99 ? "99+" : unreadCount}
-    </span>
-  )}
-</button>
-
-<aside
-  className={`social-right chat-panel ${
-    chatPanelOpen ? "chat-panel-open" : "chat-panel-closed"
-  }`}
->
-  <div className="chat-panel-header">
-    <div>
-      <small>Arkadaşların</small>
-    </div>
-
-    <button
-      type="button"
-      onClick={() => setChatPanelOpen(false)}
-      aria-label="Sohbet panelini kapat"
-    >
-      ✕
-    </button>
-  </div>
-
-  {selectedFriend ? (
-    <div className="chat-panel-conversation">
-      <button
-        type="button"
-        className="chat-back-button"
-        onClick={() => {
-          setSelectedFriend(null);
-          setMessages([]);
-        }}
-      >
-        ← Arkadaşlar
-      </button>
-
-      <div className="chat-friend-heading">
-        <strong>
-          {selectedFriend.first_name} {selectedFriend.last_name}
-        </strong>
-        <small>@{selectedFriend.username}</small>
-      </div>
-
-      <div className="chat-panel-messages">
-        {messagesLoading ? (
-          <p>Mesajlar yükleniyor...</p>
-        ) : messages.length === 0 ? (
-          <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
-        ) : (
-          messages.map((msg) => (
-            <div
-              key={msg.id}
-              className={
-                msg.sender_id === user.id
-                  ? "chat-message mine"
-                  : "chat-message theirs"
-              }
-            >
-              <p>{msg.content}</p>
-              <small>
-                {new Date(msg.created_at).toLocaleTimeString(
-                  "tr-TR",
-                  { hour: "2-digit", minute: "2-digit" }
-                )}
-                {msg.sender_id === user.id && msg.read_at ? " ✓✓" : ""}
-              </small>
-            </div>
-          ))
-        )}
-      </div>
-
-      <form
-        className="chat-panel-form"
-        onSubmit={sendMessage}
-      >
-        <input
-          type="text"
-          placeholder="Mesajını yaz..."
-          value={messageText}
-          onChange={(e) => setMessageText(e.target.value)}
-        />
-
-        <button
-          type="submit"
-          disabled={sendingMessage || !messageText.trim()}
-        >
-          {sendingMessage ? "..." : "➤"}
-        </button>
-      </form>
-    </div>
-  ) : (
-    <div className="chat-panel-friends">
-      {friendProfiles.length === 0 ? (
-        <p>Henüz arkadaşın bulunmuyor.</p>
-      ) : (
-        friendProfiles.map((friend) => (
           <button
             type="button"
-            className="chat-friend-item"
-            key={friend.id}
-            onClick={() => {
-              setSelectedFriend(friend);
-              setMessages([]);
-              loadMessages(friend.id);
-            }}
+            className="chat-panel-toggle"
+            onClick={() => setChatPanelOpen((prev) => !prev)}
           >
-            <span className="chat-friend-avatar">🐺</span>
-
-            <span className="chat-friend-info">
-              <strong>
-                {friend.first_name} {friend.last_name}
-              </strong>
-              <small>
-                {isOnline(friend.last_seen_at)
-                  ? "🟢 Çevrimiçi"
-                  : "⚪ " + formatLastSeen(friend.last_seen_at)}
-              </small>
-            </span>
-
-            {unreadBySender[friend.id] > 0 && (
-              <span className="chat-unread-badge">
-                {unreadBySender[friend.id] > 99
-                  ? "99+"
-                  : unreadBySender[friend.id]}
+            💬 Sohbet
+            {unreadCount > 0 && (
+              <span className="chat-toggle-badge">
+                {unreadCount > 99 ? "99+" : unreadCount}
               </span>
             )}
           </button>
-        ))
-      )}
-    </div>
-  )}
-</aside>
+          <aside
+            className={`social-right chat-panel ${
+              chatPanelOpen ? "chat-panel-open" : "chat-panel-closed"
+            }`}
+          >
+            <div className="chat-panel-header">
+              <div>
+                <small>Arkadaşların</small>
+              </div>
+              <button
+                type="button"
+                onClick={() => setChatPanelOpen(false)}
+                aria-label="Sohbet panelini kapat"
+              >
+                ✕
+              </button>
+            </div>
+            {selectedFriend ? (
+              <div className="chat-panel-conversation">
+                <button
+                  type="button"
+                  className="chat-back-button"
+                  onClick={() => {
+                    setSelectedFriend(null);
+                    setMessages([]);
+                  }}
+                >
+                  ← Arkadaşlar
+                </button>
+                <div className="chat-friend-heading">
+                  <strong>
+                    {selectedFriend.first_name} {selectedFriend.last_name}
+                  </strong>
+                  <small>@{selectedFriend.username}</small>
+                </div>
+                <div className="chat-panel-messages">
+                  {messagesLoading ? (
+                    <p>Mesajlar yükleniyor...</p>
+                  ) : messages.length === 0 ? (
+                    <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
+                  ) : (
+                    messages.map((msg) => (
+                      <div
+                        key={msg.id}
+                        className={
+                          msg.sender_id === user.id
+                            ? "chat-message mine"
+                            : "chat-message theirs"
+                        }
+                      >
+                        <p>{msg.content}</p>
+                        <small>
+                          {new Date(msg.created_at).toLocaleTimeString(
+                            "tr-TR",
+                            { hour: "2-digit", minute: "2-digit" }
+                          )}
+                          {msg.sender_id === user.id && msg.read_at ? " ✓✓" : ""}
+                        </small>
+                      </div>
+                    ))
+                  )}
+                </div>
+                <form
+                  className="chat-panel-form"
+                  onSubmit={sendMessage}
+                >
+                  <input
+                    type="text"
+                    placeholder="Mesajını yaz..."
+                    value={messageText}
+                    onChange={(e) => setMessageText(e.target.value)}
+                  />
+                  <button
+                    type="submit"
+                    disabled={sendingMessage || !messageText.trim()}
+                  >
+                    {sendingMessage ? "..." : "➤"}
+                  </button>
+                </form>
+              </div>
+            ) : (
+              <div className="chat-panel-friends">
+                {friendProfiles.length === 0 ? (
+                  <p>Henüz arkadaşın bulunmuyor.</p>
+                ) : (
+                  friendProfiles.map((friend) => (
+                    <button
+                      type="button"
+                      className="chat-friend-item"
+                      key={friend.id}
+                      onClick={() => {
+                        setSelectedFriend(friend);
+                        setMessages([]);
+                        loadMessages(friend.id);
+                      }}
+                    >
+                      <span className="chat-friend-avatar">🐺</span>
+                      <span className="chat-friend-info">
+                        <strong>
+                          {friend.first_name} {friend.last_name}
+                        </strong>
+                        <small>
+                          {isOnline(friend.last_seen_at)
+                            ? "🟢 Çevrimiçi"
+                            : "⚪ " + formatLastSeen(friend.last_seen_at)}
+                        </small>
+                      </span>
+                      {unreadBySender[friend.id] > 0 && (
+                        <span className="chat-unread-badge">
+                          {unreadBySender[friend.id] > 99
+                            ? "99+"
+                            : unreadBySender[friend.id]}
+                        </span>
+                      )}
+                    </button>
+                  ))
+                )}
+              </div>
+            )}
+          </aside>
         </div>
       </div>
     );
   }
 
-  // GİRİŞ EKRANI
+  // GİRİŞ / VİTRİN EKRANI (YENİ DÜZEN)
   return (
-    <div>
-      <header>
-        <div className="site-brand">
+    <div className="daskup-landing">
+      {/* SAĞ DİKEY ÇEÇEN BAYRAĞI ŞERİDİ */}
+      <aside className="daskup-flag-rail" aria-label="Çeçenistan Bayrağı Şeridi">
+        <img
+          src="/cecen%20bayrak.jpeg"
+          alt="Çeçenistan bayrağı"
+          className="daskup-flag-rail-img"
+        />
+      </aside>
+
+      {/* SOL LOGO + ÜST İKONLU MENÜ */}
+      <header className="daskup-topbar">
+        <a href="#anasayfa" className="daskup-brand-left">
           <img
             src="/cecen-logo.png.png"
             alt="ÇEÇEN DASKÜP Bozkurt Logosu"
-            className="site-logo"
+            className="daskup-brand-logo"
           />
-
-          <div className="site-title">
+          <div className="daskup-brand-text">
             <h1>ÇEÇEN DASKÜP</h1>
-            <p>
-              Çeçen Dayanışma,
-              Sosyal ve Kültürel Platform
-            </p>
+            <p>“Kültürümüz, Kimliğimizdir”</p>
           </div>
+        </a>
 
-          <img
-            src="/cecen%20bayrak.jpeg"
-            alt="Çeçenistan bayrağı"
-            className="chechen-flag"
-          />
-        </div>
-
-       <nav>
-  <a href="#anasayfa">Ana Sayfa</a>
-
-  <a
-    href="#hakkimizda"
-    onClick={(e) => {
-      e.preventDefault();
-      setShowAbout(true);
-    }}
-  >
-    Hakkımızda
-  </a>
-
-  <a
-    href="#kultur"
-    onClick={(e) => {
-      e.preventDefault();
-      setShowCulture(true);
-    }}
-  >
-    Kültürümüz
-  </a>
-
-  <a
-    href="#koylerimiz"
-    onClick={(e) => {
-      e.preventDefault();
-      setShowVillages(true);
-    }}
-  >
-    Köylerimiz
-  </a>
-
-  <a href="#galeri">Galeri</a>
- <a
-  href="#iletisim"
-  onClick={(e) => {
-    e.preventDefault();
-    setShowContact(true);
-  }}
->
-  İletişim
-</a>
-  <a href="#uyelik">Üye Girişi</a>
-</nav>
+        <nav className="daskup-top-nav" aria-label="Ana Menü">
+          <a href="#anasayfa" className="daskup-nav-item">
+            <span className="daskup-nav-icon">🏠</span>
+            <span>Ana Sayfa</span>
+          </a>
+          <a
+            href="#koylerimiz"
+            className="daskup-nav-item"
+            onClick={(e) => {
+              e.preventDefault();
+              setShowVillages(true);
+            }}
+          >
+            <span className="daskup-nav-icon">🏘️</span>
+            <span>Köylerimiz</span>
+          </a>
+          <a
+            href="#kultur"
+            className="daskup-nav-item"
+            onClick={(e) => {
+              e.preventDefault();
+              setShowCulture(true);
+            }}
+          >
+            <span className="daskup-nav-icon">🏛️</span>
+            <span>Kültürümüz</span>
+          </a>
+          <a
+            href="#hakkimizda"
+            className="daskup-nav-item"
+            onClick={(e) => {
+              e.preventDefault();
+              setShowAbout(true);
+            }}
+          >
+            <span className="daskup-nav-icon">ℹ️</span>
+            <span>Hakkımızda</span>
+          </a>
+          <a
+            href="#iletisim"
+            className="daskup-nav-item"
+            onClick={(e) => {
+              e.preventDefault();
+              setShowContact(true);
+            }}
+          >
+            <span className="daskup-nav-icon">✉️</span>
+            <span>İletişim</span>
+          </a>
+          <a
+            href="#uyelik"
+            className="daskup-nav-item daskup-nav-login"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToAuth("login");
+            }}
+          >
+            <span className="daskup-nav-icon">🔐</span>
+            <span>Üye Girişi</span>
+          </a>
+        </nav>
       </header>
 
-       {showAbout && (
+      {showAbout && (
         <div
           onClick={() => setShowAbout(false)}
           style={{
@@ -3325,13 +2995,12 @@ const handleUpdatePassword = async (e) => {
             >
               ✕ Kapat
             </button>
-
             {hakkimizdaIcerigi}
           </div>
         </div>
       )}
 
-       {showCulture && (
+      {showCulture && (
         <div
           onClick={() => setShowCulture(false)}
           style={{
@@ -3378,13 +3047,12 @@ const handleUpdatePassword = async (e) => {
             >
               ✕ Kapat
             </button>
-
             {kulturumuzIcerigi}
           </div>
         </div>
       )}
-     
-        {showContact && (
+
+      {showContact && (
         <div
           onClick={() => setShowContact(false)}
           style={{
@@ -3431,450 +3099,462 @@ const handleUpdatePassword = async (e) => {
             >
               ✕ Kapat
             </button>
-
             {iletisimIcerigi}
           </div>
         </div>
       )}
-      
-  {showVillages && (
-      <div
-    onClick={() => setShowVillages(false)}
-    style={{
-      position: "fixed",
-      inset: 0,
-      background: "rgba(0, 0, 0, 0.7)",
-      zIndex: 9999,
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      padding: "20px",
-    }}
-  >
-    <div
-      onClick={(e) => e.stopPropagation()}
-      style={{
-        position: "relative",
-        background: "#fff",
-        width: "100%",
-        maxWidth: "1000px",
-        maxHeight: "85vh",
-        overflowY: "auto",
-        borderRadius: "16px",
-        padding: "30px",
-        boxSizing: "border-box",
-      }}
-    >
-      <button
-        type="button"
-        onClick={() => setShowVillages(false)}
-        style={{
-          position: "sticky",
-          top: 0,
-          float: "right",
-          background: "#c62828",
-          color: "#fff",
-          border: "none",
-          borderRadius: "8px",
-          padding: "9px 15px",
-          cursor: "pointer",
-          fontWeight: "bold",
-          zIndex: 2,
-        }}
-      >
-        ✕ Kapat
-      </button>
 
-      <h2>Köylerimiz</h2>
-
-      <p>
-        Köylerimizi keşfedin, kültürümüzü ve
-        ortak değerlerimizi yaşatın.
-      </p>
-
-      <div className="koyler-grid">
-        {villages.map((village, index) => (
+      {showVillages && (
+        <div
+          onClick={() => setShowVillages(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0, 0, 0, 0.7)",
+            zIndex: 9999,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "20px",
+          }}
+        >
           <div
-            className="koy-card"
-            key={index}
-          onClick={() => {
-  setShowVillages(false);
-  setShowCultureNotice(false);
-  setShowVillageNotice(true);
-}}
-          >
-            <div className="koy-card-image">📷</div>
-            <h3>{village.name}</h3>
-            <p>{village.district} / {village.province}</p>
-            <span>Köyü Keşfet →</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
-)}
-      {showVillageNotice && (
-  <div
-    onClick={() => setShowVillageNotice(false)}
-    style={{
-      position: "fixed",
-      inset: 0,
-      background: "rgba(0, 0, 0, 0.75)",
-      zIndex: 10000,
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      padding: "20px",
-    }}
-  >
-    <div
-      onClick={(e) => e.stopPropagation()}
-      style={{
-        background: "#fff",
-        width: "100%",
-        maxWidth: "550px",
-        borderRadius: "18px",
-        padding: "30px",
-        boxSizing: "border-box",
-        textAlign: "center",
-        boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
-      }}
-    >
-      <div style={{ fontSize: "42px", marginBottom: "12px" }}>
-        🐺
-      </div>
-
-      <h2 style={{ color: "#245c36", marginBottom: "16px" }}>
-        Köylerimizi Keşfedin
-      </h2>
-
-      <p style={{ lineHeight: "1.8", color: "#444" }}>
-        Köylerimiz hakkında detaylı bilgilere ulaşmak,
-        köyünüzün tarihini, kültürünü ve diğer bilgilere
-        erişmek için platformumuza giriş yapmanız gerekmektedir.
-      </p>
-
-      <p style={{ lineHeight: "1.8", color: "#444" }}>
-        Henüz üyemiz değilseniz endişelenmeyin!
-        Üyeliğinizi tamamen ücretsiz oluşturabilir,
-        aramıza katılarak köylerimizi keşfedebilir ve
-        ÇEÇEN DASKÜP ailesinin bir parçası olabilirsiniz.
-      </p>
-
-      <h3 style={{ color: "#245c36", margin: "18px 0" }}>
-        Aramıza katılın, köklerinizi keşfedin!
-      </h3>
-
-      <button
-        type="button"
-        onClick={() => {
-          setShowVillageNotice(false);
-          setMode("login");
-          setMessage("");
-          document.getElementById("uyelik")?.scrollIntoView({
-            behavior: "smooth",
-          });
-        }}
-        style={{
-          width: "100%",
-          padding: "14px",
-          background: "#218838",
-          color: "#fff",
-          border: "none",
-          borderRadius: "9px",
-          fontWeight: "bold",
-          fontSize: "16px",
-          cursor: "pointer",
-          marginTop: "10px",
-        }}
-      >
-        Giriş Yap / Ücretsiz Üye Ol
-      </button>
-
-      <button
-        type="button"
-        onClick={() => setShowVillageNotice(false)}
-        style={{
-          marginTop: "12px",
-          padding: "10px 20px",
-          background: "#eee",
-          color: "#444",
-          border: "none",
-          borderRadius: "8px",
-          cursor: "pointer",
-        }}
-      >
-        Daha Sonra
-      </button>
-    </div>
-  </div>
-)}
-      {showCultureNotice && (
-  <div
-    onClick={() => setShowCultureNotice(false)}
-    style={{
-      position: "fixed",
-      inset: 0,
-      background: "rgba(0, 0, 0, 0.75)",
-      zIndex: 10000,
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      padding: "20px",
-    }}
-  >
-    <div
-      onClick={(e) => e.stopPropagation()}
-      style={{
-        background: "#fff",
-        width: "100%",
-        maxWidth: "550px",
-        borderRadius: "18px",
-        padding: "30px",
-        boxSizing: "border-box",
-        textAlign: "center",
-        boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
-      }}
-    >
-      <div style={{ fontSize: "42px", marginBottom: "12px" }}>
-        🐺
-      </div>
-
-      <h2 style={{ color: "#245c36", marginBottom: "16px" }}>
-        Kültürümüzü Keşfedin
-      </h2>
-
-      <p style={{ lineHeight: "1.8", color: "#444" }}>
-        Çeçen kültürümüz hakkında detaylı bilgilere ulaşmak,
-        geleneklerimizi, tarihimizi, dilimizi ve kültürel
-        mirasımızı daha yakından tanımak için platformumuza
-        giriş yapmanız gerekmektedir.
-      </p>
-
-      <p style={{ lineHeight: "1.8", color: "#444" }}>
-        Henüz üyemiz değilseniz endişelenmeyin!
-        Üyeliğinizi tamamen ücretsiz oluşturabilir,
-        aramıza katılarak kültürümüzü keşfedebilir ve
-        ÇEÇEN DASKÜP ailesinin bir parçası olabilirsiniz.
-      </p>
-
-      <h3 style={{ color: "#245c36", margin: "18px 0" }}>
-        Aramıza katılın, köklerinizi keşfedin!
-      </h3>
-
-      <button
-        type="button"
-        onClick={() => {
-          setShowCultureNotice(false);
-          setMode("login");
-          setMessage("");
-          document.getElementById("uyelik")?.scrollIntoView({
-            behavior: "smooth",
-          });
-        }}
-        style={{
-          width: "100%",
-          padding: "14px",
-          background: "#218838",
-          color: "#fff",
-          border: "none",
-          borderRadius: "9px",
-          fontWeight: "bold",
-          fontSize: "16px",
-          cursor: "pointer",
-          marginTop: "10px",
-        }}
-      >
-        Giriş Yap / Ücretsiz Üye Ol
-      </button>
-
-      <button
-        type="button"
-        onClick={() => setShowCultureNotice(false)}
-        style={{
-          marginTop: "12px",
-          padding: "10px 20px",
-          background: "#eee",
-          color: "#444",
-          border: "none",
-          borderRadius: "8px",
-          cursor: "pointer",
-        }}
-      >
-        Daha Sonra
-      </button>
-    </div>
-  </div>
-)}
-      <main>
-  <section id="anasayfa" className="welcome-section">
-    <div className="welcome-card">
-
-      <div className="welcome-content">
-        <span className="welcome-label">
-          ÇEÇEN DASKÜP'E HOŞGELDİNİZ
-        </span>
-        
-        <p>
-         Kültürümüzü yaşatmak ve dayanışmamızı güçlendirmek için buradayız.
-          Paylaşımlarda bulunun, arkadaşlarınızı ekleyin ve köylerimizden
-          haberdar olun.
-        </p>
-        
-        <h2>Birlikte Daha Güçlüyüz</h2>
-      </div>
-
-      <div id="uyelik" className="auth-card">
-        <div className="auth-icon">🐺</div>
-
-        <h2>
-          {mode === "login" ? "Hoş Geldiniz" : "Aramıza Katıl"}
-        </h2>
-
-        <p className="auth-description">
-          {mode === "login"
-            ? "Hesabınıza giriş yaparak topluluğumuza katılın."
-            : "ÇEÇEN DASKÜP ailesine ücretsiz katılın."}
-        </p>
-
-        <form onSubmit={handleAuth} className="auth-form">
-
-          {mode === "register" && (
-            <>
-              <input
-                type="text"
-                placeholder="Adınız"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                required
-              />
-
-              <input
-                type="text"
-                placeholder="Soyadınız"
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-                required
-              />
-
-              <input
-                type="text"
-                placeholder="Kullanıcı adı (3-20 karakter)"
-                value={username}
-                onChange={(e) =>
-                  setUsername(
-                    e.target.value.toLowerCase()
-                      .replace(/[^a-z0-9_]/g, "")
-                  )
-                }
-                minLength={3}
-                maxLength={20}
-                required
-              />
-
-              <small>
-                Kullanıcı adınız size özel olacaktır.
-                İngilizce harf, rakam ve alt çizgi kullanabilirsiniz.
-              </small>
-            </>
-          )}
-
-          <input
-            type="email"
-            placeholder="E-posta adresiniz"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-
-          <div className="password-field">
-            <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Şifreniz (en az 6 karakter)"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              minLength={6}
-              required
-            />
-
-            <button
-              type="button"
-              onClick={() => setShowPassword((prev) => !prev)}
-            >
-              {showPassword ? "🙈" : "👁️"}
-            </button>
-          </div>
-
-          {mode === "register" && (
-            <div className="password-field">
-              <input
-                type={showConfirmPassword ? "text" : "password"}
-                placeholder="Şifrenizi tekrar girin"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                minLength={6}
-                required
-              />
-
-              <button
-                type="button"
-                onClick={() =>
-                  setShowConfirmPassword((prev) => !prev)
-                }
-              >
-                {showConfirmPassword ? "🙈" : "👁️"}
-              </button>
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="auth-submit"
-          >
-            {loading
-              ? "İşleniyor..."
-              : mode === "login" ? "GİRİŞ YAP" : "ÜYE OL"}
-          </button>
-        </form>
-
-        {message && (
-          <p className="auth-message">{message}</p>
-        )}
-
-        <div className="auth-switch">
-          {mode === "login"
-            ? "Henüz üye değil misiniz?"
-            : "Zaten hesabınız var mı?"}
-
-          <button
-            type="button"
-            onClick={() => {
-              setMode((prev) =>
-                prev === "login" ? "register" : "login"
-              );
-              setMessage("");
-              setPassword("");
-              setConfirmPassword("");
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "relative",
+              background: "#fff",
+              width: "100%",
+              maxWidth: "1000px",
+              maxHeight: "85vh",
+              overflowY: "auto",
+              borderRadius: "16px",
+              padding: "30px",
+              boxSizing: "border-box",
             }}
           >
-            {mode === "login" ? "Ücretsiz Üye Ol" : "Giriş Yap"}
-          </button>
+            <button
+              type="button"
+              onClick={() => setShowVillages(false)}
+              style={{
+                position: "sticky",
+                top: 0,
+                float: "right",
+                background: "#c62828",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                padding: "9px 15px",
+                cursor: "pointer",
+                fontWeight: "bold",
+                zIndex: 2,
+              }}
+            >
+              ✕ Kapat
+            </button>
+            <h2>Köylerimiz</h2>
+            <p>
+              Köylerimizi keşfedin, kültürümüzü ve
+              ortak değerlerimizi yaşatın.
+            </p>
+            <div className="koyler-grid">
+              {villages.map((village, index) => (
+                <div
+                  className="koy-card"
+                  key={index}
+                  onClick={() => {
+                    setSelectedVillage(village.name);
+                    setShowVillages(false);
+                    setShowCultureNotice(false);
+                    setShowVillageNotice(true);
+                  }}
+                >
+                  <div className="koy-card-image">📷</div>
+                  <h3>{village.name}</h3>
+                  <p>{village.district} / {village.province}</p>
+                  <span>Köyü Keşfet →</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
+      )}
 
-        {mode === "login" && (
-          <button
-            type="button"
-            className="forgot-password"
-            onClick={handlePasswordReset}
+      {showVillageNotice && (
+        <div
+          onClick={() => setShowVillageNotice(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0, 0, 0, 0.75)",
+            zIndex: 10000,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "20px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: "#fff",
+              width: "100%",
+              maxWidth: "550px",
+              borderRadius: "18px",
+              padding: "30px",
+              boxSizing: "border-box",
+              textAlign: "center",
+              boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
+            }}
           >
-            Şifremi Unuttum
-          </button>
-        )}
-      </div>
+            <div style={{ fontSize: "42px", marginBottom: "12px" }}>
+              🐺
+            </div>
+            <h2 style={{ color: "#245c36", marginBottom: "16px" }}>
+              {selectedVillage ? `${selectedVillage} Köyü` : "Köylerimizi Keşfedin"}
+            </h2>
+            <p style={{ lineHeight: "1.8", color: "#444" }}>
+              Köylerimiz hakkında detaylı bilgilere ulaşmak,
+              köyünüzün tarihini, kültürünü ve diğer bilgilere
+              erişmek için platformumuza giriş yapmanız gerekmektedir.
+            </p>
+            <p style={{ lineHeight: "1.8", color: "#444" }}>
+              Henüz üyemiz değilseniz endişelenmeyin!
+              Üyeliğinizi tamamen ücretsiz oluşturabilir,
+              aramıza katılarak köylerimizi keşfedebilir ve
+              ÇEÇEN DASKÜP ailesinin bir parçası olabilirsiniz.
+            </p>
+            <h3 style={{ color: "#245c36", margin: "18px 0" }}>
+              Aramıza katılın, köklerinizi keşfedin!
+            </h3>
+            <button
+              type="button"
+              onClick={() => {
+                setShowVillageNotice(false);
+                scrollToAuth("login");
+              }}
+              style={{
+                width: "100%",
+                padding: "14px",
+                background: "#218838",
+                color: "#fff",
+                border: "none",
+                borderRadius: "9px",
+                fontWeight: "bold",
+                fontSize: "16px",
+                cursor: "pointer",
+                marginTop: "10px",
+              }}
+            >
+              Giriş Yap / Ücretsiz Üye Ol
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowVillageNotice(false)}
+              style={{
+                marginTop: "12px",
+                padding: "10px 20px",
+                background: "#eee",
+                color: "#444",
+                border: "none",
+                borderRadius: "8px",
+                cursor: "pointer",
+              }}
+            >
+              Daha Sonra
+            </button>
+          </div>
+        </div>
+      )}
+
+      {showCultureNotice && (
+        <div
+          onClick={() => setShowCultureNotice(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0, 0, 0, 0.75)",
+            zIndex: 10000,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "20px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: "#fff",
+              width: "100%",
+              maxWidth: "550px",
+              borderRadius: "18px",
+              padding: "30px",
+              boxSizing: "border-box",
+              textAlign: "center",
+              boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
+            }}
+          >
+            <div style={{ fontSize: "42px", marginBottom: "12px" }}>
+              🐺
+            </div>
+            <h2 style={{ color: "#245c36", marginBottom: "16px" }}>
+              Kültürümüzü Keşfedin
+            </h2>
+            <p style={{ lineHeight: "1.8", color: "#444" }}>
+              Çeçen kültürümüz hakkında detaylı bilgilere ulaşmak,
+              geleneklerimizi, tarihimizi, dilimizi ve kültürel
+              mirasımızı daha yakından tanımak için platformumuza
+              giriş yapmanız gerekmektedir.
+            </p>
+            <p style={{ lineHeight: "1.8", color: "#444" }}>
+              Henüz üyemiz değilseniz endişelenmeyin!
+              Üyeliğinizi tamamen ücretsiz oluşturabilir,
+              aramıza katılarak kültürümüzü keşfedebilir ve
+              ÇEÇEN DASKÜP ailesinin bir parçası olabilirsiniz.
+            </p>
+            <h3 style={{ color: "#245c36", margin: "18px 0" }}>
+              Aramıza katılın, köklerinizi keşfedin!
+            </h3>
+            <button
+              type="button"
+              onClick={() => {
+                setShowCultureNotice(false);
+                scrollToAuth("login");
+              }}
+              style={{
+                width: "100%",
+                padding: "14px",
+                background: "#218838",
+                color: "#fff",
+                border: "none",
+                borderRadius: "9px",
+                fontWeight: "bold",
+                fontSize: "16px",
+                cursor: "pointer",
+                marginTop: "10px",
+              }}
+            >
+              Giriş Yap / Ücretsiz Üye Ol
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowCultureNotice(false)}
+              style={{
+                marginTop: "12px",
+                padding: "10px 20px",
+                background: "#eee",
+                color: "#444",
+                border: "none",
+                borderRadius: "8px",
+                cursor: "pointer",
+              }}
+            >
+              Daha Sonra
+            </button>
+          </div>
+        </div>
+      )}
+
+      <main id="anasayfa" className="daskup-main">
+        {/* ORTA FOTOĞRAFLI HERO + ÜYE GİRİŞİ + 4 GÖRSEL KART */}
+        <section
+          className="daskup-hero"
+          style={{
+            backgroundImage: `linear-gradient(180deg, rgba(7, 29, 16, 0.35) 0%, rgba(7, 29, 16, 0.88) 100%), url("${HERO_IMAGES.banner}")`,
+          }}
+        >
+          <div className="daskup-hero-grid">
+            <div className="daskup-hero-copy">
+              <span className="daskup-hero-badge">
+                ÇEÇEN DASKÜP'E HOŞGELDİNİZ
+              </span>
+              <h2>Çeçen Dasküp</h2>
+              <p className="daskup-hero-quote">“Kültürümüz, Kimliğimizdir”</p>
+              <p className="daskup-hero-desc">
+                Kültürümüzü yaşatmak ve dayanışmamızı güçlendirmek için buradayız.
+                Paylaşımlarda bulunun, arkadaşlarınızı ekleyin ve köylerimizden
+                haberdar olun.
+              </p>
+              <strong>Birlikte Daha Güçlüyüz</strong>
+            </div>
+
+            <div id="uyelik" className="auth-card daskup-hero-auth">
+              <div className="auth-icon">🐺</div>
+              <h2>
+                {mode === "login" ? "Hoş Geldiniz" : "Aramıza Katıl"}
+              </h2>
+              <p className="auth-description">
+                {mode === "login"
+                  ? "Hesabınıza giriş yaparak topluluğumuza katılın."
+                  : "ÇEÇEN DASKÜP ailesine ücretsiz katılın."}
+              </p>
+              <form onSubmit={handleAuth} className="auth-form">
+                {mode === "register" && (
+                  <>
+                    <input
+                      type="text"
+                      placeholder="Adınız"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      required
+                    />
+                    <input
+                      type="text"
+                      placeholder="Soyadınız"
+                      value={lastName}
+                      onChange={(e) => setLastName(e.target.value)}
+                      required
+                    />
+                    <input
+                      type="text"
+                      placeholder="Kullanıcı adı (3-20 karakter)"
+                      value={username}
+                      onChange={(e) =>
+                        setUsername(
+                          e.target.value.toLowerCase()
+                            .replace(/[^a-z0-9_]/g, "")
+                        )
+                      }
+                      minLength={3}
+                      maxLength={20}
+                      required
+                    />
+                    <small>
+                      Kullanıcı adınız size özel olacaktır.
+                      İngilizce harf, rakam ve alt çizgi kullanabilirsiniz.
+                    </small>
+                  </>
+                )}
+                <input
+                  type="email"
+                  placeholder="E-posta adresiniz"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+                <div className="password-field">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Şifreniz (en az 6 karakter)"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    minLength={6}
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                  >
+                    {showPassword ? "🙈" : "👁️"}
+                  </button>
+                </div>
+                {mode === "register" && (
+                  <div className="password-field">
+                    <input
+                      type={showConfirmPassword ? "text" : "password"}
+                      placeholder="Şifrenizi tekrar girin"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      minLength={6}
+                      required
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setShowConfirmPassword((prev) => !prev)
+                      }
+                    >
+                      {showConfirmPassword ? "🙈" : "👁️"}
+                    </button>
+                  </div>
+                )}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="auth-submit"
+                >
+                  {loading
+                    ? "İşleniyor..."
+                    : mode === "login" ? "GİRİŞ YAP" : "ÜYE OL"}
+                </button>
+              </form>
+              {message && (
+                <p className="auth-message">{message}</p>
+              )}
+              <div className="auth-switch">
+                {mode === "login"
+                  ? "Henüz üye değil misiniz?"
+                  : "Zaten hesabınız var mı?"}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode((prev) =>
+                      prev === "login" ? "register" : "login"
+                    );
+                    setMessage("");
+                    setPassword("");
+                    setConfirmPassword("");
+                  }}
+                >
+                  {mode === "login" ? "Ücretsiz Üye Ol" : "Giriş Yap"}
+                </button>
+              </div>
+              {mode === "login" && (
+                <button
+                  type="button"
+                  className="forgot-password"
+                  onClick={handlePasswordReset}
+                >
+                  Şifremi Unuttum
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* 4 FOTOĞRAF KARTI */}
+          <div className="daskup-photo-cards">
+            <button
+              type="button"
+              className="daskup-photo-card"
+              style={{
+                backgroundImage: `linear-gradient(180deg, rgba(6,24,13,0.15), rgba(6,24,13,0.88)), url("${HERO_IMAGES.villages}")`,
+              }}
+              onClick={() => setShowVillages(true)}
+            >
+              <span>🏘️ Köylerimiz</span>
+            </button>
+            <button
+              type="button"
+              className="daskup-photo-card"
+              style={{
+                backgroundImage: `linear-gradient(180deg, rgba(6,24,13,0.15), rgba(6,24,13,0.88)), url("${HERO_IMAGES.culture}")`,
+              }}
+              onClick={() => setShowCulture(true)}
+            >
+              <span>🏛️ Kültürümüz</span>
+            </button>
+            <button
+              type="button"
+              className="daskup-photo-card"
+              style={{
+                backgroundImage: `linear-gradient(180deg, rgba(6,24,13,0.15), rgba(6,24,13,0.88)), url("${HERO_IMAGES.community}")`,
+              }}
+              onClick={() => scrollToAuth("register")}
+            >
+              <span>👥 Topluluk</span>
+            </button>
+            <button
+              type="button"
+              className="daskup-photo-card"
+              style={{
+                backgroundImage: `linear-gradient(180deg, rgba(6,24,13,0.15), rgba(6,24,13,0.88)), url("${HERO_IMAGES.about}")`,
+              }}
+              onClick={() => setShowAbout(true)}
+            >
+              <span>ℹ️ Hakkımızda</span>
+            </button>
+          </div>
+        </section>
+      </main>
     </div>
-  </section>
-</main>
-</div>
-);
+  );
 }
