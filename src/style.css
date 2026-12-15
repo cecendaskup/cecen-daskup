@@ -2030,53 +2030,50 @@ button:disabled {
     font-size: 0.85rem;
   }
 }
-/* Mobilde (PC'den bağımsız) giriş öncesi üyelik kutusu ve vitrin hizalaması */
+/* Mobilde hoş geldiniz metni ve altındaki üyelik kutusunu toparlama */
 @media (max-width: 640px) {
   .daskup-landing {
-    padding-right: 28px !important;
+    padding-right: 26px !important;
     overflow-x: hidden;
   }
 
   .daskup-flag-rail {
-    width: 28px !important;
+    width: 26px !important;
   }
 
   .daskup-hero {
-    padding: 20px 12px !important;
+    padding: 18px 12px 24px !important;
+    gap: 16px !important;
     min-height: auto;
   }
 
   .daskup-hero-grid {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 20px !important;
+    gap: 14px !important;
     width: 100%;
   }
 
   .daskup-hero-copy {
     text-align: center;
+    padding: 4px 6px;
+  }
+
+  .daskup-welcome-heading {
+    font-size: 1.45rem !important;
+    line-height: 1.25 !important;
+    margin-bottom: 10px !important;
   }
 
   .daskup-hero-desc {
-    font-size: 0.96rem;
-    line-height: 1.65;
+    font-size: 0.9rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 10px !important;
   }
 
   .daskup-hero-auth.auth-card {
     width: 100% !important;
     max-width: 100% !important;
-    padding: 20px 16px !important;
+    padding: 18px 14px !important;
     border-radius: 14px;
-    box-sizing: border-box;
-  }
-
-  .daskup-hero-auth .auth-form input,
-  .daskup-hero-auth .password-field input {
-    min-width: 0;
-    font-size: 15px;
-    padding: 12px;
-  }
-
-  .daskup-hero-auth .auth-submit {
-    width: 100%;
   }
 }
