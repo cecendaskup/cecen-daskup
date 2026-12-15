@@ -3207,61 +3207,78 @@ const handleUpdatePassword = async (e) => {
     );
   }
 
- // GİRİŞ EKRANI
+  // GİRİŞ EKRANI
   return (
-    <>
-<header>
-  <div className="site-brand">
-    <img
-      src="/cecen-logo.png.png"
-      alt="ÇEÇEN DASKÜP"
-      className="site-logo"
-    />
+    <div>
+      <header>
+        <div className="site-brand">
+          <img
+            src="/cecen-logo.png.png"
+            alt="ÇEÇEN DASKÜP Bozkurt Logosu"
+            className="site-logo"
+          />
 
-  </div>
+          <div className="site-title">
+            <h1>ÇEÇEN DASKÜP</h1>
+            <p>
+              Çeçen Bozkurt Köyü Dayanışma,
+              Sosyal ve Kültürel Platformu
+            </p>
+          </div>
 
-  <nav>
-    <a
-      href="#hakkimizda"
-      onClick={(e) => {
-        e.preventDefault();
-        setShowAbout(true);
-      }}
-    >
-      Hakkımızda
-    </a>
+          <img
+            src="/cecen%20bayrak.jpeg"
+            alt="Çeçenistan bayrağı"
+            className="chechen-flag"
+          />
+        </div>
 
-    <a
-      href="#kultur"
-      onClick={(e) => {
-        e.preventDefault();
-        setShowCulture(true);
-      }}
-    >
-      Kültürümüz
-    </a>
+       <nav>
+  <a href="#anasayfa">Ana Sayfa</a>
 
-    <a
-      href="#koylerimiz"
-      onClick={(e) => {
-        e.preventDefault();
-        setShowVillages(true);
-      }}
-    >
-      Köylerimiz
-    </a>
+  <a
+    href="#hakkimizda"
+    onClick={(e) => {
+      e.preventDefault();
+      setShowAbout(true);
+    }}
+  >
+    Hakkımızda
+  </a>
 
-    <a
-      href="#iletisim"
-      onClick={(e) => {
-        e.preventDefault();
-        setShowContact(true);
-      }}
-    >
-      İletişim
-    </a>
-  </nav>
-</header>
+  <a
+    href="#kultur"
+    onClick={(e) => {
+      e.preventDefault();
+      setShowCulture(true);
+    }}
+  >
+    Kültürümüz
+  </a>
+
+  <a
+    href="#koylerimiz"
+    onClick={(e) => {
+      e.preventDefault();
+      setShowVillages(true);
+    }}
+  >
+    Köylerimiz
+  </a>
+
+  <a href="#galeri">Galeri</a>
+ <a
+  href="#iletisim"
+  onClick={(e) => {
+    e.preventDefault();
+    setShowContact(true);
+  }}
+>
+  İletişim
+</a>
+  <a href="#uyelik">Üye Girişi</a>
+</nav>
+      </header>
 
        {showAbout && (
         <div
@@ -3594,25 +3611,16 @@ const handleUpdatePassword = async (e) => {
   </div>
 )}
       <main>
-  <div className="home-layout">
-
-    <section id="anasayfa" className="welcome-card">
-      <h3>ÇEÇEN DASKÜP'E HOŞ GELDİNİZ</h3>
-
-      <p>
-        Çeçen köylerini keşfedin, yeni arkadaşlıklar kurun,
-        özel mesajlarla iletişimde kalın. Paylaşımlara katılın,
-        düşüncelerinizi paylaşın ve topluluğumuzla sosyalleşin.
-      </p>
-
-      <h3>
-        Kültürümüz, köylerimiz ve insanlarımız burada buluşuyor!
-      </h3>
-
-      <p className="welcome-join">
-        Ücretsiz üye olun!
-      </p>
-    </section>
+        <section id="anasayfa">
+          <h2>Birlikte Daha Güçlüyüz</h2>
+          <p>
+            Çeçen DASKÜP'e hoş geldiniz.
+            Kültürümüzü yaşatmak ve dayanışmamızı
+            güçlendirmek için buradayız.
+          </p>
+        </section>
+        
+       
         
         <section id="uyelik" className="auth-section">
           <div className="auth-card">
@@ -3748,11 +3756,10 @@ const handleUpdatePassword = async (e) => {
                   setConfirmPassword("");
                 }}
               >
-                  {mode === "login" ? "Üye Ol" : "Giriş Yap"}
+                {mode === "login" ? "Üye Ol" : "Giriş Yap"}
               </button>
             </div>
-
-          {mode === "login" && (
+            {mode === "login" && (
   <button
     type="button"
     className="forgot-password"
@@ -3763,9 +3770,7 @@ const handleUpdatePassword = async (e) => {
 )}
           </div>
         </section>
-      </div>
       </main>
     </div>
-    </>
   );
 }
