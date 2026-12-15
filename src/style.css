@@ -1711,3 +1711,60 @@ button:disabled {
 .member-action-btn:hover:not(:disabled) {
   background: #143b27;
 }
+/* Giriş sonrası üst logoyu büyütüp sola alma ve başlıkla dengeleme */
+.social-header {
+  padding: 18px 32px;
+}
+
+.social-header .social-brand--left {
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+.social-header .social-logo-large {
+  width: 144px;
+  height: 144px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+}
+
+.social-header-title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 18px;
+  border-left: 2px solid rgba(216, 196, 140, 0.45);
+}
+
+.social-header-title h1 {
+  font-size: 1.7rem;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #ffffff;
+}
+
+.social-header-title p {
+  margin: 0;
+  font-size: 1rem;
+  color: #e8dbb4;
+}
+
+@media (max-width: 640px) {
+  .social-header {
+    padding: 14px 18px;
+  }
+
+  .social-header .social-logo-large {
+    width: 96px;
+    height: 96px;
+  }
+
+  .social-header-title h1 {
+    font-size: 1.25rem;
+  }
+
+  .social-header-title p {
+    font-size: 0.85rem;
+  }
+}
