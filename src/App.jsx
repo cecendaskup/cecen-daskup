@@ -3611,9 +3611,7 @@ const handleUpdatePassword = async (e) => {
   <div className="home-layout">
 
     <section id="anasayfa" className="welcome-card">
-      <h2>Birlikte Daha Güçlüyüz</h2>
-
-      <h3>Çeçen DASKÜP'e Hoş Geldiniz</h3>
+      <h3>ÇEÇEN DASKÜP'E HOŞ GELDİNİZ</h3>
 
       <p>
         Çeçen köylerini keşfedin, yeni arkadaşlıklar kurun,
