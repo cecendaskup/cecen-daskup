@@ -146,6 +146,19 @@ export default function App() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
+  const toUrlSlug = (text = "") =>
+    text
+      .toLowerCase()
+      .replaceAll("ı", "i")
+      .replaceAll("ğ", "g")
+      .replaceAll("ü", "u")
+      .replaceAll("ş", "s")
+      .replaceAll("ö", "o")
+      .replaceAll("ç", "c")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
   const PUBLIC_ROUTES = {
     "/koylerimiz": { title: "Köylerimiz | ÇEÇEN DASKÜP" },
     "/kulturumuz": { title: "Kültürümüz | ÇEÇEN DASKÜP" },
