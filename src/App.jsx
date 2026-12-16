@@ -10,6 +10,126 @@ const HERO_IMAGES = {
   about: "/kart-hakkimizda.jpg",
 };
 
+const E2EE_STORAGE_PREFIX = "daskup_e2ee_priv_";
+
+function bufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  for (let i = 0; i < bytes.byteLength; i += 1) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function base64ToBuffer(base64) {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes.buffer;
+}
+
+// Kullanıcı için ECDH anahtar çifti üretir veya cihazda kayıtlı özel anahtarı getirir
+async function getOrCreateE2EEKeyPair(userId) {
+  const storageKey = `${E2EE_STORAGE_PREFIX}${userId}`;
+  const savedPrivateJwk = localStorage.getItem(storageKey);
+
+  if (savedPrivateJwk) {
+    const privateJwk = JSON.parse(savedPrivateJwk);
+    const { kty, crv, x, y, d } = privateJwk;
+    const publicJwk = { kty, crv, x, y, ext: true };
+
+    const [privateKey, publicKey] = await Promise.all([
+      window.crypto.subtle.importKey(
+        "jwk",
+        { kty, crv, x, y, d, ext: true },
+        { name: "ECDH", namedCurve: "P-256" },
+        false,
+        ["deriveKey"]
+      ),
+      window.crypto.subtle.importKey(
+        "jwk",
+        publicJwk,
+        { name: "ECDH", namedCurve: "P-256" },
+        true,
+        []
+      ),
+    ]);
+
+    return {
+      privateKey,
+      publicKey,
+      publicKeyString: JSON.stringify(publicJwk),
+    };
+  }
+
+  const keyPair = await window.crypto.subtle.generateKey(
+    { name: "ECDH", namedCurve: "P-256" },
+    true,
+    ["deriveKey"]
+  );
+
+  const [privateJwk, publicJwk] = await Promise.all([
+    window.crypto.subtle.exportKey("jwk", keyPair.privateKey),
+    window.crypto.subtle.exportKey("jwk", keyPair.publicKey),
+  ]);
+
+  localStorage.setItem(storageKey, JSON.stringify(privateJwk));
+
+  return {
+    privateKey: keyPair.privateKey,
+    publicKey: keyPair.publicKey,
+    publicKeyString: JSON.stringify(publicJwk),
+  };
+}
+
+// İki anahtar (kendi özel anahtarın + karşı tarafın açık anahtarı) ile AES-GCM anahtarı türetir
+async function deriveAesKey(privateKey, peerPublicKeyString) {
+  const peerJwk = JSON.parse(peerPublicKeyString);
+  const peerPublicKey = await window.crypto.subtle.importKey(
+    "jwk",
+    peerJwk,
+    { name: "ECDH", namedCurve: "P-256" },
+    false,
+    []
+  );
+
+  return window.crypto.subtle.deriveKey(
+    { name: "ECDH", public: peerPublicKey },
+    privateKey,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"]
+  );
+}
+
+async function encryptWithAes(aesKey, plainText) {
+  const encoder = new TextEncoder();
+  const iv = window.crypto.getRandomValues(new Uint8Array(12));
+  const cipherBuffer = await window.crypto.subtle.encrypt(
+    { name: "AES-GCM", iv },
+    aesKey,
+    encoder.encode(plainText)
+  );
+
+  return {
+    iv: bufferToBase64(iv),
+    ciphertext: bufferToBase64(cipherBuffer),
+  };
+}
+
+async function decryptWithAes(aesKey, envelope) {
+  const decoder = new TextDecoder();
+  const iv = new Uint8Array(base64ToBuffer(envelope.iv));
+  const cipherBuffer = base64ToBuffer(envelope.ciphertext);
+  const plainBuffer = await window.crypto.subtle.decrypt(
+    { name: "AES-GCM", iv },
+    aesKey,
+    cipherBuffer
+  );
+  return decoder.decode(plainBuffer);
+}
 export default function App() {
   const [mode, setMode] = useState("login");
   const [showAbout, setShowAbout] = useState(false);
