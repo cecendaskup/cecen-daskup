@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Ana Sayfalar (5) -->
   <url>
     <loc>https://cecen-daskup.bayammelik.workers.dev/</loc>
     <changefreq>weekly</changefreq>
@@ -25,9 +26,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-</urlset>
 
-<!-- Kültür Sayfaları (4) -->
+  <!-- Kültür Sayfaları (4) -->
   <url>
     <loc>https://cecen-daskup.bayammelik.workers.dev/kulturumuz/geleneksel-kiyafetler</loc>
     <changefreq>monthly</changefreq>
