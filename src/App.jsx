@@ -701,6 +701,14 @@ const deleteMessageForEveryone = async (msg) => {
     return;
   }
 
+  setMessages((prev) => prev.filter((item) => item.id !== msg.id));
+};
+
+  if (!data || data.length === 0) {
+    alert("Veritabanı 0 satır sildi! RLS veya ID eşleşmedi. msg.id: " + msg.id);
+    return;
+  }
+
   // Mesaj gönder
   const sendMessage = async (e) => {
     e.preventDefault();
