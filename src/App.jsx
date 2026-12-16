@@ -130,6 +130,7 @@ async function decryptWithAes(aesKey, envelope) {
   );
   return decoder.decode(plainBuffer);
 }
+
 export default function App() {
   const [mode, setMode] = useState("login");
   const [showAbout, setShowAbout] = useState(false);
@@ -205,6 +206,7 @@ export default function App() {
       );
     }
   }, [showVillages, showCulture, showAbout, showContact]);
+
   // Şifre sıfırlama
   const [isResettingPassword, setIsResettingPassword] = useState(false);
   const [newPassword, setNewPassword] = useState("");
@@ -233,39 +235,221 @@ export default function App() {
   const [selectedVillage, setSelectedVillage] = useState("");
   const [activeVillageModal, setActiveVillageModal] = useState(null);
   const [activeCultureModal, setActiveCultureModal] = useState(null);
+
   const villages = [
     {
-    name: "Anavarza",
-    province: "Adana",
-    district: "Kozan",
-    summary:
-      "Adana'nın Kozan ilçesi sınırlarında, Çukurova'nın kuzeydoğusunda ve Ceyhan Nehri ile Sunbas Çayı havzasının yakınında yer alan Anavarza, ovanın ortasında yükselen kayalık tepe ile verimli düzlüklerin birleştiği kırsal bir yerleşim alanıdır. Roma, Bizans ve Orta Çağ boyunca Kilikya bölgesinin önemli merkezlerinden biri olan antik Anavarza'nın surları, sütunlu caddeleri, su kemerleri ve kale kalıntılarıyla iç içe gelişen yerleşimde kırsal yaşam tarım ve yerel çevreyle şekillenir. Günümüzde burada Çeçenlerin yaşadığına ve kültürün devam ettirildiğine dair doğrulanmış bir bilgi bulunmamaktadır; ancak geçmişte bu bölgeye yerleştirilmeleri nedeniyle bu sayfada yer verilmiştir.\n\nKaynakça: Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); T.C. Kültür ve Turizm Bakanlığı (Anavarza Antik Kenti kayıtları); T.C. Kozan Kaymakamlığı.",
-  },
-    { name: "Dikilitaş", province: "Adana", district: "Ceyhan" },
-    { name: "Karamezar", province: "Adana", district: "Ceyhan" },
-    { name: "Çamlıköy", province: "Giresun", district: "Tirebolu" },
-    { name: "Çardak", province: "Kahramanmaraş", district: "Göksun" },
-    { name: "Küçüksu", province: "Kahramanmaraş", district: "Göksun" },
-    { name: "Sisne", province: "Kahramanmaraş", district: "Göksun" },
-    { name: "Aşağıborandere", province: "Kayseri", district: "Pınarbaşı" },
-    { name: "Çöğürlü (Arınç)", province: "Muş", district: "Varto" },
-    { name: "Eski Şaskan", province: "Muş", district: "Varto" },
-    { name: "Tepeköy", province: "Muş", district: "Varto" },
-    { name: "Ulusırt", province: "Muş", district: "Varto" },
-    { name: "Yukarıhöyük", province: "Sivas", district: "Kangal" },
-    { name: "Alaçayır", province: "Sivas", district: "Şarkışla" },
+      name: "Anavarza",
+      province: "Adana",
+      district: "Kozan",
+      summary:
+        "Adana'nın Kozan ilçesi sınırlarında, Çukurova'nın kuzeydoğusunda ve Ceyhan Nehri ile Sunbas Çayı havzasının yakınında yer alan Anavarza, ovanın ortasında yükselen kayalık tepe ile verimli düzlüklerin birleştiği kırsal bir yerleşim alanıdır. Roma, Bizans ve Orta Çağ boyunca Kilikya bölgesinin önemli merkezlerinden biri olan antik Anavarza'nın surları, sütunlu caddeleri, su kemerleri ve kale kalıntılarıyla iç içe gelişen yerleşimde kırsal yaşam tarım ve yerel çevreyle şekillenir. Günümüzde burada Çeçenlerin yaşadığına ve kültürün devam ettirildiğine dair doğrulanmış bir bilgi bulunmamaktadır; ancak geçmişte bu bölgeye yerleştirilmeleri nedeniyle bu sayfada yer verilmiştir.\n\nKaynakça: Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); T.C. Kültür ve Turizm Bakanlığı (Anavarza Antik Kenti kayıtları); T.C. Kozan Kaymakamlığı.",
+    },
     {
-    name: "Bozkurt",
-    province: "Sivas",
-    district: "Şarkışla",
-    summary:
-      "Sivas'ın Şarkışla ilçesine bağlı Bozkurt köyü, Kızılırmak kenarında, yaklaşık 1.276 metre rakımda ve ilçe merkezine yaklaşık 18 km, il merkezine ise 109 km mesafede yer alan bir Çeçen yerleşimidir. Kırım Savaşı sonrasında ve 1860'lı yıllardaki Kafkas göçleri sürecinde Sivas vilayeti ve çevresine iskân edilen Çeçen topluluklarının yerleşim hafızasını taşır; köy mezarlığındaki 1872 tarihli en eski taşlar bu döneme yakın bir yerleşime işaret ederken köyün 1907'den beri Bozkurt adıyla anıldığı aktarılır. Yerel anlatılarda yerleşimin önceden 'Kaldırak' adıyla bilindiği, zamanla arazi ve otlakların Çeçen ailelerin eline geçmesiyle köyün bugünkü adını aldığı ifade edilir. Geçmişte Akçakışla bucağıyla da ilişkilendirilen yerleşimde, 1965'te 517 olan nüfus büyükşehirlere verilen göçlerle 2000'de 211'e, 2021'de ise 79'a gerilemiş; yerleşik nüfus azalmakla birlikte yaz aylarında hareketlilik sürmektedir.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); Deniz Karakurt ('Bozkurt Köyünün Kuruluşu' yerel derlemesi).",
-  },
-    { name: "Canaptal", province: "Sivas", district: "Şarkışla" },
-    { name: "Kazancık", province: "Sivas", district: "Şarkışla" },
-    { name: "Kızıldon", province: "Sivas", district: "Şarkışla" },
-    { name: "Ayvalı", province: "Yozgat", district: "Sorgun" },
+      name: "Ağaçlı",
+      province: "Adana",
+      district: "Ceyhan",
+      summary:
+        "Adana'nın Ceyhan ilçesine bağlı Ağaçlı, Çukurova'nın verimli tarım alanları içinde yer alan ve kaynaklarda Çeçen yerleşimi olarak anılan köylerden biridir. 19. yüzyıl ortalarındaki Kafkas göçleri sürecinde Anadolu'ya yönelen Çeçen ailelerin yerleştirildiği noktalar arasında gösterilir ve yerleşimde günümüzde de Çeçen ailelerin yaşadığı bildirilir.\n\nKaynakça: T.C. Ceyhan Kaymakamlığı; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
+    },
+    {
+      name: "Dikilitaş",
+      province: "Adana",
+      district: "Ceyhan",
+      summary:
+        "Adana'nın Ceyhan ilçesine bağlı Dikilitaş, Çukurova'da yer alan ve kaynaklarda Kafkas kökenli yerleşim geçmişiyle anılan kırsal mahallelerden biridir. Resmî ve yerel bazı kaynaklarda Çerkes/Kafkas yerleşim geçmişine dikkat çekilirken, Çeçen yerleşim hafızasına dair kayıtlarla birlikte değerlendirilmektedir.\n\nKaynakça: T.C. Ceyhan Kaymakamlığı; ilgili yerleşim kayıtları.",
+    },
+    {
+      name: "Çardak",
+      province: "Kahramanmaraş",
+      district: "Göksun",
+      summary:
+        "Kahramanmaraş'ın Göksun ilçesine bağlı Çardak, 19. yüzyıl ikinci yarısındaki Kafkas göçleri sürecinde bölgede iskân edilen Çeçen topluluklarının en bilinen yerleşim merkezlerinden biridir. Yerleşimde aile ve sülale hafızasının yanı sıra günümüzde de Çeçen kültürünün ve toplumsal bağlarının yaşatıldığı bildirilmektedir.\n\nKaynakça: Kafkas-Çeçen Kültür Derneği ('Çardak Yerleşkesi' kayıtları); T.C. Göksun Kaymakamlığı; ilgili yerel ve göç kaynakları.",
+    },
+    {
+      name: "Gücüksu",
+      province: "Kahramanmaraş",
+      district: "Göksun",
+      summary:
+        "Kahramanmaraş'ın Göksun ilçesine bağlı Gücüksu (yerel ve tarihî kayıtlarda Küçüksu / Gücük olarak da geçer), Kafkasya'dan Osmanlı topraklarına göç eden Çeçen ailelerin yerleştiği önemli köylerden biridir. Yerleşimde Çeçen gelenekleri, düğün kültürü, mutfak mirası ve günümüzde de devam eden Çeçen aile varlığı ile birlikte anılmaktadır.\n\nKaynakça: T.C. Göksun Kaymakamlığı; Kafkas-Çeçen Kültür Derneği; ilgili yerleşim kayıtları.",
+    },
+    {
+      name: "Altınyayla",
+      province: "Kahramanmaraş",
+      district: "Göksun",
+      summary:
+        "Kahramanmaraş'ın Göksun ilçesiyle ilişkilendirilen Altınyayla (tarihî kayıtlarda Sisne adıyla geçer), Kafkas göçleri sürecinde Çeçen ailelerin yerleştiği ve sülale/teyp hafızasının aktarıldığı yerleşimler arasında yer alır. Güncel idari bağlılık ve yerleşim ayrıntıları resmî kayıtlarla birlikte takip edilmektedir.\n\nKaynakça: T.C. Göksun Kaymakamlığı; Kafkas-Çeçen Kültür Derneği; ilgili yerleşim ve göç kayıtları.",
+    },
+    {
+      name: "Aşağıborandere",
+      province: "Kayseri",
+      district: "Pınarbaşı",
+      summary:
+        "Kayseri'nin Pınarbaşı ilçesine bağlı Aşağıborandere, Uzunyayla ve çevresindeki Kafkas göçmen yerleşimlerinin bulunduğu coğrafyada yer alır. Bölge kaynaklarında Çerkes/Kafkas sülale kayıtlarıyla anılan yerleşim, Çeçen yerleşim listeleriyle karşılaştırmalı olarak değerlendirilmektedir.\n\nKaynakça: T.C. Pınarbaşı Kaymakamlığı; Kayseri İl Kültür ve Turizm Müdürlüğü; Kafkas göçü ve yerleşim kayıtları.",
+    },
+    {
+      name: "Çöğürlü (Arınç)",
+      province: "Muş",
+      district: "Merkez",
+      summary:
+        "Muş Merkez'e bağlı Çöğürlü (eski adıyla Arınç), 19. yüzyıl sonu ve 20. yüzyıl başındaki Kafkas göçleri sürecinde bölgeye yerleşen Çeçen ve Çerkes topluluklarının anıldığı yerleşimlerden biridir. Tarihî göç araştırmalarında Muş Merkez ilçesi kapsamında ele alınmaktadır.\n\nKaynakça: DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili göç kayıtları.",
+    },
+    {
+      name: "Eski Şaskan (Aydıngün)",
+      province: "Muş",
+      district: "Merkez",
+      summary:
+        "Muş Merkez çevresinde yer alan ve Aydıngün adıyla da anılan Eski Şaskan, Kafkasya'dan göç eden toplulukların iskân edildiği tarihî yerleşimler arasında geçer. Kaynaklarda Çeçen-İnguş yerleşim hafızasıyla birlikte anılan yerleşme, bölge göç literatüründe incelenmektedir.\n\nKaynakça: DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
+    },
+    {
+      name: "Kıyıbaşı",
+      province: "Muş",
+      district: "Merkez",
+      summary:
+        "Muş Merkez'e bağlı Kıyıbaşı, Kafkasya'dan göç eden Çeçen ve İnguş topluluklarının yerleşim kayıtlarında adı geçen köylerden biridir. Tarihî iskân süreci ve güncel köy durumu ilgili idari ve göç kaynakları üzerinden değerlendirilmektedir.\n\nKaynakça: T.C. Muş Valiliği; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
+    },
+    {
+      name: "Tepeköy",
+      province: "Muş",
+      district: "Merkez",
+      summary:
+        "Muş Merkez'e bağlı Tepeköy, kaynaklarda Çeçen, İnguş ve Oset yerleşim geçmişiyle anılan tarihî iskân noktalarından biridir. Yerleşimin 2019 yılında baraj projesi nedeniyle boşaltıldığı belirtilmektedir; güncel yaşam ve demografik durum, baraj süreci sonrasındaki gelişmelerle birlikte değerlendirilmektedir.\n\nKaynakça: T.C. Muş Valiliği; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
+    },
+    {
+      name: "Ulusırt",
+      province: "Muş",
+      district: "Varto",
+      summary:
+        "Muş'un Varto ilçesine bağlı Ulusırt, yüksek rakımlı kırsal yapısıyla dikkat çeken ve kaynaklarda Çeçen yerleşim geçmişiyle anılan köylerden biridir. Günümüzde de Çeçen ailelerin varlığı ve köyün demografik yapısı resmî nüfus ve yerel kayıtlarla birlikte izlenmektedir.\n\nKaynakça: T.C. Varto Kaymakamlığı; T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
+    },
+    {
+      name: "Yeşilova (Yağcılar)",
+      province: "Muş",
+      district: "Varto",
+      summary:
+        "Muş'un Varto ilçesiyle ilişkilendirilen Yeşilova (Yağcılar), Kafkasya kökenli yerleşim geçmişine dair kaynaklarda yer alır ve Çeçen ailelerin varlığına ilişkin kayıtlarla birlikte anılır. Bölgedeki köy adları ve idari kayıtlar arasındaki ayrımlar kaynaklarda ayrıca not düşülmektedir.\n\nKaynakça: T.C. Varto Kaymakamlığı; T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
+    },
+    {
+      name: "Yukarıhöyük",
+      province: "Sivas",
+      district: "Kangal",
+      summary:
+        "Sivas'ın Kangal ilçesine bağlı Yukarıhöyük (Yukarıhüyük), eski kayıtlarda 'Çeçen Sıçanhöyük' adıyla da geçen ve 19. yüzyıl Kafkas göçleri sürecinde Sivas vilayetine yerleştirilen Çeçen topluluklarının izlerini taşıyan köylerden biridir. Yerleşimin tarihî iskân geçmişi ve güncel durumu Sivas göç kayıtlarıyla birlikte ele alınır.\n\nKaynakça: T.C. Kangal Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları').",
+    },
+    {
+      name: "Alaçayır",
+      province: "Sivas",
+      district: "Şarkışla",
+      summary:
+        "Sivas'ın Şarkışla ilçesine bağlı Alaçayır, ilçe merkezine yaklaşık 28 km, il merkezine ise 123 km uzaklıkta yer alan bir Çeçen yerleşimidir. Kırım Savaşı ve sonrasındaki Kafkas göçleri döneminde Sivas ve Şarkışla çevresine iskân edilen Çeçen ailelerin yerleşim hafızasını taşır.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+    },
+    {
+      name: "Baltalar",
+      province: "Sivas",
+      district: "Şarkışla",
+      summary:
+        "Sivas'ın Şarkışla ilçesine bağlı Baltalar, Şarkışla'ya yaklaşık 20 km, Sivas merkeze ise 110 km mesafede bulunan ve Çeçen iskânı ile aileleri hakkında kaynak bulunan köylerden biridir. Bölgedeki Çeçen yerleşim zinciri içinde yer alır.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+    },
+    {
+      name: "Bozkurt",
+      province: "Sivas",
+      district: "Şarkışla",
+      summary:
+        "Sivas'ın Şarkışla ilçesine bağlı Bozkurt köyü, Kızılırmak kenarında, yaklaşık 1.276 metre rakımda ve ilçe merkezine yaklaşık 18 km, il merkezine ise 109 km mesafede yer alan bir Çeçen yerleşimidir. Kırım Savaşı sonrasında ve 1860'lı yıllardaki Kafkas göçleri sürecinde Sivas vilayeti ve çevresine iskân edilen Çeçen topluluklarının yerleşim hafızasını taşır; köy mezarlığındaki 1872 tarihli en eski taşlar bu döneme yakın bir yerleşime işaret ederken köyün 1907'den beri Bozkurt adıyla anıldığı aktarılır. Yerel anlatılarda yerleşimin önceden 'Kaldırak' adıyla bilindiği, zamanla arazi ve otlakların Çeçen ailelerin eline geçmesiyle köyün bugünkü adını aldığı ifade edilir. Geçmişte Akçakışla bucağıyla da ilişkilendirilen yerleşimde, 1965'te 517 olan nüfus büyükşehirlere verilen göçlerle 2000'de 211'e, 2021'de ise 79'a gerilemiş; yerleşik nüfus azalmakla birlikte yaz aylarında hareketlilik sürmektedir.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); Deniz Karakurt ('Bozkurt Köyünün Kuruluşu' yerel derlemesi).",
+    },
+    {
+      name: "Canabdal",
+      province: "Sivas",
+      district: "Şarkışla",
+      summary:
+        "Sivas'ın Şarkışla ilçesine bağlı Canabdal, ilçe merkezine yaklaşık 42 km, Sivas il merkezine ise 125–133 km mesafede yer alan ve kaynaklarda Çeçen yerleşimi olarak anılan köylerden biridir. Yerel ziyaret ve kültürel hafıza kayıtlarıyla birlikte Şarkışla'nın çok katmanlı yerleşim coğrafyası içinde yer alır.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); DergiPark ('Şarkışla Yöresinde Ziyaret Yerleri').",
+    },
+    {
+      name: "İlyashacı",
+      province: "Sivas",
+      district: "Şarkışla",
+      summary:
+        "Sivas'ın Şarkışla ilçesine bağlı İlyashacı, Şarkışla merkezine yaklaşık 24 km, Sivas merkeze ise 118 km uzaklıkta yer alan ve Çeçen ailelerin yaşadığı bildirilen yerleşimlerden biridir. Şarkışla'daki Çeçen köyleri arasında anılmaktadır.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+    },
+    {
+      name: "Kazancık",
+      province: "Sivas",
+      district: "Şarkışla",
+      summary:
+        "Sivas'ın Şarkışla ilçesine bağlı Kazancık, Turna Dağı eteklerinde, yaklaşık 1.532 metre rakımda ve ilçe merkezine yaklaşık 18 km mesafede yer alan bir köydür. Bazı kaynaklarda Çeçen yerleşimi olarak geçmekle birlikte farklı kaynaklarda etnik sınıflandırmasına dair çelişkili veya farklı kayıtlar bulunmaktadır.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; ilgili yerleşim ve göç kayıtları.",
+    },
+    {
+      name: "Demirköprü (Kızıldon)",
+      province: "Sivas",
+      district: "Şarkışla",
+      summary:
+        "Sivas'ın Şarkışla ilçesine bağlı Demirköprü (eski adıyla Kızıldon), Şarkışla'daki küçük ölçekli Çeçen yerleşimleri arasında anılan köylerden biridir. Tarihî adıyla Kızıldon olarak da bilinen köy, Şarkışla'nın göç ve yerleşim kayıtlarında yer alır.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+    },
+    {
+      name: "Güngören (Ayvalı Çeçen)",
+      province: "Yozgat",
+      district: "Sorgun",
+      summary:
+        "Yozgat'ın Sorgun ilçesine bağlı Güngören, geçmişte 'Ayvalı Çeçen' adıyla da bilinen ve Çeçen yerleşim geçmişine sahip köylerden biridir. Sorgun ve Yozgat genelindeki diğer Ayvalı yerleşimleriyle karıştırılmaması gereken köyde, tarihî iskân hafızasının yanı sıra günümüzde de Çeçen ailelerin yaşadığı bildirilmektedir.\n\nKaynakça: T.C. Sorgun Kaymakamlığı; ilgili yerleşim ve göç kayıtları.",
+    },
+    {
+      name: "Karalık",
+      province: "Yozgat",
+      district: "Sorgun",
+      summary:
+        "Yozgat'ın Sorgun ilçesine bağlı Karalık, yaklaşık 1.373 metre rakımda, Sorgun'a yaklaşık 30 km ve Yozgat merkeze 63 km uzaklıkta yer alan köylerden biridir. Kaynaklarda Çeçen yerleşim geçmişiyle anılan yerleşme, ilçenin nüfus ve kırsal yerleşim kayıtlarında yer alır.\n\nKaynakça: T.C. Sorgun Kaymakamlığı; Yozgat İl Kültür ve Turizm Müdürlüğü; ilgili yerleşim kayıtları.",
+    },
+    {
+      name: "Aydınalan",
+      province: "Kars",
+      district: "Merkez",
+      summary:
+        "Kars Merkez'e bağlı Aydınalan (tarihî kayıtlarda İslamsor adıyla geçer), Kuzeydoğu Anadolu'daki tarihî iskân ve yerleşim kayıtlarında adı geçen köylerden biridir. Çeçen iskân listelerinde yer almakla birlikte farklı dönem kayıtlarında farklı nüfus ve yerleşim notları da görülmektedir.\n\nKaynakça: T.C. Kars Valiliği; ilgili tarihî yerleşim ve göç listeleri.",
+    },
+    {
+      name: "İslamsor",
+      province: "Kars",
+      district: "Merkez",
+      summary:
+        "Kars çevresindeki tarihî iskân kayıtlarında İslamsor adıyla geçen yerleşim, Çeçen iskân listelerinde anılan noktalar arasında yer alır. Aydınalan ile aynı yerleşim tarihçesi ve adlandırma geçmişi kapsamında değerlendirilmektedir.\n\nKaynakça: T.C. Kars Valiliği; ilgili tarihî yerleşim ve göç listeleri.",
+    },
+    {
+      name: "Yenigazi",
+      province: "Kars",
+      district: "Sarıkamış",
+      summary:
+        "Kars'ın Sarıkamış ilçesiyle ilişkilendirilen Yenigazi, tarihî Çeçen iskân listelerinde adı geçen yerleşimlerden biridir. Bölgedeki iskân kayıtları ve yerel arşiv belgeleri üzerinden incelenmektedir.\n\nKaynakça: T.C. Sarıkamış Kaymakamlığı; T.C. Kars Valiliği; ilgili tarihî iskân listeleri.",
+    },
+    {
+      name: "Çınardere",
+      province: "Çanakkale",
+      district: "Biga",
+      summary:
+        "Çanakkale'nin Biga ilçesine bağlı Çınardere, Biga ilçe merkezine yaklaşık 19 km, Çanakkale merkeze ise 74 km uzaklıkta yer alan ve 19. yüzyıl göçleri sürecinde Çeçen ailelerin de yerleştirildiği kaydedilen köylerden biridir. Yerleşimde zaman içinde farklı göçmen gruplarıyla birlikte kırsal yaşam sürmüş, nüfus zamanla şehirlere göç nedeniyle azalmıştır.\n\nKaynakça: T.C. Biga Kaymakamlığı; Çınardere Köyü kuruluş kayıtları; yerel tarih yayınları.",
+    },
   ];
+
+  const villageNoticeBox = (
+    <div
+      style={{
+        background: "#f3f8f5",
+        border: "1px solid #c9dfd2",
+        borderRadius: "12px",
+        padding: "12px 16px",
+        marginTop: "12px",
+        marginBottom: "18px",
+        color: "#173b2b",
+        fontSize: "14px",
+        lineHeight: "1.6",
+      }}
+    >
+      <strong>Bilgilendirme:</strong> Bu listedeki bazı yerleşimlerde günümüzde
+      de Çeçen ailelerin yaşadığı bildirilirken, bazıları yalnızca geçmişteki
+      iskân ve göç kayıtlarında yer alan tarihî yerleşimlerdir; bazı kayıtlarda
+      ise kaynaklar arası ad veya nüfus farklılıkları not düşülmüştür. Her
+      kayıtta güncel yaşam ve iskân durumuna dair bilgi belirtilmiştir.
+    </div>
+  );
+
   const [feedTab, setFeedTab] = useState("community");
   // Arkadaşlık sistemi
   const [memberSearch, setMemberSearch] = useState("");
@@ -399,7 +583,7 @@ export default function App() {
             description: "Geleneksel mutfağımız ve yöresel lezzetlerimiz.",
           },
         ].map((culture, index) => (
-         <div
+          <div
             className="koy-card"
             key={index}
             onClick={() => {
@@ -716,8 +900,8 @@ export default function App() {
       supabase.removeChannel(channel);
     };
   }, [user, selectedFriend]);
-  
-async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
+
+  async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
     if (!msg?.e2ee_payload || !keys?.privateKey || !peerPublicKey) {
       return msg.content;
     }
@@ -738,6 +922,7 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
       return "🔒 Bu cihazda anahtar bulunamadığı için mesaj çözülemedi.";
     }
   }
+
   // Mesajları yükle
   const loadMessages = async (friendId) => {
     if (!user || !friendId) return;
@@ -758,7 +943,7 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
         if (msg.receiver_id === user.id && msg.deleted_by_receiver) return false;
         return true;
       });
-      
+
       const peerProfile =
         friendProfiles.find((f) => f.id === friendId) || selectedFriend;
       const decryptedMessages = await Promise.all(
@@ -845,7 +1030,7 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
     setMessages((prev) => prev.filter((item) => item.id !== msg.id));
   };
 
- // Kendi gönderdiğin mesajı herkesten sil
+  // Kendi gönderdiğin mesajı herkesten sil
   const deleteMessageForEveryone = async (msg) => {
     if (!user || !msg?.id || msg.sender_id !== user.id) return;
 
@@ -868,6 +1053,7 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
 
     setMessages((prev) => prev.filter((item) => item.id !== msg.id));
   };
+
   // Mesaj gönder
   const sendMessage = async (e) => {
     e.preventDefault();
@@ -961,7 +1147,7 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
       setIncomingProfiles([]);
       return;
     }
-   const { data: profiles, error: profileError } = await supabase
+    const { data: profiles, error: profileError } = await supabase
       .from("profiles")
       .select("id, username, first_name, last_name, last_seen_at, public_key")
       .in("id", allIds);
@@ -1801,7 +1987,7 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
     return (
       <article className="post-card" key={post.id}>
         <div className="post-author">
-         <button
+          <button
             type="button"
             className={`post-avatar profile-link ${
               post.avatar_url ? "has-photo" : "is-emoji"
@@ -2085,7 +2271,7 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
     );
   }
 
-// Giriş yapılmış ekran
+  // Giriş yapılmış ekran
   if (user) {
     return (
       <div className="social-app">
@@ -2258,6 +2444,7 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
               <p>
                 Köylerimizi keşfedin, kültürümüzü ve ortak değerlerimizi yaşatın.
               </p>
+              {villageNoticeBox}
               <div className="koyler-grid">
                 {villages.map((village, index) => (
                   <div
@@ -2340,6 +2527,8 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
 
               <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
                 {activeVillageModal.district} / {activeVillageModal.province}
+              </p>
+
               <p
                 style={{
                   lineHeight: "1.8",
@@ -3495,11 +3684,11 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
       </div>
     );
   }
-  
+
   // GİRİŞ / VİTRİN EKRANI (YENİ DÜZEN)
   return (
     <div className="daskup-landing">
-     {/* SAĞ DİKEY ÇEÇEN BAYRAĞI ŞERİDİ */}
+      {/* SAĞ DİKEY ÇEÇEN BAYRAĞI ŞERİDİ */}
       <aside className="daskup-flag-rail" aria-label="Çeçenistan Bayrağı Şeridi">
         <div className="daskup-flag-stripes">
           <span className="flag-stripe-green-main" />
@@ -3510,80 +3699,80 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
         </div>
       </aside>
 
-   {/* SOL LOGO + ÜST İKONLU MENÜ */}
-<header className="daskup-topbar">
-  <a href="#anasayfa" className="daskup-brand-left">
-    <img
-      src="/cecen-logo.png.png"
-      alt="ÇEÇEN DASKÜP Bozkurt Logosu"
-      className="daskup-brand-logo"
-    />
-    <div className="daskup-brand-text">
-      <p className="daskup-brand-subtitle">
-        <span>Çeçen Dayanışma,</span>
-        <span>Sosyal ve Kültürel Platform</span>
-      </p>
-    </div>
-  </a>
+      {/* SOL LOGO + ÜST İKONLU MENÜ */}
+      <header className="daskup-topbar">
+        <a href="#anasayfa" className="daskup-brand-left">
+          <img
+            src="/cecen-logo.png.png"
+            alt="ÇEÇEN DASKÜP Bozkurt Logosu"
+            className="daskup-brand-logo"
+          />
+          <div className="daskup-brand-text">
+            <p className="daskup-brand-subtitle">
+              <span>Çeçen Dayanışma,</span>
+              <span>Sosyal ve Kültürel Platform</span>
+            </p>
+          </div>
+        </a>
 
-  <nav className="daskup-top-nav" aria-label="Ana Menü">
-    <a
-      href="/koylerimiz"
-      className="daskup-nav-item"
-      onClick={(e) => {
-        e.preventDefault();
-        openPublicPage("/koylerimiz");
-      }}
-    >
-      <span className="daskup-nav-icon">🏘️</span>
-      <span>Köylerimiz</span>
-    </a>
-    <a
-      href="/kulturumuz"
-      className="daskup-nav-item"
-      onClick={(e) => {
-        e.preventDefault();
-        openPublicPage("/kulturumuz");
-      }}
-    >
-      <span className="daskup-nav-icon">🏛️</span>
-      <span>Kültürümüz</span>
-    </a>
-    <a
-      href="/hakkimizda"
-      className="daskup-nav-item"
-      onClick={(e) => {
-        e.preventDefault();
-        openPublicPage("/hakkimizda");
-      }}
-    >
-      <span className="daskup-nav-icon">ℹ️</span>
-      <span>Hakkımızda</span>
-    </a>
-    <a
-      href="/iletisim"
-      className="daskup-nav-item"
-      onClick={(e) => {
-        e.preventDefault();
-        openPublicPage("/iletisim");
-      }}
-    >
-      <span className="daskup-nav-icon">✉️</span>
-      <span>İletişim</span>
-    </a>
-    <a
-      href="#uyelik"
-      className="daskup-nav-item daskup-nav-login"
-      onClick={(e) => {
-        e.preventDefault();
-        scrollToAuth("login");
-      }}
-    >
-      <span className="daskup-nav-icon">🔐</span>
-      <span>Üye Girişi</span>
-    </a>
-  </nav>
-</header>
+        <nav className="daskup-top-nav" aria-label="Ana Menü">
+          <a
+            href="/koylerimiz"
+            className="daskup-nav-item"
+            onClick={(e) => {
+              e.preventDefault();
+              openPublicPage("/koylerimiz");
+            }}
+          >
+            <span className="daskup-nav-icon">🏘️</span>
+            <span>Köylerimiz</span>
+          </a>
+          <a
+            href="/kulturumuz"
+            className="daskup-nav-item"
+            onClick={(e) => {
+              e.preventDefault();
+              openPublicPage("/kulturumuz");
+            }}
+          >
+            <span className="daskup-nav-icon">🏛️</span>
+            <span>Kültürümüz</span>
+          </a>
+          <a
+            href="/hakkimizda"
+            className="daskup-nav-item"
+            onClick={(e) => {
+              e.preventDefault();
+              openPublicPage("/hakkimizda");
+            }}
+          >
+            <span className="daskup-nav-icon">ℹ️</span>
+            <span>Hakkımızda</span>
+          </a>
+          <a
+            href="/iletisim"
+            className="daskup-nav-item"
+            onClick={(e) => {
+              e.preventDefault();
+              openPublicPage("/iletisim");
+            }}
+          >
+            <span className="daskup-nav-icon">✉️</span>
+            <span>İletişim</span>
+          </a>
+          <a
+            href="#uyelik"
+            className="daskup-nav-item daskup-nav-login"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToAuth("login");
+            }}
+          >
+            <span className="daskup-nav-icon">🔐</span>
+            <span>Üye Girişi</span>
+          </a>
+        </nav>
+      </header>
 
       {showAbout && (
         <div
@@ -3793,6 +3982,7 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
               Köylerimizi keşfedin, kültürümüzü ve
               ortak değerlerimizi yaşatın.
             </p>
+            {villageNoticeBox}
             <div className="koyler-grid">
               {villages.map((village, index) => (
                 <div
@@ -3879,10 +4069,31 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
               {activeVillageModal.district} / {activeVillageModal.province}
             </p>
 
-            <p style={{ lineHeight: "1.8", color: "#24352b", margin: 0 }}>
+            <p
+              style={{
+                lineHeight: "1.8",
+                color: "#24352b",
+                margin: 0,
+                whiteSpace: "pre-line",
+              }}
+            >
               {activeVillageModal.summary ||
                 `${activeVillageModal.name}, ${activeVillageModal.province} ilinin ${activeVillageModal.district} ilçesine bağlı Çeçen yerleşimlerinden biridir. Köyümüzün kuruluş süreci, göç geçmişi ve kültürel mirasına ait detaylı metinler burada yer alacaktır.`}
             </p>
+
+            {activeVillageModal.source && (
+              <p
+                style={{
+                  marginTop: "14px",
+                  marginBottom: 0,
+                  fontSize: "13px",
+                  color: "#547b65",
+                  lineHeight: "1.6",
+                }}
+              >
+                <strong>Kaynakça:</strong> {activeVillageModal.source}
+              </p>
+            )}
           </div>
         </div>
       )}
@@ -3949,10 +4160,31 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
               {activeCultureModal.description}
             </p>
 
-            <p style={{ lineHeight: "1.8", color: "#24352b", margin: 0 }}>
+            <p
+              style={{
+                lineHeight: "1.8",
+                color: "#24352b",
+                margin: 0,
+                whiteSpace: "pre-line",
+              }}
+            >
               {activeCultureModal.summary ||
                 `${activeCultureModal.name} başlığına ait temel kültürel bilgiler ve açıklamalar burada yer alacaktır.`}
             </p>
+
+            {activeCultureModal.source && (
+              <p
+                style={{
+                  marginTop: "14px",
+                  marginBottom: 0,
+                  fontSize: "13px",
+                  color: "#547b65",
+                  lineHeight: "1.6",
+                }}
+              >
+                <strong>Kaynakça:</strong> {activeCultureModal.source}
+              </p>
+            )}
           </div>
         </div>
       )}
@@ -4112,23 +4344,23 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
           </div>
 
           {/* ALT 3 ÇEÇEN KÜLTÜRÜ FOTOĞRAF KARTI (YAZISIZ) */}
-<div className="daskup-photo-cards daskup-photo-cards--three">
-  <div
-    className="daskup-photo-card"
-    style={{ backgroundImage: `url("${encodeURI("/cecendansı.webp")}")` }}
-    aria-label="Çeçen halk dansı"
-  />
-  <div
-    className="daskup-photo-card"
-    style={{ backgroundImage: `url("${encodeURI("/manzara.webp")}")` }}
-    aria-label="Kafkas dağları ve manzara"
-  />
-  <div
-    className="daskup-photo-card"
-    style={{ backgroundImage: `url("${encodeURI("/seyhşamil.webp")}")` }}
-    aria-label="Şeyh Şamil, kurt ve Çeçen bayrağı"
-  />
-</div>
+          <div className="daskup-photo-cards daskup-photo-cards--three">
+            <div
+              className="daskup-photo-card"
+              style={{ backgroundImage: `url("${encodeURI("/cecendansı.webp")}")` }}
+              aria-label="Çeçen halk dansı"
+            />
+            <div
+              className="daskup-photo-card"
+              style={{ backgroundImage: `url("${encodeURI("/manzara.webp")}")` }}
+              aria-label="Kafkas dağları ve manzara"
+            />
+            <div
+              className="daskup-photo-card"
+              style={{ backgroundImage: `url("${encodeURI("/seyhşamil.webp")}")` }}
+              aria-label="Şeyh Şamil, kurt ve Çeçen bayrağı"
+            />
+          </div>
         </section>
       </main>
     </div>
