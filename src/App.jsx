@@ -2335,7 +2335,7 @@ export default function App() {
               </div>
             )}
 
-           {/* ÖZEL MESAJLAR */}
+          {/* ÖZEL MESAJLAR */}
 {activePage === "Mesajlar" && (
   <div className="dm-shell">
     <div className="dm-card">
@@ -2383,6 +2383,7 @@ export default function App() {
               onClick={() => {
                 setSelectedFriend(friend);
                 setMessages([]);
+                setDeleteMode(false);
                 setIncomingNotice("");
                 loadMessages(friend.id);
               }}
@@ -2416,10 +2417,18 @@ export default function App() {
             </button>
             <button
               type="button"
+              className={`dm-toggle-delete-btn ${deleteMode ? "active" : ""}`}
+              onClick={() => setDeleteMode((prev) => !prev)}
+            >
+              {deleteMode ? "✕ İptal" : "✂️ Mesajı Sil"}
+            </button>
+            <button
+              type="button"
               className="chat-back-button"
               onClick={() => {
                 setSelectedFriend(null);
                 setMessages([]);
+                setDeleteMode(false);
               }}
             >
               ← Sohbeti Kapat
@@ -2452,24 +2461,26 @@ export default function App() {
                       </small>
                     </div>
                   </div>
-                  <div className="dm-message-actions">
-                    <button
-                      type="button"
-                      className="dm-action-btn"
-                      onClick={() => deleteMessageForMe(msg)}
-                    >
-                      Kendinden sil
-                    </button>
-                    {isMine && (
+                  {deleteMode && (
+                    <div className="dm-message-actions">
                       <button
                         type="button"
-                        className="dm-action-btn danger"
-                        onClick={() => deleteMessageForEveryone(msg)}
+                        className="dm-action-btn"
+                        onClick={() => deleteMessageForMe(msg)}
                       >
-                        Herkesten sil
+                        Kendinden sil
                       </button>
-                    )}
-                  </div>
+                      {isMine && (
+                        <button
+                          type="button"
+                          className="dm-action-btn danger"
+                          onClick={() => deleteMessageForEveryone(msg)}
+                        >
+                          Herkesten sil
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
               );
             })
@@ -2843,7 +2854,7 @@ export default function App() {
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    gap: "8px",
+                    gap: "6px",
                     flexWrap: "wrap",
                   }}
                 >
@@ -2853,17 +2864,27 @@ export default function App() {
                     onClick={() => {
                       setSelectedFriend(null);
                       setMessages([]);
+                      setDeleteMode(false);
                     }}
                   >
                     ← Arkadaşlar
                   </button>
-                  <button
-                    type="button"
-                    className="dm-delete-box-btn"
-                    onClick={() => deleteConversation(selectedFriend.id)}
-                  >
-                    🗑️ Kutuyu Sil
-                  </button>
+                  <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+                    <button
+                      type="button"
+                      className="dm-delete-box-btn"
+                      onClick={() => deleteConversation(selectedFriend.id)}
+                    >
+                      🗑️ Kutuyu Sil
+                    </button>
+                    <button
+                      type="button"
+                      className={`dm-toggle-delete-btn ${deleteMode ? "active" : ""}`}
+                      onClick={() => setDeleteMode((prev) => !prev)}
+                    >
+                      {deleteMode ? "✕ İptal" : "✂️ Mesajı Sil"}
+                    </button>
+                  </div>
                 </div>
                 <div className="chat-friend-heading">
                   <strong>
@@ -2900,24 +2921,26 @@ export default function App() {
                               {isMine && msg.read_at ? " ✓✓" : ""}
                             </small>
                           </div>
-                          <div className="dm-message-actions">
-                            <button
-                              type="button"
-                              className="dm-action-btn"
-                              onClick={() => deleteMessageForMe(msg)}
-                            >
-                              Kendinden sil
-                            </button>
-                            {isMine && (
+                          {deleteMode && (
+                            <div className="dm-message-actions">
                               <button
                                 type="button"
-                                className="dm-action-btn danger"
-                                onClick={() => deleteMessageForEveryone(msg)}
+                                className="dm-action-btn"
+                                onClick={() => deleteMessageForMe(msg)}
                               >
-                                Herkesten sil
+                                Kendinden sil
                               </button>
-                            )}
-                          </div>
+                              {isMine && (
+                                <button
+                                  type="button"
+                                  className="dm-action-btn danger"
+                                  onClick={() => deleteMessageForEveryone(msg)}
+                                >
+                                  Herkesten sil
+                                </button>
+                              )}
+                            </div>
+                          )}
                         </div>
                       );
                     })
@@ -2959,6 +2982,7 @@ export default function App() {
                       onClick={() => {
                         setSelectedFriend(friend);
                         setMessages([]);
+                        setDeleteMode(false);
                         loadMessages(friend.id);
                       }}
                     >
