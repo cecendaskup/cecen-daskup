@@ -878,9 +878,9 @@ export default function App() {
       setIncomingProfiles([]);
       return;
     }
-    const { data: profiles, error: profileError } = await supabase
+   const { data: profiles, error: profileError } = await supabase
       .from("profiles")
-      .select("id, username, first_name, last_name, last_seen_at")
+      .select("id, username, first_name, last_name, last_seen_at, public_key")
       .in("id", allIds);
     if (profileError) {
       console.error("Üye profilleri yüklenemedi:", profileError);
