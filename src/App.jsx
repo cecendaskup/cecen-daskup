@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { supabase } from "./supabase";
 import "./style.css";
 
@@ -10,7 +10,281 @@ const HERO_IMAGES = {
   about: "/kart-hakkimizda.jpg",
 };
 
+const SITE_ORIGIN = "https://cecen-daskup.bayammelik.workers.dev";
 const E2EE_STORAGE_PREFIX = "daskup_e2ee_priv_";
+
+const VILLAGES_DATA = [
+  {
+    name: "Ağaçlı",
+    province: "Adana",
+    district: "Ceyhan",
+    status: "confirmed",
+    summary:
+      "Adana'nın Ceyhan ilçesine bağlı Ağaçlı, il merkezine 80 km ve Ceyhan ilçe merkezine 35 km mesafede, Anavarza antik kenti ve kayalıklarının çevresindeki bereketli Çukurova düzlüğünde yer alır. Eski adı Anavarza veya Çeçen Anavarza olarak bilinen yerleşimin Çeçen muhacirler tarafından kurulduğu ve Cumhuriyet'in ilk yıllarından itibaren Ağaçlı adını almadan önce bölgede 'Çeçen Köyü' olarak tanındığı aktarılmaktadır.\n\n19. yüzyılın ikinci yarısında Kuzey Kafkasya'dan Osmanlı topraklarına yönelen büyük göç dalgaları sırasında Çukurova'ya iskân edilen Çeçen aileler, burada tarım ve hayvancılığa dayalı kalıcı bir köy düzeni oluşturmuştur. Zaman içinde büyükşehirlere verilen göçlere rağmen yerleşim, Çeçen göç tarihinin Çukurova'daki en bilinen ve hafızalarda yer etmiş duraklarından biri olma özelliğini korumaktadır.",
+    source:
+      "T.C. Ceyhan Kaymakamlığı; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim ve göç kayıtları.",
+  },
+  {
+    name: "Çardak",
+    province: "Kahramanmaraş",
+    district: "Göksun",
+    status: "confirmed",
+    summary:
+      "Kahramanmaraş'ın Göksun ilçesine bağlı Çardak, il merkezine 110 km ve Göksun ilçe merkezine 30 km uzaklıkta, Binboğa ve Berit dağlarının eteklerindeki yayla kuşağında konumlanır. 1864 Büyük Kafkas Sürgünü sonrasında Osmanlı Devleti tarafından Göksun ovası ve çevresine yerleştirilen Kuzey Kafkasya muhacirlerinin kurduğu en önemli merkezlerden biridir.\n\nÇeçen ve Çerkes ailelerin bir arada iskân edildiği yerleşim, tarih boyunca Göksun çevresindeki Kafkas diasporasının sosyal, kültürel ve ticari buluşma noktası işlevi görmüştür. Geleneksel mimarisi, mutfak kültürü ve kuşaktan kuşağa aktarılan sözlü tarih anlatılarıyla Çardak, bölge tarihindeki yerini günümüzde de sürdürmektedir.",
+    source:
+      "Kafkas-Çeçen Kültür Derneği ('Çardak Yerleşkesi' kayıtları); T.C. Göksun Kaymakamlığı; ilgili yerel ve göç kaynakları.",
+  },
+  {
+    name: "Gücüksu",
+    province: "Kahramanmaraş",
+    district: "Göksun",
+    status: "confirmed",
+    summary:
+      "Kahramanmaraş'ın Göksun ilçesine bağlı Gücüksu, eski kayıtlarda Küçüksu veya Gücük adlarıyla da anılan, Göksun ovasının tarıma elverişli kesimlerinde yer alan bir Kafkas muhacir yerleşimidir. 19. yüzyılın ikinci yarısında Kuzey Kafkasya'daki savaşlar ve sürgünlerin ardından Anadolu'ya gelen Çeçen ailelerin iskân edildiği köyler arasında yer alır.\n\nYerleşimin kuruluşundan itibaren tarım ve hayvancılık temel geçim kaynaklarını oluşturmuş; köy halkı Göksun çevresindeki diğer Çeçen ve Çerkes köyleriyle güçlü akrabalık ve dayanışma bağları kurmuştur. Günümüzde yerleşik nüfusun bir kısmı ilçe ve büyükşehirlere göç etmiş olsa da köy, köklü göç hafızasını yaşatmaya devam etmektedir.",
+    source:
+      "T.C. Göksun Kaymakamlığı; Kafkas-Çeçen Kültür Derneği; ilgili yerleşim kayıtları.",
+  },
+  {
+    name: "Altınyayla",
+    province: "Kahramanmaraş",
+    district: "Andırın",
+    status: "confirmed",
+    summary:
+      "Kahramanmaraş'ın Andırın ilçesine bağlı Altınyayla, Andırın ilçe merkezine yaklaşık 28 km uzaklıkta, dağlar ve yaylalar arasında yer alan köklü bir yerleşimdir. Sabahları görülen sisten dolayı yörede 'Sisne' adıyla bilinen yerleşim, 1960 sonrasında bir dönem Kocaçukur olarak anılmış ve daha sonra Altınyayla adını almıştır; ilçe merkeziyle Kahramanmaraş il merkezi arasında ise yaklaşık 80 km'lik bir hat bulunur.\n\n19. yüzyılın ikinci yarısındaki Kafkas göçleri sürecinde Çeçen ailelerin yerleştiği bu hat, engebeli ve merkezlere uzak coğrafyası nedeniyle zaman içinde dışarıya göç vermiştir. Bugün de Andırın'ın yayla ve orman dokusu içindeki yerleşim hafızasını ve göç geçmişinin izlerini taşımaktadır.",
+    source:
+      "Jineps Gazetesi ('Kahramanmaraş - Türkiye Çerkesleri 29. Bölüm'); T.C. Andırın Kaymakamlığı; yerel Altınyayla (Sisne) ve göç kayıtları.",
+  },
+  {
+    name: "Aşağıborandere",
+    province: "Kayseri",
+    district: "Pınarbaşı",
+    status: "confirmed",
+    summary:
+      "Kayseri'nin Pınarbaşı ilçesine bağlı Aşağıborandere, Kayseri il merkezine 105 km ve Pınarbaşı ilçe merkezine 14 km mesafede, Uzunyayla platosunun batı uzantısında yer alır. 1864 sonrasında Kuzey Kafkasya'dan göç eden toplulukların Uzunyayla ve Pınarbaşı çevresine iskân edilmesi sürecinde şekillenen yerleşimlerdendir.\n\nUzunyayla'nın sert karasal iklimine ve bozkır coğrafyasına uyum sağlayan muhacir aileler, bölgede tahıl tarımı ve özellikle at ve büyükbaş hayvancılığıyla öne çıkan bir kırsal kültür geliştirmiştir. Aşağıborandere, Pınarbaşı çevresindeki Kafkas yerleşim dokusunun tarihî izlerini taşıyan köyler arasında yer almaktadır.",
+    source:
+      "T.C. Pınarbaşı Kaymakamlığı; Kayseri İl Kültür ve Turizm Müdürlüğü; Kafkas göçü ve yerleşim kayıtları.",
+  },
+  {
+    name: "Çöğürlü (Arınç)",
+    province: "Muş",
+    district: "Merkez",
+    status: "confirmed",
+    summary:
+      "Muş Merkez'e bağlı Çöğürlü, eski ve yerel adıyla Arınç olarak bilinen, Muş ovasının verimli tarım alanları üzerinde kurulu tarihî bir yerleşimdir. 1859'da Şeyh Şamil'in esaretinin ardından ve 1864 Büyük Sürgünü sonrasında Kuzey Kafkasya'dan Osmanlı topraklarına göç eden Çeçen-İnguş muhacirlerinin Muş yöresine iskân edilen kollarından biri buraya yerleştirilmiştir.\n\nMuş ovasındaki diğer Kafkas muhacir köyleriyle birlikte bölgenin demografik ve kültürel çeşitliliğine katkı sunan yerleşimde, uzun yıllar boyunca anadil, geleneksel misafirperverlik ve toplumsal dayanışma kuralları yaşatılmıştır. Yerleşim, Doğu Anadolu'daki Çeçen-İnguş iskân tarihinin en belirgin örneklerinden biri olarak kayıtlarda yer alır.",
+    source:
+      "DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili göç kayıtları.",
+  },
+  {
+    name: "Eski Şaskan (Aydıngün)",
+    province: "Muş",
+    district: "Merkez",
+    status: "confirmed",
+    summary:
+      "Muş Merkez'e bağlı Eski Şaskan, resmî kayıtlarda Aydıngün adıyla da geçen ve Muş ovasında yer alan köklü bir Kafkas muhacir köyüdür. 1864 sonrası büyük göç dalgasında Kuzey Kafkasya'dan ayrılan Çeçen-İnguş toplulukları ile özellikle İnguşların Galgay koluna mensup ailelerin iskân edildiği yerleşimlerden biridir.\n\nGöç sonrası ilk yıllarda zorlu iklim ve salgın hastalık koşullarına rağmen ayakta kalmayı başaran köy halkı, ovadaki tarım ve hayvancılık faaliyetleriyle yerleşik düzeni pekiştirmiştir. Bölgedeki diğer Vaynakh yerleşimleriyle sıkı akrabalık bağlarına sahip olan köy, tarihsel kimliğini koruyan önemli yerleşimlerdendir.",
+    source:
+      "DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
+  },
+  {
+    name: "Kıyıbaşı",
+    province: "Muş",
+    district: "Merkez",
+    status: "confirmed",
+    summary:
+      "Muş Merkez'e bağlı Kıyıbaşı, il merkezine yaklaşık 40 km mesafede, Karasu ve Murat nehri havzasına yakın bir konumda yer alır. 19. yüzyılın ikinci yarısında ve 20. yüzyıl başındaki göç hareketleri kapsamında Kuzey Kafkasya'dan gelen göçmenlerin Muş yöresine iskân edilmesiyle oluşmuş yerleşimler arasında anılır.\n\nNehir boyu ve ova ekosisteminin sunduğu tarım ve otlak imkânları, yerleşimin ekonomik yapısını belirleyen temel unsurlar olmuştur. Kıyıbaşı, Muş çevresindeki Kafkas göçmenlerinin tarihî yerleşim hattının bir parçası olarak kaynaklarda yer almaktadır.",
+    source:
+      "T.C. Muş Valiliği; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
+  },
+  {
+    name: "Tepeköy",
+    province: "Muş",
+    district: "Merkez",
+    status: "confirmed",
+    summary:
+      "Muş Merkez'e bağlı Tepeköy, Muş il merkezine 45 km ve Varto ilçe merkezine 22 km mesafede, tarihî Muş-Erzurum ulaşım güzergâhı üzerinde konumlanır. 1860'lı yıllar ile 1877–1878 Osmanlı-Rus Savaşı (93 Harbi) sonrasında Kuzey Kafkasya'dan Anadolu'ya sığınan muhacirlerin iskân edildiği stratejik noktalardan biridir.\n\nYol güzergâhı üzerindeki konumu sayesinde hem Varto hem de Muş merkezindeki yerleşimlerle sürekli etkileşim içinde kalan köy, Kafkas göçmenlerinin bölgedeki yerleşme ve tutunma mücadelesinin önemli tanıklarındandır. Günümüzde de bölgenin bilinen yerleşimleri arasında varlığını sürdürmektedir.",
+    source:
+      "T.C. Muş Valiliği; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
+  },
+  {
+    name: "Ulusırt",
+    province: "Muş",
+    district: "Varto",
+    status: "confirmed",
+    summary:
+      "Muş'un Varto ilçesine bağlı Ulusırt, il merkezine yaklaşık 60 km uzaklıktaki Varto kazasının dağlık ve yaylalık kırsal kuşağında yer alır. 1864 Kafkas Sürgünü ve 1877–1878 Osmanlı-Rus Savaşı sonrasında Osmanlı Devleti tarafından Varto çevresine iskân edilen Kafkas muhacirlerinin yerleşim alanı içinde kaydedilir.\n\nYüksek rakımlı coğrafyası nedeniyle hayvancılık ve yaylacılık kültürünün ön planda olduğu yerleşimde, göçmen aileler zamanla bölge şartlarına uygun bir yaşam biçimi inşa etmiştir. Ulusırt, Varto havzasındaki Çeçen ve Kafkas iskân kayıtlarında adı geçen yerleşimlerden biridir.",
+    source:
+      "T.C. Varto Kaymakamlığı; T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
+  },
+  {
+    name: "Yukarıhöyük",
+    province: "Sivas",
+    district: "Kangal",
+    status: "confirmed",
+    summary:
+      "Sivas'ın Kangal ilçesine bağlı Yukarıhöyük, Osmanlı arşiv ve iskân kayıtlarında 'Çeçen Sıçanhöyük' adıyla da anılan tarihî bir yerleşimdir. 1856 Kırım Savaşı sonrasında başlayan ve 1860'lı yıllarda yoğunlaşan göç dalgaları sırasında Sivas vilayetine iskân edilen ilk Çeçen topluluklarının yerleştiği köyler arasında bulunur.\n\nKangal platosunun geniş bozkır arazileri üzerinde kurulan köyde, muhacir aileler tarım ve küçükbaş-büyükbaş hayvancılıkla geçimlerini sağlamıştır. Arşiv belgelerinde doğrudan Çeçen iskânıyla kaydedilmiş olması, Yukarıhöyük'ü Sivas vilayeti göç araştırmaları açısından önemli bir örnek haline getirmektedir.",
+    source:
+      "T.C. Kangal Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları').",
+  },
+  {
+    name: "Alaçayır",
+    province: "Sivas",
+    district: "Şarkışla",
+    status: "confirmed",
+    summary:
+      "Sivas'ın Şarkışla ilçesine bağlı Alaçayır, Sivas il merkezine 123 km ve Şarkışla ilçe merkezine 28 km mesafede yer alır. 1856 Kırım Savaşı sonrası ve 1860'lı yıllardaki Kafkas göçleri sürecinde Sivas sancağına bağlı Şarkışla kazasına iskân edilen Çeçen köyleri arasında geçmektedir.\n\nŞarkışla çevresindeki diğer Çeçen yerleşimleriyle yakın coğrafi ve sosyal bağlar içinde gelişen Alaçayır, 19. yüzyıl ortalarından itibaren bölgeye yerleşen muhacirlerin oluşturduğu kırsal dokunun bir parçası olmuştur. Günümüzde de Şarkışla'nın tarihî Çeçen iskân köyleri arasında anılmaktadır.",
+    source:
+      "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+  },
+  {
+    name: "Baltalar",
+    province: "Sivas",
+    district: "Şarkışla",
+    status: "confirmed",
+    summary:
+      "Sivas'ın Şarkışla ilçesine bağlı Baltalar, Sivas il merkezine 110 km ve Şarkışla ilçe merkezine 20 km uzaklıkta konumlanır. 19. yüzyılın ikinci yarısında Kuzey Kafkasya'dan Osmanlı topraklarına göç eden Çeçen ailelerin Şarkışla çevresine yerleştirilmesiyle oluşan iskân kuşağı içinde yer alır.\n\nTarım ve hayvancılığa dayalı köy ekonomisi etrafında şekillenen Baltalar, civardaki komşu Çeçen köyleriyle birlikte ortak dil, düğün ve dayanışma geleneklerini uzun yıllar boyunca sürdürmüştür. Yerleşim, Sivas vilayeti Çeçen iskân listelerinde yer alan köklü köylerden biridir.",
+    source:
+      "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+  },
+  {
+    name: "Bozkurt",
+    province: "Sivas",
+    district: "Şarkışla",
+    status: "confirmed",
+    summary:
+      "Sivas'ın Şarkışla ilçesine bağlı Bozkurt köyü, Kızılırmak kenarında, yaklaşık 1.276 metre rakımda ve ilçe merkezine yaklaşık 18 km, il merkezine ise 109 km mesafede yer alan bir Çeçen yerleşimidir. Kırım Savaşı sonrasında ve 1860'lı yıllardaki Kafkas göçleri sürecinde Sivas vilayeti ve çevresine iskân edilen Çeçen topluluklarının yerleşim hafızasını taşır; köy mezarlığındaki 1872 tarihli en eski taşlar bu döneme yakın bir yerleşime işaret ederken köyün 1907'den beri Bozkurt adıyla anıldığı aktarılır. Yerel anlatılarda yerleşimin önceden 'Kaldırak' adıyla bilindiği, zamanla arazi ve otlakların Çeçen ailelerin eline geçmesiyle köyün bugünkü adını aldığı ifade edilir. Geçmişte Akçakışla bucağıyla da ilişkilendirilen yerleşimde, 1965'te 517 olan nüfus büyükşehirlere verilen göçlerle 2000'de 211'e, 2021'de ise 79'a gerilemiş; yerleşik nüfus azalmakla birlikte yaz aylarında hareketlilik sürmektedir.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); Deniz Karakurt ('Bozkurt Köyünün Kuruluşu' yerel derlemesi).",
+    source:
+      "T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); Deniz Karakurt ('Bozkurt Köyünün Kuruluşu' yerel derlemesi).",
+  },
+  {
+    name: "Canabdal",
+    province: "Sivas",
+    district: "Şarkışla",
+    status: "confirmed",
+    summary:
+      "Sivas'ın Şarkışla ilçesine bağlı Canabdal, Sivas il merkezine yaklaşık 125–133 km ve Şarkışla ilçe merkezine 42 km mesafede, ilçenin kırsal kesiminde yer alır. 1856 sonrası ve 1860'lı yıllardaki Kafkas göçleri sırasında Sivas vilayetine iskân edilen Çeçen yerleşimleri arasında kaydedilmiştir.\n\nYerleşim, Şarkışla yöresinin tarihî ve kültürel coğrafyasında hem göçmen iskânı hem de çevresindeki yerel ziyaret yerleri ve sözlü tarih anlatılarıyla dikkat çeker. Uzak mesafesine rağmen bölgedeki diğer Çeçen köyleriyle tarihsel bağını koruyan yerleşimlerden biridir.",
+    source:
+      "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); DergiPark ('Şarkışla Yöresinde Ziyaret Yerleri').",
+  },
+  {
+    name: "İlyashacı",
+    province: "Sivas",
+    district: "Şarkışla",
+    status: "confirmed",
+    summary:
+      "Sivas'ın Şarkışla ilçesine bağlı İlyashacı, Sivas il merkezine 118 km ve Şarkışla ilçe merkezine 24 km uzaklıkta bulunur. 19. yüzyılın ikinci yarısında Kuzey Kafkasya'dan Osmanlı Devleti'ne sığınan Çeçen muhacirlerin Şarkışla kazasına bağlı köylere yerleştirilmesi sürecinde iskân alanlarından biri olmuştur.\n\nKızılırmak havzasının kırsal dokusu içinde yer alan köyde, göç sonrası dönemde tarım ve hayvancılığa dayalı yerleşik hayat kurulmuştur. İlyashacı, Sivas ve Şarkışla yöresindeki Çeçen göç tarihini belgeleyen akademik çalışmalarda yer alan yerleşimler arasındadır.",
+    source:
+      "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+  },
+  {
+    name: "Kazancık",
+    province: "Sivas",
+    district: "Şarkışla",
+    status: "confirmed",
+    summary:
+      "Sivas'ın Şarkışla ilçesine bağlı Kazancık, Şarkışla ilçe merkezine yaklaşık 18 km, Sivas il merkezine ise yaklaşık 109–110 km mesafede yer alır. Kırım Savaşı sonrasında ve 1860'lı yıllarda Sivas vilayetine yapılan Çeçen iskânı kayıtlarında adı geçen yerleşimlerden biridir.\n\nŞarkışla'daki diğer Çeçen köylerine yakın konumu sayesinde sosyal ve kültürel etkileşimini canlı tutan Kazancık, hem göç tarihi hem de yöresel kültür hafızası bakımından bölge araştırmalarında yer bulmaktadır. Zaman içinde büyükşehirlere verilen göçlere rağmen köyün tarihsel kimliği korunmaktadır.",
+    source:
+      "T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları').",
+  },
+  {
+    name: "Demirköprü (Kızıldon)",
+    province: "Sivas",
+    district: "Şarkışla",
+    status: "confirmed",
+    summary:
+      "Sivas'ın Şarkışla ilçesine bağlı Demirköprü, eski ve tarihî kaynaklarda geçen adıyla Kızıldon olarak bilinen yerleşimdir. 19. yüzyılın ikinci yarısındaki Kafkas göçleri kapsamında Sivas vilayeti ve Şarkışla çevresine iskân edilen Çeçen topluluklarının yerleşim noktaları arasında yer alır.\n\nKızılırmak havzasının su ve mera imkânlarından yararlanan köy, Şarkışla'daki diğer Çeçen yerleşimleriyle aynı göç dalgasının ve iskân politikasının ürünü olarak şekillenmiştir. Eski adı Kızıldon ile arşiv ve göç literatüründe sıkça anılan köklü yerleşimlerdendir.",
+    source:
+      "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+  },
+  {
+    name: "Çınardere",
+    province: "Çanakkale",
+    district: "Biga",
+    status: "confirmed",
+    summary:
+      "Çanakkale'nin Biga ilçesine bağlı Çınardere, Çanakkale il merkezine 74 km ve Biga ilçe merkezine 19 km mesafede, Biga'nın ormanlık ve engebeli iç kesimlerinde yer alır. 1864 Büyük Kafkas Sürgünü ve 1877–1878 Osmanlı-Rus Savaşı sonrasında Güney Marmara'ya yönlendirilen Kuzey Kafkasya muhacirlerinin Biga çevresinde kurduğu ve iskân edildiği köyler arasındadır.\n\nKafkasya'nın ormanlık ve dağlık coğrafyasını andıran doğasıyla muhacir ailelerin benimsediği yerleşimde, Çeçen ve diğer Kafkas muhacir aileler tarım, hayvancılık ve ormancılıkla geçimlerini sağlamıştır. Çınardere, Marmara bölgesindeki Çeçen iskân izlerini taşıyan en önemli yerleşimlerden biridir.",
+    source:
+      "T.C. Biga Kaymakamlığı; Çınardere Köyü kuruluş kayıtları; yerel tarih yayınları.",
+  },
+];
+
+const CULTURE_ITEMS = [
+  {
+    name: "Geleneksel Kıyafetler",
+    description: "Çeçen kültürünün geleneksel giyim mirası.",
+    image: "/gelenekselkıyafet.png",
+    summary:
+      "Çeçenlerin geleneksel kıyafetleri, tarih boyunca şekillenen maddi kültürün önemli parçalarından biridir. Günlük yaşamda, özel günlerde ve törenlerde kullanılan kıyafetler; yaşanılan coğrafyanın şartlarını, toplumsal yaşamı ve estetik anlayışı yansıtır.\n\nErkek kıyafetlerinde çerkeska, beşmet, papakha, gazırlar ve burka öne çıkan unsurlar arasındadır. Kadın kıyafetlerinde ise uzun elbiseler, zarif işlemeler, kemerler ve baş örtüleri dikkat çeker.\n\nGeleneksel kıyafetler yalnızca giyim ihtiyacını karşılamamış, aynı zamanda geçmişin yaşam biçimini ve el sanatlarını günümüze taşıyan kültürel değerler olmuştur. Günümüzde bu kıyafetler özellikle kültürel etkinliklerde, düğünlerde ve geleneksel gösterilerde yaşatılmaktadır.",
+    source:
+      "Cecenistan.com ('Çeçen geleneksel kıyafetleri ve papakha'); Kuzey Kafkasya giyim kültürü ve maddi kültür kayıtları; ilgili kültürel kaynaklar.",
+  },
+  {
+    name: "Düğünler ve Danslar",
+    description: "Geleneksel düğünlerimiz ve danslarımız.",
+    image: "/düğünvedans.jpeg",
+    summary:
+      "Çeçen kültüründe düğünler, ailelerin ve toplumun bir araya geldiği önemli sosyal buluşmalardır. Geleneksel Çeçen düğünü ve şenlik geleneği lovzar (ve ceug ile birlikte) olarak anılır; düğünler ve şenlikler müzik, dans ve topluluk buluşmalarıyla şekillenir.\n\nÇeçen halk dansları, kültürel mirasımızın önemli unsurlarından biridir. Kadın ve erkek dansçıların kendilerine özgü hareketleri, duruşları ve dans adabı bulunur. Geleneksel danslarda zarafet, ölçülülük ve karşılıklı saygı ön plandadır.\n\nMüzik ve dans, geçmişten günümüze Çeçen toplumunun ortak hafızasını ve kültürel kimliğini yansıtmaya devam etmektedir. Düğünlerde ve kültürel etkinliklerde yaşatılan bu gelenekler, kuşaklar arasındaki kültürel bağın korunmasına katkı sağlamaktadır.",
+    source:
+      "Kafkas-Çeçen Kültür Derneği etkinlik ve kültür kayıtları; GZT ('Çeçenlerin Tarihi, Kültürü ve Gelenekleri'); ilgili kültürel ve folklor kayıtları.",
+  },
+  {
+    name: "Tarihimiz",
+    description: "Geçmişimizden günümüze uzanan ortak hafızamız.",
+    image: "/grozny.jpg",
+    summary:
+      "Çeçenlerin tarihi, Kuzey Kafkasya'nın tarihî coğrafyası ve burada yüzyıllar boyunca şekillenen toplumsal yaşamla iç içedir. Kendilerini Nohçi olarak adlandıran Çeçenler, dilleri, gelenekleri ve kültürel değerleriyle Kafkasya'nın köklü halklarından biridir.\n\n18 ve 19. yüzyıllarda Rus İmparatorluğu'nun Kafkasya'daki genişlemesi, bölgede uzun süre devam eden savaşlara ve büyük toplumsal değişimlere neden olmuştur. Bu süreçte çok sayıda Çeçen, yurtlarını terk etmek zorunda kalmış; 1860'lı yıllardan itibaren Osmanlı topraklarına göç eden Çeçen toplulukları Anadolu'nun farklı bölgelerine yerleştirilmiştir.\n\nÇeçen tarihinin en acı olaylarından biri, 23 Şubat 1944 tarihinde Stalin yönetimi tarafından gerçekleştirilen sürgündür. Çeçen ve İnguş halkları toplu olarak Orta Asya ve Sibirya'ya gönderilmiş, çok sayıda insan sürgün koşullarında hayatını kaybetmiştir. 1956 yılında geri dönüşe izin verilmiş, 1957 yılında Çeçen-İnguş Özerk Cumhuriyeti yeniden kurulmuştur.\n\nYaşanan göçler, sürgünler ve savaşlar Çeçen toplumunun tarihini derinden etkilemiştir. Buna rağmen dil, aile bağları, gelenekler ve kültürel değerler kuşaktan kuşağa aktarılmaya devam etmiştir. ÇEÇEN DASKÜP olarak amacımız, bu ortak tarihi unutmamak, geçmişimizi doğru kaynaklarla belgelemek ve gelecek nesillere aktarmaktır.",
+    source:
+      "Kuzey Kafkasya göç ve sürgün tarihi kayıtları; Çeçen-İnguş Özerk Cumhuriyeti tarih kayıtları; ilgili tarih ve araştırma kaynakları.",
+  },
+  {
+    name: "Yemek Kültürümüz",
+    description: "Geleneksel mutfağımız ve yöresel lezzetlerimiz.",
+    image: "/gılnıs.jpg",
+    summary:
+      "Çeçen mutfağı, Kuzey Kafkasya'nın coğrafi koşulları ve tarihî yaşam biçimi içinde şekillenmiş köklü bir yemek kültürüne sahiptir. Et, buğday ve mısır unu, süt ürünleri, sebzeler ve çeşitli doğal ürünler geleneksel mutfağın temel bileşenlerini oluşturur.\n\nJijig galnış (yörelere ve kaynaklara göre galnış, gılnış veya gırnış gibi biçimlerle de anılır), Çeçen mutfağının en bilinen yemeklerinden biridir. Et, hamur ve sarımsaklı sosla hazırlanan bu yemek, geleneksel sofraların önemli lezzetleri arasında yer alır. Mısır unundan yapılan siskal (sıskıl) ile çepalgaş gibi geleneksel hamur ve ekmek çeşitleri de mutfak kültürünün öne çıkan unsurlarındandır.\n\nÇeçen yemek kültürünün önemli özelliklerinden biri de misafire verilen değerdir. Sofra, yalnızca yemek yenilen bir yer değil; ailelerin, akrabaların ve misafirlerin bir araya geldiği, paylaşımın ve dayanışmanın yaşatıldığı bir buluşma alanıdır.\n\nGeçmişten günümüze aktarılan yemek tarifleri, hazırlanış biçimleri ve sofra gelenekleri Çeçen kültürel mirasının önemli parçalarıdır. Bu değerlerin korunması ve gelecek nesillere aktarılması, kültürel kimliğimizin yaşatılması açısından önem taşımaktadır.",
+    source:
+      "Türkiye Turizm Ansiklopedisi ('Galnış / Gılnış' kayıtları); Çeçenistan ve Kafkas mutfak kültürü kayıtları; ilgili yerel ve kültürel kaynaklar.",
+  },
+];
+
+const MENU_ITEMS = [
+  { icon: "🏠", name: "Akış" },
+  { icon: "👤", name: "Profilim" },
+  { icon: "👥", name: "Arkadaşlar" },
+  { icon: "📷", name: "Fotoğraflar" },
+  { icon: "💬", name: "Mesajlar" },
+  { icon: "🔔", name: "Bildirimler" },
+  { icon: "🏘️", name: "Köylerimiz" },
+  { icon: "ℹ️", name: "Hakkımızda" },
+  { icon: "❤️", name: "Kültürümüz" },
+  { icon: "🖼️", name: "Fotoğraf Galerisi" },
+  { icon: "📢", name: "Duyurular" },
+  { icon: "🤝", name: "Topluluğumuz" },
+];
+
+const MENU_BUTTON_STYLE = {
+  display: "block",
+  width: "100%",
+  padding: "10px",
+  textAlign: "left",
+  border: "none",
+  background: "transparent",
+  cursor: "pointer",
+  borderRadius: "5px",
+};
+
+function toUrlSlug(text = "") {
+  return text
+    .toLowerCase()
+    .replaceAll("ı", "i")
+    .replaceAll("ğ", "g")
+    .replaceAll("ü", "u")
+    .replaceAll("ş", "s")
+    .replaceAll("ö", "o")
+    .replaceAll("ç", "c")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 function bufferToBase64(buffer) {
   const bytes = new Uint8Array(buffer);
@@ -30,7 +304,6 @@ function base64ToBuffer(base64) {
   return bytes.buffer;
 }
 
-// Kullanıcı için ECDH anahtar çifti üretir veya cihazda kayıtlı özel anahtarı getirir
 async function getOrCreateE2EEKeyPair(userId) {
   const storageKey = `${E2EE_STORAGE_PREFIX}${userId}`;
   const savedPrivateJwk = localStorage.getItem(storageKey);
@@ -84,7 +357,6 @@ async function getOrCreateE2EEKeyPair(userId) {
   };
 }
 
-// İki anahtar (kendi özel anahtarın + karşı tarafın açık anahtarı) ile AES-GCM anahtarı türetir
 async function deriveAesKey(privateKey, peerPublicKeyString) {
   const peerJwk = JSON.parse(peerPublicKeyString);
   const peerPublicKey = await window.crypto.subtle.importKey(
@@ -137,8 +409,6 @@ export default function App() {
   const [showCulture, setShowCulture] = useState(false);
   const [showContact, setShowContact] = useState(false);
   const [showVillages, setShowVillages] = useState(false);
-  const [showVillageNotice, setShowVillageNotice] = useState(false);
-  const [showCultureNotice, setShowCultureNotice] = useState(false);
   const [deleteMode, setDeleteMode] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -146,81 +416,6 @@ export default function App() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const toUrlSlug = (text = "") =>
-    text
-      .toLowerCase()
-      .replaceAll("ı", "i")
-      .replaceAll("ğ", "g")
-      .replaceAll("ü", "u")
-      .replaceAll("ş", "s")
-      .replaceAll("ö", "o")
-      .replaceAll("ç", "c")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-  const PUBLIC_ROUTES = {
-    "/koylerimiz": { title: "Köylerimiz | ÇEÇEN DASKÜP" },
-    "/kulturumuz": { title: "Kültürümüz | ÇEÇEN DASKÜP" },
-    "/hakkimizda": { title: "Hakkımızda | ÇEÇEN DASKÜP" },
-    "/iletisim": { title: "İletişim | ÇEÇEN DASKÜP" },
-  };
-
-  function openPublicPage(path) {
-    const normalized = path.replace(/\/+$/, "") || "/";
-    if (window.location.pathname !== normalized) {
-      window.history.pushState({}, "", normalized);
-    }
-    setShowVillages(normalized === "/koylerimiz");
-    setShowCulture(normalized === "/kulturumuz");
-    setShowAbout(normalized === "/hakkimizda");
-    setShowContact(normalized === "/iletisim");
-  }
-
-  function closePublicModal() {
-    openPublicPage("/");
-  }
-
-  useEffect(() => {
-    const syncFromLocation = () => {
-      const normalized = window.location.pathname.replace(/\/+$/, "") || "/";
-      setShowVillages(normalized === "/koylerimiz");
-      setShowCulture(normalized === "/kulturumuz");
-      setShowAbout(normalized === "/hakkimizda");
-      setShowContact(normalized === "/iletisim");
-    };
-
-    syncFromLocation();
-    window.addEventListener("popstate", syncFromLocation);
-    return () => window.removeEventListener("popstate", syncFromLocation);
-  }, []);
-
-  useEffect(() => {
-    const activePath = showVillages
-      ? "/koylerimiz"
-      : showCulture
-        ? "/kulturumuz"
-        : showAbout
-          ? "/hakkimizda"
-          : showContact
-            ? "/iletisim"
-            : "/";
-
-    const meta = PUBLIC_ROUTES[activePath];
-    document.title = meta
-      ? meta.title
-      : "ÇEÇEN DASKÜP – Çeçen Köyleri, Kültürü ve Dayanışma";
-
-    const canonicalEl = document.getElementById("canonical-link");
-    if (canonicalEl) {
-      canonicalEl.setAttribute(
-        "href",
-        `https://cecen-daskup.bayammelik.workers.dev${activePath}`
-      );
-    }
-  }, [showVillages, showCulture, showAbout, showContact]);
-
-  // Şifre sıfırlama
   const [isResettingPassword, setIsResettingPassword] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
@@ -231,7 +426,6 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
-  // Başka üyelerin profilini görüntüleme
   const [viewedProfile, setViewedProfile] = useState(null);
   const [viewedProfileLoading, setViewedProfileLoading] = useState(false);
   const [avatarLoading, setAvatarLoading] = useState(false);
@@ -245,200 +439,156 @@ export default function App() {
   const [busyLikes, setBusyLikes] = useState({});
   const [busyComments, setBusyComments] = useState({});
   const [activePage, setActivePage] = useState("Akış");
-  const [selectedVillage, setSelectedVillage] = useState("");
   const [activeVillageModal, setActiveVillageModal] = useState(null);
   const [activeCultureModal, setActiveCultureModal] = useState(null);
 
-  const villages = [
-    {
-      name: "Ağaçlı",
-      province: "Adana",
-      district: "Ceyhan",
-      status: "confirmed",
-      summary:
-        "Adana'nın Ceyhan ilçesine bağlı Ağaçlı, il merkezine 80 km ve Ceyhan ilçe merkezine 35 km mesafede, Anavarza antik kenti ve kayalıklarının çevresindeki bereketli Çukurova düzlüğünde yer alır. Eski adı Anavarza veya Çeçen Anavarza olarak bilinen yerleşimin Çeçen muhacirler tarafından kurulduğu ve Cumhuriyet'in ilk yıllarından itibaren Ağaçlı adını almadan önce bölgede 'Çeçen Köyü' olarak tanındığı aktarılmaktadır.\n\n19. yüzyılın ikinci yarısında Kuzey Kafkasya'dan Osmanlı topraklarına yönelen büyük göç dalgaları sırasında Çukurova'ya iskân edilen Çeçen aileler, burada tarım ve hayvancılığa dayalı kalıcı bir köy düzeni oluşturmuştur. Zaman içinde büyükşehirlere verilen göçlere rağmen yerleşim, Çeçen göç tarihinin Çukurova'daki en bilinen ve hafızalarda yer etmiş duraklarından biri olma özelliğini korumaktadır.",
-      source:
-        "T.C. Ceyhan Kaymakamlığı; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim ve göç kayıtları.",
-    },
-    {
-      name: "Çardak",
-      province: "Kahramanmaraş",
-      district: "Göksun",
-      status: "confirmed",
-      summary:
-        "Kahramanmaraş'ın Göksun ilçesine bağlı Çardak, il merkezine 110 km ve Göksun ilçe merkezine 30 km uzaklıkta, Binboğa ve Berit dağlarının eteklerindeki yayla kuşağında konumlanır. 1864 Büyük Kafkas Sürgünü sonrasında Osmanlı Devleti tarafından Göksun ovası ve çevresine yerleştirilen Kuzey Kafkasya muhacirlerinin kurduğu en önemli merkezlerden biridir.\n\nÇeçen ve Çerkes ailelerin bir arada iskân edildiği yerleşim, tarih boyunca Göksun çevresindeki Kafkas diasporasının sosyal, kültürel ve ticari buluşma noktası işlevi görmüştür. Geleneksel mimarisi, mutfak kültürü ve kuşaktan kuşağa aktarılan sözlü tarih anlatılarıyla Çardak, bölge tarihindeki yerini günümüzde de sürdürmektedir.",
-      source:
-        "Kafkas-Çeçen Kültür Derneği ('Çardak Yerleşkesi' kayıtları); T.C. Göksun Kaymakamlığı; ilgili yerel ve göç kaynakları.",
-    },
-    {
-      name: "Gücüksu",
-      province: "Kahramanmaraş",
-      district: "Göksun",
-      status: "confirmed",
-      summary:
-        "Kahramanmaraş'ın Göksun ilçesine bağlı Gücüksu, eski kayıtlarda Küçüksu veya Gücük adlarıyla da anılan, Göksun ovasının tarıma elverişli kesimlerinde yer alan bir Kafkas muhacir yerleşimidir. 19. yüzyılın ikinci yarısında Kuzey Kafkasya'daki savaşlar ve sürgünlerin ardından Anadolu'ya gelen Çeçen ailelerin iskân edildiği köyler arasında yer alır.\n\nYerleşimin kuruluşundan itibaren tarım ve hayvancılık temel geçim kaynaklarını oluşturmuş; köy halkı Göksun çevresindeki diğer Çeçen ve Çerkes köyleriyle güçlü akrabalık ve dayanışma bağları kurmuştur. Günümüzde yerleşik nüfusun bir kısmı ilçe ve büyükşehirlere göç etmiş olsa da köy, köklü göç hafızasını yaşatmaya devam etmektedir.",
-      source:
-        "T.C. Göksun Kaymakamlığı; Kafkas-Çeçen Kültür Derneği; ilgili yerleşim kayıtları.",
-    },
-    {
-      name: "Altınyayla",
-      province: "Kahramanmaraş",
-      district: "Andırın",
-      status: "confirmed",
-      summary:
-        "Kahramanmaraş'ın Andırın ilçesine bağlı Altınyayla, Andırın ilçe merkezine yaklaşık 28 km uzaklıkta, dağlar ve yaylalar arasında yer alan köklü bir yerleşimdir. Sabahları görülen sisten dolayı yörede 'Sisne' adıyla bilinen yerleşim, 1960 sonrasında bir dönem Kocaçukur olarak anılmış ve daha sonra Altınyayla adını almıştır; ilçe merkeziyle Kahramanmaraş il merkezi arasında ise yaklaşık 80 km'lik bir hat bulunur.\n\n19. yüzyılın ikinci yarısındaki Kafkas göçleri sürecinde Çeçen ailelerin yerleştiği bu hat, engebeli ve merkezlere uzak coğrafyası nedeniyle zaman içinde dışarıya göç vermiştir. Bugün de Andırın'ın yayla ve orman dokusu içindeki yerleşim hafızasını ve göç geçmişinin izlerini taşımaktadır.",
-      source:
-        "Jineps Gazetesi ('Kahramanmaraş - Türkiye Çerkesleri 29. Bölüm'); T.C. Andırın Kaymakamlığı; yerel Altınyayla (Sisne) ve göç kayıtları.",
-    },
-    {
-      name: "Aşağıborandere",
-      province: "Kayseri",
-      district: "Pınarbaşı",
-      status: "confirmed",
-      summary:
-        "Kayseri'nin Pınarbaşı ilçesine bağlı Aşağıborandere, Kayseri il merkezine 105 km ve Pınarbaşı ilçe merkezine 14 km mesafede, Uzunyayla platosunun batı uzantısında yer alır. 1864 sonrasında Kuzey Kafkasya'dan göç eden toplulukların Uzunyayla ve Pınarbaşı çevresine iskân edilmesi sürecinde şekillenen yerleşimlerdendir.\n\nUzunyayla'nın sert karasal iklimine ve bozkır coğrafyasına uyum sağlayan muhacir aileler, bölgede tahıl tarımı ve özellikle at ve büyükbaş hayvancılığıyla öne çıkan bir kırsal kültür geliştirmiştir. Aşağıborandere, Pınarbaşı çevresindeki Kafkas yerleşim dokusunun tarihî izlerini taşıyan köyler arasında yer almaktadır.",
-      source:
-        "T.C. Pınarbaşı Kaymakamlığı; Kayseri İl Kültür ve Turizm Müdürlüğü; Kafkas göçü ve yerleşim kayıtları.",
-    },
-    {
-      name: "Çöğürlü (Arınç)",
-      province: "Muş",
-      district: "Merkez",
-      status: "confirmed",
-      summary:
-        "Muş Merkez'e bağlı Çöğürlü, eski ve yerel adıyla Arınç olarak bilinen, Muş ovasının verimli tarım alanları üzerinde kurulu tarihî bir yerleşimdir. 1859'da Şeyh Şamil'in esaretinin ardından ve 1864 Büyük Sürgünü sonrasında Kuzey Kafkasya'dan Osmanlı topraklarına göç eden Çeçen-İnguş muhacirlerinin Muş yöresine iskân edilen kollarından biri buraya yerleştirilmiştir.\n\nMuş ovasındaki diğer Kafkas muhacir köyleriyle birlikte bölgenin demografik ve kültürel çeşitliliğine katkı sunan yerleşimde, uzun yıllar boyunca anadil, geleneksel misafirperverlik ve toplumsal dayanışma kuralları yaşatılmıştır. Yerleşim, Doğu Anadolu'daki Çeçen-İnguş iskân tarihinin en belirgin örneklerinden biri olarak kayıtlarda yer alır.",
-      source:
-        "DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili göç kayıtları.",
-    },
-    {
-      name: "Eski Şaskan (Aydıngün)",
-      province: "Muş",
-      district: "Merkez",
-      status: "confirmed",
-      summary:
-        "Muş Merkez'e bağlı Eski Şaskan, resmî kayıtlarda Aydıngün adıyla da geçen ve Muş ovasında yer alan köklü bir Kafkas muhacir köyüdür. 1864 sonrası büyük göç dalgasında Kuzey Kafkasya'dan ayrılan Çeçen-İnguş toplulukları ile özellikle İnguşların Galgay koluna mensup ailelerin iskân edildiği yerleşimlerden biridir.\n\nGöç sonrası ilk yıllarda zorlu iklim ve salgın hastalık koşullarına rağmen ayakta kalmayı başaran köy halkı, ovadaki tarım ve hayvancılık faaliyetleriyle yerleşik düzeni pekiştirmiştir. Bölgedeki diğer Vaynakh yerleşimleriyle sıkı akrabalık bağlarına sahip olan köy, tarihsel kimliğini koruyan önemli yerleşimlerdendir.",
-      source:
-        "DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
-    },
-    {
-      name: "Kıyıbaşı",
-      province: "Muş",
-      district: "Merkez",
-      status: "confirmed",
-      summary:
-        "Muş Merkez'e bağlı Kıyıbaşı, il merkezine yaklaşık 40 km mesafede, Karasu ve Murat nehri havzasına yakın bir konumda yer alır. 19. yüzyılın ikinci yarısında ve 20. yüzyıl başındaki göç hareketleri kapsamında Kuzey Kafkasya'dan gelen göçmenlerin Muş yöresine iskân edilmesiyle oluşmuş yerleşimler arasında anılır.\n\nNehir boyu ve ova ekosisteminin sunduğu tarım ve otlak imkânları, yerleşimin ekonomik yapısını belirleyen temel unsurlar olmuştur. Kıyıbaşı, Muş çevresindeki Kafkas göçmenlerinin tarihî yerleşim hattının bir parçası olarak kaynaklarda yer almaktadır.",
-      source:
-        "T.C. Muş Valiliği; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
-    },
-    {
-      name: "Tepeköy",
-      province: "Muş",
-      district: "Merkez",
-      status: "confirmed",
-      summary:
-        "Muş Merkez'e bağlı Tepeköy, Muş il merkezine 45 km ve Varto ilçe merkezine 22 km mesafede, tarihî Muş-Erzurum ulaşım güzergâhı üzerinde konumlanır. 1860'lı yıllar ile 1877–1878 Osmanlı-Rus Savaşı (93 Harbi) sonrasında Kuzey Kafkasya'dan Anadolu'ya sığınan muhacirlerin iskân edildiği stratejik noktalardan biridir.\n\nYol güzergâhı üzerindeki konumu sayesinde hem Varto hem de Muş merkezindeki yerleşimlerle sürekli etkileşim içinde kalan köy, Kafkas göçmenlerinin bölgedeki yerleşme ve tutunma mücadelesinin önemli tanıklarındandır. Günümüzde de bölgenin bilinen yerleşimleri arasında varlığını sürdürmektedir.",
-      source:
-        "T.C. Muş Valiliği; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
-    },
-    {
-      name: "Ulusırt",
-      province: "Muş",
-      district: "Varto",
-      status: "confirmed",
-      summary:
-        "Muş'un Varto ilçesine bağlı Ulusırt, il merkezine yaklaşık 60 km uzaklıktaki Varto kazasının dağlık ve yaylalık kırsal kuşağında yer alır. 1864 Kafkas Sürgünü ve 1877–1878 Osmanlı-Rus Savaşı sonrasında Osmanlı Devleti tarafından Varto çevresine iskân edilen Kafkas muhacirlerinin yerleşim alanı içinde kaydedilir.\n\nYüksek rakımlı coğrafyası nedeniyle hayvancılık ve yaylacılık kültürünün ön planda olduğu yerleşimde, göçmen aileler zamanla bölge şartlarına uygun bir yaşam biçimi inşa etmiştir. Ulusırt, Varto havzasındaki Çeçen ve Kafkas iskân kayıtlarında adı geçen yerleşimlerden biridir.",
-      source:
-        "T.C. Varto Kaymakamlığı; T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
-    },
-    {
-      name: "Yukarıhöyük",
-      province: "Sivas",
-      district: "Kangal",
-      status: "confirmed",
-      summary:
-        "Sivas'ın Kangal ilçesine bağlı Yukarıhöyük, Osmanlı arşiv ve iskân kayıtlarında 'Çeçen Sıçanhöyük' adıyla da anılan tarihî bir yerleşimdir. 1856 Kırım Savaşı sonrasında başlayan ve 1860'lı yıllarda yoğunlaşan göç dalgaları sırasında Sivas vilayetine iskân edilen ilk Çeçen topluluklarının yerleştiği köyler arasında bulunur.\n\nKangal platosunun geniş bozkır arazileri üzerinde kurulan köyde, muhacir aileler tarım ve küçükbaş-büyükbaş hayvancılıkla geçimlerini sağlamıştır. Arşiv belgelerinde doğrudan Çeçen iskânıyla kaydedilmiş olması, Yukarıhöyük'ü Sivas vilayeti göç araştırmaları açısından önemli bir örnek haline getirmektedir.",
-      source:
-        "T.C. Kangal Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları').",
-    },
-    {
-      name: "Alaçayır",
-      province: "Sivas",
-      district: "Şarkışla",
-      status: "confirmed",
-      summary:
-        "Sivas'ın Şarkışla ilçesine bağlı Alaçayır, Sivas il merkezine 123 km ve Şarkışla ilçe merkezine 28 km mesafede yer alır. 1856 Kırım Savaşı sonrası ve 1860'lı yıllardaki Kafkas göçleri sürecinde Sivas sancağına bağlı Şarkışla kazasına iskân edilen Çeçen köyleri arasında geçmektedir.\n\nŞarkışla çevresindeki diğer Çeçen yerleşimleriyle yakın coğrafi ve sosyal bağlar içinde gelişen Alaçayır, 19. yüzyıl ortalarından itibaren bölgeye yerleşen muhacirlerin oluşturduğu kırsal dokunun bir parçası olmuştur. Günümüzde de Şarkışla'nın tarihî Çeçen iskân köyleri arasında anılmaktadır.",
-      source:
-        "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
-    },
-    {
-      name: "Baltalar",
-      province: "Sivas",
-      district: "Şarkışla",
-      status: "confirmed",
-      summary:
-        "Sivas'ın Şarkışla ilçesine bağlı Baltalar, Sivas il merkezine 110 km ve Şarkışla ilçe merkezine 20 km uzaklıkta konumlanır. 19. yüzyılın ikinci yarısında Kuzey Kafkasya'dan Osmanlı topraklarına göç eden Çeçen ailelerin Şarkışla çevresine yerleştirilmesiyle oluşan iskân kuşağı içinde yer alır.\n\nTarım ve hayvancılığa dayalı köy ekonomisi etrafında şekillenen Baltalar, civardaki komşu Çeçen köyleriyle birlikte ortak dil, düğün ve dayanışma geleneklerini uzun yıllar boyunca sürdürmüştür. Yerleşim, Sivas vilayeti Çeçen iskân listelerinde yer alan köklü köylerden biridir.",
-      source:
-        "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
-    },
-    {
-      name: "Bozkurt",
-      province: "Sivas",
-      district: "Şarkışla",
-      status: "confirmed",
-      summary:
-        "Sivas'ın Şarkışla ilçesine bağlı Bozkurt köyü, Kızılırmak kenarında, yaklaşık 1.276 metre rakımda ve ilçe merkezine yaklaşık 18 km, il merkezine ise 109 km mesafede yer alan bir Çeçen yerleşimidir. Kırım Savaşı sonrasında ve 1860'lı yıllardaki Kafkas göçleri sürecinde Sivas vilayeti ve çevresine iskân edilen Çeçen topluluklarının yerleşim hafızasını taşır; köy mezarlığındaki 1872 tarihli en eski taşlar bu döneme yakın bir yerleşime işaret ederken köyün 1907'den beri Bozkurt adıyla anıldığı aktarılır. Yerel anlatılarda yerleşimin önceden 'Kaldırak' adıyla bilindiği, zamanla arazi ve otlakların Çeçen ailelerin eline geçmesiyle köyün bugünkü adını aldığı ifade edilir. Geçmişte Akçakışla bucağıyla da ilişkilendirilen yerleşimde, 1965'te 517 olan nüfus büyükşehirlere verilen göçlerle 2000'de 211'e, 2021'de ise 79'a gerilemiş; yerleşik nüfus azalmakla birlikte yaz aylarında hareketlilik sürmektedir.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); Deniz Karakurt ('Bozkurt Köyünün Kuruluşu' yerel derlemesi).",
-    },
-    {
-      name: "Canabdal",
-      province: "Sivas",
-      district: "Şarkışla",
-      status: "confirmed",
-      summary:
-        "Sivas'ın Şarkışla ilçesine bağlı Canabdal, Sivas il merkezine yaklaşık 125–133 km ve Şarkışla ilçe merkezine 42 km mesafede, ilçenin kırsal kesiminde yer alır. 1856 sonrası ve 1860'lı yıllardaki Kafkas göçleri sırasında Sivas vilayetine iskân edilen Çeçen yerleşimleri arasında kaydedilmiştir.\n\nYerleşim, Şarkışla yöresinin tarihî ve kültürel coğrafyasında hem göçmen iskânı hem de çevresindeki yerel ziyaret yerleri ve sözlü tarih anlatılarıyla dikkat çeker. Uzak mesafesine rağmen bölgedeki diğer Çeçen köyleriyle tarihsel bağını koruyan yerleşimlerden biridir.",
-      source:
-        "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); DergiPark ('Şarkışla Yöresinde Ziyaret Yerleri').",
-    },
-    {
-      name: "İlyashacı",
-      province: "Sivas",
-      district: "Şarkışla",
-      status: "confirmed",
-      summary:
-        "Sivas'ın Şarkışla ilçesine bağlı İlyashacı, Sivas il merkezine 118 km ve Şarkışla ilçe merkezine 24 km uzaklıkta bulunur. 19. yüzyılın ikinci yarısında Kuzey Kafkasya'dan Osmanlı Devleti'ne sığınan Çeçen muhacirlerin Şarkışla kazasına bağlı köylere yerleştirilmesi sürecinde iskân alanlarından biri olmuştur.\n\nKızılırmak havzasının kırsal dokusu içinde yer alan köyde, göç sonrası dönemde tarım ve hayvancılığa dayalı yerleşik hayat kurulmuştur. İlyashacı, Sivas ve Şarkışla yöresindeki Çeçen göç tarihini belgeleyen akademik çalışmalarda yer alan yerleşimler arasındadır.",
-      source:
-        "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
-    },
-    {
-      name: "Kazancık",
-      province: "Sivas",
-      district: "Şarkışla",
-      status: "confirmed",
-      summary:
-        "Sivas'ın Şarkışla ilçesine bağlı Kazancık, Şarkışla ilçe merkezine yaklaşık 18 km, Sivas il merkezine ise yaklaşık 109–110 km mesafede yer alır. Kırım Savaşı sonrasında ve 1860'lı yıllarda Sivas vilayetine yapılan Çeçen iskânı kayıtlarında adı geçen yerleşimlerden biridir.\n\nŞarkışla'daki diğer Çeçen köylerine yakın konumu sayesinde sosyal ve kültürel etkileşimini canlı tutan Kazancık, hem göç tarihi hem de yöresel kültür hafızası bakımından bölge araştırmalarında yer bulmaktadır. Zaman içinde büyükşehirlere verilen göçlere rağmen köyün tarihsel kimliği korunmaktadır.",
-      source:
-        "T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları').",
-    },
-    {
-      name: "Demirköprü (Kızıldon)",
-      province: "Sivas",
-      district: "Şarkışla",
-      status: "confirmed",
-      summary:
-        "Sivas'ın Şarkışla ilçesine bağlı Demirköprü, eski ve tarihî kaynaklarda geçen adıyla Kızıldon olarak bilinen yerleşimdir. 19. yüzyılın ikinci yarısındaki Kafkas göçleri kapsamında Sivas vilayeti ve Şarkışla çevresine iskân edilen Çeçen topluluklarının yerleşim noktaları arasında yer alır.\n\nKızılırmak havzasının su ve mera imkânlarından yararlanan köy, Şarkışla'daki diğer Çeçen yerleşimleriyle aynı göç dalgasının ve iskân politikasının ürünü olarak şekillenmiştir. Eski adı Kızıldon ile arşiv ve göç literatüründe sıkça anılan köklü yerleşimlerdendir.",
-      source:
-        "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
-    },
-    {
-      name: "Çınardere",
-      province: "Çanakkale",
-      district: "Biga",
-      status: "confirmed",
-      summary:
-        "Çanakkale'nin Biga ilçesine bağlı Çınardere, Çanakkale il merkezine 74 km ve Biga ilçe merkezine 19 km mesafede, Biga'nın ormanlık ve engebeli iç kesimlerinde yer alır. 1864 Büyük Kafkas Sürgünü ve 1877–1878 Osmanlı-Rus Savaşı sonrasında Güney Marmara'ya yönlendirilen Kuzey Kafkasya muhacirlerinin Biga çevresinde kurduğu ve iskân edildiği köyler arasındadır.\n\nKafkasya'nın ormanlık ve dağlık coğrafyasını andıran doğasıyla muhacir ailelerin benimsediği yerleşimde, Çeçen ve diğer Kafkas muhacir aileler tarım, hayvancılık ve ormancılıkla geçimlerini sağlamıştır. Çınardere, Marmara bölgesindeki Çeçen iskân izlerini taşıyan en önemli yerleşimlerden biridir.",
-      source:
-        "T.C. Biga Kaymakamlığı; Çınardere Köyü kuruluş kayıtları; yerel tarih yayınları.",
-    },
-  ];
+  const villageBySlug = useMemo(() => {
+    const map = new Map();
+    VILLAGES_DATA.forEach((v) => {
+      map.set(toUrlSlug(v.name), v);
+    });
+    return map;
+  }, []);
+
+  const cultureBySlug = useMemo(() => {
+    const map = new Map();
+    CULTURE_ITEMS.forEach((c) => {
+      map.set(toUrlSlug(c.name), c);
+    });
+    return map;
+  }, []);
+
+  const syncRouteState = (rawPath = window.location.pathname) => {
+    const normalized = rawPath.replace(/\/+$/, "") || "/";
+    if (normalized === "/koylerimiz") {
+      setShowVillages(true);
+      setShowCulture(false);
+      setShowAbout(false);
+      setShowContact(false);
+      setActiveVillageModal(null);
+      setActiveCultureModal(null);
+      return "/koylerimiz";
+    }
+    if (normalized.startsWith("/koylerimiz/")) {
+      const slug = normalized.slice("/koylerimiz/".length);
+      const found = villageBySlug.get(slug) || null;
+      setShowVillages(false);
+      setShowCulture(false);
+      setShowAbout(false);
+      setShowContact(false);
+      setActiveCultureModal(null);
+      setActiveVillageModal(found);
+      return found ? `/koylerimiz/${slug}` : "/";
+    }
+    if (normalized === "/kulturumuz") {
+      setShowCulture(true);
+      setShowVillages(false);
+      setShowAbout(false);
+      setShowContact(false);
+      setActiveVillageModal(null);
+      setActiveCultureModal(null);
+      return "/kulturumuz";
+    }
+    if (normalized.startsWith("/kulturumuz/")) {
+      const slug = normalized.slice("/kulturumuz/".length);
+      const found = cultureBySlug.get(slug) || null;
+      setShowCulture(false);
+      setShowVillages(false);
+      setShowAbout(false);
+      setShowContact(false);
+      setActiveVillageModal(null);
+      setActiveCultureModal(found);
+      return found ? `/kulturumuz/${slug}` : "/";
+    }
+    if (normalized === "/hakkimizda") {
+      setShowAbout(true);
+      setShowVillages(false);
+      setShowCulture(false);
+      setShowContact(false);
+      setActiveVillageModal(null);
+      setActiveCultureModal(null);
+      return "/hakkimizda";
+    }
+    if (normalized === "/iletisim") {
+      setShowContact(true);
+      setShowVillages(false);
+      setShowCulture(false);
+      setShowAbout(false);
+      setActiveVillageModal(null);
+      setActiveCultureModal(null);
+      return "/iletisim";
+    }
+
+    setShowVillages(false);
+    setShowCulture(false);
+    setShowAbout(false);
+    setShowContact(false);
+    setActiveVillageModal(null);
+    setActiveCultureModal(null);
+    return "/";
+  };
+
+  function navigateToPath(path) {
+    const normalized = path.replace(/\/+$/, "") || "/";
+    if (window.location.pathname !== normalized) {
+      window.history.pushState({}, "", normalized);
+    }
+    syncRouteState(normalized);
+  }
+
+  function openVillageDetail(village) {
+    const slug = toUrlSlug(village.name);
+    navigateToPath(`/koylerimiz/${slug}`);
+  }
+
+  function openCultureDetail(culture) {
+    const slug = toUrlSlug(culture.name);
+    navigateToPath(`/kulturumuz/${slug}`);
+  }
+
+  function closePublicModal() {
+    navigateToPath("/");
+  }
+
+  useEffect(() => {
+    syncRouteState(window.location.pathname);
+    const onPopState = () => syncRouteState(window.location.pathname);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [villageBySlug, cultureBySlug]);
+
+  useEffect(() => {
+    const normalized = window.location.pathname.replace(/\/+$/, "") || "/";
+    let title = "ÇEÇEN DASKÜP – Çeçen Köyleri, Kültürü ve Dayanışma";
+    if (activeVillageModal) {
+      title = `${activeVillageModal.name} Köyü | Köylerimiz | ÇEÇEN DASKÜP`;
+    } else if (activeCultureModal) {
+      title = `${activeCultureModal.name} | Kültürümüz | ÇEÇEN DASKÜP`;
+    } else if (showVillages || normalized === "/koylerimiz") {
+      title = "Köylerimiz | ÇEÇEN DASKÜP";
+    } else if (showCulture || normalized === "/kulturumuz") {
+      title = "Kültürümüz | ÇEÇEN DASKÜP";
+    } else if (showAbout || normalized === "/hakkimizda") {
+      title = "Hakkımızda | ÇEÇEN DASKÜP";
+    } else if (showContact || normalized === "/iletisim") {
+      title = "İletişim | ÇEÇEN DASKÜP";
+    }
+    document.title = title;
+
+    const canonicalEl = document.getElementById("canonical-link");
+    if (canonicalEl) {
+      const cleanCanonicalPath =
+        normalized === "/" ? "/" : normalized;
+      canonicalEl.setAttribute("href", `${SITE_ORIGIN}${cleanCanonicalPath}`);
+    }
+  }, [
+    showVillages,
+    showCulture,
+    showAbout,
+    showContact,
+    activeVillageModal,
+    activeCultureModal,
+  ]);
 
   const villageNoticeBox = (
     <div
@@ -463,7 +613,6 @@ export default function App() {
   );
 
   const [feedTab, setFeedTab] = useState("community");
-  // Arkadaşlık sistemi
   const [memberSearch, setMemberSearch] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [searchLoading, setSearchLoading] = useState(false);
@@ -471,7 +620,6 @@ export default function App() {
   const [friendProfiles, setFriendProfiles] = useState([]);
   const [friendActionLoading, setFriendActionLoading] = useState(false);
   const [incomingProfiles, setIncomingProfiles] = useState([]);
-  // Özel mesajlaşma sistemi
   const [selectedFriend, setSelectedFriend] = useState(null);
   const [e2eeKeys, setE2eeKeys] = useState(null);
   const [chatPanelOpen, setChatPanelOpen] = useState(false);
@@ -488,25 +636,10 @@ export default function App() {
       ? Notification.permission
       : "unsupported"
   );
-  // Gönderi düzenleme ve menü
   const [openMenu, setOpenMenu] = useState(null);
   const [editingPost, setEditingPost] = useState(null);
   const [editingText, setEditingText] = useState("");
   const [savingEdit, setSavingEdit] = useState(false);
-  const menuItems = [
-    { icon: "🏠", name: "Akış" },
-    { icon: "👤", name: "Profilim" },
-    { icon: "👥", name: "Arkadaşlar" },
-    { icon: "📷", name: "Fotoğraflar" },
-    { icon: "💬", name: "Mesajlar" },
-    { icon: "🔔", name: "Bildirimler" },
-    { icon: "🏘️", name: "Köylerimiz" },
-    { icon: "ℹ️", name: "Hakkımızda" },
-    { icon: "❤️", name: "Kültürümüz" },
-    { icon: "🖼️", name: "Fotoğraf Galerisi" },
-    { icon: "📢", name: "Duyurular" },
-    { icon: "🤝", name: "Topluluğumuz" },
-  ];
 
   const hakkimizdaIcerigi = (
     <div className="about-content">
@@ -577,52 +710,11 @@ export default function App() {
         değerlerimizi birlikte yaşatalım.
       </p>
       <div className="koyler-grid">
-        {[
-          {
-            name: "Geleneksel Kıyafetler",
-            description: "Çeçen kültürünün geleneksel giyim mirası.",
-            image: "/gelenekselkıyafet.png",
-            summary:
-              "Çeçenlerin geleneksel kıyafetleri, tarih boyunca şekillenen maddi kültürün önemli parçalarından biridir. Günlük yaşamda, özel günlerde ve törenlerde kullanılan kıyafetler; yaşanılan coğrafyanın şartlarını, toplumsal yaşamı ve estetik anlayışı yansıtır.\n\nErkek kıyafetlerinde çerkeska, beşmet, papakha, gazırlar ve burka öne çıkan unsurlar arasındadır. Kadın kıyafetlerinde ise uzun elbiseler, zarif işlemeler, kemerler ve baş örtüleri dikkat çeker.\n\nGeleneksel kıyafetler yalnızca giyim ihtiyacını karşılamamış, aynı zamanda geçmişin yaşam biçimini ve el sanatlarını günümüze taşıyan kültürel değerler olmuştur. Günümüzde bu kıyafetler özellikle kültürel etkinliklerde, düğünlerde ve geleneksel gösterilerde yaşatılmaktadır.",
-            source:
-              "Cecenistan.com ('Çeçen geleneksel kıyafetleri ve papakha'); Kuzey Kafkasya giyim kültürü ve maddi kültür kayıtları; ilgili kültürel kaynaklar.",
-          },
-          {
-            name: "Düğünler ve Danslar",
-            description: "Geleneksel düğünlerimiz ve danslarımız.",
-            image: "/düğünvedans.jpeg",
-            summary:
-              "Çeçen kültüründe düğünler, ailelerin ve toplumun bir araya geldiği önemli sosyal buluşmalardır. Geleneksel Çeçen düğünü ve şenlik geleneği lovzar (ve ceug ile birlikte) olarak anılır; düğünler ve şenlikler müzik, dans ve topluluk buluşmalarıyla şekillenir.\n\nÇeçen halk dansları, kültürel mirasımızın önemli unsurlarından biridir. Kadın ve erkek dansçıların kendilerine özgü hareketleri, duruşları ve dans adabı bulunur. Geleneksel danslarda zarafet, ölçülülük ve karşılıklı saygı ön plandadır.\n\nMüzik ve dans, geçmişten günümüze Çeçen toplumunun ortak hafızasını ve kültürel kimliğini yansıtmaya devam etmektedir. Düğünlerde ve kültürel etkinliklerde yaşatılan bu gelenekler, kuşaklar arasındaki kültürel bağın korunmasına katkı sağlamaktadır.",
-            source:
-              "Kafkas-Çeçen Kültür Derneği etkinlik ve kültür kayıtları; GZT ('Çeçenlerin Tarihi, Kültürü ve Gelenekleri'); ilgili kültürel ve folklor kayıtları.",
-          },
-          {
-            name: "Tarihimiz",
-            description: "Geçmişimizden günümüze uzanan ortak hafızamız.",
-            image: "/grozny.jpg",
-            summary:
-              "Çeçenlerin tarihi, Kuzey Kafkasya'nın tarihî coğrafyası ve burada yüzyıllar boyunca şekillenen toplumsal yaşamla iç içedir. Kendilerini Nohçi olarak adlandıran Çeçenler, dilleri, gelenekleri ve kültürel değerleriyle Kafkasya'nın köklü halklarından biridir.\n\n18 ve 19. yüzyıllarda Rus İmparatorluğu'nun Kafkasya'daki genişlemesi, bölgede uzun süre devam eden savaşlara ve büyük toplumsal değişimlere neden olmuştur. Bu süreçte çok sayıda Çeçen, yurtlarını terk etmek zorunda kalmış; 1860'lı yıllardan itibaren Osmanlı topraklarına göç eden Çeçen toplulukları Anadolu'nun farklı bölgelerine yerleştirilmiştir.\n\nÇeçen tarihinin en acı olaylarından biri, 23 Şubat 1944 tarihinde Stalin yönetimi tarafından gerçekleştirilen sürgündür. Çeçen ve İnguş halkları toplu olarak Orta Asya ve Sibirya'ya gönderilmiş, çok sayıda insan sürgün koşullarında hayatını kaybetmiştir. 1956 yılında geri dönüşe izin verilmiş, 1957 yılında Çeçen-İnguş Özerk Cumhuriyeti yeniden kurulmuştur.\n\nYaşanan göçler, sürgünler ve savaşlar Çeçen toplumunun tarihini derinden etkilemiştir. Buna rağmen dil, aile bağları, gelenekler ve kültürel değerler kuşaktan kuşağa aktarılmaya devam etmiştir. ÇEÇEN DASKÜP olarak amacımız, bu ortak tarihi unutmamak, geçmişimizi doğru kaynaklarla belgelemek ve gelecek nesillere aktarmaktır.",
-            source:
-              "Kuzey Kafkasya göç ve sürgün tarihi kayıtları; Çeçen-İnguş Özerk Cumhuriyeti tarih kayıtları; ilgili tarih ve araştırma kaynakları.",
-          },
-          {
-            name: "Yemek Kültürümüz",
-            description: "Geleneksel mutfağımız ve yöresel lezzetlerimiz.",
-            image: "/gılnıs.jpg",
-            summary:
-              "Çeçen mutfağı, Kuzey Kafkasya'nın coğrafi koşulları ve tarihî yaşam biçimi içinde şekillenmiş köklü bir yemek kültürüne sahiptir. Et, buğday ve mısır unu, süt ürünleri, sebzeler ve çeşitli doğal ürünler geleneksel mutfağın temel bileşenlerini oluşturur.\n\nJijig galnış (yörelere ve kaynaklara göre galnış, gılnış veya gırnış gibi biçimlerle de anılır), Çeçen mutfağının en bilinen yemeklerinden biridir. Et, hamur ve sarımsaklı sosla hazırlanan bu yemek, geleneksel sofraların önemli lezzetleri arasında yer alır. Mısır unundan yapılan siskal (sıskıl) ile çepalgaş gibi geleneksel hamur ve ekmek çeşitleri de mutfak kültürünün öne çıkan unsurlarındandır.\n\nÇeçen yemek kültürünün önemli özelliklerinden biri de misafire verilen değerdir. Sofra, yalnızca yemek yenilen bir yer değil; ailelerin, akrabaların ve misafirlerin bir araya geldiği, paylaşımın ve dayanışmanın yaşatıldığı bir buluşma alanıdır.\n\nGeçmişten günümüze aktarılan yemek tarifleri, hazırlanış biçimleri ve sofra gelenekleri Çeçen kültürel mirasının önemli parçalarıdır. Bu değerlerin korunması ve gelecek nesillere aktarılması, kültürel kimliğimizin yaşatılması açısından önem taşımaktadır.",
-            source:
-              "Türkiye Turizm Ansiklopedisi ('Galnış / Gılnış' kayıtları); Çeçenistan ve Kafkas mutfak kültürü kayıtları; ilgili yerel ve kültürel kaynaklar.",
-          },
-        ].map((culture, index) => (
+        {CULTURE_ITEMS.map((culture, index) => (
           <div
             className="koy-card"
             key={index}
-            onClick={() => {
-              setActiveCultureModal(culture);
-              setShowCulture(false);
-              setShowCultureNotice(false);
-            }}
+            onClick={() => openCultureDetail(culture)}
           >
             <div className="koy-card-image">
               {culture.image ? (
@@ -648,6 +740,7 @@ export default function App() {
       </div>
     </div>
   );
+
   const iletisimIcerigi = (
     <div className="about-content">
       <h1>BİZİMLE İLETİŞİME GEÇİN</h1>
@@ -692,7 +785,6 @@ export default function App() {
     return typeof name === "string" ? name.trim() : "";
   };
 
-  // Başka bir üyenin profilini aç
   const openUserProfile = async (profileId) => {
     if (!profileId) return;
     if (profileId === user?.id) {
@@ -722,7 +814,6 @@ export default function App() {
     }
   };
 
-  // Profil fotoğrafı yükleme
   const uploadAvatar = async (e) => {
     const file = e.target.files?.[0];
     if (!file || !user) return;
@@ -765,7 +856,6 @@ export default function App() {
     }
   };
 
-  // Profil fotoğrafını kaldır
   const removeAvatar = async () => {
     if (!user || !profile?.avatar_url || avatarLoading) return;
     if (!window.confirm("Profil fotoğrafını kaldırmak istiyor musun?")) return;
@@ -796,7 +886,6 @@ export default function App() {
     return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
   };
 
-  // Son aktiflik zamanını göster
   const formatLastSeen = (lastSeenAt) => {
     if (!lastSeenAt) return "Henüz aktiflik bilgisi yok";
     const lastSeen = new Date(lastSeenAt).getTime();
@@ -822,7 +911,6 @@ export default function App() {
     return Date.now() - new Date(lastSeenAt).getTime() < 2 * 60 * 1000;
   };
 
-  // Tarayıcı bildirim izni
   const requestBrowserNotificationPermission = async () => {
     if (!("Notification" in window)) {
       setNotificationPermission("unsupported");
@@ -841,7 +929,6 @@ export default function App() {
     }
   };
 
-  // Okunmamış mesaj sayısını getir
   const fetchUnreadCount = async () => {
     const {
       data: { user: currentUser },
@@ -862,7 +949,6 @@ export default function App() {
     setUnreadCount(count || 0);
   };
 
-  // Kişi bazında okunmamış mesajları getir
   const fetchUnreadBySender = async () => {
     if (!user) {
       setUnreadBySender({});
@@ -884,7 +970,6 @@ export default function App() {
     setUnreadBySender(counts);
   };
 
-  // Mesaj sayacını düzenli güncelle
   useEffect(() => {
     if (!user) {
       setUnreadCount(0);
@@ -900,7 +985,6 @@ export default function App() {
     return () => clearInterval(interval);
   }, [user]);
 
-  // Supabase Realtime ile yeni mesajları takip et
   useEffect(() => {
     if (!user) return;
     const channel = supabase
@@ -969,7 +1053,6 @@ export default function App() {
     }
   }
 
-  // Mesajları yükle
   const loadMessages = async (friendId) => {
     if (!user || !friendId) return;
     setMessagesLoading(true);
@@ -1019,7 +1102,6 @@ export default function App() {
     setMessagesLoading(false);
   };
 
-  // Mesaj kutusunu sil (yalnızca kendi kutunda gizler)
   const deleteConversation = async (friendId) => {
     if (!user || !friendId) return;
     const confirmed = window.confirm(
@@ -1056,7 +1138,6 @@ export default function App() {
     }
   };
 
-  // Mesajı yalnızca kendinden sil
   const deleteMessageForMe = async (msg) => {
     if (!user || !msg?.id) return;
     const isSender = msg.sender_id === user.id;
@@ -1076,7 +1157,6 @@ export default function App() {
     setMessages((prev) => prev.filter((item) => item.id !== msg.id));
   };
 
-  // Kendi gönderdiğin mesajı herkesten sil
   const deleteMessageForEveryone = async (msg) => {
     if (!user || !msg?.id || msg.sender_id !== user.id) return;
 
@@ -1100,7 +1180,6 @@ export default function App() {
     setMessages((prev) => prev.filter((item) => item.id !== msg.id));
   };
 
-  // Mesaj gönder
   const sendMessage = async (e) => {
     e.preventDefault();
     if (!user || !selectedFriend || !messageText.trim() || sendingMessage) {
@@ -1159,7 +1238,6 @@ export default function App() {
     setSendingMessage(false);
   };
 
-  // Arkadaşlıkları yükle
   const loadFriendships = async () => {
     if (!user) return;
     const { data, error } = await supabase
@@ -1210,7 +1288,6 @@ export default function App() {
     );
   };
 
-  // Yeni arkadaşlık isteklerini anlık takip et
   useEffect(() => {
     if (!user) return;
     const channel = supabase
@@ -1277,7 +1354,6 @@ export default function App() {
     };
   }, [user]);
 
-  // Arkadaşlık isteğini kabul et veya reddet
   const respondFriendRequest = async (requesterId, status) => {
     if (!user) return;
     if (status === "rejected") {
@@ -1316,7 +1392,6 @@ export default function App() {
     await loadFriendships();
   };
 
-  // Arkadaşı sil
   const removeFriend = async (friendId) => {
     if (!user) return;
     const confirmed = window.confirm(
@@ -1346,7 +1421,6 @@ export default function App() {
     await loadFriendships();
   };
 
-  // Kullanıcı oturumu açıldığında arkadaşlıkları yükle
   useEffect(() => {
     if (user) {
       loadFriendships();
@@ -1357,7 +1431,6 @@ export default function App() {
     }
   }, [user]);
 
-  // Üye ara
   const searchMembers = async () => {
     const search = memberSearch.trim();
     if (!search || !user) {
@@ -1381,7 +1454,6 @@ export default function App() {
     setSearchLoading(false);
   };
 
-  // Arkadaşlık isteği gönder
   const sendFriendRequest = async (receiverId) => {
     if (!user || friendActionLoading) return;
     setFriendActionLoading(true);
@@ -1420,7 +1492,6 @@ export default function App() {
     }
   };
 
-  // Gönderilen arkadaşlık isteğini iptal et
   const cancelFriendRequest = async (friendshipId) => {
     if (!user || friendActionLoading) return;
     setFriendActionLoading(true);
@@ -1442,7 +1513,6 @@ export default function App() {
     }
   };
 
-  // Oturum kontrolü
   useEffect(() => {
     let mounted = true;
     async function checkSession() {
@@ -1469,7 +1539,6 @@ export default function App() {
     };
   }, []);
 
-  // Kullanıcının son aktiflik zamanını güncelle
   useEffect(() => {
     if (!user) return;
     let updating = false;
@@ -1510,7 +1579,6 @@ export default function App() {
     };
   }, [user]);
 
-  // Profil yükleme
   useEffect(() => {
     let active = true;
     async function loadProfile() {
@@ -1549,7 +1617,6 @@ export default function App() {
     };
   }, [user]);
 
-  // Gönderileri, beğenileri ve yorumları yükle
   useEffect(() => {
     let active = true;
     async function loadPosts() {
@@ -1664,7 +1731,6 @@ export default function App() {
     };
   }, [user]);
 
-  // Üye olma ve giriş
   async function handleAuth(e) {
     e.preventDefault();
     setMessage("");
@@ -1689,7 +1755,7 @@ export default function App() {
           email: cleanEmail,
           password,
           options: {
-            emailRedirectTo: "https://cecen-daskup.bayammelik.workers.dev/",
+            emailRedirectTo: `${SITE_ORIGIN}/`,
             data: {
               first_name: firstName.trim(),
               last_name: lastName.trim(),
@@ -1753,7 +1819,6 @@ export default function App() {
     }
   };
 
-  // Yeni şifreyi kaydet
   const handleUpdatePassword = async (e) => {
     e.preventDefault();
     setMessage("");
@@ -1782,7 +1847,6 @@ export default function App() {
     }
   };
 
-  // Çıkış
   async function handleLogout() {
     setLoading(true);
     const { error } = await supabase.auth.signOut();
@@ -1806,7 +1870,6 @@ export default function App() {
     setLoading(false);
   }
 
-  // Gönderi oluştur
   async function createPost(e) {
     e.preventDefault();
     if (!postText.trim() || !user || loading) return;
@@ -1844,7 +1907,6 @@ export default function App() {
     }
   }
 
-  // Gönderi düzenleme
   async function savePostEdit(postId) {
     if (!editingText.trim() || savingEdit) return;
     setSavingEdit(true);
@@ -1876,7 +1938,6 @@ export default function App() {
     }
   }
 
-  // Gönderi silme
   async function deletePost(postId) {
     if (!window.confirm("Bu gönderiyi ve yorumlarını silmek istiyor musun?")) {
       return;
@@ -1903,7 +1964,6 @@ export default function App() {
     }
   }
 
-  // Yorum silme
   async function deleteComment(postId, commentId) {
     if (!window.confirm("Bu yorumu silmek istiyor musun?")) return;
     try {
@@ -1937,7 +1997,6 @@ export default function App() {
     }
   }
 
-  // Beğeni
   async function likePost(postId) {
     if (!user || busyLikes[postId]) return;
     setBusyLikes((prev) => ({ ...prev, [postId]: true }));
@@ -1988,7 +2047,6 @@ export default function App() {
     }
   }
 
-  // Yorum ekleme
   async function addComment(postId) {
     const content = commentTexts[postId]?.trim();
     if (!content || !user || busyComments[postId]) return;
@@ -2027,7 +2085,6 @@ export default function App() {
     }
   }
 
-  // Gönderi kartı
   function renderPost(post) {
     const isOwner = post.user_id === user.id;
     return (
@@ -2094,7 +2151,7 @@ export default function App() {
                 >
                   <button
                     type="button"
-                    style={menuButtonStyle}
+                    style={MENU_BUTTON_STYLE}
                     onClick={() => {
                       setEditingPost(post.id);
                       setEditingText(post.text);
@@ -2105,7 +2162,7 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    style={{ ...menuButtonStyle, color: "#c62828" }}
+                    style={{ ...MENU_BUTTON_STYLE, color: "#c62828" }}
                     onClick={() => deletePost(post.id)}
                   >
                     🗑️ Sil
@@ -2233,7 +2290,6 @@ export default function App() {
     );
   }
 
-  // Akış sekmesine göre gönderileri filtrele
   const visiblePosts =
     feedTab === "community"
       ? posts
@@ -2243,18 +2299,435 @@ export default function App() {
             friendProfiles.some((friend) => friend.id === post.user_id)
         );
 
-  const menuButtonStyle = {
-    display: "block",
-    width: "100%",
-    padding: "10px",
-    textAlign: "left",
-    border: "none",
-    background: "transparent",
-    cursor: "pointer",
-    borderRadius: "5px",
-  };
+  const renderVillageModal = () =>
+    activeVillageModal && (
+      <div
+        onClick={() => navigateToPath("/koylerimiz")}
+        style={{
+          position: "fixed",
+          inset: 0,
+          background: "rgba(0, 0, 0, 0.75)",
+          zIndex: 10000,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: "20px",
+        }}
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            background: "#fff",
+            width: "100%",
+            maxWidth: "640px",
+            maxHeight: "85vh",
+            overflowY: "auto",
+            borderRadius: "18px",
+            padding: "30px",
+            boxSizing: "border-box",
+            textAlign: "left",
+            boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "12px",
+              marginBottom: "14px",
+            }}
+          >
+            <h2 style={{ color: "#173b2b", margin: 0 }}>
+              🏘️ {activeVillageModal.name} Köyü
+            </h2>
+            <button
+              type="button"
+              onClick={() => navigateToPath("/koylerimiz")}
+              style={{
+                background: "#c62828",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                padding: "8px 14px",
+                fontWeight: "bold",
+                cursor: "pointer",
+              }}
+            >
+              ✕ Kapat
+            </button>
+          </div>
 
-  // Oturum yükleniyor
+          <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
+            {activeVillageModal.district} / {activeVillageModal.province}
+          </p>
+
+          <p
+            style={{
+              lineHeight: "1.8",
+              color: "#24352b",
+              margin: 0,
+              whiteSpace: "pre-line",
+            }}
+          >
+            {activeVillageModal.summary}
+          </p>
+
+          {activeVillageModal.source && (
+            <p
+              style={{
+                marginTop: "14px",
+                marginBottom: 0,
+                fontSize: "13px",
+                color: "#547b65",
+                lineHeight: "1.6",
+              }}
+            >
+              <strong>Kaynakça:</strong> {activeVillageModal.source}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+
+  const renderCultureModal = () =>
+    activeCultureModal && (
+      <div
+        onClick={() => navigateToPath("/kulturumuz")}
+        style={{
+          position: "fixed",
+          inset: 0,
+          background: "rgba(0, 0, 0, 0.75)",
+          zIndex: 10000,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: "20px",
+        }}
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            background: "#fff",
+            width: "100%",
+            maxWidth: "640px",
+            maxHeight: "85vh",
+            overflowY: "auto",
+            borderRadius: "18px",
+            padding: "30px",
+            boxSizing: "border-box",
+            textAlign: "left",
+            boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "12px",
+              marginBottom: "14px",
+            }}
+          >
+            <h2 style={{ color: "#173b2b", margin: 0 }}>
+              🏛️ {activeCultureModal.name}
+            </h2>
+            <button
+              type="button"
+              onClick={() => navigateToPath("/kulturumuz")}
+              style={{
+                background: "#c62828",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                padding: "8px 14px",
+                fontWeight: "bold",
+                cursor: "pointer",
+              }}
+            >
+              ✕ Kapat
+            </button>
+          </div>
+
+          <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
+            {activeCultureModal.description}
+          </p>
+
+          {activeCultureModal.image && (
+            <img
+              src={encodeURI(activeCultureModal.image)}
+              alt={activeCultureModal.name}
+              style={{
+                width: "100%",
+                maxHeight: "260px",
+                objectFit: "cover",
+                borderRadius: "12px",
+                marginBottom: "14px",
+              }}
+            />
+          )}
+
+          <p
+            style={{
+              lineHeight: "1.8",
+              color: "#24352b",
+              margin: 0,
+              whiteSpace: "pre-line",
+            }}
+          >
+            {activeCultureModal.summary}
+          </p>
+
+          {activeCultureModal.source && (
+            <p
+              style={{
+                marginTop: "14px",
+                marginBottom: 0,
+                fontSize: "13px",
+                color: "#547b65",
+                lineHeight: "1.6",
+              }}
+            >
+              <strong>Kaynakça:</strong> {activeCultureModal.source}
+            </p>
+          )}
+        </div>
+      </div>
+    );
+
+  const renderPublicModals = () => (
+    <>
+      {showAbout && (
+        <div
+          onClick={closePublicModal}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0, 0, 0, 0.7)",
+            zIndex: 9999,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "20px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "relative",
+              background: "#fff",
+              width: "100%",
+              maxWidth: "850px",
+              maxHeight: "85vh",
+              overflowY: "auto",
+              borderRadius: "16px",
+              padding: "30px",
+              boxSizing: "border-box",
+            }}
+          >
+            <button
+              type="button"
+              onClick={closePublicModal}
+              style={{
+                position: "sticky",
+                top: 0,
+                float: "right",
+                background: "#c62828",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                padding: "9px 15px",
+                cursor: "pointer",
+                fontWeight: "bold",
+                zIndex: 2,
+              }}
+            >
+              ✕ Kapat
+            </button>
+            {hakkimizdaIcerigi}
+          </div>
+        </div>
+      )}
+
+      {showCulture && (
+        <div
+          onClick={closePublicModal}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0, 0, 0, 0.7)",
+            zIndex: 9999,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "20px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "relative",
+              background: "#fff",
+              width: "100%",
+              maxWidth: "850px",
+              maxHeight: "85vh",
+              overflowY: "auto",
+              borderRadius: "16px",
+              padding: "30px",
+              boxSizing: "border-box",
+            }}
+          >
+            <button
+              type="button"
+              onClick={closePublicModal}
+              style={{
+                position: "sticky",
+                top: 0,
+                float: "right",
+                background: "#c62828",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                padding: "9px 15px",
+                cursor: "pointer",
+                fontWeight: "bold",
+                zIndex: 2,
+              }}
+            >
+              ✕ Kapat
+            </button>
+            {kulturumuzIcerigi}
+          </div>
+        </div>
+      )}
+
+      {showContact && (
+        <div
+          onClick={closePublicModal}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0, 0, 0, 0.7)",
+            zIndex: 9999,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "20px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "relative",
+              background: "#fff",
+              width: "100%",
+              maxWidth: "850px",
+              maxHeight: "85vh",
+              overflowY: "auto",
+              borderRadius: "16px",
+              padding: "30px",
+              boxSizing: "border-box",
+            }}
+          >
+            <button
+              type="button"
+              onClick={closePublicModal}
+              style={{
+                position: "sticky",
+                top: 0,
+                float: "right",
+                background: "#c62828",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                padding: "9px 15px",
+                cursor: "pointer",
+                fontWeight: "bold",
+                zIndex: 2,
+              }}
+            >
+              ✕ Kapat
+            </button>
+            {iletisimIcerigi}
+          </div>
+        </div>
+      )}
+
+      {showVillages && (
+        <div
+          onClick={closePublicModal}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0, 0, 0, 0.7)",
+            zIndex: 9999,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "20px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "relative",
+              background: "#fff",
+              width: "100%",
+              maxWidth: "1000px",
+              maxHeight: "85vh",
+              overflowY: "auto",
+              borderRadius: "16px",
+              padding: "30px",
+              boxSizing: "border-box",
+            }}
+          >
+            <button
+              type="button"
+              onClick={closePublicModal}
+              style={{
+                position: "sticky",
+                top: 0,
+                float: "right",
+                background: "#c62828",
+                color: "#fff",
+                border: "none",
+                borderRadius: "8px",
+                padding: "9px 15px",
+                cursor: "pointer",
+                fontWeight: "bold",
+                zIndex: 2,
+              }}
+            >
+              ✕ Kapat
+            </button>
+            <h2>Köylerimiz</h2>
+            <p>
+              Köylerimizi keşfedin, kültürümüzü ve ortak değerlerimizi yaşatın.
+            </p>
+            {villageNoticeBox}
+            <div className="koyler-grid">
+              {VILLAGES_DATA.map((village, index) => (
+                <div
+                  className="koy-card"
+                  key={index}
+                  onClick={() => openVillageDetail(village)}
+                >
+                  <div className="koy-card-image">📷</div>
+                  <h3>{village.name}</h3>
+                  <p>{village.district} / {village.province}</p>
+                  <span>Köyü İncele →</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {renderVillageModal()}
+      {renderCultureModal()}
+    </>
+  );
+
   if (!authReady) {
     return (
       <div className="auth-card">
@@ -2264,7 +2737,6 @@ export default function App() {
     );
   }
 
-  // Yeni şifre belirleme ekranı
   if (isResettingPassword) {
     return (
       <section id="uyelik" className="auth-section">
@@ -2317,7 +2789,6 @@ export default function App() {
     );
   }
 
-  // Giriş yapılmış ekran
   if (user) {
     return (
       <div className="social-app">
@@ -2337,377 +2808,8 @@ export default function App() {
             ◈  ✦  ◈  ✦  ◈
           </div>
         </header>
-        {showCulture && (
-          <div
-            onClick={() => setShowCulture(false)}
-            style={{
-              position: "fixed",
-              inset: 0,
-              background: "rgba(0, 0, 0, 0.7)",
-              zIndex: 9999,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: "20px",
-            }}
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                position: "relative",
-                background: "#fff",
-                width: "100%",
-                maxWidth: "850px",
-                maxHeight: "85vh",
-                overflowY: "auto",
-                borderRadius: "16px",
-                padding: "30px",
-                boxSizing: "border-box",
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setShowCulture(false)}
-                style={{
-                  position: "sticky",
-                  top: 0,
-                  float: "right",
-                  background: "#c62828",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: "8px",
-                  padding: "9px 15px",
-                  cursor: "pointer",
-                  fontWeight: "bold",
-                  zIndex: 2,
-                }}
-              >
-                ✕ Kapat
-              </button>
-              {kulturumuzIcerigi}
-            </div>
-          </div>
-        )}
-        {showAbout && (
-          <div
-            onClick={() => setShowAbout(false)}
-            style={{
-              position: "fixed",
-              inset: 0,
-              background: "rgba(0, 0, 0, 0.7)",
-              zIndex: 9999,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: "20px",
-            }}
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                position: "relative",
-                background: "#fff",
-                width: "100%",
-                maxWidth: "850px",
-                maxHeight: "85vh",
-                overflowY: "auto",
-                borderRadius: "16px",
-                padding: "30px",
-                boxSizing: "border-box",
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setShowAbout(false)}
-                style={{
-                  position: "sticky",
-                  top: 0,
-                  float: "right",
-                  background: "#c62828",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: "8px",
-                  padding: "9px 15px",
-                  cursor: "pointer",
-                  fontWeight: "bold",
-                  zIndex: 2,
-                }}
-              >
-                ✕ Kapat
-              </button>
-              {hakkimizdaIcerigi}
-            </div>
-          </div>
-        )}
-        {showVillages && (
-          <div
-            onClick={() => setShowVillages(false)}
-            style={{
-              position: "fixed",
-              inset: 0,
-              background: "rgba(0, 0, 0, 0.7)",
-              zIndex: 9999,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: "20px",
-            }}
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                position: "relative",
-                background: "#fff",
-                width: "100%",
-                maxWidth: "1000px",
-                maxHeight: "85vh",
-                overflowY: "auto",
-                borderRadius: "16px",
-                padding: "30px",
-                boxSizing: "border-box",
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setShowVillages(false)}
-                style={{
-                  position: "sticky",
-                  top: 0,
-                  float: "right",
-                  background: "#c62828",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: "8px",
-                  padding: "9px 15px",
-                  cursor: "pointer",
-                  fontWeight: "bold",
-                  zIndex: 2,
-                }}
-              >
-                ✕ Kapat
-              </button>
-              <h2>Köylerimiz</h2>
-              <p>
-                Köylerimizi keşfedin, kültürümüzü ve ortak değerlerimizi yaşatın.
-              </p>
-              {villageNoticeBox}
-              <div className="koyler-grid">
-                {villages.map((village, index) => (
-                  <div
-                    className="koy-card"
-                    key={index}
-                    onClick={() => {
-                      setSelectedVillage(village.name);
-                      setActiveVillageModal(village);
-                      setShowVillages(false);
-                    }}
-                  >
-                    <div className="koy-card-image">📷</div>
-                    <h3>{village.name}</h3>
-                    <p>{village.district} / {village.province}</p>
-                    <span>Köyü İncele →</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
 
-        {activeVillageModal && (
-          <div
-            onClick={() => setActiveVillageModal(null)}
-            style={{
-              position: "fixed",
-              inset: 0,
-              background: "rgba(0, 0, 0, 0.75)",
-              zIndex: 10000,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: "20px",
-            }}
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                background: "#fff",
-                width: "100%",
-                maxWidth: "640px",
-                maxHeight: "85vh",
-                overflowY: "auto",
-                borderRadius: "18px",
-                padding: "30px",
-                boxSizing: "border-box",
-                textAlign: "left",
-                boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: "12px",
-                  marginBottom: "14px",
-                }}
-              >
-                <h2 style={{ color: "#173b2b", margin: 0 }}>
-                  🏘️ {activeVillageModal.name} Köyü
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setActiveVillageModal(null)}
-                  style={{
-                    background: "#c62828",
-                    color: "#fff",
-                    border: "none",
-                    borderRadius: "8px",
-                    padding: "8px 14px",
-                    fontWeight: "bold",
-                    cursor: "pointer",
-                  }}
-                >
-                  ✕ Kapat
-                </button>
-              </div>
-
-              <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
-                {activeVillageModal.district} / {activeVillageModal.province}
-              </p>
-
-              <p
-                style={{
-                  lineHeight: "1.8",
-                  color: "#24352b",
-                  margin: 0,
-                  whiteSpace: "pre-line",
-                }}
-              >
-                {activeVillageModal.summary ||
-                  `${activeVillageModal.name}, ${activeVillageModal.province} ilinin ${activeVillageModal.district} ilçesine bağlı Çeçen yerleşimlerinden biridir.`}
-              </p>
-
-              {activeVillageModal.source && (
-                <p
-                  style={{
-                    marginTop: "14px",
-                    marginBottom: 0,
-                    fontSize: "13px",
-                    color: "#547b65",
-                    lineHeight: "1.6",
-                  }}
-                >
-                  <strong>Kaynakça:</strong> {activeVillageModal.source}
-                </p>
-              )}
-            </div>
-          </div>
-        )}
-
-        {activeCultureModal && (
-          <div
-            onClick={() => setActiveCultureModal(null)}
-            style={{
-              position: "fixed",
-              inset: 0,
-              background: "rgba(0, 0, 0, 0.75)",
-              zIndex: 10000,
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: "20px",
-            }}
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                background: "#fff",
-                width: "100%",
-                maxWidth: "640px",
-                maxHeight: "85vh",
-                overflowY: "auto",
-                borderRadius: "18px",
-                padding: "30px",
-                boxSizing: "border-box",
-                textAlign: "left",
-                boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: "12px",
-                  marginBottom: "14px",
-                }}
-              >
-                <h2 style={{ color: "#173b2b", margin: 0 }}>
-                  🏛️ {activeCultureModal.name}
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setActiveCultureModal(null)}
-                  style={{
-                    background: "#c62828",
-                    color: "#fff",
-                    border: "none",
-                    borderRadius: "8px",
-                    padding: "8px 14px",
-                    fontWeight: "bold",
-                    cursor: "pointer",
-                  }}
-                >
-                  ✕ Kapat
-                </button>
-              </div>
-
-             <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
-                {activeCultureModal.description}
-              </p>
-
-              {activeCultureModal.image && (
-                <img
-                  src={encodeURI(activeCultureModal.image)}
-                  alt={activeCultureModal.name}
-                  style={{
-                    width: "100%",
-                    maxHeight: "260px",
-                    objectFit: "cover",
-                    borderRadius: "12px",
-                    marginBottom: "14px",
-                  }}
-                />
-              )}
-
-              <p
-                style={{
-                  lineHeight: "1.8",
-                  color: "#24352b",
-                  margin: 0,
-                  whiteSpace: "pre-line",
-                }}
-              >
-                {activeCultureModal.summary ||
-                  `${activeCultureModal.name} başlığına ait temel kültürel bilgiler burada yer alır.`}
-              </p>
-
-              {activeCultureModal.source && (
-                <p
-                  style={{
-                    marginTop: "14px",
-                    marginBottom: 0,
-                    fontSize: "13px",
-                    color: "#547b65",
-                    lineHeight: "1.6",
-                  }}
-                >
-                  <strong>Kaynakça:</strong> {activeCultureModal.source}
-                </p>
-              )}
-            </div>
-          </div>
-        )}
+        {renderPublicModals()}
 
         <div className="social-layout">
           <aside className="social-sidebar">
@@ -2723,7 +2825,7 @@ export default function App() {
               <small>{user.email}</small>
             </div>
             <h3>MENÜ</h3>
-            {menuItems.map((item, index) => (
+            {MENU_ITEMS.map((item, index) => (
               <React.Fragment key={item.name}>
                 {index === 7 && (
                   <h3 className="menu-section-title">
@@ -2739,15 +2841,15 @@ export default function App() {
                   }
                   onClick={async () => {
                     if (item.name === "Kültürümüz") {
-                      setShowCulture(true);
+                      navigateToPath("/kulturumuz");
                       return;
                     }
                     if (item.name === "Köylerimiz") {
-                      setShowVillages(true);
+                      navigateToPath("/koylerimiz");
                       return;
                     }
                     if (item.name === "Hakkımızda") {
-                      setShowAbout(true);
+                      navigateToPath("/hakkimizda");
                       return;
                     }
                     setActivePage(item.name);
@@ -2868,7 +2970,6 @@ export default function App() {
                 </button>
               </div>
             )}
-            {/* ANA AKIŞ */}
             {activePage === "Akış" && (
               <div className="feed">
                 <div className="feed-tabs-bar">
@@ -2939,7 +3040,6 @@ export default function App() {
               </div>
             )}
 
-            {/* PROFİLİM */}
             {activePage === "Profilim" && (
               <div className="profile-page">
                 <div className="profile-card">
@@ -3006,7 +3106,6 @@ export default function App() {
               </div>
             )}
 
-            {/* BAŞKA BİR ÜYENİN PROFİLİ */}
             {activePage === "ÜyeProfili" && (
               <div className="profile-page">
                 <button
@@ -3064,7 +3163,6 @@ export default function App() {
               </div>
             )}
 
-            {/* ÖZEL MESAJLAR */}
             {activePage === "Mesajlar" && (
               <div className="dm-shell">
                 <div className="dm-card">
@@ -3235,7 +3333,6 @@ export default function App() {
               </div>
             )}
 
-            {/* ARKADAŞLAR */}
             {activePage === "Arkadaşlar" && (
               <div className="friends-page">
                 <div className="feed">
@@ -3306,7 +3403,6 @@ export default function App() {
                     )}
                 </div>
 
-                {/* ARKADAŞLARIM */}
                 <div className="feed">
                   <h3>👥 Arkadaşlarım</h3>
                   {friendProfiles.length === 0 ? (
@@ -3366,7 +3462,6 @@ export default function App() {
                   )}
                 </div>
 
-                {/* GELEN ARKADAŞLIK İSTEKLERİ */}
                 <div className="feed">
                   <h3>📩 Gelen Arkadaşlık İstekleri</h3>
                   {incomingProfiles.length === 0 ? (
@@ -3399,7 +3494,6 @@ export default function App() {
                   )}
                 </div>
 
-                {/* GÖNDERDİĞİM İSTEKLER */}
                 <div className="feed">
                   <h3>📨 Gönderdiğim İstekler</h3>
                   {friendships.filter(
@@ -3441,7 +3535,6 @@ export default function App() {
               </div>
             )}
 
-            {/* BİLDİRİMLER */}
             {activePage === "Bildirimler" && (
               <div className="friends-page">
                 <div className="feed">
@@ -3522,7 +3615,6 @@ export default function App() {
               </div>
             )}
 
-            {/* DİĞER BÖLÜMLER */}
             {activePage !== "Akış" &&
               activePage !== "Profilim" &&
               activePage !== "Arkadaşlar" &&
@@ -3745,10 +3837,8 @@ export default function App() {
     );
   }
 
-  // GİRİŞ / VİTRİN EKRANI (YENİ DÜZEN)
   return (
     <div className="daskup-landing">
-      {/* SAĞ DİKEY ÇEÇEN BAYRAĞI ŞERİDİ */}
       <aside className="daskup-flag-rail" aria-label="Çeçenistan Bayrağı Şeridi">
         <div className="daskup-flag-stripes">
           <span className="flag-stripe-green-main" />
@@ -3759,9 +3849,15 @@ export default function App() {
         </div>
       </aside>
 
-      {/* SOL LOGO + ÜST İKONLU MENÜ */}
       <header className="daskup-topbar">
-        <a href="#anasayfa" className="daskup-brand-left">
+        <a
+          href="#anasayfa"
+          className="daskup-brand-left"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToPath("/");
+          }}
+        >
           <img
             src="/cecen-logo.png.png"
             alt="ÇEÇEN DASKÜP Bozkurt Logosu"
@@ -3781,7 +3877,7 @@ export default function App() {
             className="daskup-nav-item"
             onClick={(e) => {
               e.preventDefault();
-              openPublicPage("/koylerimiz");
+              navigateToPath("/koylerimiz");
             }}
           >
             <span className="daskup-nav-icon">🏘️</span>
@@ -3792,7 +3888,7 @@ export default function App() {
             className="daskup-nav-item"
             onClick={(e) => {
               e.preventDefault();
-              openPublicPage("/kulturumuz");
+              navigateToPath("/kulturumuz");
             }}
           >
             <span className="daskup-nav-icon">🏛️</span>
@@ -3803,7 +3899,7 @@ export default function App() {
             className="daskup-nav-item"
             onClick={(e) => {
               e.preventDefault();
-              openPublicPage("/hakkimizda");
+              navigateToPath("/hakkimizda");
             }}
           >
             <span className="daskup-nav-icon">ℹ️</span>
@@ -3814,7 +3910,7 @@ export default function App() {
             className="daskup-nav-item"
             onClick={(e) => {
               e.preventDefault();
-              openPublicPage("/iletisim");
+              navigateToPath("/iletisim");
             }}
           >
             <span className="daskup-nav-icon">✉️</span>
@@ -3834,437 +3930,9 @@ export default function App() {
         </nav>
       </header>
 
-      {showAbout && (
-        <div
-          onClick={closePublicModal}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0, 0, 0, 0.7)",
-            zIndex: 9999,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "20px",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              position: "relative",
-              background: "#fff",
-              width: "100%",
-              maxWidth: "850px",
-              maxHeight: "85vh",
-              overflowY: "auto",
-              borderRadius: "16px",
-              padding: "30px",
-              boxSizing: "border-box",
-            }}
-          >
-            <button
-              type="button"
-              onClick={closePublicModal}
-              style={{
-                position: "sticky",
-                top: 0,
-                float: "right",
-                background: "#c62828",
-                color: "#fff",
-                border: "none",
-                borderRadius: "8px",
-                padding: "9px 15px",
-                cursor: "pointer",
-                fontWeight: "bold",
-                zIndex: 2,
-              }}
-            >
-              ✕ Kapat
-            </button>
-            {hakkimizdaIcerigi}
-          </div>
-        </div>
-      )}
-
-      {showCulture && (
-        <div
-          onClick={closePublicModal}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0, 0, 0, 0.7)",
-            zIndex: 9999,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "20px",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              position: "relative",
-              background: "#fff",
-              width: "100%",
-              maxWidth: "850px",
-              maxHeight: "85vh",
-              overflowY: "auto",
-              borderRadius: "16px",
-              padding: "30px",
-              boxSizing: "border-box",
-            }}
-          >
-            <button
-              type="button"
-              onClick={closePublicModal}
-              style={{
-                position: "sticky",
-                top: 0,
-                float: "right",
-                background: "#c62828",
-                color: "#fff",
-                border: "none",
-                borderRadius: "8px",
-                padding: "9px 15px",
-                cursor: "pointer",
-                fontWeight: "bold",
-                zIndex: 2,
-              }}
-            >
-              ✕ Kapat
-            </button>
-            {kulturumuzIcerigi}
-          </div>
-        </div>
-      )}
-
-      {showContact && (
-        <div
-          onClick={closePublicModal}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0, 0, 0, 0.7)",
-            zIndex: 9999,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "20px",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              position: "relative",
-              background: "#fff",
-              width: "100%",
-              maxWidth: "850px",
-              maxHeight: "85vh",
-              overflowY: "auto",
-              borderRadius: "16px",
-              padding: "30px",
-              boxSizing: "border-box",
-            }}
-          >
-            <button
-              type="button"
-              onClick={closePublicModal}
-              style={{
-                position: "sticky",
-                top: 0,
-                float: "right",
-                background: "#c62828",
-                color: "#fff",
-                border: "none",
-                borderRadius: "8px",
-                padding: "9px 15px",
-                cursor: "pointer",
-                fontWeight: "bold",
-                zIndex: 2,
-              }}
-            >
-              ✕ Kapat
-            </button>
-            {iletisimIcerigi}
-          </div>
-        </div>
-      )}
-
-      {showVillages && (
-        <div
-          onClick={closePublicModal}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0, 0, 0, 0.7)",
-            zIndex: 9999,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "20px",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              position: "relative",
-              background: "#fff",
-              width: "100%",
-              maxWidth: "1000px",
-              maxHeight: "85vh",
-              overflowY: "auto",
-              borderRadius: "16px",
-              padding: "30px",
-              boxSizing: "border-box",
-            }}
-          >
-            <button
-              type="button"
-              onClick={closePublicModal}
-              style={{
-                position: "sticky",
-                top: 0,
-                float: "right",
-                background: "#c62828",
-                color: "#fff",
-                border: "none",
-                borderRadius: "8px",
-                padding: "9px 15px",
-                cursor: "pointer",
-                fontWeight: "bold",
-                zIndex: 2,
-              }}
-            >
-              ✕ Kapat
-            </button>
-            <h2>Köylerimiz</h2>
-            <p>
-              Köylerimizi keşfedin, kültürümüzü ve
-              ortak değerlerimizi yaşatın.
-            </p>
-            {villageNoticeBox}
-            <div className="koyler-grid">
-              {villages.map((village, index) => (
-                <div
-                  className="koy-card"
-                  key={index}
-                  onClick={() => {
-                    setSelectedVillage(village.name);
-                    setActiveVillageModal(village);
-                    setShowVillages(false);
-                    setShowCultureNotice(false);
-                    setShowVillageNotice(false);
-                  }}
-                >
-                  <div className="koy-card-image">📷</div>
-                  <h3>{village.name}</h3>
-                  <p>{village.district} / {village.province}</p>
-                  <span>Köyü Keşfet →</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {activeVillageModal && (
-        <div
-          onClick={() => setActiveVillageModal(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0, 0, 0, 0.75)",
-            zIndex: 10000,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "20px",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              background: "#fff",
-              width: "100%",
-              maxWidth: "640px",
-              maxHeight: "85vh",
-              overflowY: "auto",
-              borderRadius: "18px",
-              padding: "30px",
-              boxSizing: "border-box",
-              textAlign: "left",
-              boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "12px",
-                marginBottom: "14px",
-              }}
-            >
-              <h2 style={{ color: "#173b2b", margin: 0 }}>
-                🏘️ {activeVillageModal.name} Köyü
-              </h2>
-              <button
-                type="button"
-                onClick={() => setActiveVillageModal(null)}
-                style={{
-                  background: "#c62828",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: "8px",
-                  padding: "8px 14px",
-                  fontWeight: "bold",
-                  cursor: "pointer",
-                }}
-              >
-                ✕ Kapat
-              </button>
-            </div>
-
-            <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
-              {activeVillageModal.district} / {activeVillageModal.province}
-            </p>
-
-            <p
-              style={{
-                lineHeight: "1.8",
-                color: "#24352b",
-                margin: 0,
-                whiteSpace: "pre-line",
-              }}
-            >
-              {activeVillageModal.summary ||
-                `${activeVillageModal.name}, ${activeVillageModal.province} ilinin ${activeVillageModal.district} ilçesine bağlı Çeçen yerleşimlerinden biridir. Köyümüzün kuruluş süreci, göç geçmişi ve kültürel mirasına ait detaylı metinler burada yer alacaktır.`}
-            </p>
-
-            {activeVillageModal.source && (
-              <p
-                style={{
-                  marginTop: "14px",
-                  marginBottom: 0,
-                  fontSize: "13px",
-                  color: "#547b65",
-                  lineHeight: "1.6",
-                }}
-              >
-                <strong>Kaynakça:</strong> {activeVillageModal.source}
-              </p>
-            )}
-          </div>
-        </div>
-      )}
-
-      {activeCultureModal && (
-        <div
-          onClick={() => setActiveCultureModal(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0, 0, 0, 0.75)",
-            zIndex: 10000,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "20px",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              background: "#fff",
-              width: "100%",
-              maxWidth: "640px",
-              maxHeight: "85vh",
-              overflowY: "auto",
-              borderRadius: "18px",
-              padding: "30px",
-              boxSizing: "border-box",
-              textAlign: "left",
-              boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "12px",
-                marginBottom: "14px",
-              }}
-            >
-              <h2 style={{ color: "#173b2b", margin: 0 }}>
-                🏛️ {activeCultureModal.name}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setActiveCultureModal(null)}
-                style={{
-                  background: "#c62828",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: "8px",
-                  padding: "8px 14px",
-                  fontWeight: "bold",
-                  cursor: "pointer",
-                }}
-              >
-                ✕ Kapat
-              </button>
-            </div>
-
-            <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
-              {activeCultureModal.description}
-            </p>
-
-            {activeCultureModal.image && (
-              <img
-                src={encodeURI(activeCultureModal.image)}
-                alt={activeCultureModal.name}
-                style={{
-                  width: "100%",
-                  maxHeight: "260px",
-                  objectFit: "cover",
-                  borderRadius: "12px",
-                  marginBottom: "14px",
-                }}
-              />
-            )}
-
-            <p
-              style={{
-                lineHeight: "1.8",
-                color: "#24352b",
-                margin: 0,
-                whiteSpace: "pre-line",
-              }}
-            >
-              {activeCultureModal.summary ||
-                `${activeCultureModal.name} başlığına ait temel kültürel bilgiler ve açıklamalar burada yer alacaktır.`}
-            </p>
-
-            {activeCultureModal.source && (
-              <p
-                style={{
-                  marginTop: "14px",
-                  marginBottom: 0,
-                  fontSize: "13px",
-                  color: "#547b65",
-                  lineHeight: "1.6",
-                }}
-              >
-                <strong>Kaynakça:</strong> {activeCultureModal.source}
-              </p>
-            )}
-          </div>
-        </div>
-      )}
+      {renderPublicModals()}
 
       <main id="anasayfa" className="daskup-main">
-        {/* ORTA FOTOĞRAFLI HERO + ÜYE GİRİŞİ + 4 GÖRSEL KART */}
         <section
           className="daskup-hero"
           style={{
@@ -4417,7 +4085,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* ALT 3 ÇEÇEN KÜLTÜRÜ FOTOĞRAF KARTI (YAZISIZ) */}
           <div className="daskup-photo-cards daskup-photo-cards--three">
             <div
               className="daskup-photo-card"
