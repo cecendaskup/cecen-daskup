@@ -701,7 +701,28 @@ export default function App() {
       supabase.removeChannel(channel);
     };
   }, [user, selectedFriend]);
+  
+async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
+    if (!msg?.e2ee_payload || !keys?.privateKey || !peerPublicKey) {
+      return msg.content;
+    }
+    const envelope =
+      msg.sender_id === currentUserId
+        ? msg.e2ee_payload.for_sender || msg.e2ee_payload.for_receiver
+        : msg.e2ee_payload.for_receiver;
 
+    if (!envelope?.iv || !envelope?.ciphertext) {
+      return msg.content;
+    }
+
+    try {
+      const aesKey = await deriveAesKey(keys.privateKey, peerPublicKey);
+      return await decryptWithAes(aesKey, envelope);
+    } catch (err) {
+      console.error("Mesaj çözülemedi:", err);
+      return "🔒 Bu cihazda anahtar bulunamadığı için mesaj çözülemedi.";
+    }
+  }
   // Mesajları yükle
   const loadMessages = async (friendId) => {
     if (!user || !friendId) return;
