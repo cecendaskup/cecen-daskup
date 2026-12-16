@@ -3604,9 +3604,10 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
                   key={index}
                   onClick={() => {
                     setSelectedVillage(village.name);
+                    setActiveVillageModal(village);
                     setShowVillages(false);
                     setShowCultureNotice(false);
-                    setShowVillageNotice(true);
+                    setShowVillageNotice(false);
                   }}
                 >
                   <div className="koy-card-image">📷</div>
