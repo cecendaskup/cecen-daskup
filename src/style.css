@@ -2077,41 +2077,30 @@ button:disabled {
     border-radius: 14px;
   }
 }
-/* Mobilde mesaj yazma kutusunun telefon alt menüsü / çubuğu altında kalmasını önleme */
-@media (max-width: 700px) {
-  .social-right.chat-panel.chat-panel-open {
-    height: 100dvh !important;
-    max-height: 100dvh !important;
-    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
-    box-sizing: border-box !important;
-  }
 
-  .chat-panel-conversation {
-    min-height: 0 !important;
-    overflow: hidden !important;
-    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
-  }
+.msg-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 5px;
+}
 
-  .chat-panel-messages {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    overflow-y: auto !important;
-  }
+.msg-meta-row small {
+  margin-top: 0;
+}
 
-  .chat-panel-form {
-    flex-shrink: 0 !important;
-    padding-top: 10px !important;
-    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
-    background: #f8faf8;
-    position: relative;
-    z-index: 5;
-  }
+.msg-delete-btn {
+  border: none;
+  background: transparent;
+  padding: 0 2px;
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0.75;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
 
-  .dm-shell {
-    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-
-  .dm-input-bar {
-    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
-  }
+.msg-delete-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
 }
