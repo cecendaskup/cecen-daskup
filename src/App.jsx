@@ -238,121 +238,140 @@ export default function App() {
 
   const villages = [
     {
-      name: "Anavarza",
-      province: "Adana",
-      district: "Kozan",
-      summary:
-        "Adana'nın Kozan ilçesi sınırlarında, Çukurova'nın kuzeydoğusunda ve Ceyhan Nehri ile Sunbas Çayı havzasının yakınında yer alan Anavarza, ovanın ortasında yükselen kayalık tepe ile verimli düzlüklerin birleştiği kırsal bir yerleşim alanıdır. Roma, Bizans ve Orta Çağ boyunca Kilikya bölgesinin önemli merkezlerinden biri olan antik Anavarza'nın surları, sütunlu caddeleri, su kemerleri ve kale kalıntılarıyla iç içe gelişen yerleşimde kırsal yaşam tarım ve yerel çevreyle şekillenir. Günümüzde burada Çeçenlerin yaşadığına ve kültürün devam ettirildiğine dair doğrulanmış bir bilgi bulunmamaktadır; ancak geçmişte bu bölgeye yerleştirilmeleri nedeniyle bu sayfada yer verilmiştir.\n\nKaynakça: Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); T.C. Kültür ve Turizm Bakanlığı (Anavarza Antik Kenti kayıtları); T.C. Kozan Kaymakamlığı.",
-    },
-    {
       name: "Ağaçlı",
       province: "Adana",
       district: "Ceyhan",
+      status: "confirmed",
       summary:
-        "Adana'nın Ceyhan ilçesine bağlı Ağaçlı, Çukurova'nın verimli tarım alanları içinde yer alan ve kaynaklarda Çeçen yerleşimi olarak anılan köylerden biridir. 19. yüzyıl ortalarındaki Kafkas göçleri sürecinde Anadolu'ya yönelen Çeçen ailelerin yerleştirildiği noktalar arasında gösterilir ve yerleşimde günümüzde de Çeçen ailelerin yaşadığı bildirilir.\n\nKaynakça: T.C. Ceyhan Kaymakamlığı; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
-    },
-    {
-      name: "Dikilitaş",
-      province: "Adana",
-      district: "Ceyhan",
-      summary:
-        "Adana'nın Ceyhan ilçesine bağlı Dikilitaş, Çukurova'da yer alan ve kaynaklarda Kafkas kökenli yerleşim geçmişiyle anılan kırsal mahallelerden biridir. Resmî ve yerel bazı kaynaklarda Çerkes/Kafkas yerleşim geçmişine dikkat çekilirken, Çeçen yerleşim hafızasına dair kayıtlarla birlikte değerlendirilmektedir.\n\nKaynakça: T.C. Ceyhan Kaymakamlığı; ilgili yerleşim kayıtları.",
+        "Adana'nın Ceyhan ilçesine bağlı Ağaçlı, il merkezine 80 km ve Ceyhan ilçe merkezine 35 km mesafede yer alır. Eski adı Anavarza veya Çeçen Anavarza olarak geçen yerleşimin Çeçenler tarafından kurulduğu ve Cumhuriyet'in ilk yıllarından itibaren Ağaçlı adını almadan önce 'Çeçen Köyü' olarak bilindiği aktarılır.",
+      source:
+        "T.C. Ceyhan Kaymakamlığı; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim ve göç kayıtları.",
     },
     {
       name: "Çardak",
       province: "Kahramanmaraş",
       district: "Göksun",
+      status: "confirmed",
       summary:
-        "Kahramanmaraş'ın Göksun ilçesine bağlı Çardak, 19. yüzyıl ikinci yarısındaki Kafkas göçleri sürecinde bölgede iskân edilen Çeçen topluluklarının en bilinen yerleşim merkezlerinden biridir. Yerleşimde aile ve sülale hafızasının yanı sıra günümüzde de Çeçen kültürünün ve toplumsal bağlarının yaşatıldığı bildirilmektedir.\n\nKaynakça: Kafkas-Çeçen Kültür Derneği ('Çardak Yerleşkesi' kayıtları); T.C. Göksun Kaymakamlığı; ilgili yerel ve göç kaynakları.",
+        "Kahramanmaraş'ın Göksun ilçesine bağlı Çardak, il merkezine 110 km ve Göksun ilçe merkezine 30 km uzaklıktadır. 19. yüzyılın ikinci yarısındaki Kafkas göçleri sürecinde Çeçen ve Çerkes muhacirlerin iskân edildiği merkezler arasında yer alır.",
+      source:
+        "Kafkas-Çeçen Kültür Derneği ('Çardak Yerleşkesi' kayıtları); T.C. Göksun Kaymakamlığı; ilgili yerel ve göç kaynakları.",
     },
     {
       name: "Gücüksu",
       province: "Kahramanmaraş",
       district: "Göksun",
+      status: "confirmed",
       summary:
-        "Kahramanmaraş'ın Göksun ilçesine bağlı Gücüksu (yerel ve tarihî kayıtlarda Küçüksu / Gücük olarak da geçer), Kafkasya'dan Osmanlı topraklarına göç eden Çeçen ailelerin yerleştiği önemli köylerden biridir. Yerleşimde Çeçen gelenekleri, düğün kültürü, mutfak mirası ve günümüzde de devam eden Çeçen aile varlığı ile birlikte anılmaktadır.\n\nKaynakça: T.C. Göksun Kaymakamlığı; Kafkas-Çeçen Kültür Derneği; ilgili yerleşim kayıtları.",
+        "Kahramanmaraş'ın Göksun ilçesine bağlı Gücüksu (kayıtlarda Küçüksu / Gücük olarak da geçer), Kafkasya'dan Osmanlı topraklarına göç eden Çeçen ailelerin yerleştiği köylerden biridir. Açık kaynaklarda il ve ilçe merkezine net km mesafesi ile kesin kuruluş yılı belirtilmemektedir.",
+      source:
+        "T.C. Göksun Kaymakamlığı; Kafkas-Çeçen Kültür Derneği; ilgili yerleşim kayıtları.",
     },
     {
       name: "Altınyayla",
       province: "Kahramanmaraş",
       district: "Göksun",
+      status: "confirmed",
       summary:
-        "Kahramanmaraş'ın Göksun ilçesiyle ilişkilendirilen Altınyayla (tarihî kayıtlarda Sisne adıyla geçer), Kafkas göçleri sürecinde Çeçen ailelerin yerleştiği ve sülale/teyp hafızasının aktarıldığı yerleşimler arasında yer alır. Güncel idari bağlılık ve yerleşim ayrıntıları resmî kayıtlarla birlikte takip edilmektedir.\n\nKaynakça: T.C. Göksun Kaymakamlığı; Kafkas-Çeçen Kültür Derneği; ilgili yerleşim ve göç kayıtları.",
+        "Kahramanmaraş'ın Göksun ilçesiyle ilişkilendirilen Altınyayla (tarihî kayıtlarda Sisne adıyla geçer), Kafkas göçleri sürecinde Çeçen ailelerin yerleştiği yerleşimler arasında anılır. Açık kaynaklarda il ve ilçe merkezine net km mesafesi ile kesin kuruluş yılı yer almamaktadır.",
+      source:
+        "T.C. Göksun Kaymakamlığı; Kafkas-Çeçen Kültür Derneği; ilgili yerleşim ve göç kayıtları.",
     },
     {
       name: "Aşağıborandere",
       province: "Kayseri",
       district: "Pınarbaşı",
+      status: "confirmed",
       summary:
-        "Kayseri'nin Pınarbaşı ilçesine bağlı Aşağıborandere, Uzunyayla ve çevresindeki Kafkas göçmen yerleşimlerinin bulunduğu coğrafyada yer alır. Bölge kaynaklarında Çerkes/Kafkas sülale kayıtlarıyla anılan yerleşim, Çeçen yerleşim listeleriyle karşılaştırmalı olarak değerlendirilmektedir.\n\nKaynakça: T.C. Pınarbaşı Kaymakamlığı; Kayseri İl Kültür ve Turizm Müdürlüğü; Kafkas göçü ve yerleşim kayıtları.",
+        "Kayseri'nin Pınarbaşı ilçesine bağlı Aşağıborandere, il merkezine 105 km ve Pınarbaşı ilçe merkezine 14 km uzaklıktadır. 19. yüzyıl Kafkas göçleri sürecinde Uzunyayla ve Pınarbaşı çevresine yerleştirilen Çeçen yerleşimleri arasında yer alır.",
+      source:
+        "T.C. Pınarbaşı Kaymakamlığı; Kayseri İl Kültür ve Turizm Müdürlüğü; Kafkas göçü ve yerleşim kayıtları.",
     },
     {
       name: "Çöğürlü (Arınç)",
       province: "Muş",
       district: "Merkez",
+      status: "confirmed",
       summary:
-        "Muş Merkez'e bağlı Çöğürlü (eski adıyla Arınç), 19. yüzyıl sonu ve 20. yüzyıl başındaki Kafkas göçleri sürecinde bölgeye yerleşen Çeçen ve Çerkes topluluklarının anıldığı yerleşimlerden biridir. Tarihî göç araştırmalarında Muş Merkez ilçesi kapsamında ele alınmaktadır.\n\nKaynakça: DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili göç kayıtları.",
+        "Muş Merkez'e bağlı Çöğürlü (eski adıyla Arınç), 1860'lı yıllar ve sonrasında Muş yöresine iskân edilen Çeçen-İnguş göçmenlerinin yerleştiği köyler arasında geçer. Açık kaynaklarda il merkezine net km mesafesi bulunmamaktadır.",
+      source:
+        "DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili göç kayıtları.",
     },
     {
       name: "Eski Şaskan (Aydıngün)",
       province: "Muş",
       district: "Merkez",
+      status: "confirmed",
       summary:
-        "Muş Merkez çevresinde yer alan ve Aydıngün adıyla da anılan Eski Şaskan, Kafkasya'dan göç eden toplulukların iskân edildiği tarihî yerleşimler arasında geçer. Kaynaklarda Çeçen-İnguş yerleşim hafızasıyla birlikte anılan yerleşme, bölge göç literatüründe incelenmektedir.\n\nKaynakça: DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
+        "Muş Merkez çevresinde yer alan ve Aydıngün adıyla da anılan Eski Şaskan, 1864 sonrası göçlerle bölgeye gelen Çeçen-İnguş ve Galgay topluluklarının yerleştiği köyler arasında kaydedilir. Açık kaynaklarda net km mesafesi yer almamaktadır.",
+      source:
+        "DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
     },
     {
       name: "Kıyıbaşı",
       province: "Muş",
       district: "Merkez",
+      status: "confirmed",
       summary:
-        "Muş Merkez'e bağlı Kıyıbaşı, Kafkasya'dan göç eden Çeçen ve İnguş topluluklarının yerleşim kayıtlarında adı geçen köylerden biridir. Tarihî iskân süreci ve güncel köy durumu ilgili idari ve göç kaynakları üzerinden değerlendirilmektedir.\n\nKaynakça: T.C. Muş Valiliği; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
+        "Muş Merkez'e bağlı Kıyıbaşı, il merkezine yaklaşık 40 km mesafede yer alır. 19. yüzyıl sonu ve 20. yüzyıl başındaki Kafkas göçleri kapsamında Muş yöresine iskân edilen yerleşimler arasında geçer.",
+      source:
+        "T.C. Muş Valiliği; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
     },
     {
       name: "Tepeköy",
       province: "Muş",
       district: "Merkez",
+      status: "confirmed",
       summary:
-        "Muş Merkez'e bağlı Tepeköy, kaynaklarda Çeçen, İnguş ve Oset yerleşim geçmişiyle anılan tarihî iskân noktalarından biridir. Yerleşimin 2019 yılında baraj projesi nedeniyle boşaltıldığı belirtilmektedir; güncel yaşam ve demografik durum, baraj süreci sonrasındaki gelişmelerle birlikte değerlendirilmektedir.\n\nKaynakça: T.C. Muş Valiliği; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
+        "Muş Merkez'e bağlı Tepeköy, kaynaklarda Muş il merkezine 45 km ve Varto ilçe merkezine 22 km mesafede (Muş-Erzurum karayolu güzergâhında) yer alan tarihî iskân noktalarından biri olarak kaydedilir.",
+      source:
+        "T.C. Muş Valiliği; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
     },
     {
       name: "Ulusırt",
       province: "Muş",
       district: "Varto",
+      status: "confirmed",
       summary:
-        "Muş'un Varto ilçesine bağlı Ulusırt, yüksek rakımlı kırsal yapısıyla dikkat çeken ve kaynaklarda Çeçen yerleşim geçmişiyle anılan köylerden biridir. Günümüzde de Çeçen ailelerin varlığı ve köyün demografik yapısı resmî nüfus ve yerel kayıtlarla birlikte izlenmektedir.\n\nKaynakça: T.C. Varto Kaymakamlığı; T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
-    },
-    {
-      name: "Yeşilova (Yağcılar)",
-      province: "Muş",
-      district: "Varto",
-      summary:
-        "Muş'un Varto ilçesiyle ilişkilendirilen Yeşilova (Yağcılar), Kafkasya kökenli yerleşim geçmişine dair kaynaklarda yer alır ve Çeçen ailelerin varlığına ilişkin kayıtlarla birlikte anılır. Bölgedeki köy adları ve idari kayıtlar arasındaki ayrımlar kaynaklarda ayrıca not düşülmektedir.\n\nKaynakça: T.C. Varto Kaymakamlığı; T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
+        "Muş'un Varto ilçesine bağlı Ulusırt, Varto'nun il merkezine yaklaşık 60 km uzaklıkta bulunduğu kırsal kuşakta yer alır; Ulusırt'ın Varto merkeze net km bilgisi açık kaynaklarda yer almaz. 1860'lar ve 1877–1878 Osmanlı-Rus Savaşı sonrasındaki Kafkas göçmenlerinin iskân kuşağı içinde anılır.",
+      source:
+        "T.C. Varto Kaymakamlığı; T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
     },
     {
       name: "Yukarıhöyük",
       province: "Sivas",
       district: "Kangal",
+      status: "confirmed",
       summary:
-        "Sivas'ın Kangal ilçesine bağlı Yukarıhöyük (Yukarıhüyük), eski kayıtlarda 'Çeçen Sıçanhöyük' adıyla da geçen ve 19. yüzyıl Kafkas göçleri sürecinde Sivas vilayetine yerleştirilen Çeçen topluluklarının izlerini taşıyan köylerden biridir. Yerleşimin tarihî iskân geçmişi ve güncel durumu Sivas göç kayıtlarıyla birlikte ele alınır.\n\nKaynakça: T.C. Kangal Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları').",
+        "Sivas'ın Kangal ilçesine bağlı Yukarıhöyük (eski kayıtlarda 'Çeçen Sıçanhöyük' olarak da geçer), 1856 Kırım Savaşı sonrası ve 1860'lı yıllardaki göç dalgalarında Sivas vilayetine iskân edilen Çeçen yerleşimleri arasında yer alır. Açık kaynaklarda net km mesafesi belirtilmemektedir.",
+      source:
+        "T.C. Kangal Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları').",
     },
     {
       name: "Alaçayır",
       province: "Sivas",
       district: "Şarkışla",
+      status: "confirmed",
       summary:
-        "Sivas'ın Şarkışla ilçesine bağlı Alaçayır, ilçe merkezine yaklaşık 28 km, il merkezine ise 123 km uzaklıkta yer alan bir Çeçen yerleşimidir. Kırım Savaşı ve sonrasındaki Kafkas göçleri döneminde Sivas ve Şarkışla çevresine iskân edilen Çeçen ailelerin yerleşim hafızasını taşır.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+        "Sivas'ın Şarkışla ilçesine bağlı Alaçayır, Sivas il merkezine yaklaşık 123 km ve Şarkışla ilçe merkezine 28 km uzaklıktadır. 1856 Kırım Savaşı sonrası ve 1860'lı yıllardaki Kafkas göçleri sürecinde Sivas vilayetine yerleştirilen Çeçen köyleri arasında geçer.",
+      source:
+        "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
     },
     {
       name: "Baltalar",
       province: "Sivas",
       district: "Şarkışla",
+      status: "confirmed",
       summary:
-        "Sivas'ın Şarkışla ilçesine bağlı Baltalar, Şarkışla'ya yaklaşık 20 km, Sivas merkeze ise 110 km mesafede bulunan ve Çeçen iskânı ile aileleri hakkında kaynak bulunan köylerden biridir. Bölgedeki Çeçen yerleşim zinciri içinde yer alır.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+        "Sivas'ın Şarkışla ilçesine bağlı Baltalar, Sivas il merkezine yaklaşık 110 km ve Şarkışla ilçe merkezine 20 km mesafededir. 19. yüzyıl ikinci yarısındaki Kafkas göçleri kapsamında Sivas vilayetine iskân edilen Çeçen yerleşimleri arasında yer alır.",
+      source:
+        "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
     },
     {
       name: "Bozkurt",
       province: "Sivas",
       district: "Şarkışla",
+      status: "confirmed",
       summary:
         "Sivas'ın Şarkışla ilçesine bağlı Bozkurt köyü, Kızılırmak kenarında, yaklaşık 1.276 metre rakımda ve ilçe merkezine yaklaşık 18 km, il merkezine ise 109 km mesafede yer alan bir Çeçen yerleşimidir. Kırım Savaşı sonrasında ve 1860'lı yıllardaki Kafkas göçleri sürecinde Sivas vilayeti ve çevresine iskân edilen Çeçen topluluklarının yerleşim hafızasını taşır; köy mezarlığındaki 1872 tarihli en eski taşlar bu döneme yakın bir yerleşime işaret ederken köyün 1907'den beri Bozkurt adıyla anıldığı aktarılır. Yerel anlatılarda yerleşimin önceden 'Kaldırak' adıyla bilindiği, zamanla arazi ve otlakların Çeçen ailelerin eline geçmesiyle köyün bugünkü adını aldığı ifade edilir. Geçmişte Akçakışla bucağıyla da ilişkilendirilen yerleşimde, 1965'te 517 olan nüfus büyükşehirlere verilen göçlerle 2000'de 211'e, 2021'de ise 79'a gerilemiş; yerleşik nüfus azalmakla birlikte yaz aylarında hareketlilik sürmektedir.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); Deniz Karakurt ('Bozkurt Köyünün Kuruluşu' yerel derlemesi).",
     },
@@ -360,71 +379,51 @@ export default function App() {
       name: "Canabdal",
       province: "Sivas",
       district: "Şarkışla",
+      status: "confirmed",
       summary:
-        "Sivas'ın Şarkışla ilçesine bağlı Canabdal, ilçe merkezine yaklaşık 42 km, Sivas il merkezine ise 125–133 km mesafede yer alan ve kaynaklarda Çeçen yerleşimi olarak anılan köylerden biridir. Yerel ziyaret ve kültürel hafıza kayıtlarıyla birlikte Şarkışla'nın çok katmanlı yerleşim coğrafyası içinde yer alır.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); DergiPark ('Şarkışla Yöresinde Ziyaret Yerleri').",
+        "Sivas'ın Şarkışla ilçesine bağlı Canabdal, Sivas il merkezine 125–133 km ve Şarkışla ilçe merkezine yaklaşık 42 km uzaklıktadır. 1856 sonrası ve 1860'lı yıllardaki Sivas vilayeti Çeçen iskân kayıtları içinde yer alır.",
+      source:
+        "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); DergiPark ('Şarkışla Yöresinde Ziyaret Yerleri').",
     },
     {
       name: "İlyashacı",
       province: "Sivas",
       district: "Şarkışla",
+      status: "confirmed",
       summary:
-        "Sivas'ın Şarkışla ilçesine bağlı İlyashacı, Şarkışla merkezine yaklaşık 24 km, Sivas merkeze ise 118 km uzaklıkta yer alan ve Çeçen ailelerin yaşadığı bildirilen yerleşimlerden biridir. Şarkışla'daki Çeçen köyleri arasında anılmaktadır.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+        "Sivas'ın Şarkışla ilçesine bağlı İlyashacı, Sivas il merkezine yaklaşık 118 km ve Şarkışla ilçe merkezine 24 km mesafededir. 19. yüzyıl ikinci yarısındaki Sivas vilayeti Çeçen iskân kayıtlarında anılmaktadır.",
+      source:
+        "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
     },
     {
       name: "Kazancık",
       province: "Sivas",
       district: "Şarkışla",
+      status: "confirmed",
       summary:
-        "Sivas'ın Şarkışla ilçesine bağlı Kazancık, Turna Dağı eteklerinde, yaklaşık 1.532 metre rakımda ve ilçe merkezine yaklaşık 18 km mesafede yer alan bir köydür. Bazı kaynaklarda Çeçen yerleşimi olarak geçmekle birlikte farklı kaynaklarda etnik sınıflandırmasına dair çelişkili veya farklı kayıtlar bulunmaktadır.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; ilgili yerleşim ve göç kayıtları.",
+        "Sivas'ın Şarkışla ilçesine bağlı Kazancık, Şarkışla ilçe merkezine yaklaşık 18 km (il merkezine yaklaşık 109–110 km civarında) uzaklıktadır. Kırım Savaşı sonrası Sivas vilayetine yapılan Çeçen iskânı listelerinde adı geçmektedir.",
+      source:
+        "T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları').",
     },
     {
       name: "Demirköprü (Kızıldon)",
       province: "Sivas",
       district: "Şarkışla",
+      status: "confirmed",
       summary:
-        "Sivas'ın Şarkışla ilçesine bağlı Demirköprü (eski adıyla Kızıldon), Şarkışla'daki küçük ölçekli Çeçen yerleşimleri arasında anılan köylerden biridir. Tarihî adıyla Kızıldon olarak da bilinen köy, Şarkışla'nın göç ve yerleşim kayıtlarında yer alır.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
-    },
-    {
-      name: "Güngören (Ayvalı Çeçen)",
-      province: "Yozgat",
-      district: "Sorgun",
-      summary:
-        "Yozgat'ın Sorgun ilçesine bağlı Güngören, geçmişte 'Ayvalı Çeçen' adıyla da bilinen ve Çeçen yerleşim geçmişine sahip köylerden biridir. Sorgun ve Yozgat genelindeki diğer Ayvalı yerleşimleriyle karıştırılmaması gereken köyde, tarihî iskân hafızasının yanı sıra günümüzde de Çeçen ailelerin yaşadığı bildirilmektedir.\n\nKaynakça: T.C. Sorgun Kaymakamlığı; ilgili yerleşim ve göç kayıtları.",
-    },
-    {
-      name: "Karalık",
-      province: "Yozgat",
-      district: "Sorgun",
-      summary:
-        "Yozgat'ın Sorgun ilçesine bağlı Karalık, yaklaşık 1.373 metre rakımda, Sorgun'a yaklaşık 30 km ve Yozgat merkeze 63 km uzaklıkta yer alan köylerden biridir. Kaynaklarda Çeçen yerleşim geçmişiyle anılan yerleşme, ilçenin nüfus ve kırsal yerleşim kayıtlarında yer alır.\n\nKaynakça: T.C. Sorgun Kaymakamlığı; Yozgat İl Kültür ve Turizm Müdürlüğü; ilgili yerleşim kayıtları.",
-    },
-    {
-      name: "Aydınalan",
-      province: "Kars",
-      district: "Merkez",
-      summary:
-        "Kars Merkez'e bağlı Aydınalan (tarihî kayıtlarda İslamsor adıyla geçer), Kuzeydoğu Anadolu'daki tarihî iskân ve yerleşim kayıtlarında adı geçen köylerden biridir. Çeçen iskân listelerinde yer almakla birlikte farklı dönem kayıtlarında farklı nüfus ve yerleşim notları da görülmektedir.\n\nKaynakça: T.C. Kars Valiliği; ilgili tarihî yerleşim ve göç listeleri.",
-    },
-    {
-      name: "İslamsor",
-      province: "Kars",
-      district: "Merkez",
-      summary:
-        "Kars çevresindeki tarihî iskân kayıtlarında İslamsor adıyla geçen yerleşim, Çeçen iskân listelerinde anılan noktalar arasında yer alır. Aydınalan ile aynı yerleşim tarihçesi ve adlandırma geçmişi kapsamında değerlendirilmektedir.\n\nKaynakça: T.C. Kars Valiliği; ilgili tarihî yerleşim ve göç listeleri.",
-    },
-    {
-      name: "Yenigazi",
-      province: "Kars",
-      district: "Sarıkamış",
-      summary:
-        "Kars'ın Sarıkamış ilçesiyle ilişkilendirilen Yenigazi, tarihî Çeçen iskân listelerinde adı geçen yerleşimlerden biridir. Bölgedeki iskân kayıtları ve yerel arşiv belgeleri üzerinden incelenmektedir.\n\nKaynakça: T.C. Sarıkamış Kaymakamlığı; T.C. Kars Valiliği; ilgili tarihî iskân listeleri.",
+        "Sivas'ın Şarkışla ilçesine bağlı Demirköprü (eski adıyla Kızıldon), 19. yüzyıl ikinci yarısındaki Sivas vilayeti Çeçen iskân kayıtlarında yer alan yerleşimler arasındadır. Açık kaynaklarda il ve ilçe merkezine net km mesafesi belirtilmemektedir.",
+      source:
+        "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
     },
     {
       name: "Çınardere",
       province: "Çanakkale",
       district: "Biga",
+      status: "confirmed",
       summary:
-        "Çanakkale'nin Biga ilçesine bağlı Çınardere, Biga ilçe merkezine yaklaşık 19 km, Çanakkale merkeze ise 74 km uzaklıkta yer alan ve 19. yüzyıl göçleri sürecinde Çeçen ailelerin de yerleştirildiği kaydedilen köylerden biridir. Yerleşimde zaman içinde farklı göçmen gruplarıyla birlikte kırsal yaşam sürmüş, nüfus zamanla şehirlere göç nedeniyle azalmıştır.\n\nKaynakça: T.C. Biga Kaymakamlığı; Çınardere Köyü kuruluş kayıtları; yerel tarih yayınları.",
+        "Çanakkale'nin Biga ilçesine bağlı Çınardere, il merkezine 74 km ve Biga ilçe merkezine 19 km uzaklıktadır. 19. yüzyıl Kafkas göçleri sürecinde Biga çevresine yerleştirilen Çeçen ailelerin de iskân edildiği köyler arasında kaydedilir.",
+      source:
+        "T.C. Biga Kaymakamlığı; Çınardere Köyü kuruluş kayıtları; yerel tarih yayınları.",
     },
   ];
 
