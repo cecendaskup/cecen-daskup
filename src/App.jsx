@@ -2650,9 +2650,23 @@ export default function App() {
                 </button>
               </div>
 
-              <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
+             <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
                 {activeCultureModal.description}
               </p>
+
+              {activeCultureModal.image && (
+                <img
+                  src={encodeURI(activeCultureModal.image)}
+                  alt={activeCultureModal.name}
+                  style={{
+                    width: "100%",
+                    maxHeight: "260px",
+                    objectFit: "cover",
+                    borderRadius: "12px",
+                    marginBottom: "14px",
+                  }}
+                />
+              )}
 
               <p
                 style={{
