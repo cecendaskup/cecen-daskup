@@ -759,7 +759,6 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
       );
       setMessages(decryptedMessages);
       const { error: readError } = await supabase
-      const { error: readError } = await supabase
         .from("direct_messages")
         .update({ read_at: new Date().toISOString() })
         .eq("sender_id", friendId)
