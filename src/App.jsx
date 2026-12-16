@@ -2326,13 +2326,25 @@ export default function App() {
               @{selectedFriend.username}
             </small>
           </div>
-          <button
-            type="button"
-            className="chat-back-button"
-            onClick={() => setSelectedFriend(null)}
-          >
-            ← Sohbeti Kapat
-          </button>
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            <button
+              type="button"
+              className="dm-delete-box-btn"
+              onClick={() => deleteConversation(selectedFriend.id)}
+            >
+              🗑️ Kutuyu Sil
+            </button>
+            <button
+              type="button"
+              className="chat-back-button"
+              onClick={() => {
+                setSelectedFriend(null);
+                setMessages([]);
+              }}
+            >
+              ← Sohbeti Kapat
+            </button>
+          </div>
         </div>
 
         <div className="dm-messages-box">
@@ -2341,28 +2353,46 @@ export default function App() {
           ) : messages.length === 0 ? (
             <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
           ) : (
-            messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`dm-bubble ${
-                  msg.sender_id === user.id ? "mine" : "theirs"
-                }`}
-              >
-                <p>{msg.content}</p>
-                <div className="msg-meta-row">
-                  <small>
-                    {new Date(msg.created_at).toLocaleTimeString(
-                      "tr-TR",
-                      { hour: "2-digit", minute: "2-digit" }
+            messages.map((msg) => {
+              const isMine = msg.sender_id === user.id;
+              return (
+                <div
+                  key={msg.id}
+                  className={`dm-message-row ${isMine ? "mine" : "theirs"}`}
+                >
+                  <div className={`dm-bubble ${isMine ? "mine" : "theirs"}`}>
+                    <p>{msg.content}</p>
+                    <div className="msg-meta-row">
+                      <small>
+                        {new Date(msg.created_at).toLocaleTimeString(
+                          "tr-TR",
+                          { hour: "2-digit", minute: "2-digit" }
+                        )}
+                        {isMine && msg.read_at ? " ✓✓" : ""}
+                      </small>
+                    </div>
+                  </div>
+                  <div className="dm-message-actions">
+                    <button
+                      type="button"
+                      className="dm-action-btn"
+                      onClick={() => deleteMessageForMe(msg)}
+                    >
+                      Kendinden sil
+                    </button>
+                    {isMine && (
+                      <button
+                        type="button"
+                        className="dm-action-btn danger"
+                        onClick={() => deleteMessageForEveryone(msg)}
+                      >
+                        Herkesten sil
+                      </button>
                     )}
-                    {msg.sender_id === user.id && msg.read_at
-                      ? " ✓✓"
-                      : ""}
-                  </small>
+                  </div>
                 </div>
-                
-              </div>
-            ))
+              );
+            })
           )}
         </div>
 
