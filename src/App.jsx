@@ -2871,44 +2871,44 @@ export default function App() {
 
   <nav className="daskup-top-nav" aria-label="Ana Menü">
     <a
-      href="#koylerimiz"
+      href="/koylerimiz"
       className="daskup-nav-item"
       onClick={(e) => {
         e.preventDefault();
-        setShowVillages(true);
+        openPublicPage("/koylerimiz");
       }}
     >
       <span className="daskup-nav-icon">🏘️</span>
       <span>Köylerimiz</span>
     </a>
     <a
-      href="#kultur"
+      href="/kulturumuz"
       className="daskup-nav-item"
       onClick={(e) => {
         e.preventDefault();
-        setShowCulture(true);
+        openPublicPage("/kulturumuz");
       }}
     >
       <span className="daskup-nav-icon">🏛️</span>
       <span>Kültürümüz</span>
     </a>
     <a
-      href="#hakkimizda"
+      href="/hakkimizda"
       className="daskup-nav-item"
       onClick={(e) => {
         e.preventDefault();
-        setShowAbout(true);
+        openPublicPage("/hakkimizda");
       }}
     >
       <span className="daskup-nav-icon">ℹ️</span>
       <span>Hakkımızda</span>
     </a>
     <a
-      href="#iletisim"
+      href="/iletisim"
       className="daskup-nav-item"
       onClick={(e) => {
         e.preventDefault();
-        setShowContact(true);
+        openPublicPage("/iletisim");
       }}
     >
       <span className="daskup-nav-icon">✉️</span>
@@ -2930,7 +2930,7 @@ export default function App() {
 
       {showAbout && (
         <div
-          onClick={() => setShowAbout(false)}
+          onClick={closePublicModal}
           style={{
             position: "fixed",
             inset: 0,
@@ -2958,7 +2958,7 @@ export default function App() {
           >
             <button
               type="button"
-              onClick={() => setShowAbout(false)}
+              onClick={closePublicModal}
               style={{
                 position: "sticky",
                 top: 0,
@@ -2982,7 +2982,7 @@ export default function App() {
 
       {showCulture && (
         <div
-          onClick={() => setShowCulture(false)}
+          onClick={closePublicModal}
           style={{
             position: "fixed",
             inset: 0,
@@ -3010,7 +3010,7 @@ export default function App() {
           >
             <button
               type="button"
-              onClick={() => setShowCulture(false)}
+              onClick={closePublicModal}
               style={{
                 position: "sticky",
                 top: 0,
@@ -3034,7 +3034,7 @@ export default function App() {
 
       {showContact && (
         <div
-          onClick={() => setShowContact(false)}
+          onClick={closePublicModal}
           style={{
             position: "fixed",
             inset: 0,
@@ -3062,7 +3062,7 @@ export default function App() {
           >
             <button
               type="button"
-              onClick={() => setShowContact(false)}
+              onClick={closePublicModal}
               style={{
                 position: "sticky",
                 top: 0,
@@ -3086,7 +3086,7 @@ export default function App() {
 
       {showVillages && (
         <div
-          onClick={() => setShowVillages(false)}
+          onClick={closePublicModal}
           style={{
             position: "fixed",
             inset: 0,
@@ -3114,7 +3114,7 @@ export default function App() {
           >
             <button
               type="button"
-              onClick={() => setShowVillages(false)}
+              onClick={closePublicModal}
               style={{
                 position: "sticky",
                 top: 0,
