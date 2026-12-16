@@ -595,7 +595,12 @@ export default function App() {
       console.error("Mesajlar yüklenemedi:", error);
       setMessage("Mesajlar yüklenemedi: " + error.message);
     } else {
-      setMessages(data || []);
+      const visibleMessages = (data || []).filter((msg) => {
+        if (msg.sender_id === user.id && msg.deleted_by_sender) return false;
+        if (msg.receiver_id === user.id && msg.deleted_by_receiver) return false;
+        return true;
+      });
+      setMessages(visibleMessages);
       const { error: readError } = await supabase
         .from("direct_messages")
         .update({ read_at: new Date().toISOString() })
@@ -609,6 +614,80 @@ export default function App() {
       await fetchUnreadBySender();
     }
     setMessagesLoading(false);
+  };
+
+  // Mesaj kutusunu sil (yalnızca kendi kutunda gizler)
+  const deleteConversation = async (friendId) => {
+    if (!user || !friendId) return;
+    const confirmed = window.confirm(
+      "Bu kişiyle olan mesaj kutunu silmek istiyor musun?"
+    );
+    if (!confirmed) return;
+
+    try {
+      const [sentRes, receivedRes] = await Promise.all([
+        supabase
+          .from("direct_messages")
+          .update({ deleted_by_sender: true })
+          .eq("sender_id", user.id)
+          .eq("receiver_id", friendId),
+        supabase
+          .from("direct_messages")
+          .update({ deleted_by_receiver: true })
+          .eq("sender_id", friendId)
+          .eq("receiver_id", user.id),
+      ]);
+
+      if (sentRes.error) throw sentRes.error;
+      if (receivedRes.error) throw receivedRes.error;
+
+      setMessages([]);
+      setSelectedFriend(null);
+      setDeleteMode(false);
+      await fetchUnreadCount();
+      await fetchUnreadBySender();
+      setMessage("Mesaj kutusu silindi.");
+    } catch (error) {
+      console.error("Mesaj kutusu silinemedi:", error);
+      setMessage("Mesaj kutusu silinemedi: " + error.message);
+    }
+  };
+
+  // Mesajı yalnızca kendinden sil
+  const deleteMessageForMe = async (msg) => {
+    if (!user || !msg?.id) return;
+    const isSender = msg.sender_id === user.id;
+    const patch = isSender
+      ? { deleted_by_sender: true }
+      : { deleted_by_receiver: true };
+
+    const { error } = await supabase
+      .from("direct_messages")
+      .update(patch)
+      .eq("id", msg.id);
+
+    if (error) {
+      setMessage("Mesaj silinemedi: " + error.message);
+      return;
+    }
+    setMessages((prev) => prev.filter((item) => item.id !== msg.id));
+  };
+
+  // Kendi gönderdiğin mesajı herkesten sil
+  const deleteMessageForEveryone = async (msg) => {
+    if (!user || !msg?.id || msg.sender_id !== user.id) return;
+
+    const { error } = await supabase
+      .from("direct_messages")
+      .delete()
+      .eq("id", msg.id)
+      .eq("sender_id", user.id);
+
+    if (error) {
+      setMessage("Mesaj herkesten silinemedi: " + error.message);
+      return;
+    }
+    setMessages((prev) => prev.filter((item) => item.id !== msg.id));
   };
 
   // Mesaj gönder
