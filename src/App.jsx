@@ -2071,7 +2071,7 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
     );
   }
 
-  // Giriş yapılmış ekran
+// Giriş yapılmış ekran
   if (user) {
     return (
       <div className="social-app">
@@ -2251,6 +2251,7 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
                     key={index}
                     onClick={() => {
                       setSelectedVillage(village.name);
+                      setActiveVillageModal(village);
                       setShowVillages(false);
                     }}
                   >
@@ -2264,6 +2265,147 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
             </div>
           </div>
         )}
+
+        {activeVillageModal && (
+          <div
+            onClick={() => setActiveVillageModal(null)}
+            style={{
+              position: "fixed",
+              inset: 0,
+              background: "rgba(0, 0, 0, 0.75)",
+              zIndex: 10000,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              padding: "20px",
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                background: "#fff",
+                width: "100%",
+                maxWidth: "640px",
+                maxHeight: "85vh",
+                overflowY: "auto",
+                borderRadius: "18px",
+                padding: "30px",
+                boxSizing: "border-box",
+                textAlign: "left",
+                boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "12px",
+                  marginBottom: "14px",
+                }}
+              >
+                <h2 style={{ color: "#173b2b", margin: 0 }}>
+                  🏘️ {activeVillageModal.name} Köyü
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setActiveVillageModal(null)}
+                  style={{
+                    background: "#c62828",
+                    color: "#fff",
+                    border: "none",
+                    borderRadius: "8px",
+                    padding: "8px 14px",
+                    fontWeight: "bold",
+                    cursor: "pointer",
+                  }}
+                >
+                  ✕ Kapat
+                </button>
+              </div>
+
+              <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
+                {activeVillageModal.district} / {activeVillageModal.province}
+              </p>
+
+              <p style={{ lineHeight: "1.8", color: "#24352b", margin: 0 }}>
+                {activeVillageModal.summary ||
+                  `${activeVillageModal.name}, ${activeVillageModal.province} ilinin ${activeVillageModal.district} ilçesine bağlı Çeçen yerleşimlerinden biridir.`}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {activeCultureModal && (
+          <div
+            onClick={() => setActiveCultureModal(null)}
+            style={{
+              position: "fixed",
+              inset: 0,
+              background: "rgba(0, 0, 0, 0.75)",
+              zIndex: 10000,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              padding: "20px",
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                background: "#fff",
+                width: "100%",
+                maxWidth: "640px",
+                maxHeight: "85vh",
+                overflowY: "auto",
+                borderRadius: "18px",
+                padding: "30px",
+                boxSizing: "border-box",
+                textAlign: "left",
+                boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "12px",
+                  marginBottom: "14px",
+                }}
+              >
+                <h2 style={{ color: "#173b2b", margin: 0 }}>
+                  🏛️ {activeCultureModal.name}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setActiveCultureModal(null)}
+                  style={{
+                    background: "#c62828",
+                    color: "#fff",
+                    border: "none",
+                    borderRadius: "8px",
+                    padding: "8px 14px",
+                    fontWeight: "bold",
+                    cursor: "pointer",
+                  }}
+                >
+                  ✕ Kapat
+                </button>
+              </div>
+
+              <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
+                {activeCultureModal.description}
+              </p>
+
+              <p style={{ lineHeight: "1.8", color: "#24352b", margin: 0 }}>
+                {activeCultureModal.summary ||
+                  `${activeCultureModal.name} başlığına ait temel kültürel bilgiler burada yer alır.`}
+              </p>
+            </div>
+          </div>
+        )}
+
         <div className="social-layout">
           <aside className="social-sidebar">
             <div className="member-info">
