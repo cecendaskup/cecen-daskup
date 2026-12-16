@@ -2219,141 +2219,144 @@ export default function App() {
             )}
 
            {/* ÖZEL MESAJLAR */}
-            {activePage === "Mesajlar" && (
-              <div className="dm-shell">
-                <div className="dm-card">
-                  <h3>💬 Özel Mesajlar</h3>
-                  {incomingNotice && (
-                    <div
-                      style={{
-                        background: "#e8f5e9",
-                        color: "#2e7d32",
-                        padding: "10px 14px",
-                        borderRadius: "10px",
-                        marginBottom: "12px",
-                        fontWeight: 600,
-                      }}
+{activePage === "Mesajlar" && (
+  <div className="dm-shell">
+    <div className="dm-card">
+      <h3>💬 Özel Mesajlar</h3>
+      {incomingNotice && (
+        <div
+          style={{
+            background: "#e8f5e9",
+            color: "#2e7d32",
+            padding: "10px 14px",
+            borderRadius: "10px",
+            marginBottom: "12px",
+            fontWeight: 600,
+          }}
+        >
+          {incomingNotice}
+        </div>
+      )}
+      <p style={{ marginBottom: "14px", color: "#68746c" }}>
+        Arkadaşlarından biriyle sohbet etmeye başla.
+      </p>
+      {friendProfiles.length === 0 ? (
+        <p>Henüz arkadaşın bulunmuyor.</p>
+      ) : (
+        friendProfiles.map((friend) => (
+          <div className="dm-friend-row" key={friend.id}>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <strong>
+                {friend.first_name} {friend.last_name}
+              </strong>
+              <p style={{ margin: "2px 0 0", color: "#68746c" }}>
+                @{friend.username}
+              </p>
+            </div>
+            {unreadBySender[friend.id] > 0 && (
+              <span className="chat-unread-badge">
+                {unreadBySender[friend.id] > 99
+                  ? "99+"
+                  : unreadBySender[friend.id]}
+              </span>
+            )}
+            <button
+              type="button"
+              className="dm-open-btn"
+              onClick={() => {
+                setSelectedFriend(friend);
+                setMessages([]);
+                setIncomingNotice("");
+                loadMessages(friend.id);
+              }}
+            >
+              💬 Mesaj Gönder
+            </button>
+          </div>
+        ))
+      )}
+    </div>
+
+    {selectedFriend && (
+      <div className="dm-card">
+        <div className="dm-thread-header">
+          <div>
+            <h3 style={{ margin: 0 }}>
+              💬 {selectedFriend.first_name}{" "}
+              {selectedFriend.last_name}
+            </h3>
+            <small style={{ color: "#68746c" }}>
+              @{selectedFriend.username}
+            </small>
+          </div>
+          <button
+            type="button"
+            className="chat-back-button"
+            onClick={() => setSelectedFriend(null)}
+          >
+            ← Sohbeti Kapat
+          </button>
+        </div>
+
+        <div className="dm-messages-box">
+          {messagesLoading ? (
+            <p>Mesajlar yükleniyor...</p>
+          ) : messages.length === 0 ? (
+            <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
+          ) : (
+            messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={`dm-bubble ${
+                  msg.sender_id === user.id ? "mine" : "theirs"
+                }`}
+              >
+                <p>{msg.content}</p>
+                <div className="msg-meta-row">
+                  <small>
+                    {new Date(msg.created_at).toLocaleTimeString(
+                      "tr-TR",
+                      { hour: "2-digit", minute: "2-digit" }
+                    )}
+                    {msg.sender_id === user.id && msg.read_at
+                      ? " ✓✓"
+                      : ""}
+                  </small>
+                  {msg.sender_id === user.id && (
+                    <button
+                      type="button"
+                      className="msg-delete-btn"
+                      onClick={() => deleteMessage(msg.id)}
+                      title="Mesajı sil"
+                      aria-label="Mesajı sil"
                     >
-                      {incomingNotice}
-                    </div>
-                  )}
-                  <p style={{ marginBottom: "14px", color: "#68746c" }}>
-                    Arkadaşlarından biriyle sohbet etmeye başla.
-                  </p>
-                  {friendProfiles.length === 0 ? (
-                    <p>Henüz arkadaşın bulunmuyor.</p>
-                  ) : (
-                    friendProfiles.map((friend) => (
-                      <div className="dm-friend-row" key={friend.id}>
-                        <div style={{ flex: 1, minWidth: 0 }}>
-                          <strong>
-                            {friend.first_name} {friend.last_name}
-                          </strong>
-                          <p style={{ margin: "2px 0 0", color: "#68746c" }}>
-                            @{friend.username}
-                          </p>
-                        </div>
-                        {unreadBySender[friend.id] > 0 && (
-                          <span className="chat-unread-badge">
-                            {unreadBySender[friend.id] > 99
-                              ? "99+"
-                              : unreadBySender[friend.id]}
-                          </span>
-                        )}
-                        <button
-                          type="button"
-                          className="dm-open-btn"
-                          onClick={() => {
-                            setSelectedFriend(friend);
-                            setMessages([]);
-                            setIncomingNotice("");
-                            loadMessages(friend.id);
-                          }}
-                        >
-                          💬 Mesaj Gönder
-                        </button>
-                      </div>
-                    ))
+                      🗑️
+                    </button>
                   )}
                 </div>
+              </div>
+            ))
+          )}
+        </div>
 
-                {selectedFriend && (
-                  <div className="dm-card">
-                    <div className="dm-thread-header">
-                      <div>
-                        <h3 style={{ margin: 0 }}>
-                          💬 {selectedFriend.first_name}{" "}
-                          {selectedFriend.last_name}
-                        </h3>
-                        <small style={{ color: "#68746c" }}>
-                          @{selectedFriend.username}
-                        </small>
-                      </div>
-                      <button
-                        type="button"
-                        className="chat-back-button"
-                        onClick={() => setSelectedFriend(null)}
-                      >
-                        ← Sohbeti Kapat
-                      </button>
-                    </div>
-
-                    <div className="dm-messages-box">
-                      {messagesLoading ? (
-                        <p>Mesajlar yükleniyor...</p>
-                      ) : messages.length === 0 ? (
-                        <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
-                      ) : (
-                        messages.map((msg) => (
-                         <div
-  key={msg.id}
-  className={`dm-bubble ${
-    msg.sender_id === user.id ? "mine" : "theirs"
-  }`}
->
-  <p>{msg.content}</p>
-  <div className="msg-meta-row">
-    <small>
-      {new Date(msg.created_at).toLocaleTimeString(
-        "tr-TR",
-        { hour: "2-digit", minute: "2-digit" }
-      )}
-      {msg.sender_id === user.id && msg.read_at
-        ? " ✓✓"
-        : ""}
-    </small>
-    {msg.sender_id === user.id && (
-      <button
-        type="button"
-        className="msg-delete-btn"
-        onClick={() => deleteMessage(msg.id)}
-        title="Mesajı sil"
-        aria-label="Mesajı sil"
-      >
-        🗑️
-      </button>
+        <form onSubmit={sendMessage} className="dm-input-bar">
+          <input
+            type="text"
+            placeholder="Mesajını yaz..."
+            value={messageText}
+            onChange={(e) => setMessageText(e.target.value)}
+          />
+          <button
+            type="submit"
+            disabled={sendingMessage || !messageText.trim()}
+          >
+            {sendingMessage ? "..." : "📩 Gönder"}
+          </button>
+        </form>
+      </div>
     )}
   </div>
-</div>
-
-                    <form onSubmit={sendMessage} className="dm-input-bar">
-                      <input
-                        type="text"
-                        placeholder="Mesajını yaz..."
-                        value={messageText}
-                        onChange={(e) => setMessageText(e.target.value)}
-                      />
-                      <button
-                        type="submit"
-                        disabled={sendingMessage || !messageText.trim()}
-                      >
-                        {sendingMessage ? "..." : "📩 Gönder"}
-                      </button>
-                    </form>
-                  </div>
-                )}
-              </div>
-            )}
+)}
 
             {/* ARKADAŞLAR */}
             {activePage === "Arkadaşlar" && (
