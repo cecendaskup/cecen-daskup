@@ -3766,78 +3766,8 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
       )}
 
       {activeVillageModal && (
-  <div
-    onClick={() => setActiveVillageModal(null)}
-    style={{
-      position: "fixed",
-      inset: 0,
-      background: "rgba(0, 0, 0, 0.75)",
-      zIndex: 10000,
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      padding: "20px",
-    }}
-  >
-    <div
-      onClick={(e) => e.stopPropagation()}
-      style={{
-        background: "#fff",
-        width: "100%",
-        maxWidth: "640px",
-        maxHeight: "85vh",
-        overflowY: "auto",
-        borderRadius: "18px",
-        padding: "30px",
-        boxSizing: "border-box",
-        textAlign: "left",
-        boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          gap: "12px",
-          marginBottom: "14px",
-        }}
-      >
-        <h2 style={{ color: "#173b2b", margin: 0 }}>
-          🏘️ {activeVillageModal.name} Köyü
-        </h2>
-        <button
-          type="button"
-          onClick={() => setActiveVillageModal(null)}
-          style={{
-            background: "#c62828",
-            color: "#fff",
-            border: "none",
-            borderRadius: "8px",
-            padding: "8px 14px",
-            fontWeight: "bold",
-            cursor: "pointer",
-          }}
-        >
-          ✕ Kapat
-        </button>
-      </div>
-
-      <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
-        {activeVillageModal.district} / {activeVillageModal.province}
-      </p>
-
-      <p style={{ lineHeight: "1.8", color: "#24352b", margin: 0 }}>
-        {activeVillageModal.summary ||
-          `${activeVillageModal.name}, ${activeVillageModal.province} ilinin ${activeVillageModal.district} ilçesine bağlı Çeçen yerleşimlerinden biridir. Köyümüzün kuruluş süreci, göç geçmişi ve kültürel mirasına ait detaylı metinler burada yer alacaktır.`}
-      </p>
-    </div>
-  </div>
-)}
-
-      {showCultureNotice && (
         <div
-          onClick={() => setShowCultureNotice(false)}
+          onClick={() => setActiveVillageModal(null)}
           style={{
             position: "fixed",
             inset: 0,
@@ -3854,71 +3784,123 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
             style={{
               background: "#fff",
               width: "100%",
-              maxWidth: "550px",
+              maxWidth: "640px",
+              maxHeight: "85vh",
+              overflowY: "auto",
               borderRadius: "18px",
               padding: "30px",
               boxSizing: "border-box",
-              textAlign: "center",
+              textAlign: "left",
               boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
             }}
           >
-            <div style={{ fontSize: "42px", marginBottom: "12px" }}>
-              🐺
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "12px",
+                marginBottom: "14px",
+              }}
+            >
+              <h2 style={{ color: "#173b2b", margin: 0 }}>
+                🏘️ {activeVillageModal.name} Köyü
+              </h2>
+              <button
+                type="button"
+                onClick={() => setActiveVillageModal(null)}
+                style={{
+                  background: "#c62828",
+                  color: "#fff",
+                  border: "none",
+                  borderRadius: "8px",
+                  padding: "8px 14px",
+                  fontWeight: "bold",
+                  cursor: "pointer",
+                }}
+              >
+                ✕ Kapat
+              </button>
             </div>
-            <h2 style={{ color: "#245c36", marginBottom: "16px" }}>
-              Kültürümüzü Keşfedin
-            </h2>
-            <p style={{ lineHeight: "1.8", color: "#444" }}>
-              Çeçen kültürümüz hakkında detaylı bilgilere ulaşmak,
-              geleneklerimizi, tarihimizi, dilimizi ve kültürel
-              mirasımızı daha yakından tanımak için platformumuza
-              giriş yapmanız gerekmektedir.
+
+            <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
+              {activeVillageModal.district} / {activeVillageModal.province}
             </p>
-            <p style={{ lineHeight: "1.8", color: "#444" }}>
-              Henüz üyemiz değilseniz endişelenmeyin!
-              Üyeliğinizi tamamen ücretsiz oluşturabilir,
-              aramıza katılarak kültürümüzü keşfedebilir ve
-              ÇEÇEN DASKÜP ailesinin bir parçası olabilirsiniz.
+
+            <p style={{ lineHeight: "1.8", color: "#24352b", margin: 0 }}>
+              {activeVillageModal.summary ||
+                `${activeVillageModal.name}, ${activeVillageModal.province} ilinin ${activeVillageModal.district} ilçesine bağlı Çeçen yerleşimlerinden biridir. Köyümüzün kuruluş süreci, göç geçmişi ve kültürel mirasına ait detaylı metinler burada yer alacaktır.`}
             </p>
-            <h3 style={{ color: "#245c36", margin: "18px 0" }}>
-              Aramıza katılın, köklerinizi keşfedin!
-            </h3>
-            <button
-              type="button"
-              onClick={() => {
-                setShowCultureNotice(false);
-                scrollToAuth("login");
-              }}
+          </div>
+        </div>
+      )}
+
+      {activeCultureModal && (
+        <div
+          onClick={() => setActiveCultureModal(null)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0, 0, 0, 0.75)",
+            zIndex: 10000,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: "20px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: "#fff",
+              width: "100%",
+              maxWidth: "640px",
+              maxHeight: "85vh",
+              overflowY: "auto",
+              borderRadius: "18px",
+              padding: "30px",
+              boxSizing: "border-box",
+              textAlign: "left",
+              boxShadow: "0 10px 40px rgba(0,0,0,0.3)",
+            }}
+          >
+            <div
               style={{
-                width: "100%",
-                padding: "14px",
-                background: "#218838",
-                color: "#fff",
-                border: "none",
-                borderRadius: "9px",
-                fontWeight: "bold",
-                fontSize: "16px",
-                cursor: "pointer",
-                marginTop: "10px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "12px",
+                marginBottom: "14px",
               }}
             >
-              Giriş Yap / Ücretsiz Üye Ol
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowCultureNotice(false)}
-              style={{
-                marginTop: "12px",
-                padding: "10px 20px",
-                background: "#eee",
-                color: "#444",
-                border: "none",
-                borderRadius: "8px",
-                cursor: "pointer",
-              }}
-            >
-              Daha Sonra
-            </button>
+              <h2 style={{ color: "#173b2b", margin: 0 }}>
+                🏛️ {activeCultureModal.name}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setActiveCultureModal(null)}
+                style={{
+                  background: "#c62828",
+                  color: "#fff",
+                  border: "none",
+                  borderRadius: "8px",
+                  padding: "8px 14px",
+                  fontWeight: "bold",
+                  cursor: "pointer",
+                }}
+              >
+                ✕ Kapat
+              </button>
+            </div>
+
+            <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
+              {activeCultureModal.description}
+            </p>
+
+            <p style={{ lineHeight: "1.8", color: "#24352b", margin: 0 }}>
+              {activeCultureModal.summary ||
+                `${activeCultureModal.name} başlığına ait temel kültürel bilgiler ve açıklamalar burada yer alacaktır.`}
+            </p>
           </div>
         </div>
       )}
