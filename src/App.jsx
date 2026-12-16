@@ -4208,6 +4208,20 @@ export default function App() {
               {activeCultureModal.description}
             </p>
 
+            {activeCultureModal.image && (
+              <img
+                src={encodeURI(activeCultureModal.image)}
+                alt={activeCultureModal.name}
+                style={{
+                  width: "100%",
+                  maxHeight: "260px",
+                  objectFit: "cover",
+                  borderRadius: "12px",
+                  marginBottom: "14px",
+                }}
+              />
+            )}
+
             <p
               style={{
                 lineHeight: "1.8",
