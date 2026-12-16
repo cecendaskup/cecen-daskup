@@ -2340,8 +2340,6 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
 
               <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
                 {activeVillageModal.district} / {activeVillageModal.province}
-              </p>
-
               <p
                 style={{
                   lineHeight: "1.8",
@@ -2461,6 +2459,236 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
             </div>
           </div>
         )}
+
+        <div className="social-layout">
+          <aside className="social-sidebar">
+            <div className="member-info">
+              <div className="member-avatar">🐺</div>
+              <strong>
+                {profile?.first_name ||
+                  user.user_metadata?.first_name || "Üye"}{" "}
+                {profile?.last_name ||
+                  user.user_metadata?.last_name || ""}
+              </strong>
+              <small>@{getUsername() || "üye"}</small>
+              <small>{user.email}</small>
+            </div>
+            <h3>MENÜ</h3>
+            {menuItems.map((item, index) => (
+              <React.Fragment key={item.name}>
+                {index === 7 && (
+                  <h3 className="menu-section-title">
+                    DİĞER BÖLÜMLER
+                  </h3>
+                )}
+                <button
+                  type="button"
+                  className={
+                    activePage === item.name
+                      ? "side-link active"
+                      : "side-link"
+                  }
+                  onClick={async () => {
+                    if (item.name === "Kültürümüz") {
+                      setShowCulture(true);
+                      return;
+                    }
+                    if (item.name === "Köylerimiz") {
+                      setShowVillages(true);
+                      return;
+                    }
+                    if (item.name === "Hakkımızda") {
+                      setShowAbout(true);
+                      return;
+                    }
+                    setActivePage(item.name);
+                    setMessage("");
+                    if (item.name === "Arkadaşlar") {
+                      loadFriendships();
+                    }
+                    if (item.name === "Mesajlar") {
+                      setIncomingNotice("");
+                      if (
+                        "Notification" in window &&
+                        Notification.permission === "default"
+                      ) {
+                        try {
+                          await Notification.requestPermission();
+                        } catch (error) {
+                          console.error("Bildirim izni alınamadı:", error);
+                        }
+                      }
+                      fetchUnreadCount();
+                    }
+                  }}
+                >
+                  <span>{item.icon}</span>
+                  <span>{item.name}</span>
+                  {item.name === "Mesajlar" && unreadCount > 0 && (
+                    <span
+                      style={{
+                        background: "#e53935",
+                        color: "#fff",
+                        borderRadius: "50%",
+                        minWidth: "21px",
+                        height: "21px",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: "12px",
+                        fontWeight: "bold",
+                        marginLeft: "auto",
+                        padding: "0 4px",
+                        boxSizing: "border-box",
+                      }}
+                    >
+                      {unreadCount > 99 ? "99+" : unreadCount}
+                    </span>
+                  )}
+                  {item.name === "Bildirimler" && incomingProfiles.length > 0 && (
+                    <span
+                      style={{
+                        background: "#e53935",
+                        color: "#fff",
+                        borderRadius: "50%",
+                        minWidth: "21px",
+                        height: "21px",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: "12px",
+                        fontWeight: "bold",
+                        marginLeft: "auto",
+                        padding: "0 4px",
+                        boxSizing: "border-box",
+                      }}
+                    >
+                      {incomingProfiles.length > 99
+                        ? "99+"
+                        : incomingProfiles.length}
+                    </span>
+                  )}
+                </button>
+              </React.Fragment>
+            ))}
+            <button
+              type="button"
+              className="side-logout"
+              onClick={handleLogout}
+              disabled={loading}
+            >
+              🚪 Çıkış Yap
+            </button>
+          </aside>
+          <main className="social-main">
+            <div className="social-welcome">
+              <h2>
+                Hoş geldin,{" "}
+                {profile?.first_name ||
+                  user.user_metadata?.first_name ||
+                  "ÇEÇEN DASKÜP üyesi"}! 🐺
+              </h2>
+              <p>
+                ÇEÇEN DASKÜP ailesine hoş geldin.
+                Birlikte daha güçlüyüz!
+              </p>
+            </div>
+            {friendRequestNotice && (
+              <div
+                style={{
+                  background: "#e8f5e9",
+                  color: "#256b35",
+                  padding: "14px",
+                  borderRadius: "10px",
+                  marginBottom: "15px",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "10px",
+                }}
+              >
+                <strong>🔔 {friendRequestNotice}</strong>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFriendRequestNotice("");
+                    setActivePage("Arkadaşlar");
+                  }}
+                >
+                  Görüntüle
+                </button>
+              </div>
+            )}
+            {/* ANA AKIŞ */}
+            {activePage === "Akış" && (
+              <div className="feed">
+                <div className="feed-tabs-bar">
+                  <button
+                    type="button"
+                    onClick={() => setFeedTab("community")}
+                    className={`feed-tab-btn ${
+                      feedTab === "community" ? "active" : ""
+                    }`}
+                  >
+                    <span>🌍 Topluluk</span>
+                    <small>Herkesin paylaşımları</small>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFeedTab("friends")}
+                    className={`feed-tab-btn ${
+                      feedTab === "friends" ? "active" : ""
+                    }`}
+                  >
+                    <span>👥 Arkadaşlarım</span>
+                    <small>Sadece arkadaşların</small>
+                  </button>
+                </div>
+
+                <form onSubmit={createPost} className="composer-card">
+                  <h3>🐺 Aklından neler geçiyor?</h3>
+                  <textarea
+                    value={postText}
+                    onChange={(e) => setPostText(e.target.value)}
+                    placeholder="Bir şeyler paylaş..."
+                    rows={4}
+                    required
+                  />
+                  <div className="composer-footer">
+                    <button
+                      type="submit"
+                      disabled={loading || !postText.trim()}
+                      className="composer-submit"
+                    >
+                      {loading ? "Paylaşılıyor..." : "📢 Paylaş"}
+                    </button>
+                  </div>
+                </form>
+
+                <h3>
+                  {feedTab === "community"
+                    ? "🌍 Topluluk Paylaşımları"
+                    : "👥 Arkadaşlarımın Paylaşımları"}
+                </h3>
+                {postsLoading && <p>Gönderiler yükleniyor...</p>}
+                {!postsLoading && visiblePosts.length === 0 && (
+                  <div className="empty-feed">
+                    <span>🐺</span>
+                    <h3>
+                      {feedTab === "community"
+                        ? "Henüz paylaşım yok."
+                        : "Arkadaşlarının henüz paylaşımı yok."}
+                    </h3>
+                    <p>
+                      {feedTab === "community"
+                        ? "İlk paylaşımı sen yap!"
+                        : "Arkadaşların paylaşım yaptığında burada görebileceksin."}
+                    </p>
+                  </div>
+                )}
+                {visiblePosts.map(renderPost)}
+              </div>
+            )}
 
             {/* PROFİLİM */}
             {activePage === "Profilim" && (
