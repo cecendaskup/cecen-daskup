@@ -2023,6 +2023,10 @@ export default function App() {
                       setShowCulture(true);
                       return;
                     }
+                    if (item.name === "Köylerimiz") {
+                      setShowVillages(true);
+                      return;
+                    }
                     if (item.name === "Hakkımızda") {
                       setShowAbout(true);
                       return;
