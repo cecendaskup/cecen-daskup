@@ -2322,18 +2322,8 @@ export default function App() {
                       ? " ✓✓"
                       : ""}
                   </small>
-                  {msg.sender_id === user.id && (
-                    <button
-                      type="button"
-                      className="msg-delete-btn"
-                      onClick={() => deleteMessage(msg.id)}
-                      title="Mesajı sil"
-                      aria-label="Mesajı sil"
-                    >
-                      🗑️
-                    </button>
-                  )}
                 </div>
+                
               </div>
             ))
           )}
