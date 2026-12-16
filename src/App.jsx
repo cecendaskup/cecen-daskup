@@ -231,6 +231,7 @@ export default function App() {
   const [busyComments, setBusyComments] = useState({});
   const [activePage, setActivePage] = useState("Akış");
   const [selectedVillage, setSelectedVillage] = useState("");
+  const [activeVillageModal, setActiveVillageModal] = useState(null);
   const villages = [
     { name: "Anavarza", province: "Adana", district: "Ceyhan" },
     { name: "Dikilitaş", province: "Adana", district: "Ceyhan" },
