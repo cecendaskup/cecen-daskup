@@ -248,7 +248,15 @@ export default function App() {
     { name: "Ulusırt", province: "Muş", district: "Varto" },
     { name: "Yukarıhöyük", province: "Sivas", district: "Kangal" },
     { name: "Alaçayır", province: "Sivas", district: "Şarkışla" },
-    { name: "Bozkurt", province: "Sivas", district: "Şarkışla" },
+    {
+    name: "Bozkurt",
+    province: "Sivas",
+    district: "Şarkışla",
+    summary:
+      "Sivas'ın Şarkışla ilçesine bağlı Bozkurt köyü, Kızılırmak kenarında, yaklaşık 1.276 metre rakımda ve ilçe merkezine yaklaşık 18 km, il merkezine ise 109 km mesafede yer alan bir Çeçen yerleşimidir. Kırım Savaşı sonrasında ve 1860'lı yıllardaki Kafkas göçleri sürecinde Sivas vilayeti ve çevresine iskân edilen Çeçen topluluklarının yerleşim hafızasını taşır; köy mezarlığındaki 1872 tarihli en eski taşlar bu döneme yakın bir yerleşime işaret ederken köyün 1907'den beri Bozkurt adıyla anıldığı aktarılır. Yerel anlatılarda yerleşimin önceden 'Kaldırak' adıyla bilindiği, zamanla arazi ve otlakların Çeçen ailelerin eline geçmesiyle köyün bugünkü adını aldığı ifade edilir. Geçmişte Akçakışla bucağıyla da ilişkilendirilen yerleşimde, 1965'te 517 olan nüfus büyükşehirlere verilen göçlerle 2000'de 211'e, 2021'de ise 79'a gerilemiş; yerleşik nüfus azalmakla birlikte yaz aylarında hareketlilik sürmektedir.",
+    source:
+      "T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Deniz Karakurt ('Bozkurt Köyünün Kuruluşu' yerel derlemesi).",
+  },
     { name: "Canaptal", province: "Sivas", district: "Şarkışla" },
     { name: "Kazancık", province: "Sivas", district: "Şarkışla" },
     { name: "Kızıldon", province: "Sivas", district: "Şarkışla" },
