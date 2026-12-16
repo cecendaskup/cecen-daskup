@@ -569,6 +569,7 @@ export default function App() {
           {
             name: "Geleneksel Kıyafetler",
             description: "Çeçen kültürünün geleneksel giyim mirası.",
+            image: "/gelenekselkıyafet.png",
             summary:
               "Çeçenlerin geleneksel kıyafetleri, tarih boyunca şekillenen maddi kültürün önemli parçalarından biridir. Günlük yaşamda, özel günlerde ve törenlerde kullanılan kıyafetler; yaşanılan coğrafyanın şartlarını, toplumsal yaşamı ve estetik anlayışı yansıtır.\n\nErkek kıyafetlerinde çerkeska, beşmet, papakha, gazırlar ve burka öne çıkan unsurlar arasındadır. Kadın kıyafetlerinde ise uzun elbiseler, zarif işlemeler, kemerler ve baş örtüleri dikkat çeker.\n\nGeleneksel kıyafetler yalnızca giyim ihtiyacını karşılamamış, aynı zamanda geçmişin yaşam biçimini ve el sanatlarını günümüze taşıyan kültürel değerler olmuştur. Günümüzde bu kıyafetler özellikle kültürel etkinliklerde, düğünlerde ve geleneksel gösterilerde yaşatılmaktadır.",
             source:
@@ -577,6 +578,7 @@ export default function App() {
           {
             name: "Düğünler ve Danslar",
             description: "Geleneksel düğünlerimiz ve danslarımız.",
+            image: "/düğünvedans.jpeg",
             summary:
               "Çeçen kültüründe düğünler, ailelerin ve toplumun bir araya geldiği önemli sosyal buluşmalardır. Geleneksel Çeçen düğünü ve şenlik geleneği lovzar (ve ceug ile birlikte) olarak anılır; düğünler ve şenlikler müzik, dans ve topluluk buluşmalarıyla şekillenir.\n\nÇeçen halk dansları, kültürel mirasımızın önemli unsurlarından biridir. Kadın ve erkek dansçıların kendilerine özgü hareketleri, duruşları ve dans adabı bulunur. Geleneksel danslarda zarafet, ölçülülük ve karşılıklı saygı ön plandadır.\n\nMüzik ve dans, geçmişten günümüze Çeçen toplumunun ortak hafızasını ve kültürel kimliğini yansıtmaya devam etmektedir. Düğünlerde ve kültürel etkinliklerde yaşatılan bu gelenekler, kuşaklar arasındaki kültürel bağın korunmasına katkı sağlamaktadır.",
             source:
@@ -585,6 +587,7 @@ export default function App() {
           {
             name: "Tarihimiz",
             description: "Geçmişimizden günümüze uzanan ortak hafızamız.",
+            image: "/grozny.jpg",
             summary:
               "Çeçenlerin tarihi, Kuzey Kafkasya'nın tarihî coğrafyası ve burada yüzyıllar boyunca şekillenen toplumsal yaşamla iç içedir. Kendilerini Nohçi olarak adlandıran Çeçenler, dilleri, gelenekleri ve kültürel değerleriyle Kafkasya'nın köklü halklarından biridir.\n\n18 ve 19. yüzyıllarda Rus İmparatorluğu'nun Kafkasya'daki genişlemesi, bölgede uzun süre devam eden savaşlara ve büyük toplumsal değişimlere neden olmuştur. Bu süreçte çok sayıda Çeçen, yurtlarını terk etmek zorunda kalmış; 1860'lı yıllardan itibaren Osmanlı topraklarına göç eden Çeçen toplulukları Anadolu'nun farklı bölgelerine yerleştirilmiştir.\n\nÇeçen tarihinin en acı olaylarından biri, 23 Şubat 1944 tarihinde Stalin yönetimi tarafından gerçekleştirilen sürgündür. Çeçen ve İnguş halkları toplu olarak Orta Asya ve Sibirya'ya gönderilmiş, çok sayıda insan sürgün koşullarında hayatını kaybetmiştir. 1956 yılında geri dönüşe izin verilmiş, 1957 yılında Çeçen-İnguş Özerk Cumhuriyeti yeniden kurulmuştur.\n\nYaşanan göçler, sürgünler ve savaşlar Çeçen toplumunun tarihini derinden etkilemiştir. Buna rağmen dil, aile bağları, gelenekler ve kültürel değerler kuşaktan kuşağa aktarılmaya devam etmiştir. ÇEÇEN DASKÜP olarak amacımız, bu ortak tarihi unutmamak, geçmişimizi doğru kaynaklarla belgelemek ve gelecek nesillere aktarmaktır.",
             source:
@@ -593,6 +596,7 @@ export default function App() {
           {
             name: "Yemek Kültürümüz",
             description: "Geleneksel mutfağımız ve yöresel lezzetlerimiz.",
+            image: "/gılnıs.jpg",
             summary:
               "Çeçen mutfağı, Kuzey Kafkasya'nın coğrafi koşulları ve tarihî yaşam biçimi içinde şekillenmiş köklü bir yemek kültürüne sahiptir. Et, buğday ve mısır unu, süt ürünleri, sebzeler ve çeşitli doğal ürünler geleneksel mutfağın temel bileşenlerini oluşturur.\n\nJijig galnış (yörelere ve kaynaklara göre galnış, gılnış veya gırnış gibi biçimlerle de anılır), Çeçen mutfağının en bilinen yemeklerinden biridir. Et, hamur ve sarımsaklı sosla hazırlanan bu yemek, geleneksel sofraların önemli lezzetleri arasında yer alır. Mısır unundan yapılan siskal (sıskıl) ile çepalgaş gibi geleneksel hamur ve ekmek çeşitleri de mutfak kültürünün öne çıkan unsurlarındandır.\n\nÇeçen yemek kültürünün önemli özelliklerinden biri de misafire verilen değerdir. Sofra, yalnızca yemek yenilen bir yer değil; ailelerin, akrabaların ve misafirlerin bir araya geldiği, paylaşımın ve dayanışmanın yaşatıldığı bir buluşma alanıdır.\n\nGeçmişten günümüze aktarılan yemek tarifleri, hazırlanış biçimleri ve sofra gelenekleri Çeçen kültürel mirasının önemli parçalarıdır. Bu değerlerin korunması ve gelecek nesillere aktarılması, kültürel kimliğimizin yaşatılması açısından önem taşımaktadır.",
             source:
@@ -608,7 +612,22 @@ export default function App() {
               setShowCultureNotice(false);
             }}
           >
-            <div className="koy-card-image">📷</div>
+            <div className="koy-card-image">
+              {culture.image ? (
+                <img
+                  src={encodeURI(culture.image)}
+                  alt={culture.name}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    borderRadius: "10px",
+                  }}
+                />
+              ) : (
+                "📷"
+              )}
+            </div>
             <h3>{culture.name}</h3>
             <p>{culture.description}</p>
             <span>Keşfet →</span>
