@@ -23,6 +23,67 @@ export default function App() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const PUBLIC_ROUTES = {
+    "/koylerimiz": { title: "Köylerimiz | ÇEÇEN DASKÜP" },
+    "/kulturumuz": { title: "Kültürümüz | ÇEÇEN DASKÜP" },
+    "/hakkimizda": { title: "Hakkımızda | ÇEÇEN DASKÜP" },
+    "/iletisim": { title: "İletişim | ÇEÇEN DASKÜP" },
+  };
+
+  function openPublicPage(path) {
+    const normalized = path.replace(/\/+$/, "") || "/";
+    if (window.location.pathname !== normalized) {
+      window.history.pushState({}, "", normalized);
+    }
+    setShowVillages(normalized === "/koylerimiz");
+    setShowCulture(normalized === "/kulturumuz");
+    setShowAbout(normalized === "/hakkimizda");
+    setShowContact(normalized === "/iletisim");
+  }
+
+  function closePublicModal() {
+    openPublicPage("/");
+  }
+
+  useEffect(() => {
+    const syncFromLocation = () => {
+      const normalized = window.location.pathname.replace(/\/+$/, "") || "/";
+      setShowVillages(normalized === "/koylerimiz");
+      setShowCulture(normalized === "/kulturumuz");
+      setShowAbout(normalized === "/hakkimizda");
+      setShowContact(normalized === "/iletisim");
+    };
+
+    syncFromLocation();
+    window.addEventListener("popstate", syncFromLocation);
+    return () => window.removeEventListener("popstate", syncFromLocation);
+  }, []);
+
+  useEffect(() => {
+    const activePath = showVillages
+      ? "/koylerimiz"
+      : showCulture
+        ? "/kulturumuz"
+        : showAbout
+          ? "/hakkimizda"
+          : showContact
+            ? "/iletisim"
+            : "/";
+
+    const meta = PUBLIC_ROUTES[activePath];
+    document.title = meta
+      ? meta.title
+      : "ÇEÇEN DASKÜP – Çeçen Köyleri, Kültürü ve Dayanışma";
+
+    const canonicalEl = document.getElementById("canonical-link");
+    if (canonicalEl) {
+      canonicalEl.setAttribute(
+        "href",
+        `https://cecen-daskup.bayammelik.workers.dev${activePath}`
+      );
+    }
+  }, [showVillages, showCulture, showAbout, showContact]);
   // Şifre sıfırlama
   const [isResettingPassword, setIsResettingPassword] = useState(false);
   const [newPassword, setNewPassword] = useState("");
