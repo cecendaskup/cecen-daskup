@@ -387,17 +387,14 @@ export default function App() {
             description: "Geleneksel mutfağımız ve yöresel lezzetlerimiz.",
           },
         ].map((culture, index) => (
-          <div
+         <div
             className="koy-card"
             key={index}
             onClick={() => {
-  setShowCulture(false);
-  if (user) {
-    setActiveCultureModal(culture);
-  } else {
-    setShowCultureNotice(true);
-  }
-}}
+              setActiveCultureModal(culture);
+              setShowCulture(false);
+              setShowCultureNotice(false);
+            }}
           >
             <div className="koy-card-image">📷</div>
             <h3>{culture.name}</h3>
