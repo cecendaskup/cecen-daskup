@@ -1340,31 +1340,7 @@ export default function App() {
       setMessage("Yorum silinemedi: " + error.message);
     }
   }
-// Özel mesaj silme
-  async function deleteMessage(messageId) {
-    if (!user || !messageId) return;
-    if (!window.confirm("Bu mesajı silmek istiyor musun?")) return;
-    setMessage("");
-    try {
-      const { data, error } = await supabase
-        .from("direct_messages")
-        .delete()
-        .eq("id", messageId)
-        .eq("sender_id", user.id)
-        .select("id");
-      if (error) throw error;
-      if (!data || data.length === 0) {
-        throw new Error(
-          "Mesaj silinemedi. Yalnızca kendi mesajını silebilirsin veya RLS yetkilerini kontrol et."
-        );
-      }
-      setMessages((prev) => prev.filter((msg) => msg.id !== messageId));
-      await fetchUnreadCount();
-      await fetchUnreadBySender();
-    } catch (error) {
-      setMessage("Mesaj silinemedi: " + error.message);
-    }
-  }
+
   // Beğeni
   async function likePost(postId) {
     if (!user || busyLikes[postId]) return;
