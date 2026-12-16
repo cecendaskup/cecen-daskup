@@ -391,9 +391,13 @@ export default function App() {
             className="koy-card"
             key={index}
             onClick={() => {
-              setShowCulture(false);
-              setShowCultureNotice(true);
-            }}
+  setShowCulture(false);
+  if (user) {
+    setActiveCultureModal(culture);
+  } else {
+    setShowCultureNotice(true);
+  }
+}}
           >
             <div className="koy-card-image">📷</div>
             <h3>{culture.name}</h3>
