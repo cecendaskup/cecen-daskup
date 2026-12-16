@@ -674,30 +674,24 @@ export default function App() {
     setMessages((prev) => prev.filter((item) => item.id !== msg.id));
   };
 
-  // Kendi gönderdiğin mesajı herkesten sil
+ // Kendi gönderdiğin mesajı herkesten sil
   const deleteMessageForEveryone = async (msg) => {
-    if (!user || !msg?.id) {
-      alert("Kullanıcı veya mesaj ID eksik!");
-      return;
-    }
-    if (msg.sender_id !== user.id) {
-      alert("Bu mesajı sen göndermemişsin!");
-      return;
-    }
+    if (!user || !msg?.id || msg.sender_id !== user.id) return;
 
     const { data, error } = await supabase
       .from("direct_messages")
       .delete()
       .eq("id", msg.id)
+      .eq("sender_id", user.id)
       .select();
 
     if (error) {
-      alert("Supabase Hatası: " + error.message);
+      setMessage("Mesaj herkesten silinemedi: " + error.message);
       return;
     }
 
     if (!data || data.length === 0) {
-      alert("Veritabanı 0 satır sildi! RLS veya ID eşleşmedi. msg.id: " + msg.id);
+      setMessage("Mesaj veritabanından silinemedi.");
       return;
     }
 
