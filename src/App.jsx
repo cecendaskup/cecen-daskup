@@ -2702,7 +2702,7 @@ export default function App() {
               </div>
             )}
 
-            {/* DİĞER BÖLÜMLER */}
+          {/* DİĞER BÖLÜMLER */}
             {activePage !== "Akış" &&
               activePage !== "Profilim" &&
               activePage !== "Arkadaşlar" &&
@@ -2758,16 +2758,33 @@ export default function App() {
             </div>
             {selectedFriend ? (
               <div className="chat-panel-conversation">
-                <button
-                  type="button"
-                  className="chat-back-button"
-                  onClick={() => {
-                    setSelectedFriend(null);
-                    setMessages([]);
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: "8px",
+                    flexWrap: "wrap",
                   }}
                 >
-                  ← Arkadaşlar
-                </button>
+                  <button
+                    type="button"
+                    className="chat-back-button"
+                    onClick={() => {
+                      setSelectedFriend(null);
+                      setMessages([]);
+                    }}
+                  >
+                    ← Arkadaşlar
+                  </button>
+                  <button
+                    type="button"
+                    className="dm-delete-box-btn"
+                    onClick={() => deleteConversation(selectedFriend.id)}
+                  >
+                    🗑️ Kutuyu Sil
+                  </button>
+                </div>
                 <div className="chat-friend-heading">
                   <strong>
                     {selectedFriend.first_name} {selectedFriend.last_name}
@@ -2780,42 +2797,67 @@ export default function App() {
                   ) : messages.length === 0 ? (
                     <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
                   ) : (
-                    messages.map((msg) => (
-                      <div
-                        key={msg.id}
-                        className={
-                          msg.sender_id === user.id
-                            ? "chat-message mine"
-                            : "chat-message theirs"
-                        }
-                      >
-                        <p>{msg.content}</p>
-                        <small>
-                          {new Date(msg.created_at).toLocaleTimeString(
-                            "tr-TR",
-                            { hour: "2-digit", minute: "2-digit" }
-                          )}
-                          {msg.sender_id === user.id && msg.read_at ? " ✓✓" : ""}
-                        </small>
-                      </div>
-                    ))
+                    messages.map((msg) => {
+                      const isMine = msg.sender_id === user.id;
+                      return (
+                        <div
+                          key={msg.id}
+                          className={`dm-message-row ${isMine ? "mine" : "theirs"}`}
+                        >
+                          <div
+                            className={
+                              isMine
+                                ? "chat-message mine"
+                                : "chat-message theirs"
+                            }
+                          >
+                            <p>{msg.content}</p>
+                            <small>
+                              {new Date(msg.created_at).toLocaleTimeString(
+                                "tr-TR",
+                                { hour: "2-digit", minute: "2-digit" }
+                              )}
+                              {isMine && msg.read_at ? " ✓✓" : ""}
+                            </small>
+                          </div>
+                          <div className="dm-message-actions">
+                            <button
+                              type="button"
+                              className="dm-action-btn"
+                              onClick={() => deleteMessageForMe(msg)}
+                            >
+                              Kendinden sil
+                            </button>
+                            {isMine && (
+                              <button
+                                type="button"
+                                className="dm-action-btn danger"
+                                onClick={() => deleteMessageForEveryone(msg)}
+                              >
+                                Herkesten sil
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })
                   )}
                 </div>
                 <form
                   className="chat-panel-form"
                   onSubmit={sendMessage}
                 >
-                 <input
-  type="text"
-  placeholder="Mesajını yaz..."
-  value={messageText}
-  onChange={(e) => setMessageText(e.target.value)}
-  onFocus={(e) => {
-    setTimeout(() => {
-      e.target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }, 250);
-  }}
-/>
+                  <input
+                    type="text"
+                    placeholder="Mesajını yaz..."
+                    value={messageText}
+                    onChange={(e) => setMessageText(e.target.value)}
+                    onFocus={(e) => {
+                      setTimeout(() => {
+                        e.target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                      }, 250);
+                    }}
+                  />
                   <button
                     type="submit"
                     disabled={sendingMessage || !messageText.trim()}
@@ -2868,7 +2910,7 @@ export default function App() {
       </div>
     );
   }
-
+  
   // GİRİŞ / VİTRİN EKRANI (YENİ DÜZEN)
   return (
     <div className="daskup-landing">
