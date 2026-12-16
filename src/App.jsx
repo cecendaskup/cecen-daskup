@@ -263,6 +263,7 @@ export default function App() {
   const [incomingProfiles, setIncomingProfiles] = useState([]);
   // Özel mesajlaşma sistemi
   const [selectedFriend, setSelectedFriend] = useState(null);
+  const [e2eeKeys, setE2eeKeys] = useState(null);
   const [chatPanelOpen, setChatPanelOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [messageText, setMessageText] = useState("");
