@@ -2197,3 +2197,65 @@ button:disabled {
   border-color: #dc2626;
   box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
 }
+/* === GİDEN (SAĞDA) / GELEN (SOLDA) MESAJ HİZALAMA === */
+
+.dm-messages-box,
+.chat-panel-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Her mesaj satırı tam genişlikte flex kapsayıcı */
+.dm-message-row {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Giden mesajlar: sağa yaslı */
+.dm-message-row.mine {
+  align-items: flex-end;
+}
+
+/* Gelen mesajlar: sola yaslı */
+.dm-message-row.theirs {
+  align-items: flex-start;
+}
+
+/* Balon genişlik sınırları ve köşe yuvarlamaları */
+.dm-bubble,
+.chat-message {
+  max-width: 78%;
+  width: fit-content;
+  word-break: break-word;
+}
+
+.dm-message-row.mine .dm-bubble,
+.dm-message-row.mine .chat-message {
+  background: #1f4d31;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.dm-message-row.mine .dm-bubble small,
+.dm-message-row.mine .chat-message small {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.dm-message-row.theirs .dm-bubble,
+.dm-message-row.theirs .chat-message {
+  background: #f3f4f6;
+  color: #1f2937;
+  border-bottom-left-radius: 4px;
+}
+
+/* Silme aksiyon butonları da balonla aynı tarafta hizalansın */
+.dm-message-row.mine .dm-message-actions {
+  justify-content: flex-end;
+}
+
+.dm-message-row.theirs .dm-message-actions {
+  justify-content: flex-start;
+}
