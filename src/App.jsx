@@ -675,40 +675,34 @@ export default function App() {
   };
 
   // Kendi gönderdiğin mesajı herkesten sil
-const deleteMessageForEveryone = async (msg) => {
-  if (!user || !msg?.id) {
-    alert("Kullanıcı veya mesaj ID eksik!");
-    return;
-  }
-  if (msg.sender_id !== user.id) {
-    alert("Bu mesajı sen göndermemişsin!");
-    return;
-  }
+  const deleteMessageForEveryone = async (msg) => {
+    if (!user || !msg?.id) {
+      alert("Kullanıcı veya mesaj ID eksik!");
+      return;
+    }
+    if (msg.sender_id !== user.id) {
+      alert("Bu mesajı sen göndermemişsin!");
+      return;
+    }
 
-  const { data, error } = await supabase
-    .from("direct_messages")
-    .delete()
-    .eq("id", msg.id)
-    .select();
+    const { data, error } = await supabase
+      .from("direct_messages")
+      .delete()
+      .eq("id", msg.id)
+      .select();
 
-  if (error) {
-    alert("Supabase Hatası: " + error.message);
-    return;
-  }
+    if (error) {
+      alert("Supabase Hatası: " + error.message);
+      return;
+    }
 
-  if (!data || data.length === 0) {
-    alert("Veritabanı 0 satır sildi! RLS veya ID eşleşmedi. msg.id: " + msg.id);
-    return;
-  }
+    if (!data || data.length === 0) {
+      alert("Veritabanı 0 satır sildi! RLS veya ID eşleşmedi. msg.id: " + msg.id);
+      return;
+    }
 
-  setMessages((prev) => prev.filter((item) => item.id !== msg.id));
-};
-
-  if (!data || data.length === 0) {
-    alert("Veritabanı 0 satır sildi! RLS veya ID eşleşmedi. msg.id: " + msg.id);
-    return;
-  }
-
+    setMessages((prev) => prev.filter((item) => item.id !== msg.id));
+  };
   // Mesaj gönder
   const sendMessage = async (e) => {
     e.preventDefault();
