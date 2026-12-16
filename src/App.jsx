@@ -270,12 +270,12 @@ export default function App() {
     {
       name: "Altınyayla",
       province: "Kahramanmaraş",
-      district: "Göksun",
+      district: "Andırın",
       status: "confirmed",
       summary:
-        "Kahramanmaraş'ın Göksun ilçesine bağlı Altınyayla, tarihî kayıtlarda ve yerel hafızada 'Sisne' adıyla bilinen köklü bir yerleşimdir. 1860'lı yıllardaki Kafkas göçleri sırasında Osmanlı iskân politikası doğrultusunda Göksun bölgesine yönlendirilen Çeçen topluluklarının yerleştiği köyler arasında kaydedilir.\n\nDağlık ve yaylalık arazi yapısının sunduğu hayvancılık ve tarım imkânlarıyla şekillenen köy yaşamı, Kafkasya'dan taşınan gelenek ve komşuluk hukuku etrafında örgütlenmiştir. Göksun'daki diğer Kafkas yerleşimleriyle tarihî ve kültürel bütünlük içinde gelişen Altınyayla, bölge tarihinin önemli parçalarından biridir.",
+        "Kahramanmaraş'ın Andırın ilçesine bağlı Altınyayla, Andırın ilçe merkezine yaklaşık 28 km uzaklıkta, dağlar ve yaylalar arasında yer alan köklü bir yerleşimdir. Sabahları görülen sisten dolayı yörede 'Sisne' adıyla bilinen yerleşim, 1960 sonrasında bir dönem Kocaçukur olarak anılmış ve daha sonra Altınyayla adını almıştır; ilçe merkeziyle Kahramanmaraş il merkezi arasında ise yaklaşık 80 km'lik bir hat bulunur.\n\n19. yüzyılın ikinci yarısındaki Kafkas göçleri sürecinde Çeçen ailelerin yerleştiği bu hat, engebeli ve merkezlere uzak coğrafyası nedeniyle zaman içinde dışarıya göç vermiştir. Bugün de Andırın'ın yayla ve orman dokusu içindeki yerleşim hafızasını ve göç geçmişinin izlerini taşımaktadır.",
       source:
-        "T.C. Göksun Kaymakamlığı; Kafkas-Çeçen Kültür Derneği; ilgili yerleşim ve göç kayıtları.",
+        "Jineps Gazetesi ('Kahramanmaraş - Türkiye Çerkesleri 29. Bölüm'); T.C. Andırın Kaymakamlığı; yerel Altınyayla (Sisne) ve göç kayıtları.",
     },
     {
       name: "Aşağıborandere",
