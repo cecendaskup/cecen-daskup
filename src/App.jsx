@@ -861,20 +861,53 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
       return;
     }
     setSendingMessage(true);
-    const content = messageText.trim();
+    const plainContent = messageText.trim();
+
+    let payloadToInsert = {
+      sender_id: user.id,
+      receiver_id: selectedFriend.id,
+      content: plainContent,
+      e2ee_payload: null,
+    };
+
+    if (e2eeKeys?.privateKey && selectedFriend?.public_key) {
+      try {
+        const aesKey = await deriveAesKey(
+          e2eeKeys.privateKey,
+          selectedFriend.public_key
+        );
+        const encrypted = await encryptWithAes(aesKey, plainContent);
+        payloadToInsert = {
+          sender_id: user.id,
+          receiver_id: selectedFriend.id,
+          content: "[E2EE Şifreli Mesaj]",
+          e2ee_payload: {
+            v: 1,
+            for_receiver: encrypted,
+            for_sender: encrypted,
+          },
+        };
+      } catch (err) {
+        console.error("Mesaj şifrelenemedi:", err);
+        setMessage("Mesaj şifrelenirken bir hata oluştu.");
+        setSendingMessage(false);
+        return;
+      }
+    }
+
     const { data, error } = await supabase
       .from("direct_messages")
-      .insert({
-        sender_id: user.id,
-        receiver_id: selectedFriend.id,
-        content: content,
-      })
+      .insert(payloadToInsert)
       .select()
       .single();
+
     if (error) {
       setMessage("Mesaj gönderilemedi: " + error.message);
     } else {
-      setMessages((prev) => [...prev, data]);
+      setMessages((prev) => [
+        ...prev,
+        { ...data, content: plainContent },
+      ]);
       setMessageText("");
     }
     setSendingMessage(false);
