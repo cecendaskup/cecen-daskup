@@ -743,7 +743,22 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
         if (msg.receiver_id === user.id && msg.deleted_by_receiver) return false;
         return true;
       });
-      setMessages(visibleMessages);
+      });
+      const peerProfile =
+        friendProfiles.find((f) => f.id === friendId) || selectedFriend;
+      const decryptedMessages = await Promise.all(
+        visibleMessages.map(async (msg) => ({
+          ...msg,
+          content: await resolveMessageContent(
+            msg,
+            user.id,
+            e2eeKeys,
+            peerProfile?.public_key
+          ),
+        }))
+      );
+      setMessages(decryptedMessages);
+      const { error: readError } = await supabase
       const { error: readError } = await supabase
         .from("direct_messages")
         .update({ read_at: new Date().toISOString() })
