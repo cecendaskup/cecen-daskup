@@ -1214,6 +1214,19 @@ export default function App() {
         return;
       }
       setProfile(data);
+      try {
+        const keys = await getOrCreateE2EEKeyPair(user.id);
+        if (!active) return;
+        setE2eeKeys(keys);
+        if (!data?.public_key || data.public_key !== keys.publicKeyString) {
+          await supabase
+            .from("profiles")
+            .update({ public_key: keys.publicKeyString })
+            .eq("id", user.id);
+        }
+      } catch (e) {
+        console.error("E2EE anahtarı hazırlanamadı:", e);
+      }
     }
     loadProfile();
     return () => {
