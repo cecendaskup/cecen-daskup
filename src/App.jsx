@@ -743,7 +743,7 @@ async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
         if (msg.receiver_id === user.id && msg.deleted_by_receiver) return false;
         return true;
       });
-      });
+      
       const peerProfile =
         friendProfiles.find((f) => f.id === friendId) || selectedFriend;
       const decryptedMessages = await Promise.all(
