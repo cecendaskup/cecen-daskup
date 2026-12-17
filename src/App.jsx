@@ -3228,15 +3228,33 @@ export default function App() {
         {renderPublicModals()}
 
         <div className="social-layout">
-          <aside className="social-sidebar">
-            <div className="member-info">
-              <div className="member-avatar">🐺</div>
-              <strong>
-                {profile?.first_name || user.user_metadata?.first_name || "Üye"}{" "}
-                {profile?.last_name || user.user_metadata?.last_name || ""}
-              </strong>
-              <small>@{getUsername() || "üye"}</small>
-              <small>{user.email}</small>
+          <div className="member-info">
+              <div
+                className={`member-avatar ${
+                  profile?.avatar_url ? "has-photo" : "is-emoji"
+                }`}
+                style={{
+                  overflow: "hidden",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                {profile?.avatar_url ? (
+                  <img
+                    src={profile.avatar_url}
+                    alt="Profil fotoğrafı"
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      display: "block",
+                    }}
+                  />
+                ) : (
+                  "🐺"
+                )}
+              </div>
             </div>
             <h3>MENÜ</h3>
             {MENU_ITEMS.map((item, index) => (
