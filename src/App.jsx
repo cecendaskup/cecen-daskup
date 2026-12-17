@@ -1796,6 +1796,27 @@ export default function App() {
     };
   }, [user]);
 
+  useEffect(() => {
+    if (!user || posts.length === 0) return;
+    const match = window.location.hash.match(/^#gonderi-(.+)$/);
+    if (!match) return;
+    let postId;
+    try {
+      postId = decodeURIComponent(match[1]);
+    } catch {
+      postId = match[1];
+    }
+    if (!posts.some((post) => String(post.id) === postId)) return;
+    const scrollToPost = () => {
+      document.getElementById(`gonderi-${postId}`)?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    };
+    const frame = window.requestAnimationFrame(scrollToPost);
+    return () => window.cancelAnimationFrame(frame);
+  }, [user, posts]);
+
   async function handleAuth(e) {
     e.preventDefault();
     setMessage("");
@@ -2274,7 +2295,7 @@ export default function App() {
   function renderPost(post) {
     const isOwner = post.user_id === user.id;
     return (
-      <article className="post-card" key={post.id}>
+      <article className="post-card" id={`gonderi-${post.id}`} key={post.id}>
         <div className="post-author">
           <button
             type="button"
@@ -2302,61 +2323,81 @@ export default function App() {
             </button>
             <small>{post.date}</small>
           </div>
-          {isOwner && (
-            <div style={{ marginLeft: "auto", position: "relative" }}>
-              <button
-                type="button"
-                onClick={() =>
-                  setOpenMenu(openMenu === post.id ? null : post.id)
-                }
-                aria-label="Gönderi seçenekleri"
+          <div style={{ marginLeft: "auto", position: "relative" }}>
+            <button
+              type="button"
+              onClick={() => setOpenMenu(openMenu === post.id ? null : post.id)}
+              aria-label="Gönderi seçenekleri"
+              aria-expanded={openMenu === post.id}
+              style={{
+                background: "transparent",
+                border: "none",
+                cursor: "pointer",
+                fontSize: "25px",
+                padding: "4px 10px",
+              }}
+            >
+              ⋮
+            </button>
+            {openMenu === post.id && (
+              <div
                 style={{
-                  background: "transparent",
-                  border: "none",
-                  cursor: "pointer",
-                  fontSize: "25px",
-                  padding: "4px 10px",
+                  position: "absolute",
+                  right: 0,
+                  top: "35px",
+                  zIndex: 20,
+                  background: "white",
+                  border: "1px solid #ddd",
+                  borderRadius: "8px",
+                  boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                  minWidth: "175px",
+                  padding: "5px",
                 }}
               >
-                ⋮
-              </button>
-              {openMenu === post.id && (
-                <div
-                  style={{
-                    position: "absolute",
-                    right: 0,
-                    top: "35px",
-                    zIndex: 20,
-                    background: "white",
-                    border: "1px solid #ddd",
-                    borderRadius: "8px",
-                    boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
-                    minWidth: "145px",
-                    padding: "5px",
-                  }}
+                <button
+                  type="button"
+                  style={MENU_BUTTON_STYLE}
+                  onClick={() => copyPostLink(post.id)}
                 >
-                  <button
-                    type="button"
-                    style={MENU_BUTTON_STYLE}
-                    onClick={() => {
-                      setEditingPost(post.id);
-                      setEditingText(post.text);
-                      setOpenMenu(null);
-                    }}
-                  >
-                    ✏️ Düzenle
-                  </button>
+                  🔗 Bağlantıyı Kopyala
+                </button>
+                {!isOwner && (
                   <button
                     type="button"
                     style={{ ...MENU_BUTTON_STYLE, color: "#c62828" }}
-                    onClick={() => deletePost(post.id)}
+                    onClick={() => openPostReport(post)}
                   >
-                    🗑️ Sil
+                    🚩 Şikâyet Et
                   </button>
-                </div>
-              )}
-            </div>
-          )}
+                )}
+                {isOwner && (
+                  <>
+                    <button
+                      type="button"
+                      style={MENU_BUTTON_STYLE}
+                      onClick={() => {
+                        setEditingPost(post.id);
+                        setEditingText(post.text);
+                        setOpenMenu(null);
+                      }}
+                    >
+                      ✏️ Düzenle
+                    </button>
+                    <button
+                      type="button"
+                      style={{ ...MENU_BUTTON_STYLE, color: "#c62828" }}
+                      onClick={() => {
+                        setOpenMenu(null);
+                        deletePost(post.id);
+                      }}
+                    >
+                      🗑️ Sil
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
         </div>
         {editingPost === post.id ? (
           <div style={{ marginTop: "12px" }}>
@@ -3122,6 +3163,30 @@ export default function App() {
     }
   };
 
+  const getPostLink = (postId) => `${SITE_ORIGIN}/#gonderi-${encodeURIComponent(postId)}`;
+
+  const copyPostLink = async (postId) => {
+    const link = getPostLink(postId);
+    try {
+      await navigator.clipboard.writeText(link);
+      setMessage("Gönderi bağlantısı kopyalandı.");
+    } catch (error) {
+      // Clipboard API bazı tarayıcılarda izin gerektirebilir.
+      window.prompt("Gönderi bağlantısını kopyalayın:", link);
+    }
+    setOpenMenu(null);
+  };
+
+  const openPostReport = (post) => {
+    setReportTarget(getPostLink(post.id));
+    setReportReason("Terör / Şiddet");
+    setReportDescription("");
+    setReportFeedback("");
+    setSettingsTab("Şikâyet Et");
+    setSettingsDrawerOpen(true);
+    setOpenMenu(null);
+  };
+
   const submitReport = async (e) => {
     e.preventDefault();
     if (!user) return;
@@ -3222,8 +3287,9 @@ export default function App() {
           <div>
             <h3>Hesap veya İçerik Bildir</h3>
             <form onSubmit={submitReport} style={{ display: "grid", gap: 10 }}>
-              <label>İlgili hesap / içerik bağlantısı veya açıklayıcı bilgi</label>
-              <input value={reportTarget} onChange={(e) => setReportTarget(e.target.value)} placeholder="@kullanıcı veya içerik bağlantısı" required />
+              <label>Şikâyet edilen hesap veya gönderi bağlantısı</label>
+              <input value={reportTarget} onChange={(e) => setReportTarget(e.target.value)} placeholder="@kullanıcı veya gönderi bağlantısı" required />
+              <small style={{ color: "#66736b" }}>Bir gönderinin menüsünden “Şikâyet Et” seçersen bağlantı bu alana otomatik eklenir. Hesap şikâyetlerinde kullanıcı adını yazabilirsin.</small>
               <label>Şikâyet nedeni</label>
               <select value={reportReason} onChange={(e) => setReportReason(e.target.value)}>
                 {["Terör / Şiddet", "Cinsel İstismar", "Pornografik İçerik", "Taciz / Hakaret / Küfür", "Nefret Söylemi", "Spam / Sahte Hesap"].map((reason) => <option key={reason} value={reason}>{reason}</option>)}
