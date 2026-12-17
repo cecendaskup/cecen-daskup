@@ -2933,8 +2933,7 @@ export default function App() {
         onChange={(e) => setPostText(e.target.value)}
         placeholder="Bir şeyler paylaş..."
         rows={4}
-        required
-      />
+        />
       <input
         ref={postImageInputRef}
         type="file"
