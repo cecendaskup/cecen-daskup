@@ -3658,7 +3658,6 @@ export default function App() {
                     onChange={handlePostImageChange}
                     style={{ display: "none" }}
                   />
-
                   {postImagePreview && (
   <div
     style={{
@@ -3667,7 +3666,7 @@ export default function App() {
       borderRadius: "12px",
       overflow: "hidden",
       border: "1px solid #dce5de",
-      background: "transparent",
+      background: "#ffffff",
     }}
   >
     <img
@@ -3676,7 +3675,9 @@ export default function App() {
       style={{
         display: "block",
         width: "100%",
-        height: "auto",
+        maxHeight: "360px",
+        objectFit: "contain",
+        background: "#ffffff",
       }}
     />
     <button
@@ -3700,6 +3701,7 @@ export default function App() {
     </button>
   </div>
 )}
+                  
                   <div
                     className="composer-footer"
                     style={{
