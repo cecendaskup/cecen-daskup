@@ -484,6 +484,7 @@ export default function App() {
   const [profile, setProfile] = useState(null);
   const [viewedProfile, setViewedProfile] = useState(null);
   const [viewedProfileLoading, setViewedProfileLoading] = useState(false);
+  const [viewedProfileFriendCount, setViewedProfileFriendCount] = useState(0);
   const [avatarLoading, setAvatarLoading] = useState(false);
   const avatarInputRef = useRef(null);
   const [authReady, setAuthReady] = useState(false);
@@ -842,6 +843,16 @@ export default function App() {
         return;
       }
       setViewedProfile(data);
+      const { data: friendCount, error: countError } = await supabase.rpc(
+        "get_public_friend_count",
+        { profile_uuid: profileId }
+      );
+      if (countError) {
+        console.error("Profil arkadaş sayısı alınamadı:", countError);
+        setViewedProfileFriendCount(0);
+      } else {
+        setViewedProfileFriendCount(Number(friendCount) || 0);
+      }
       setActivePage("ÜyeProfili");
     } catch (error) {
       console.error("Profil açılamadı:", error);
@@ -4190,6 +4201,9 @@ export default function App() {
                       {profile?.last_name || user.user_metadata?.last_name}
                     </h2>
                     <p className="profile-username">@{getUsername()}</p>
+                    <p style={{ margin: "6px 0", color: "#52645a", fontWeight: 600 }}>
+                      👥 {friendProfiles.length} arkadaş
+                    </p>
                     <p
                       className="profile-email"
                       style={{
@@ -4267,9 +4281,11 @@ export default function App() {
                             <img
                               src={viewedProfile.avatar_url}
                               alt="Profil fotoğrafı"
+                              className="profile-avatar-image"
+                              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                             />
                           ) : (
-                            <div>🐺</div>
+                            <div className="profile-avatar-placeholder">🐺</div>
                           )}
                         </div>
                         <h2>
@@ -4279,6 +4295,39 @@ export default function App() {
                         <p className="profile-username">
                           @{viewedProfile.username || ""}
                         </p>
+                        <p style={{ margin: "6px 0", color: "#52645a", fontWeight: 600 }}>
+                          👥 {viewedProfileFriendCount} arkadaş
+                        </p>
+                        {(() => {
+                          const relation = friendships.find(
+                            (item) =>
+                              (item.requester_id === user.id && item.receiver_id === viewedProfile.id) ||
+                              (item.requester_id === viewedProfile.id && item.receiver_id === user.id)
+                          );
+                          return relation?.status === "accepted" ? (
+                            <button
+                              type="button"
+                              onClick={() => removeFriend(viewedProfile.id)}
+                              disabled={friendActionLoading}
+                              style={{ marginTop: "8px", padding: "9px 16px", borderRadius: "999px", border: "1px solid #e7b8b8", background: "#fff5f5", color: "#b42318", fontWeight: 600, cursor: "pointer" }}
+                            >
+                              {friendActionLoading ? "İşleniyor..." : "🗑️ Arkadaşı Sil"}
+                            </button>
+                          ) : relation?.status === "pending" ? (
+                            <p style={{ marginTop: "8px", color: "#68746c", fontWeight: 600 }}>
+                              {relation.requester_id === user.id ? "⌛ Arkadaşlık isteği gönderildi" : "⌛ Arkadaşlık isteği bekliyor"}
+                            </p>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => sendFriendRequest(viewedProfile.id)}
+                              disabled={friendActionLoading}
+                              style={{ marginTop: "8px", padding: "9px 16px", borderRadius: "999px", border: "none", background: "#173b2b", color: "white", fontWeight: 600, cursor: "pointer" }}
+                            >
+                              {friendActionLoading ? "Gönderiliyor..." : "➕ Arkadaş Ekle"}
+                            </button>
+                          );
+                        })()}
                       </div>
                     </div>
                     <div className="feed">
@@ -4595,11 +4644,20 @@ export default function App() {
                           flexWrap: "wrap",
                         }}
                       >
-                        <div
+                        <button
+                          type="button"
+                          onClick={() => openUserProfile(friend.id)}
                           style={{
                             display: "flex",
                             alignItems: "center",
                             gap: "12px",
+                            minWidth: 0,
+                            padding: 0,
+                            border: "none",
+                            background: "transparent",
+                            color: "inherit",
+                            textAlign: "left",
+                            cursor: "pointer",
                           }}
                         >
                           {renderPersonAvatar(friend, 48)}
@@ -4634,7 +4692,7 @@ export default function App() {
                               {formatLastSeen(friend.last_seen_at)}
                             </div>
                           </div>
-                        </div>
+                        </button>
                         <button
                           type="button"
                           onClick={() => removeFriend(friend.id)}
