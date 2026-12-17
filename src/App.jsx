@@ -2851,7 +2851,7 @@ export default function App() {
           }`}
         >
           <span>🌍 Topluluk</span>
-          <small>Herkesin paylaşımları</small>
+          <small>Herkesin Paylaşımlarını Gör</small>
         </button>
         <button
           type="button"
@@ -2861,7 +2861,7 @@ export default function App() {
           }`}
         >
           <span>👥 Arkadaşlarım</span>
-          <small>Sadece arkadaşların</small>
+          <small>Sadece Arkadaş Paylaşımlarını Gör</small>
         </button>
       </div>
 
