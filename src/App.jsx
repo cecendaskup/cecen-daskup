@@ -4,6 +4,396 @@ import "./style.css";
 
 const HERO_BANNER = "/hero-kafkasya.jpg";
 const SITE_ORIGIN = "https://cecen-daskup.bayammelik.workers.dev";
+const ADMIN_USER_ID = "ac35dc82-35d0-411a-9fa2-10c459f44b4a";
+
+function AnnouncementsSection({ currentUser, onNotify }) {
+  const isAdmin = currentUser?.id === ADMIN_USER_ID;
+
+  const [announcements, setAnnouncements] = useState([]);
+  const [pendingRequests, setPendingRequests] = useState([]);
+  const [loadingList, setLoadingList] = useState(true);
+
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
+  const [authoritySource, setAuthoritySource] = useState("");
+  const [responsibleContact, setResponsibleContact] = useState("");
+  const [acceptedResponsibility, setAcceptedResponsibility] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [actionId, setActionId] = useState(null);
+
+  const loadAnnouncementsData = async () => {
+    setLoadingList(true);
+    try {
+      const { data: pubData, error: pubError } = await supabase
+        .from("announcements")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (pubError) throw pubError;
+      setAnnouncements(pubData || []);
+
+      if (isAdmin) {
+        const { data: reqData, error: reqError } = await supabase
+          .from("announcement_requests")
+          .select("*")
+          .eq("status", "pending")
+          .order("created_at", { ascending: false });
+
+        if (reqError) throw reqError;
+        setPendingRequests(reqData || []);
+      } else {
+        setPendingRequests([]);
+      }
+    } catch (err) {
+      onNotify?.("Duyurular yüklenemedi: " + err.message);
+    } finally {
+      setLoadingList(false);
+    }
+  };
+
+  useEffect(() => {
+    loadAnnouncementsData();
+  }, [currentUser?.id, isAdmin]);
+
+  const handleRequestSubmit = async (e) => {
+    e.preventDefault();
+    if (!currentUser?.id) {
+      onNotify?.("Duyuru talebi göndermek için giriş yapmalısınız.");
+      return;
+    }
+    if (
+      !title.trim() ||
+      !content.trim() ||
+      !authoritySource.trim() ||
+      !responsibleContact.trim() ||
+      !acceptedResponsibility
+    ) {
+      onNotify?.(
+        "Duyuru talebi için başlık, metin, yetkili/kaynak bilgisi, sorumlu irtibat bilgisi ve sorumluluk onayı zorunludur."
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.from("announcement_requests").insert({
+        requester_id: currentUser.id,
+        title: title.trim(),
+        content: content.trim(),
+        authority_source: authoritySource.trim(),
+        responsible_contact: responsibleContact.trim(),
+        status: "pending",
+      });
+
+      if (error) throw error;
+
+      setTitle("");
+      setContent("");
+      setAuthoritySource("");
+      setResponsibleContact("");
+      setAcceptedResponsibility(false);
+      onNotify?.(
+        "Duyuru talebiniz alındı. Yetkili/sorumlu bilgisi kontrol edilip onaylanırsa yayınlanacaktır."
+      );
+
+      if (isAdmin) {
+        await loadAnnouncementsData();
+      }
+    } catch (err) {
+      onNotify?.("Talep gönderilemedi: " + err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handlePublishRequest = async (reqItem) => {
+    setActionId(reqItem.id);
+    try {
+      const { data: publishedAnn, error: insertError } = await supabase
+        .from("announcements")
+        .insert({
+          request_id: reqItem.id,
+          title: reqItem.title,
+          content: reqItem.content,
+          authority_source: reqItem.authority_source,
+          responsible_contact: reqItem.responsible_contact,
+          created_by: currentUser.id,
+        })
+        .select()
+        .single();
+
+      if (insertError) throw insertError;
+
+      const feedText = `📢 DUYURU: ${reqItem.title}\n\n${reqItem.content}\n\nYetkili / Kaynak: ${reqItem.authority_source}`;
+
+      const { error: postError } = await supabase.from("posts").insert({
+        user_id: currentUser.id,
+        author: reqItem.authority_source || "ÇEÇEN DASKÜP Duyuru",
+        content: feedText,
+        visibility: "public",
+        post_type: "announcement",
+        announcement_id: publishedAnn.id,
+      });
+
+      if (postError) throw postError;
+
+      const { error: updateError } = await supabase
+        .from("announcement_requests")
+        .update({ status: "published" })
+        .eq("id", reqItem.id);
+
+      if (updateError) throw updateError;
+
+      onNotify?.("Duyuru hem Duyurular ekranında hem de Akışta yayınlandı.");
+      await loadAnnouncementsData();
+    } catch (err) {
+      onNotify?.("Duyuru yayınlanamadı: " + err.message);
+    } finally {
+      setActionId(null);
+    }
+  };
+
+  const handleRejectRequest = async (reqItem) => {
+    setActionId(reqItem.id);
+    try {
+      const { error } = await supabase
+        .from("announcement_requests")
+        .update({ status: "rejected" })
+        .eq("id", reqItem.id);
+
+      if (error) throw error;
+
+      onNotify?.("Duyuru talebi reddedildi.");
+      setPendingRequests((prev) => prev.filter((item) => item.id !== reqItem.id));
+    } catch (err) {
+      onNotify?.("Talep reddedilemedi: " + err.message);
+    } finally {
+      setActionId(null);
+    }
+  };
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+      {/* 1. EN ÜSTTE: DUYURU TALEP FORMU */}
+      <form onSubmit={handleRequestSubmit} className="composer-card">
+        <h3>📝 Duyuru Talebi Gönder</h3>
+        <p style={{ fontSize: "0.88rem", color: "#68746c", marginBottom: "12px" }}>
+          Duyurunun yayınlanabilmesi için yetkili/kaynak bilgisi ve sorumlu
+          irtibat bilgisinin eksiksiz girilmesi zorunludur. Gerektiğinde sorumlu
+          kaydı ilgili mercilerle paylaşılabilir.
+        </p>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+          <input
+            type="text"
+            placeholder="Duyuru Başlığı *"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            required
+            style={{
+              padding: "11px 14px",
+              borderRadius: "10px",
+              border: "1.5px solid #dce5de",
+            }}
+          />
+
+          <textarea
+            placeholder="Duyuru metni, tarih, saat ve yer bilgisi *"
+            value={content}
+            onChange={(e) => setContent(e.target.value)}
+            rows={4}
+            required
+          />
+
+          <input
+            type="text"
+            placeholder="Yetkili / Kaynak Bilgisi (Örn: ... Köyü Muhtarlığı / ... Derneği) *"
+            value={authoritySource}
+            onChange={(e) => setAuthoritySource(e.target.value)}
+            required
+            style={{
+              padding: "11px 14px",
+              borderRadius: "10px",
+              border: "1.5px solid #dce5de",
+            }}
+          />
+
+          <input
+            type="text"
+            placeholder="Sorumlu Kişi ve İrtibat Bilgisi (Ad Soyad + Telefon / E-posta) *"
+            value={responsibleContact}
+            onChange={(e) => setResponsibleContact(e.target.value)}
+            required
+            style={{
+              padding: "11px 14px",
+              borderRadius: "10px",
+              border: "1.5px solid #dce5de",
+            }}
+          />
+
+          <label
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              gap: "8px",
+              fontSize: "0.84rem",
+              color: "#24352b",
+              cursor: "pointer",
+            }}
+          >
+            <input
+              type="checkbox"
+              checked={acceptedResponsibility}
+              onChange={(e) => setAcceptedResponsibility(e.target.checked)}
+              required
+              style={{ marginTop: "3px" }}
+            />
+            <span>
+              Bu duyuruya ait yetkili ve sorumlu bilgilerinin doğru olduğunu
+              beyan ediyor; talep edildiğinde sorumlu bilgisinin paylaşılmasını
+              kabul ediyorum. *
+            </span>
+          </label>
+        </div>
+
+        <div className="composer-footer">
+          <button
+            type="submit"
+            disabled={submitting}
+            className="composer-submit"
+          >
+            {submitting ? "Gönderiliyor..." : "📩 Talebi Gönder"}
+          </button>
+        </div>
+      </form>
+
+      {/* 2. YÖNETİCİ İÇİN ONAY BEKLEYEN TALEPLER */}
+      {isAdmin && (
+        <div className="feed">
+          <h3>🛡️ Onay Bekleyen Duyuru Talepleri ({pendingRequests.length})</h3>
+          {loadingList ? (
+            <p>Talepler yükleniyor...</p>
+          ) : pendingRequests.length === 0 ? (
+            <p style={{ color: "#68746c" }}>Şu an onay bekleyen talep yok.</p>
+          ) : (
+            pendingRequests.map((reqItem) => (
+              <div
+                key={reqItem.id}
+                style={{
+                  border: "1px solid #dce5de",
+                  borderRadius: "12px",
+                  padding: "16px",
+                  marginBottom: "12px",
+                  background: "#fafcfb",
+                }}
+              >
+                <h4 style={{ margin: "0 0 8px", color: "#173b2b" }}>
+                  {reqItem.title}
+                </h4>
+                <p style={{ margin: "0 0 10px", whiteSpace: "pre-line" }}>
+                  {reqItem.content}
+                </p>
+                <div
+                  style={{
+                    fontSize: "0.86rem",
+                    color: "#24352b",
+                    background: "#eef4f0",
+                    padding: "10px 12px",
+                    borderRadius: "8px",
+                    marginBottom: "12px",
+                  }}
+                >
+                  <div>
+                    <strong>Yetkili / Kaynak:</strong> {reqItem.authority_source}
+                  </div>
+                  <div>
+                    <strong>Sorumlu İrtibat (Kayıt):</strong>{" "}
+                    {reqItem.responsible_contact}
+                  </div>
+                </div>
+                <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                  <button
+                    type="button"
+                    disabled={actionId === reqItem.id}
+                    onClick={() => handlePublishRequest(reqItem)}
+                    style={{
+                      background: "#173b2b",
+                      color: "#fff",
+                      border: "none",
+                      borderRadius: "8px",
+                      padding: "8px 16px",
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    ✅ Yayınla
+                  </button>
+                  <button
+                    type="button"
+                    disabled={actionId === reqItem.id}
+                    onClick={() => handleRejectRequest(reqItem)}
+                    style={{
+                      background: "#fff5f5",
+                      color: "#b42318",
+                      border: "1px solid #f0c2c2",
+                      borderRadius: "8px",
+                      padding: "8px 16px",
+                      fontWeight: 700,
+                      cursor: "pointer",
+                    }}
+                  >
+                    ❌ Reddet
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      )}
+
+      {/* 3. ALTTA KALICI YAYINLANMIŞ DUYURULAR LİSTESİ */}
+      <div className="feed">
+        <h3>📢 Duyurular</h3>
+        {loadingList ? (
+          <p>Duyurular yükleniyor...</p>
+        ) : announcements.length === 0 ? (
+          <p style={{ color: "#68746c" }}>Henüz yayınlanmış bir duyuru yok.</p>
+        ) : (
+          announcements.map((item) => (
+            <article
+              key={item.id}
+              className="post-card"
+              style={{ marginBottom: "12px" }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  gap: "10px",
+                  flexWrap: "wrap",
+                  marginBottom: "8px",
+                }}
+              >
+                <strong style={{ fontSize: "1.05rem", color: "#173b2b" }}>
+                  {item.title}
+                </strong>
+                <small style={{ color: "#68746c" }}>
+                  {new Date(item.created_at).toLocaleString("tr-TR")}
+                </small>
+              </div>
+              <p style={{ whiteSpace: "pre-line", marginBottom: "10px" }}>
+                {item.content}
+              </p>
+              <div style={{ fontSize: "0.84rem", color: "#547b65" }}>
+                <strong>Kaynak / Yetkili:</strong> {item.authority_source}
+              </div>
+            </article>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
 const E2EE_STORAGE_PREFIX = "daskup_e2ee_priv_";
 
 const VILLAGES_DATA = [
