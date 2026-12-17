@@ -2,14 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { supabase } from "./supabase";
 import "./style.css";
 
-const HERO_IMAGES = {
-  banner: "/hero-kafkasya.jpg",
-  villages: "/kart-koyler.jpg",
-  culture: "/kart-kultur.jpg",
-  community: "/kart-topluluk.jpg",
-  about: "/kart-hakkimizda.jpg",
-};
-
+const HERO_BANNER = "/hero-kafkasya.jpg";
 const SITE_ORIGIN = "https://cecen-daskup.bayammelik.workers.dev";
 const E2EE_STORAGE_PREFIX = "daskup_e2ee_priv_";
 
@@ -271,6 +264,48 @@ const MENU_BUTTON_STYLE = {
   borderRadius: "5px",
 };
 
+const FRIEND_ACTION_ROW_STYLE = {
+  display: "flex",
+  gap: "10px",
+  marginTop: "10px",
+  flexWrap: "wrap",
+};
+
+const ACCEPT_BTN_STYLE = {
+  padding: "9px 18px",
+  borderRadius: "999px",
+  border: "none",
+  background: "#173b2b",
+  color: "#ffffff",
+  fontWeight: 600,
+  fontSize: "0.88rem",
+  cursor: "pointer",
+  boxShadow: "0 2px 6px rgba(23, 59, 43, 0.18)",
+};
+
+const REJECT_BTN_STYLE = {
+  padding: "9px 18px",
+  borderRadius: "999px",
+  border: "1.5px solid #f0c2c2",
+  background: "#fff5f5",
+  color: "#b42318",
+  fontWeight: 600,
+  fontSize: "0.88rem",
+  cursor: "pointer",
+};
+
+const GO_FRIENDS_BTN_STYLE = {
+  marginTop: "12px",
+  padding: "10px 20px",
+  borderRadius: "999px",
+  border: "1.5px solid #173b2b",
+  background: "#f7faf8",
+  color: "#173b2b",
+  fontWeight: 600,
+  fontSize: "0.9rem",
+  cursor: "pointer",
+};
+
 function toUrlSlug(text = "") {
   return text
     .toLowerCase()
@@ -443,6 +478,34 @@ export default function App() {
   const [activeVillageModal, setActiveVillageModal] = useState(null);
   const [activeCultureModal, setActiveCultureModal] = useState(null);
 
+  const [feedTab, setFeedTab] = useState("community");
+  const [memberSearch, setMemberSearch] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
+  const [searchLoading, setSearchLoading] = useState(false);
+  const [friendships, setFriendships] = useState([]);
+  const [friendProfiles, setFriendProfiles] = useState([]);
+  const [friendActionLoading, setFriendActionLoading] = useState(false);
+  const [incomingProfiles, setIncomingProfiles] = useState([]);
+  const [selectedFriend, setSelectedFriend] = useState(null);
+  const [e2eeKeys, setE2eeKeys] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [messageText, setMessageText] = useState("");
+  const [messagesLoading, setMessagesLoading] = useState(false);
+  const [sendingMessage, setSendingMessage] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [unreadBySender, setUnreadBySender] = useState({});
+  const [incomingNotice, setIncomingNotice] = useState("");
+  const [friendRequestNotice, setFriendRequestNotice] = useState("");
+  const [notificationPermission, setNotificationPermission] = useState(
+    typeof window !== "undefined" && "Notification" in window
+      ? Notification.permission
+      : "unsupported"
+  );
+  const [openMenu, setOpenMenu] = useState(null);
+  const [editingPost, setEditingPost] = useState(null);
+  const [editingText, setEditingText] = useState("");
+  const [savingEdit, setSavingEdit] = useState(false);
+
   const villageBySlug = useMemo(() => {
     const map = new Map();
     VILLAGES_DATA.forEach((v) => {
@@ -461,71 +524,41 @@ export default function App() {
 
   const syncRouteState = (rawPath = window.location.pathname) => {
     const normalized = rawPath.replace(/\/+$/, "") || "/";
-    if (normalized === "/koylerimiz") {
-      setShowVillages(true);
-      setShowCulture(false);
-      setShowAbout(false);
-      setShowContact(false);
-      setActiveVillageModal(null);
-      setActiveCultureModal(null);
-      return "/koylerimiz";
-    }
-    if (normalized.startsWith("/koylerimiz/")) {
-      const slug = normalized.slice("/koylerimiz/".length);
-      const found = villageBySlug.get(slug) || null;
-      setShowVillages(false);
-      setShowCulture(false);
-      setShowAbout(false);
-      setShowContact(false);
-      setActiveCultureModal(null);
-      setActiveVillageModal(found);
-      return found ? `/koylerimiz/${slug}` : "/";
-    }
-    if (normalized === "/kulturumuz") {
-      setShowCulture(true);
-      setShowVillages(false);
-      setShowAbout(false);
-      setShowContact(false);
-      setActiveVillageModal(null);
-      setActiveCultureModal(null);
-      return "/kulturumuz";
-    }
-    if (normalized.startsWith("/kulturumuz/")) {
-      const slug = normalized.slice("/kulturumuz/".length);
-      const found = cultureBySlug.get(slug) || null;
-      setShowCulture(false);
-      setShowVillages(false);
-      setShowAbout(false);
-      setShowContact(false);
-      setActiveVillageModal(null);
-      setActiveCultureModal(found);
-      return found ? `/kulturumuz/${slug}` : "/";
-    }
-    if (normalized === "/hakkimizda") {
-      setShowAbout(true);
-      setShowVillages(false);
-      setShowCulture(false);
-      setShowContact(false);
-      setActiveVillageModal(null);
-      setActiveCultureModal(null);
-      return "/hakkimizda";
-    }
-    if (normalized === "/iletisim") {
-      setShowContact(true);
-      setShowVillages(false);
-      setShowCulture(false);
-      setShowAbout(false);
-      setActiveVillageModal(null);
-      setActiveCultureModal(null);
-      return "/iletisim";
-    }
-
     setShowVillages(false);
     setShowCulture(false);
     setShowAbout(false);
     setShowContact(false);
     setActiveVillageModal(null);
     setActiveCultureModal(null);
+
+    if (normalized === "/koylerimiz") {
+      setShowVillages(true);
+      return "/koylerimiz";
+    }
+    if (normalized.startsWith("/koylerimiz/")) {
+      const slug = normalized.slice("/koylerimiz/".length);
+      const found = villageBySlug.get(slug) || null;
+      setActiveVillageModal(found);
+      return found ? `/koylerimiz/${slug}` : "/";
+    }
+    if (normalized === "/kulturumuz") {
+      setShowCulture(true);
+      return "/kulturumuz";
+    }
+    if (normalized.startsWith("/kulturumuz/")) {
+      const slug = normalized.slice("/kulturumuz/".length);
+      const found = cultureBySlug.get(slug) || null;
+      setActiveCultureModal(found);
+      return found ? `/kulturumuz/${slug}` : "/";
+    }
+    if (normalized === "/hakkimizda") {
+      setShowAbout(true);
+      return "/hakkimizda";
+    }
+    if (normalized === "/iletisim") {
+      setShowContact(true);
+      return "/iletisim";
+    }
     return "/";
   };
 
@@ -538,13 +571,11 @@ export default function App() {
   }
 
   function openVillageDetail(village) {
-    const slug = toUrlSlug(village.name);
-    navigateToPath(`/koylerimiz/${slug}`);
+    navigateToPath(`/koylerimiz/${toUrlSlug(village.name)}`);
   }
 
   function openCultureDetail(culture) {
-    const slug = toUrlSlug(culture.name);
-    navigateToPath(`/kulturumuz/${slug}`);
+    navigateToPath(`/kulturumuz/${toUrlSlug(culture.name)}`);
   }
 
   function closePublicModal() {
@@ -578,9 +609,10 @@ export default function App() {
 
     const canonicalEl = document.getElementById("canonical-link");
     if (canonicalEl) {
-      const cleanCanonicalPath =
-        normalized === "/" ? "/" : normalized;
-      canonicalEl.setAttribute("href", `${SITE_ORIGIN}${cleanCanonicalPath}`);
+      canonicalEl.setAttribute(
+        "href",
+        `${SITE_ORIGIN}${normalized === "/" ? "/" : normalized}`
+      );
     }
   }, [
     showVillages,
@@ -612,35 +644,6 @@ export default function App() {
       kayıtta güncel yaşam ve iskân durumuna dair bilgi belirtilmiştir.
     </div>
   );
-
-  const [feedTab, setFeedTab] = useState("community");
-  const [memberSearch, setMemberSearch] = useState("");
-  const [searchResults, setSearchResults] = useState([]);
-  const [searchLoading, setSearchLoading] = useState(false);
-  const [friendships, setFriendships] = useState([]);
-  const [friendProfiles, setFriendProfiles] = useState([]);
-  const [friendActionLoading, setFriendActionLoading] = useState(false);
-  const [incomingProfiles, setIncomingProfiles] = useState([]);
-  const [selectedFriend, setSelectedFriend] = useState(null);
-  const [e2eeKeys, setE2eeKeys] = useState(null);
-  const [chatPanelOpen, setChatPanelOpen] = useState(false);
-  const [messages, setMessages] = useState([]);
-  const [messageText, setMessageText] = useState("");
-  const [messagesLoading, setMessagesLoading] = useState(false);
-  const [sendingMessage, setSendingMessage] = useState(false);
-  const [unreadCount, setUnreadCount] = useState(0);
-  const [unreadBySender, setUnreadBySender] = useState({});
-  const [incomingNotice, setIncomingNotice] = useState("");
-  const [friendRequestNotice, setFriendRequestNotice] = useState("");
-  const [notificationPermission, setNotificationPermission] = useState(
-    typeof window !== "undefined" && "Notification" in window
-      ? Notification.permission
-      : "unsupported"
-  );
-  const [openMenu, setOpenMenu] = useState(null);
-  const [editingPost, setEditingPost] = useState(null);
-  const [editingText, setEditingText] = useState("");
-  const [savingEdit, setSavingEdit] = useState(false);
 
   const hakkimizdaIcerigi = (
     <div className="about-content">
@@ -889,20 +892,12 @@ export default function App() {
 
   const formatLastSeen = (lastSeenAt) => {
     if (!lastSeenAt) return "Henüz aktiflik bilgisi yok";
-    const lastSeen = new Date(lastSeenAt).getTime();
-    const now = Date.now();
-    const difference = Math.max(0, now - lastSeen);
-    if (difference < 2 * 60 * 1000) {
-      return "Şu an aktif";
-    }
+    const difference = Math.max(0, Date.now() - new Date(lastSeenAt).getTime());
+    if (difference < 2 * 60 * 1000) return "Şu an aktif";
     const minutes = Math.floor(difference / 60000);
-    if (minutes < 60) {
-      return `${minutes} dakika önce aktifti`;
-    }
+    if (minutes < 60) return `${minutes} dakika önce aktifti`;
     const hours = Math.floor(minutes / 60);
-    if (hours < 24) {
-      return `${hours} saat önce aktifti`;
-    }
+    if (hours < 24) return `${hours} saat önce aktifti`;
     const days = Math.floor(hours / 24);
     return `${days} gün önce aktifti`;
   };
@@ -920,11 +915,11 @@ export default function App() {
     try {
       const permission = await Notification.requestPermission();
       setNotificationPermission(permission);
-      if (permission === "granted") {
-        setMessage("Tarayıcı bildirimleri etkinleştirildi! 🐺");
-      } else {
-        setMessage("Tarayıcı bildirim izni verilmedi.");
-      }
+      setMessage(
+        permission === "granted"
+          ? "Tarayıcı bildirimleri etkinleştirildi! 🐺"
+          : "Tarayıcı bildirim izni verilmedi."
+      );
     } catch (error) {
       console.error("Bildirim izni hatası:", error);
     }
@@ -1105,10 +1100,9 @@ export default function App() {
 
   const deleteConversation = async (friendId) => {
     if (!user || !friendId) return;
-    const confirmed = window.confirm(
-      "Bu kişiyle olan mesaj kutunu silmek istiyor musun?"
-    );
-    if (!confirmed) return;
+    if (!window.confirm("Bu kişiyle olan mesaj kutunu silmek istiyor musun?")) {
+      return;
+    }
 
     try {
       const [sentRes, receivedRes] = await Promise.all([
@@ -1141,10 +1135,10 @@ export default function App() {
 
   const deleteMessageForMe = async (msg) => {
     if (!user || !msg?.id) return;
-    const isSender = msg.sender_id === user.id;
-    const patch = isSender
-      ? { deleted_by_sender: true }
-      : { deleted_by_receiver: true };
+    const patch =
+      msg.sender_id === user.id
+        ? { deleted_by_sender: true }
+        : { deleted_by_receiver: true };
 
     const { error } = await supabase
       .from("direct_messages")
@@ -1230,10 +1224,7 @@ export default function App() {
     if (error) {
       setMessage("Mesaj gönderilemedi: " + error.message);
     } else {
-      setMessages((prev) => [
-        ...prev,
-        { ...data, content: plainContent },
-      ]);
+      setMessages((prev) => [...prev, { ...data, content: plainContent }]);
       setMessageText("");
     }
     setSendingMessage(false);
@@ -1255,15 +1246,11 @@ export default function App() {
     const friendIds = records
       .filter((item) => item.status === "accepted")
       .map((item) =>
-        item.requester_id === user.id
-          ? item.receiver_id
-          : item.requester_id
+        item.requester_id === user.id ? item.receiver_id : item.requester_id
       );
     const incomingIds = records
       .filter(
-        (item) =>
-          item.receiver_id === user.id &&
-          item.status === "pending"
+        (item) => item.receiver_id === user.id && item.status === "pending"
       )
       .map((item) => item.requester_id);
     const allIds = [...new Set([...friendIds, ...incomingIds])];
@@ -1281,12 +1268,8 @@ export default function App() {
       return;
     }
     const profileList = profiles || [];
-    setFriendProfiles(
-      profileList.filter((profile) => friendIds.includes(profile.id))
-    );
-    setIncomingProfiles(
-      profileList.filter((profile) => incomingIds.includes(profile.id))
-    );
+    setFriendProfiles(profileList.filter((p) => friendIds.includes(p.id)));
+    setIncomingProfiles(profileList.filter((p) => incomingIds.includes(p.id)));
   };
 
   useEffect(() => {
@@ -1319,19 +1302,17 @@ export default function App() {
             `${senderName} sana arkadaşlık isteği gönderdi! 🐺`
           );
           if (sender) {
-            setIncomingProfiles((prev) => {
-              if (prev.some((item) => item.id === sender.id)) {
-                return prev;
-              }
-              return [...prev, sender];
-            });
+            setIncomingProfiles((prev) =>
+              prev.some((item) => item.id === sender.id)
+                ? prev
+                : [...prev, sender]
+            );
           }
-          setFriendships((prev) => {
-            if (prev.some((item) => item.id === request.id)) {
-              return prev;
-            }
-            return [...prev, request];
-          });
+          setFriendships((prev) =>
+            prev.some((item) => item.id === request.id)
+              ? prev
+              : [...prev, request]
+          );
           if (
             "Notification" in window &&
             Notification.permission === "granted"
@@ -1395,10 +1376,9 @@ export default function App() {
 
   const removeFriend = async (friendId) => {
     if (!user) return;
-    const confirmed = window.confirm(
-      "Bu kişiyi arkadaşlarından silmek istediğine emin misin?"
-    );
-    if (!confirmed) return;
+    if (!window.confirm("Bu kişiyi arkadaşlarından silmek istediğine emin misin?")) {
+      return;
+    }
     const { data, error } = await supabase
       .from("friendships")
       .delete()
@@ -1413,9 +1393,7 @@ export default function App() {
       return;
     }
     if (!data || data.length === 0) {
-      setMessage(
-        "Arkadaş silinemedi. Yetki veya RLS ayarlarını kontrol edin."
-      );
+      setMessage("Arkadaş silinemedi. Yetki veya RLS ayarlarını kontrol edin.");
       return;
     }
     setMessage("Arkadaş listenden kaldırıldı. 🐺");
@@ -1462,10 +1440,8 @@ export default function App() {
     try {
       const existing = friendships.find(
         (item) =>
-          (item.requester_id === user.id &&
-            item.receiver_id === receiverId) ||
-          (item.requester_id === receiverId &&
-            item.receiver_id === user.id)
+          (item.requester_id === user.id && item.receiver_id === receiverId) ||
+          (item.requester_id === receiverId && item.receiver_id === user.id)
       );
       if (existing) {
         setMessage(
@@ -1475,13 +1451,11 @@ export default function App() {
         );
         return;
       }
-      const { error } = await supabase
-        .from("friendships")
-        .insert({
-          requester_id: user.id,
-          receiver_id: receiverId,
-          status: "pending",
-        });
+      const { error } = await supabase.from("friendships").insert({
+        requester_id: user.id,
+        receiver_id: receiverId,
+        status: "pending",
+      });
       if (error) throw error;
       setMessage("Arkadaşlık isteği başarıyla gönderildi! 🐺");
       await loadFriendships();
@@ -1548,9 +1522,7 @@ export default function App() {
       updating = true;
       const { error } = await supabase
         .from("profiles")
-        .update({
-          last_seen_at: new Date().toISOString(),
-        })
+        .update({ last_seen_at: new Date().toISOString() })
         .eq("id", user.id);
       if (error) {
         console.error(
@@ -1563,20 +1535,12 @@ export default function App() {
     updateLastSeen();
     const interval = setInterval(updateLastSeen, 30000);
     const handleVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
-        updateLastSeen();
-      }
+      if (document.visibilityState === "visible") updateLastSeen();
     };
-    document.addEventListener(
-      "visibilitychange",
-      handleVisibilityChange
-    );
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     return () => {
       clearInterval(interval);
-      document.removeEventListener(
-        "visibilitychange",
-        handleVisibilityChange
-      );
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [user]);
 
@@ -1639,10 +1603,7 @@ export default function App() {
           return;
         }
         const [likesResult, commentsResult] = await Promise.all([
-          supabase
-            .from("likes")
-            .select("post_id,user_id")
-            .in("post_id", postIds),
+          supabase.from("likes").select("post_id,user_id").in("post_id", postIds),
           supabase
             .from("comments")
             .select("*")
@@ -1661,22 +1622,18 @@ export default function App() {
         ].filter(Boolean);
         let profileMap = new Map();
         if (authorIds.length > 0) {
-          const { data: authorProfiles, error: profileError } =
-            await supabase
-              .from("profiles")
-              .select("id,username,avatar_url")
-              .in("id", authorIds);
+          const { data: authorProfiles, error: profileError } = await supabase
+            .from("profiles")
+            .select("id,username,avatar_url")
+            .in("id", authorIds);
           if (profileError) throw profileError;
-          profileMap = new Map(
-            (authorProfiles || []).map((p) => [p.id, p])
-          );
+          profileMap = new Map((authorProfiles || []).map((p) => [p.id, p]));
         }
         if (!active) return;
         const displayAuthor = (userId, oldAuthor) => {
           const authorProfile = profileMap.get(userId);
           const name =
-            authorProfile?.username ||
-            (userId === user.id ? getUsername() : "");
+            authorProfile?.username || (userId === user.id ? getUsername() : "");
           if (typeof name === "string" && name.trim()) {
             return "@" + name.trim().replace(/^@/, "");
           }
@@ -1690,29 +1647,24 @@ export default function App() {
           return "ÇEÇEN DASKÜP Üyesi";
         };
         const formattedPosts = (postData || []).map((post) => {
-          const postLikes = likes.filter(
-            (like) => like.post_id === post.id
-          );
+          const postLikes = likes.filter((like) => like.post_id === post.id);
           const postComments = comments
             .filter((comment) => comment.post_id === post.id)
             .map((comment) => ({
               ...comment,
               author: displayAuthor(comment.user_id, comment.author),
-              avatar_url:
-                profileMap.get(comment.user_id)?.avatar_url || null,
+              avatar_url: profileMap.get(comment.user_id)?.avatar_url || null,
             }));
           return {
             id: post.id,
             text: post.content,
+            visibility: post.visibility || "public",
             user_id: post.user_id,
             author: displayAuthor(post.user_id, post.author),
-            avatar_url:
-              profileMap.get(post.user_id)?.avatar_url || null,
+            avatar_url: profileMap.get(post.user_id)?.avatar_url || null,
             date: new Date(post.created_at).toLocaleString("tr-TR"),
             likes: postLikes.length,
-            liked: postLikes.some(
-              (like) => like.user_id === user.id
-            ),
+            liked: postLikes.some((like) => like.user_id === user.id),
             comments: postComments,
           };
         });
@@ -1721,9 +1673,7 @@ export default function App() {
         console.error("Gönderiler yüklenemedi:", error);
         setMessage("Gönderiler yüklenemedi: " + error.message);
       } finally {
-        if (active) {
-          setPostsLoading(false);
-        }
+        if (active) setPostsLoading(false);
       }
     }
     loadPosts();
@@ -1802,17 +1752,14 @@ export default function App() {
     setLoading(true);
     setMessage("");
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(
-        email,
-        {
-          redirectTo: window.location.origin,
-        }
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin,
+      });
+      setMessage(
+        error
+          ? error.message
+          : "Şifre yenileme bağlantısı e-posta adresinize gönderildi."
       );
-      if (error) {
-        setMessage(error.message);
-      } else {
-        setMessage("Şifre yenileme bağlantısı e-posta adresinize gönderildi.");
-      }
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -1840,7 +1787,9 @@ export default function App() {
       setNewPassword("");
       setConfirmNewPassword("");
       setIsResettingPassword(false);
-      setMessage("Şifreniz başarıyla güncellendi. Yeni şifrenizle giriş yapabilirsiniz.");
+      setMessage(
+        "Şifreniz başarıyla güncellendi. Yeni şifrenizle giriş yapabilirsiniz."
+      );
     } catch (error) {
       setMessage(error.message || "Şifre güncellenemedi.");
     } finally {
@@ -1926,9 +1875,7 @@ export default function App() {
       if (error) throw error;
       setPosts((prev) =>
         prev.map((post) =>
-          post.id === postId
-            ? { ...post, text: data.content }
-            : post
+          post.id === postId ? { ...post, text: data.content } : post
         )
       );
       setEditingPost(null);
@@ -1988,9 +1935,7 @@ export default function App() {
           post.id === postId
             ? {
                 ...post,
-                comments: post.comments.filter(
-                  (c) => c.id !== commentId
-                ),
+                comments: post.comments.filter((c) => c.id !== commentId),
               }
             : post
         )
@@ -2022,10 +1967,7 @@ export default function App() {
       } else {
         const { error } = await supabase
           .from("likes")
-          .insert({
-            post_id: postId,
-            user_id: user.id,
-          });
+          .insert({ post_id: postId, user_id: user.id });
         if (error) throw error;
       }
       const { data: likes, error: likesError } = await supabase
@@ -2072,10 +2014,7 @@ export default function App() {
           post.id === postId
             ? {
                 ...post,
-                comments: [
-                  ...post.comments,
-                  { ...data, author: getAuthor() },
-                ],
+                comments: [...post.comments, { ...data, author: getAuthor() }],
               }
             : post
         )
@@ -2087,6 +2026,27 @@ export default function App() {
     } finally {
       setBusyComments((prev) => ({ ...prev, [postId]: false }));
     }
+  }
+
+  function renderFriendRequestActions(personId) {
+    return (
+      <div style={FRIEND_ACTION_ROW_STYLE}>
+        <button
+          type="button"
+          style={ACCEPT_BTN_STYLE}
+          onClick={() => respondFriendRequest(personId, "accepted")}
+        >
+          ✅ Kabul Et
+        </button>
+        <button
+          type="button"
+          style={REJECT_BTN_STYLE}
+          onClick={() => respondFriendRequest(personId, "rejected")}
+        >
+          ❌ Reddet
+        </button>
+      </div>
+    );
   }
 
   function renderPost(post) {
@@ -2211,7 +2171,7 @@ export default function App() {
             disabled={!!busyLikes[post.id]}
           >
             {post.liked ? "❤️ Beğenildi" : "🤍 Beğen"} ({post.likes})
-            </button>
+          </button>
           <button
             type="button"
             onClick={() =>
@@ -2255,9 +2215,7 @@ export default function App() {
                   )}
                 </div>
               ))}
-              {post.comments.length === 0 && (
-                <p>Henüz yorum yapılmamış.</p>
-              )}
+              {post.comments.length === 0 && <p>Henüz yorum yapılmamış.</p>}
             </div>
             <form
               onSubmit={(e) => {
@@ -2280,8 +2238,7 @@ export default function App() {
               <button
                 type="submit"
                 disabled={
-                  !commentTexts[post.id]?.trim() ||
-                  !!busyComments[post.id]
+                  !commentTexts[post.id]?.trim() || !!busyComments[post.id]
                 }
               >
                 {busyComments[post.id] ? "Gönderiliyor..." : "Gönder"}
@@ -2299,11 +2256,9 @@ export default function App() {
 
   const visiblePosts = posts.filter((post) => {
     const isFriendsOnly = post.visibility === "friends";
-
     if (feedTab === "community") {
       return !isFriendsOnly || isFriendOrSelf(post);
     }
-
     return isFriendOrSelf(post);
   });
 
@@ -2365,11 +2320,15 @@ export default function App() {
               ✕ Kapat
             </button>
           </div>
-
-          <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
+          <p
+            style={{
+              color: "#547b65",
+              fontWeight: "bold",
+              marginBottom: "14px",
+            }}
+          >
             {activeVillageModal.district} / {activeVillageModal.province}
           </p>
-
           <p
             style={{
               lineHeight: "1.8",
@@ -2380,7 +2339,6 @@ export default function App() {
           >
             {activeVillageModal.summary}
           </p>
-
           {activeVillageModal.source && (
             <p
               style={{
@@ -2456,11 +2414,15 @@ export default function App() {
               ✕ Kapat
             </button>
           </div>
-
-          <p style={{ color: "#547b65", fontWeight: "bold", marginBottom: "14px" }}>
+          <p
+            style={{
+              color: "#547b65",
+              fontWeight: "bold",
+              marginBottom: "14px",
+            }}
+          >
             {activeCultureModal.description}
           </p>
-
           {activeCultureModal.image && (
             <img
               src={encodeURI(activeCultureModal.image)}
@@ -2474,7 +2436,6 @@ export default function App() {
               }}
             />
           )}
-
           <p
             style={{
               lineHeight: "1.8",
@@ -2485,7 +2446,6 @@ export default function App() {
           >
             {activeCultureModal.summary}
           </p>
-
           {activeCultureModal.source && (
             <p
               style={{
@@ -2503,234 +2463,91 @@ export default function App() {
       </div>
     );
 
+  const renderModalShell = (isOpen, maxWidth, children) =>
+    isOpen && (
+      <div
+        onClick={closePublicModal}
+        style={{
+          position: "fixed",
+          inset: 0,
+          background: "rgba(0, 0, 0, 0.7)",
+          zIndex: 9999,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: "20px",
+        }}
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            position: "relative",
+            background: "#fff",
+            width: "100%",
+            maxWidth,
+            maxHeight: "85vh",
+            overflowY: "auto",
+            borderRadius: "16px",
+            padding: "30px",
+            boxSizing: "border-box",
+          }}
+        >
+          <button
+            type="button"
+            onClick={closePublicModal}
+            style={{
+              position: "sticky",
+              top: 0,
+              float: "right",
+              background: "#c62828",
+              color: "#fff",
+              border: "none",
+              borderRadius: "8px",
+              padding: "9px 15px",
+              cursor: "pointer",
+              fontWeight: "bold",
+              zIndex: 2,
+            }}
+          >
+            ✕ Kapat
+          </button>
+          {children}
+        </div>
+      </div>
+    );
+
   const renderPublicModals = () => (
     <>
-      {showAbout && (
-        <div
-          onClick={closePublicModal}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0, 0, 0, 0.7)",
-            zIndex: 9999,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "20px",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              position: "relative",
-              background: "#fff",
-              width: "100%",
-              maxWidth: "850px",
-              maxHeight: "85vh",
-              overflowY: "auto",
-              borderRadius: "16px",
-              padding: "30px",
-              boxSizing: "border-box",
-            }}
-          >
-            <button
-              type="button"
-              onClick={closePublicModal}
-              style={{
-                position: "sticky",
-                top: 0,
-                float: "right",
-                background: "#c62828",
-                color: "#fff",
-                border: "none",
-                borderRadius: "8px",
-                padding: "9px 15px",
-                cursor: "pointer",
-                fontWeight: "bold",
-                zIndex: 2,
-              }}
-            >
-              ✕ Kapat
-            </button>
-            {hakkimizdaIcerigi}
+      {renderModalShell(showAbout, "850px", hakkimizdaIcerigi)}
+      {renderModalShell(showCulture, "850px", kulturumuzIcerigi)}
+      {renderModalShell(showContact, "850px", iletisimIcerigi)}
+      {renderModalShell(
+        showVillages,
+        "1000px",
+        <>
+          <h2>Köylerimiz</h2>
+          <p>
+            Köylerimizi keşfedin, kültürümüzü ve ortak değerlerimizi yaşatın.
+          </p>
+          {villageNoticeBox}
+          <div className="koyler-grid">
+            {VILLAGES_DATA.map((village, index) => (
+              <div
+                className="koy-card"
+                key={index}
+                onClick={() => openVillageDetail(village)}
+              >
+                <div className="koy-card-image">📷</div>
+                <h3>{village.name}</h3>
+                <p>
+                  {village.district} / {village.province}
+                </p>
+                <span>Köyü İncele →</span>
+              </div>
+            ))}
           </div>
-        </div>
+        </>
       )}
-
-      {showCulture && (
-        <div
-          onClick={closePublicModal}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0, 0, 0, 0.7)",
-            zIndex: 9999,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "20px",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              position: "relative",
-              background: "#fff",
-              width: "100%",
-              maxWidth: "850px",
-              maxHeight: "85vh",
-              overflowY: "auto",
-              borderRadius: "16px",
-              padding: "30px",
-              boxSizing: "border-box",
-            }}
-          >
-            <button
-              type="button"
-              onClick={closePublicModal}
-              style={{
-                position: "sticky",
-                top: 0,
-                float: "right",
-                background: "#c62828",
-                color: "#fff",
-                border: "none",
-                borderRadius: "8px",
-                padding: "9px 15px",
-                cursor: "pointer",
-                fontWeight: "bold",
-                zIndex: 2,
-              }}
-            >
-              ✕ Kapat
-            </button>
-            {kulturumuzIcerigi}
-          </div>
-        </div>
-      )}
-
-      {showContact && (
-        <div
-          onClick={closePublicModal}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0, 0, 0, 0.7)",
-            zIndex: 9999,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "20px",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              position: "relative",
-              background: "#fff",
-              width: "100%",
-              maxWidth: "850px",
-              maxHeight: "85vh",
-              overflowY: "auto",
-              borderRadius: "16px",
-              padding: "30px",
-              boxSizing: "border-box",
-            }}
-          >
-            <button
-              type="button"
-              onClick={closePublicModal}
-              style={{
-                position: "sticky",
-                top: 0,
-                float: "right",
-                background: "#c62828",
-                color: "#fff",
-                border: "none",
-                borderRadius: "8px",
-                padding: "9px 15px",
-                cursor: "pointer",
-                fontWeight: "bold",
-                zIndex: 2,
-              }}
-            >
-              ✕ Kapat
-            </button>
-            {iletisimIcerigi}
-          </div>
-        </div>
-      )}
-
-      {showVillages && (
-        <div
-          onClick={closePublicModal}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(0, 0, 0, 0.7)",
-            zIndex: 9999,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: "20px",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              position: "relative",
-              background: "#fff",
-              width: "100%",
-              maxWidth: "1000px",
-              maxHeight: "85vh",
-              overflowY: "auto",
-              borderRadius: "16px",
-              padding: "30px",
-              boxSizing: "border-box",
-            }}
-          >
-            <button
-              type="button"
-              onClick={closePublicModal}
-              style={{
-                position: "sticky",
-                top: 0,
-                float: "right",
-                background: "#c62828",
-                color: "#fff",
-                border: "none",
-                borderRadius: "8px",
-                padding: "9px 15px",
-                cursor: "pointer",
-                fontWeight: "bold",
-                zIndex: 2,
-              }}
-            >
-              ✕ Kapat
-            </button>
-            <h2>Köylerimiz</h2>
-            <p>
-              Köylerimizi keşfedin, kültürümüzü ve ortak değerlerimizi yaşatın.
-            </p>
-            {villageNoticeBox}
-            <div className="koyler-grid">
-              {VILLAGES_DATA.map((village, index) => (
-                <div
-                  className="koy-card"
-                  key={index}
-                  onClick={() => openVillageDetail(village)}
-                >
-                  <div className="koy-card-image">📷</div>
-                  <h3>{village.name}</h3>
-                  <p>{village.district} / {village.province}</p>
-                  <span>Köyü İncele →</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
       {renderVillageModal()}
       {renderCultureModal()}
     </>
@@ -2753,11 +2570,7 @@ export default function App() {
             <img
               src="/cecen-logo.png.png"
               alt="ÇEÇEN DASKÜP"
-              style={{
-                width: "100px",
-                height: "100px",
-                objectFit: "contain",
-              }}
+              style={{ width: "100px", height: "100px", objectFit: "contain" }}
             />
           </div>
           <h2>Yeni Şifre Belirle</h2>
@@ -2781,17 +2594,11 @@ export default function App() {
               minLength={6}
               required
             />
-            <button
-              type="submit"
-              disabled={loading}
-              className="auth-submit"
-            >
+            <button type="submit" disabled={loading} className="auth-submit">
               {loading ? "Kaydediliyor..." : "YENİ ŞİFREMİ KAYDET"}
             </button>
           </form>
-          {message && (
-            <p className="auth-message">{message}</p>
-          )}
+          {message && <p className="auth-message">{message}</p>}
         </div>
       </section>
     );
@@ -2813,7 +2620,7 @@ export default function App() {
             </div>
           </div>
           <div className="social-header-motif" aria-hidden="true">
-            ◈  ✦  ◈  ✦  ◈
+            ◈ ✦ ◈ ✦ ◈
           </div>
         </header>
 
@@ -2824,10 +2631,8 @@ export default function App() {
             <div className="member-info">
               <div className="member-avatar">🐺</div>
               <strong>
-                {profile?.first_name ||
-                  user.user_metadata?.first_name || "Üye"}{" "}
-                {profile?.last_name ||
-                  user.user_metadata?.last_name || ""}
+                {profile?.first_name || user.user_metadata?.first_name || "Üye"}{" "}
+                {profile?.last_name || user.user_metadata?.last_name || ""}
               </strong>
               <small>@{getUsername() || "üye"}</small>
               <small>{user.email}</small>
@@ -2836,16 +2641,12 @@ export default function App() {
             {MENU_ITEMS.map((item, index) => (
               <React.Fragment key={item.name}>
                 {index === 7 && (
-                  <h3 className="menu-section-title">
-                    DİĞER BÖLÜMLER
-                  </h3>
+                  <h3 className="menu-section-title">DİĞER BÖLÜMLER</h3>
                 )}
                 <button
                   type="button"
                   className={
-                    activePage === item.name
-                      ? "side-link active"
-                      : "side-link"
+                    activePage === item.name ? "side-link active" : "side-link"
                   }
                   onClick={async () => {
                     if (item.name === "Kültürümüz") {
@@ -2939,19 +2740,21 @@ export default function App() {
               🚪 Çıkış Yap
             </button>
           </aside>
+
           <main className="social-main">
             <div className="social-welcome">
               <h2>
                 Hoş geldin,{" "}
                 {profile?.first_name ||
                   user.user_metadata?.first_name ||
-                  "ÇEÇEN DASKÜP üyesi"}! 🐺
+                  "ÇEÇEN DASKÜP üyesi"}
+                ! 🐺
               </h2>
               <p>
-                ÇEÇEN DASKÜP ailesine hoş geldin.
-                Birlikte daha güçlüyüz!
+                ÇEÇEN DASKÜP ailesine hoş geldin. Birlikte daha güçlüyüz!
               </p>
             </div>
+
             {friendRequestNotice && (
               <div
                 style={{
@@ -2978,6 +2781,7 @@ export default function App() {
                 </button>
               </div>
             )}
+
             {activePage === "Akış" && (
               <div className="feed">
                 <div className="feed-tabs-bar">
@@ -3004,6 +2808,74 @@ export default function App() {
                 </div>
 
                 <form onSubmit={createPost} className="composer-card">
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      borderRadius: "999px",
+                      border: "1.5px solid #dce5de",
+                      overflow: "hidden",
+                      background: "#f1f5f2",
+                      padding: "3px",
+                      marginBottom: "12px",
+                      gap: "4px",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setPostVisibility("public")}
+                      style={{
+                        padding: "8px 16px",
+                        borderRadius: "999px",
+                        border:
+                          postVisibility === "public"
+                            ? "1.5px solid #173b2b"
+                            : "1.5px solid transparent",
+                        background:
+                          postVisibility === "public"
+                            ? "#ffffff"
+                            : "transparent",
+                        color:
+                          postVisibility === "public" ? "#173b2b" : "#6b7b72",
+                        fontWeight: postVisibility === "public" ? 700 : 500,
+                        fontSize: "0.86rem",
+                        cursor: "pointer",
+                        boxShadow:
+                          postVisibility === "public"
+                            ? "0 1px 4px rgba(0,0,0,0.08)"
+                            : "none",
+                        transition: "all 0.2s ease",
+                      }}
+                    >
+                      🌍 Herkese Açık
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setPostVisibility("friends")}
+                      style={{
+                        padding: "8px 16px",
+                        borderRadius: "999px",
+                        border: "1.5px solid transparent",
+                        background:
+                          postVisibility === "friends"
+                            ? "#173b2b"
+                            : "transparent",
+                        color:
+                          postVisibility === "friends" ? "#ffffff" : "#6b7b72",
+                        fontWeight: postVisibility === "friends" ? 700 : 500,
+                        fontSize: "0.86rem",
+                        cursor: "pointer",
+                        boxShadow:
+                          postVisibility === "friends"
+                            ? "0 1px 4px rgba(23, 59, 43, 0.25)"
+                            : "none",
+                        transition: "all 0.2s ease",
+                      }}
+                    >
+                      👥 Sadece Arkadaşlarım
+                    </button>
+                  </div>
+
                   <h3>🐺 Aklından neler geçiyor?</h3>
                   <textarea
                     value={postText}
@@ -3013,26 +2885,6 @@ export default function App() {
                     required
                   />
                   <div className="composer-footer">
-                    <select
-                      value={postVisibility}
-                      onChange={(e) => setPostVisibility(e.target.value)}
-                      aria-label="Paylaşım görünürlüğü"
-                      style={{
-                        padding: "9px 12px",
-                        borderRadius: "999px",
-                        border: "1.5px solid #dce5de",
-                        background: "#f7faf8",
-                        color: "#173b2b",
-                        fontWeight: 600,
-                        fontSize: "0.88rem",
-                        outline: "none",
-                        cursor: "pointer",
-                      }}
-                    >
-                      <option value="public">🌍 Herkese Açık</option>
-                      <option value="friends">👥 Sadece Arkadaşlarım</option>
-                    </select>
-
                     <button
                       type="submit"
                       disabled={loading || !postText.trim()}
@@ -3080,18 +2932,14 @@ export default function App() {
                           className="profile-avatar-image"
                         />
                       ) : (
-                        <div className="profile-avatar-placeholder">
-                          🐺
-                        </div>
+                        <div className="profile-avatar-placeholder">🐺</div>
                       )}
                     </div>
                     <h2>
                       {profile?.first_name || user.user_metadata?.first_name}{" "}
                       {profile?.last_name || user.user_metadata?.last_name}
                     </h2>
-                    <p className="profile-username">
-                      @{getUsername()}
-                    </p>
+                    <p className="profile-username">@{getUsername()}</p>
                   </div>
                   <div className="avatar-controls">
                     <input
@@ -3125,11 +2973,13 @@ export default function App() {
                 </div>
                 <div className="feed">
                   <h3>📢 Paylaşımlarım</h3>
-                  {posts.filter((p) => p.user_id === user.id).length === 0
-                    ? <p>Henüz bir paylaşım yapmadınız.</p>
-                    : posts
-                        .filter((p) => p.user_id === user.id)
-                        .map(renderPost)}
+                  {posts.filter((p) => p.user_id === user.id).length === 0 ? (
+                    <p>Henüz bir paylaşım yapmadınız.</p>
+                  ) : (
+                    posts
+                      .filter((p) => p.user_id === user.id)
+                      .map(renderPost)
+                  )}
                 </div>
               </div>
             )}
@@ -3172,15 +3022,12 @@ export default function App() {
                     </div>
                     <div className="feed">
                       <h3>📢 Gönderileri</h3>
-                      {posts.filter(
-                        (post) => post.user_id === viewedProfile.id
-                      ).length === 0 ? (
+                      {posts.filter((post) => post.user_id === viewedProfile.id)
+                        .length === 0 ? (
                         <p>Bu kullanıcının henüz gönderisi bulunmuyor.</p>
                       ) : (
                         posts
-                          .filter(
-                            (post) => post.user_id === viewedProfile.id
-                          )
+                          .filter((post) => post.user_id === viewedProfile.id)
                           .map(renderPost)
                       )}
                     </div>
@@ -3255,14 +3102,15 @@ export default function App() {
                     <div className="dm-thread-header">
                       <div>
                         <h3 style={{ margin: 0 }}>
-                          💬 {selectedFriend.first_name}{" "}
-                          {selectedFriend.last_name}
+                          💬 {selectedFriend.first_name} {selectedFriend.last_name}
                         </h3>
                         <small style={{ color: "#68746c" }}>
                           @{selectedFriend.username}
                         </small>
                       </div>
-                      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                      <div
+                        style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}
+                      >
                         <button
                           type="button"
                           className="dm-delete-box-btn"
@@ -3272,7 +3120,9 @@ export default function App() {
                         </button>
                         <button
                           type="button"
-                          className={`dm-toggle-delete-btn ${deleteMode ? "active" : ""}`}
+                          className={`dm-toggle-delete-btn ${
+                            deleteMode ? "active" : ""
+                          }`}
                           onClick={() => setDeleteMode((prev) => !prev)}
                         >
                           {deleteMode ? "✕ İptal" : "✂️ Mesajı Sil"}
@@ -3302,9 +3152,15 @@ export default function App() {
                           return (
                             <div
                               key={msg.id}
-                              className={`dm-message-row ${isMine ? "mine" : "theirs"}`}
+                              className={`dm-message-row ${
+                                isMine ? "mine" : "theirs"
+                              }`}
                             >
-                              <div className={`dm-bubble ${isMine ? "mine" : "theirs"}`}>
+                              <div
+                                className={`dm-bubble ${
+                                  isMine ? "mine" : "theirs"
+                                }`}
+                              >
                                 <p>{msg.content}</p>
                                 <div className="msg-meta-row">
                                   <small>
@@ -3329,7 +3185,9 @@ export default function App() {
                                     <button
                                       type="button"
                                       className="dm-action-btn danger"
-                                      onClick={() => deleteMessageForEveryone(msg)}
+                                      onClick={() =>
+                                        deleteMessageForEveryone(msg)
+                                      }
                                     >
                                       Herkesten sil
                                     </button>
@@ -3444,7 +3302,7 @@ export default function App() {
                           display: "flex",
                           justifyContent: "space-between",
                           alignItems: "center",
-                          gap: "10px",
+                          gap: "12px",
                           flexWrap: "wrap",
                         }}
                       >
@@ -3482,6 +3340,17 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => removeFriend(friend.id)}
+                          style={{
+                            padding: "9px 16px",
+                            borderRadius: "999px",
+                            border: "1.5px solid #f0c2c2",
+                            background: "#fff5f5",
+                            color: "#b42318",
+                            fontWeight: 600,
+                            fontSize: "0.88rem",
+                            cursor: "pointer",
+                            transition: "all 0.2s ease",
+                          }}
                         >
                           🗑️ Arkadaşı Sil
                         </button>
@@ -3495,28 +3364,13 @@ export default function App() {
                   {incomingProfiles.length === 0 ? (
                     <p>Bekleyen arkadaşlık isteğiniz yok.</p>
                   ) : (
-                    incomingProfiles.map((profile) => (
-                      <div className="comment-item" key={profile.id}>
+                    incomingProfiles.map((person) => (
+                      <div className="comment-item" key={person.id}>
                         <strong>
-                          {profile.first_name} {profile.last_name}
+                          {person.first_name} {person.last_name}
                         </strong>
-                        <p>@{profile.username}</p>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            respondFriendRequest(profile.id, "accepted")
-                          }
-                        >
-                          ✅ Kabul Et
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            respondFriendRequest(profile.id, "rejected")
-                          }
-                        >
-                          ❌ Reddet
-                        </button>
+                        <p>@{person.username}</p>
+                        {renderFriendRequestActions(person.id)}
                       </div>
                     ))
                   )}
@@ -3526,8 +3380,7 @@ export default function App() {
                   <h3>📨 Gönderdiğim İstekler</h3>
                   {friendships.filter(
                     (item) =>
-                      item.requester_id === user.id &&
-                      item.status === "pending"
+                      item.requester_id === user.id && item.status === "pending"
                   ).length === 0 ? (
                     <p>Bekleyen gönderilmiş isteğiniz yok.</p>
                   ) : (
@@ -3577,8 +3430,8 @@ export default function App() {
                   >
                     <h4>🖥️ Tarayıcı Bildirimleri</h4>
                     <p>
-                      Arkadaşlık istekleri geldiğinde tarayıcından
-                      bildirim almak için izin verebilirsin.
+                      Arkadaşlık istekleri geldiğinde tarayıcından bildirim almak
+                      için izin verebilirsin.
                     </p>
                     {notificationPermission === "granted" ? (
                       <p style={{ color: "green" }}>
@@ -3586,8 +3439,8 @@ export default function App() {
                       </p>
                     ) : notificationPermission === "denied" ? (
                       <p>
-                        Tarayıcı bildirimleri engellenmiş.
-                        Tarayıcı ayarlarından izin vermen gerekiyor.
+                        Tarayıcı bildirimleri engellenmiş. Tarayıcı
+                        ayarlarından izin vermen gerekiyor.
                       </p>
                     ) : notificationPermission === "unsupported" ? (
                       <p>Bu tarayıcı bildirimleri desteklemiyor.</p>
@@ -3605,37 +3458,19 @@ export default function App() {
                     <p>Şu anda yeni bir arkadaşlık isteğin yok. 🐺</p>
                   ) : (
                     incomingProfiles.map((person) => (
-                      <div
-                        className="comment-item"
-                        key={person.id}
-                      >
+                      <div className="comment-item" key={person.id}>
                         <strong>
                           {person.first_name} {person.last_name}
                         </strong>
                         <p>@{person.username}</p>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            respondFriendRequest(person.id, "accepted")
-                          }
-                        >
-                          ✅ Kabul Et
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            respondFriendRequest(person.id, "rejected")
-                          }
-                        >
-                          ❌ Reddet
-                        </button>
+                        {renderFriendRequestActions(person.id)}
                       </div>
                     ))
                   )}
                   <button
                     type="button"
                     onClick={() => setActivePage("Arkadaşlar")}
-                    style={{ marginTop: "15px" }}
+                    style={GO_FRIENDS_BTN_STYLE}
                   >
                     👥 Arkadaşlar Sayfasına Git
                   </button>
@@ -3656,210 +3491,13 @@ export default function App() {
                   <div>🐺</div>
                   <h2>{activePage}</h2>
                   <p>Bu bölüm üzerinde çalışıyoruz.</p>
-                  <button
-                    type="button"
-                    onClick={() => setActivePage("Akış")}
-                  >
+                  <button type="button" onClick={() => setActivePage("Akış")}>
                     Ana Akışa Dön
                   </button>
                 </div>
               )}
-            {message && (
-              <p className="auth-message">{message}</p>
-            )}
+            {message && <p className="auth-message">{message}</p>}
           </main>
-          <button
-            type="button"
-            className="chat-panel-toggle"
-            onClick={() => setChatPanelOpen((prev) => !prev)}
-          >
-            💬 Sohbet
-            {unreadCount > 0 && (
-              <span className="chat-toggle-badge">
-                {unreadCount > 99 ? "99+" : unreadCount}
-              </span>
-            )}
-          </button>
-          <aside
-            className={`social-right chat-panel ${
-              chatPanelOpen ? "chat-panel-open" : "chat-panel-closed"
-            }`}
-          >
-            <div className="chat-panel-header">
-              <div>
-                <small>Arkadaşların</small>
-              </div>
-              <button
-                type="button"
-                onClick={() => setChatPanelOpen(false)}
-                aria-label="Sohbet panelini kapat"
-              >
-                ✕
-              </button>
-            </div>
-            {selectedFriend ? (
-              <div className="chat-panel-conversation">
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "6px",
-                    flexWrap: "wrap",
-                  }}
-                >
-                  <button
-                    type="button"
-                    className="chat-back-button"
-                    onClick={() => {
-                      setSelectedFriend(null);
-                      setMessages([]);
-                      setDeleteMode(false);
-                    }}
-                  >
-                    ← Arkadaşlar
-                  </button>
-                  <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-                    <button
-                      type="button"
-                      className="dm-delete-box-btn"
-                      onClick={() => deleteConversation(selectedFriend.id)}
-                    >
-                      🗑️ Kutuyu Sil
-                    </button>
-                    <button
-                      type="button"
-                      className={`dm-toggle-delete-btn ${deleteMode ? "active" : ""}`}
-                      onClick={() => setDeleteMode((prev) => !prev)}
-                    >
-                      {deleteMode ? "✕ İptal" : "✂️ Mesajı Sil"}
-                    </button>
-                  </div>
-                </div>
-                <div className="chat-friend-heading">
-                  <strong>
-                    {selectedFriend.first_name} {selectedFriend.last_name}
-                  </strong>
-                  <small>@{selectedFriend.username}</small>
-                </div>
-                <div className="chat-panel-messages">
-                  {messagesLoading ? (
-                    <p>Mesajlar yükleniyor...</p>
-                  ) : messages.length === 0 ? (
-                    <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
-                  ) : (
-                    messages.map((msg) => {
-                      const isMine = msg.sender_id === user.id;
-                      return (
-                        <div
-                          key={msg.id}
-                          className={`dm-message-row ${isMine ? "mine" : "theirs"}`}
-                        >
-                          <div
-                            className={
-                              isMine
-                                ? "chat-message mine"
-                                : "chat-message theirs"
-                            }
-                          >
-                            <p>{msg.content}</p>
-                            <small>
-                              {new Date(msg.created_at).toLocaleTimeString(
-                                "tr-TR",
-                                { hour: "2-digit", minute: "2-digit" }
-                              )}
-                              {isMine && msg.read_at ? " ✓✓" : ""}
-                            </small>
-                          </div>
-                          {deleteMode && (
-                            <div className="dm-message-actions">
-                              <button
-                                type="button"
-                                className="dm-action-btn"
-                                onClick={() => deleteMessageForMe(msg)}
-                              >
-                                Kendinden sil
-                              </button>
-                              {isMine && (
-                                <button
-                                  type="button"
-                                  className="dm-action-btn danger"
-                                  onClick={() => deleteMessageForEveryone(msg)}
-                                >
-                                  Herkesten sil
-                                </button>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })
-                  )}
-                </div>
-                <form
-                  className="chat-panel-form"
-                  onSubmit={sendMessage}
-                >
-                  <input
-                    type="text"
-                    placeholder="Mesajını yaz..."
-                    value={messageText}
-                    onChange={(e) => setMessageText(e.target.value)}
-                    onFocus={(e) => {
-                      setTimeout(() => {
-                        e.target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-                      }, 250);
-                    }}
-                  />
-                  <button
-                    type="submit"
-                    disabled={sendingMessage || !messageText.trim()}
-                  >
-                    {sendingMessage ? "..." : "➤"}
-                  </button>
-                </form>
-              </div>
-            ) : (
-              <div className="chat-panel-friends">
-                {friendProfiles.length === 0 ? (
-                  <p>Henüz arkadaşın bulunmuyor.</p>
-                ) : (
-                  friendProfiles.map((friend) => (
-                    <button
-                      type="button"
-                      className="chat-friend-item"
-                      key={friend.id}
-                      onClick={() => {
-                        setSelectedFriend(friend);
-                        setMessages([]);
-                        setDeleteMode(false);
-                        loadMessages(friend.id);
-                      }}
-                    >
-                      <span className="chat-friend-avatar">🐺</span>
-                      <span className="chat-friend-info">
-                        <strong>
-                          {friend.first_name} {friend.last_name}
-                        </strong>
-                        <small>
-                          {isOnline(friend.last_seen_at)
-                            ? "🟢 Çevrimiçi"
-                            : "⚪ " + formatLastSeen(friend.last_seen_at)}
-                        </small>
-                      </span>
-                      {unreadBySender[friend.id] > 0 && (
-                        <span className="chat-unread-badge">
-                          {unreadBySender[friend.id] > 99
-                            ? "99+"
-                            : unreadBySender[friend.id]}
-                        </span>
-                      )}
-                    </button>
-                  ))
-                )}
-              </div>
-            )}
-          </aside>
         </div>
       </div>
     );
@@ -3964,7 +3602,7 @@ export default function App() {
         <section
           className="daskup-hero"
           style={{
-            backgroundImage: `linear-gradient(180deg, rgba(7, 29, 16, 0.35) 0%, rgba(7, 29, 16, 0.88) 100%), url("${HERO_IMAGES.banner}")`,
+            backgroundImage: `linear-gradient(180deg, rgba(7, 29, 16, 0.35) 0%, rgba(7, 29, 16, 0.88) 100%), url("${HERO_BANNER}")`,
           }}
         >
           <div className="daskup-hero-grid">
@@ -3982,9 +3620,7 @@ export default function App() {
 
             <div id="uyelik" className="auth-card daskup-hero-auth">
               <div className="auth-icon">🐺</div>
-              <h2>
-                {mode === "login" ? "Hoş Geldiniz" : "Aramıza Katıl"}
-              </h2>
+              <h2>{mode === "login" ? "Hoş Geldiniz" : "Aramıza Katıl"}</h2>
               <p className="auth-description">
                 {mode === "login"
                   ? "Hesabınıza giriş yaparak topluluğumuza katılın."
@@ -4013,8 +3649,7 @@ export default function App() {
                       value={username}
                       onChange={(e) =>
                         setUsername(
-                          e.target.value.toLowerCase()
-                            .replace(/[^a-z0-9_]/g, "")
+                          e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, "")
                         )
                       }
                       minLength={3}
@@ -4022,8 +3657,8 @@ export default function App() {
                       required
                     />
                     <small>
-                      Kullanıcı adınız size özel olacaktır.
-                      İngilizce harf, rakam ve alt çizgi kullanabilirsiniz.
+                      Kullanıcı adınız size özel olacaktır. İngilizce harf, rakam ve
+                      alt çizgi kullanabilirsiniz.
                     </small>
                   </>
                 )}
@@ -4062,27 +3697,21 @@ export default function App() {
                     />
                     <button
                       type="button"
-                      onClick={() =>
-                        setShowConfirmPassword((prev) => !prev)
-                      }
+                      onClick={() => setShowConfirmPassword((prev) => !prev)}
                     >
                       {showConfirmPassword ? "🙈" : "👁️"}
                     </button>
                   </div>
                 )}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="auth-submit"
-                >
+                <button type="submit" disabled={loading} className="auth-submit">
                   {loading
                     ? "İşleniyor..."
-                    : mode === "login" ? "GİRİŞ YAP" : "ÜYE OL"}
+                    : mode === "login"
+                      ? "GİRİŞ YAP"
+                      : "ÜYE OL"}
                 </button>
               </form>
-              {message && (
-                <p className="auth-message">{message}</p>
-              )}
+              {message && <p className="auth-message">{message}</p>}
               <div className="auth-switch">
                 {mode === "login"
                   ? "Henüz üye değil misiniz?"
@@ -4116,17 +3745,23 @@ export default function App() {
           <div className="daskup-photo-cards daskup-photo-cards--three">
             <div
               className="daskup-photo-card"
-              style={{ backgroundImage: `url("${encodeURI("/cecendansı.webp")}")` }}
+              style={{
+                backgroundImage: `url("${encodeURI("/cecendansı.webp")}")`,
+              }}
               aria-label="Çeçen halk dansı"
             />
             <div
               className="daskup-photo-card"
-              style={{ backgroundImage: `url("${encodeURI("/manzara.webp")}")` }}
+              style={{
+                backgroundImage: `url("${encodeURI("/manzara.webp")}")`,
+              }}
               aria-label="Kafkas dağları ve manzara"
             />
             <div
               className="daskup-photo-card"
-              style={{ backgroundImage: `url("${encodeURI("/seyhşamil.webp")}")` }}
+              style={{
+                backgroundImage: `url("${encodeURI("/seyhşamil.webp")}")`,
+              }}
               aria-label="Şeyh Şamil, kurt ve Çeçen bayrağı"
             />
           </div>
