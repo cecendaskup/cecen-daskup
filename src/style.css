@@ -1715,6 +1715,14 @@ nav a:hover {
   }
 }
 
+@media (max-width: 640px) {
+  .profile-actions-column {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+  }
+}
+
 @media (max-width: 768px) {
   .social-layout {
     padding-right: 16px !important;
