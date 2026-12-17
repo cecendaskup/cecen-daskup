@@ -445,6 +445,10 @@ export default function App() {
   const [showContact, setShowContact] = useState(false);
   const [showVillages, setShowVillages] = useState(false);
   const [deleteMode, setDeleteMode] = useState(false);
+  const [dockOpen, setDockOpen] = useState(false);
+  const [dockDeleteMode, setDockDeleteMode] = useState(false);
+  const [dockMessageText, setDockMessageText] = useState("");
+  const [dockSending, setDockSending] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -1128,6 +1132,7 @@ export default function App() {
       setMessages([]);
       setSelectedFriend(null);
       setDeleteMode(false);
+      setDockDeleteMode(false);
       await fetchUnreadCount();
       await fetchUnreadBySender();
       setMessage("Mesaj kutusu silindi.");
@@ -1179,13 +1184,9 @@ export default function App() {
     setMessages((prev) => prev.filter((item) => item.id !== msg.id));
   };
 
-  const sendMessage = async (e) => {
-    e.preventDefault();
-    if (!user || !selectedFriend || !messageText.trim() || sendingMessage) {
-      return;
-    }
-    setSendingMessage(true);
-    const plainContent = messageText.trim();
+  async function dispatchDirectMessage(rawText) {
+    if (!user || !selectedFriend || !rawText.trim()) return false;
+    const plainContent = rawText.trim();
 
     let payloadToInsert = {
       sender_id: user.id,
@@ -1214,8 +1215,7 @@ export default function App() {
       } catch (err) {
         console.error("Mesaj şifrelenemedi:", err);
         setMessage("Mesaj şifrelenirken bir hata oluştu.");
-        setSendingMessage(false);
-        return;
+        return false;
       }
     }
 
@@ -1227,11 +1227,37 @@ export default function App() {
 
     if (error) {
       setMessage("Mesaj gönderilemedi: " + error.message);
-    } else {
-      setMessages((prev) => [...prev, { ...data, content: plainContent }]);
+      return false;
+    }
+
+    setMessages((prev) => [...prev, { ...data, content: plainContent }]);
+    return true;
+  }
+
+  const sendMessage = async (e) => {
+    e.preventDefault();
+    if (!user || !selectedFriend || !messageText.trim() || sendingMessage) {
+      return;
+    }
+    setSendingMessage(true);
+    const ok = await dispatchDirectMessage(messageText);
+    if (ok) {
       setMessageText("");
     }
     setSendingMessage(false);
+  };
+
+  const handleDockSendMessage = async (e) => {
+    e.preventDefault();
+    if (!user || !selectedFriend || !dockMessageText.trim() || dockSending) {
+      return;
+    }
+    setDockSending(true);
+    const ok = await dispatchDirectMessage(dockMessageText);
+    if (ok) {
+      setDockMessageText("");
+    }
+    setDockSending(false);
   };
 
   const loadFriendships = async () => {
@@ -1818,12 +1844,16 @@ export default function App() {
       setUnreadCount(0);
       setUnreadBySender({});
       setMessageText("");
+      setDockMessageText("");
+      setDockOpen(false);
+      setDockDeleteMode(false);
       setIncomingNotice("");
       setActivePage("Akış");
       setMessage("");
     }
     setLoading(false);
   }
+
   const clearSelectedPostImage = () => {
     if (postImagePreview) {
       URL.revokeObjectURL(postImagePreview);
@@ -1951,7 +1981,8 @@ export default function App() {
       setLoading(false);
     }
   }
- async function deletePost(postId) {
+
+  async function deletePost(postId) {
     if (!user) return;
     setMessage("");
 
@@ -2334,7 +2365,443 @@ export default function App() {
     }
     return isFriendOrSelf(post);
   });
-  
+
+  const renderBottomChatDock = () => (
+    <div
+      style={{
+        position: "fixed",
+        right: "20px",
+        bottom: 0,
+        width: dockOpen ? "340px" : "240px",
+        maxWidth: "calc(100vw - 24px)",
+        zIndex: 9500,
+        fontFamily: "inherit",
+      }}
+    >
+      {dockOpen && (
+        <div
+          style={{
+            background: "#f8fbf9",
+            border: "1px solid #c6d8cd",
+            borderBottom: "none",
+            borderTopLeftRadius: "14px",
+            borderTopRightRadius: "14px",
+            boxShadow: "0 -6px 24px rgba(15, 28, 21, 0.16)",
+            overflow: "hidden",
+            display: "flex",
+            flexDirection: "column",
+            height: "410px",
+          }}
+        >
+          <div
+            style={{
+              background: "#173b2b",
+              color: "#ffffff",
+              padding: "10px 12px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "8px",
+              borderBottom: "1px solid rgba(255,255,255,0.12)",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+              {selectedFriend && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedFriend(null);
+                    setMessages([]);
+                    setDockDeleteMode(false);
+                  }}
+                  title="Kişilere dön"
+                  style={{
+                    background: "rgba(255,255,255,0.14)",
+                    color: "#fff",
+                    border: "none",
+                    borderRadius: "6px",
+                    padding: "3px 7px",
+                    cursor: "pointer",
+                    fontSize: "0.8rem",
+                    fontWeight: 600,
+                  }}
+                >
+                  ←
+                </button>
+              )}
+              <span
+                style={{
+                  fontWeight: 700,
+                  fontSize: "0.9rem",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {selectedFriend
+                  ? `${selectedFriend.first_name || ""} ${selectedFriend.last_name || ""}`.trim() ||
+                    `@${selectedFriend.username}`
+                  : "🐺 Mesajlar"}
+              </span>
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+              {selectedFriend && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setDockDeleteMode((prev) => !prev)}
+                    title="Mesaj silme seçenekleri"
+                    style={{
+                      background: dockDeleteMode
+                        ? "#c62828"
+                        : "rgba(255,255,255,0.14)",
+                      color: "#fff",
+                      border: "none",
+                      borderRadius: "6px",
+                      padding: "3px 7px",
+                      cursor: "pointer",
+                      fontSize: "0.75rem",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {dockDeleteMode ? "✕" : "✂️ Sil"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => deleteConversation(selectedFriend.id)}
+                    title="Bu sohbet kutusunu sil"
+                    style={{
+                      background: "rgba(255,255,255,0.14)",
+                      color: "#fff",
+                      border: "none",
+                      borderRadius: "6px",
+                      padding: "3px 7px",
+                      cursor: "pointer",
+                      fontSize: "0.75rem",
+                      fontWeight: 600,
+                    }}
+                  >
+                    🗑️
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => setDockOpen(false)}
+                aria-label="Sohbet panelini küçült"
+                style={{
+                  background: "transparent",
+                  color: "#fff",
+                  border: "none",
+                  cursor: "pointer",
+                  fontSize: "0.95rem",
+                  padding: "2px 6px",
+                  lineHeight: 1,
+                }}
+              >
+                —
+              </button>
+            </div>
+          </div>
+
+          {!selectedFriend ? (
+            <div
+              style={{
+                flex: 1,
+                overflowY: "auto",
+                padding: "10px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "6px",
+              }}
+            >
+              {friendProfiles.length === 0 ? (
+                <p
+                  style={{
+                    color: "#54655c",
+                    fontSize: "0.85rem",
+                    textAlign: "center",
+                    marginTop: "24px",
+                  }}
+                >
+                  Henüz arkadaşın bulunmuyor.
+                </p>
+              ) : (
+                friendProfiles.map((friend) => {
+                  const badge = unreadBySender[friend.id] || 0;
+                  return (
+                    <button
+                      key={friend.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedFriend(friend);
+                        setMessages([]);
+                        setDockDeleteMode(false);
+                        setIncomingNotice("");
+                        loadMessages(friend.id);
+                      }}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "8px",
+                        width: "100%",
+                        padding: "9px 11px",
+                        background: "#ffffff",
+                        border: "1px solid #dce6e0",
+                        borderRadius: "10px",
+                        cursor: "pointer",
+                        textAlign: "left",
+                      }}
+                    >
+                      <div style={{ minWidth: 0 }}>
+                        <div
+                          style={{
+                            fontWeight: 600,
+                            fontSize: "0.86rem",
+                            color: "#173b2b",
+                            whiteSpace: "nowrap",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                          }}
+                        >
+                          {friend.first_name} {friend.last_name}
+                        </div>
+                        <div style={{ fontSize: "0.75rem", color: "#68746c" }}>
+                          @{friend.username}
+                        </div>
+                      </div>
+                      {badge > 0 && (
+                        <span
+                          style={{
+                            background: "#c62828",
+                            color: "#fff",
+                            borderRadius: "999px",
+                            padding: "2px 7px",
+                            fontSize: "0.72rem",
+                            fontWeight: 700,
+                          }}
+                        >
+                          {badge > 99 ? "99+" : badge}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          ) : (
+            <>
+              <div
+                style={{
+                  flex: 1,
+                  overflowY: "auto",
+                  padding: "10px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "8px",
+                  background: "#f4f8f5",
+                }}
+              >
+                {messagesLoading ? (
+                  <p style={{ fontSize: "0.82rem", color: "#68746c" }}>
+                    Mesajlar yükleniyor...
+                  </p>
+                ) : messages.length === 0 ? (
+                  <p
+                    style={{
+                      fontSize: "0.82rem",
+                      color: "#68746c",
+                      textAlign: "center",
+                      marginTop: "20px",
+                    }}
+                  >
+                    Henüz mesaj yok.
+                  </p>
+                ) : (
+                  messages.map((msg) => {
+                    const isMine = msg.sender_id === user.id;
+                    return (
+                      <div
+                        key={msg.id}
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: isMine ? "flex-end" : "flex-start",
+                          gap: "3px",
+                        }}
+                      >
+                        <div
+                          style={{
+                            maxWidth: "84%",
+                            padding: "8px 11px",
+                            borderRadius: "12px",
+                            background: isMine ? "#173b2b" : "#ffffff",
+                            color: isMine ? "#ffffff" : "#1c2b22",
+                            border: isMine ? "none" : "1px solid #dce5de",
+                            fontSize: "0.84rem",
+                            lineHeight: 1.4,
+                            wordBreak: "break-word",
+                          }}
+                        >
+                          <div>{msg.content}</div>
+                          <div
+                            style={{
+                              fontSize: "0.68rem",
+                              opacity: 0.75,
+                              marginTop: "3px",
+                              textAlign: "right",
+                            }}
+                          >
+                            {new Date(msg.created_at).toLocaleTimeString(
+                              "tr-TR",
+                              { hour: "2-digit", minute: "2-digit" }
+                            )}
+                            {isMine && msg.read_at ? " ✓✓" : ""}
+                          </div>
+                        </div>
+
+                        {dockDeleteMode && (
+                          <div style={{ display: "flex", gap: "5px" }}>
+                            <button
+                              type="button"
+                              onClick={() => deleteMessageForMe(msg)}
+                              style={{
+                                fontSize: "0.7rem",
+                                padding: "2px 7px",
+                                borderRadius: "6px",
+                                border: "1px solid #cfd8d2",
+                                background: "#fff",
+                                color: "#334139",
+                                cursor: "pointer",
+                              }}
+                            >
+                              Kendinden sil
+                            </button>
+                            {isMine && (
+                              <button
+                                type="button"
+                                onClick={() => deleteMessageForEveryone(msg)}
+                                style={{
+                                  fontSize: "0.7rem",
+                                  padding: "2px 7px",
+                                  borderRadius: "6px",
+                                  border: "1px solid #f0c2c2",
+                                  background: "#fff5f5",
+                                  color: "#b42318",
+                                  cursor: "pointer",
+                                }}
+                              >
+                                Herkesten sil
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+
+              <form
+                onSubmit={handleDockSendMessage}
+                style={{
+                  display: "flex",
+                  gap: "6px",
+                  padding: "8px",
+                  background: "#ffffff",
+                  borderTop: "1px solid #dce5de",
+                }}
+              >
+                <input
+                  type="text"
+                  value={dockMessageText}
+                  onChange={(e) => setDockMessageText(e.target.value)}
+                  placeholder="Mesaj yaz..."
+                  style={{
+                    flex: 1,
+                    padding: "7px 10px",
+                    borderRadius: "8px",
+                    border: "1px solid #c9d7ce",
+                    fontSize: "0.84rem",
+                    outline: "none",
+                  }}
+                />
+                <button
+                  type="submit"
+                  disabled={dockSending || !dockMessageText.trim()}
+                  style={{
+                    background: "#173b2b",
+                    color: "#fff",
+                    border: "none",
+                    borderRadius: "8px",
+                    padding: "7px 12px",
+                    fontSize: "0.82rem",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  {dockSending ? "..." : "Gönder"}
+                </button>
+              </form>
+            </>
+          )}
+        </div>
+      )}
+
+      <button
+        type="button"
+        onClick={() => {
+          setDockOpen((prev) => !prev);
+          setIncomingNotice("");
+        }}
+        style={{
+          width: "100%",
+          background: "#173b2b",
+          color: "#ffffff",
+          border: "1px solid #23543e",
+          borderBottom: "none",
+          borderTopLeftRadius: "12px",
+          borderTopRightRadius: "12px",
+          padding: "10px 14px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "8px",
+          cursor: "pointer",
+          boxShadow: "0 -3px 12px rgba(15, 28, 21, 0.14)",
+          fontWeight: 700,
+          fontSize: "0.88rem",
+        }}
+      >
+        <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <span>💬</span>
+          <span>Mesajlar</span>
+        </span>
+        <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+          {unreadCount > 0 && (
+            <span
+              style={{
+                background: "#c62828",
+                color: "#fff",
+                borderRadius: "999px",
+                padding: "1px 7px",
+                fontSize: "0.74rem",
+                fontWeight: 700,
+              }}
+            >
+              {unreadCount > 99 ? "99+" : unreadCount}
+            </span>
+          )}
+          <span style={{ fontSize: "0.78rem", opacity: 0.85 }}>
+            {dockOpen ? "▾" : "▴"}
+          </span>
+        </span>
+      </button>
+    </div>
+  );
+
   const renderVillageModal = () =>
     activeVillageModal && (
       <div
@@ -2855,227 +3322,228 @@ export default function App() {
               </div>
             )}
 
-           {activePage === "Akış" && (
-  <div
-    className="feed"
-    style={{ display: "flex", flexDirection: "column", gap: "12px" }}
-  >
-    <form
-      onSubmit={createPost}
-      className="composer-card"
-      style={{ marginBottom: 0 }}
-    >
-      <div
-        style={{
-          display: "inline-flex",
-          borderRadius: "999px",
-          border: "1.5px solid #dce5de",
-          overflow: "hidden",
-          background: "#f1f5f2",
-          padding: "3px",
-          marginBottom: "12px",
-          gap: "4px",
-        }}
-      >
-        <button
-          type="button"
-          onClick={() => setPostVisibility("public")}
-          style={{
-            padding: "8px 16px",
-            borderRadius: "999px",
-            border:
-              postVisibility === "public"
-                ? "1.5px solid #173b2b"
-                : "1.5px solid transparent",
-            background:
-              postVisibility === "public" ? "#ffffff" : "transparent",
-            color: postVisibility === "public" ? "#173b2b" : "#6b7b72",
-            fontWeight: postVisibility === "public" ? 700 : 500,
-            fontSize: "0.86rem",
-            cursor: "pointer",
-            boxShadow:
-              postVisibility === "public"
-                ? "0 1px 4px rgba(0,0,0,0.08)"
-                : "none",
-            transition: "all 0.2s ease",
-          }}
-        >
-          🌍 Herkese Açık
-        </button>
+            {activePage === "Akış" && (
+              <div
+                className="feed"
+                style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+              >
+                <form
+                  onSubmit={createPost}
+                  className="composer-card"
+                  style={{ marginBottom: 0 }}
+                >
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      borderRadius: "999px",
+                      border: "1.5px solid #dce5de",
+                      overflow: "hidden",
+                      background: "#f1f5f2",
+                      padding: "3px",
+                      marginBottom: "12px",
+                      gap: "4px",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setPostVisibility("public")}
+                      style={{
+                        padding: "8px 16px",
+                        borderRadius: "999px",
+                        border:
+                          postVisibility === "public"
+                            ? "1.5px solid #173b2b"
+                            : "1.5px solid transparent",
+                        background:
+                          postVisibility === "public" ? "#ffffff" : "transparent",
+                        color: postVisibility === "public" ? "#173b2b" : "#6b7b72",
+                        fontWeight: postVisibility === "public" ? 700 : 500,
+                        fontSize: "0.86rem",
+                        cursor: "pointer",
+                        boxShadow:
+                          postVisibility === "public"
+                            ? "0 1px 4px rgba(0,0,0,0.08)"
+                            : "none",
+                        transition: "all 0.2s ease",
+                      }}
+                    >
+                      🌍 Herkese Açık
+                    </button>
 
-        <button
-          type="button"
-          onClick={() => setPostVisibility("friends")}
-          style={{
-            padding: "8px 16px",
-            borderRadius: "999px",
-            border: "1.5px solid transparent",
-            background:
-              postVisibility === "friends" ? "#173b2b" : "transparent",
-            color: postVisibility === "friends" ? "#ffffff" : "#6b7b72",
-            fontWeight: postVisibility === "friends" ? 700 : 500,
-            fontSize: "0.86rem",
-            cursor: "pointer",
-            boxShadow:
-              postVisibility === "friends"
-                ? "0 1px 4px rgba(23, 59, 43, 0.25)"
-                : "none",
-            transition: "all 0.2s ease",
-          }}
-        >
-          👥 Sadece Arkadaşlarım
-        </button>
-      </div>
+                    <button
+                      type="button"
+                      onClick={() => setPostVisibility("friends")}
+                      style={{
+                        padding: "8px 16px",
+                        borderRadius: "999px",
+                        border: "1.5px solid transparent",
+                        background:
+                          postVisibility === "friends" ? "#173b2b" : "transparent",
+                        color: postVisibility === "friends" ? "#ffffff" : "#6b7b72",
+                        fontWeight: postVisibility === "friends" ? 700 : 500,
+                        fontSize: "0.86rem",
+                        cursor: "pointer",
+                        boxShadow:
+                          postVisibility === "friends"
+                            ? "0 1px 4px rgba(23, 59, 43, 0.25)"
+                            : "none",
+                        transition: "all 0.2s ease",
+                      }}
+                    >
+                      👥 Sadece Arkadaşlarım
+                    </button>
+                  </div>
 
-      <h3>🐺 Aklından neler geçiyor?</h3>
-      <textarea
-        value={postText}
-        onChange={(e) => setPostText(e.target.value)}
-        placeholder="Bir şeyler paylaş..."
-        rows={4}
-        />
-      <input
-        ref={postImageInputRef}
-        type="file"
-        accept="image/*"
-        onChange={handlePostImageChange}
-        style={{ display: "none" }}
-      />
+                  <h3>🐺 Aklından neler geçiyor?</h3>
+                  <textarea
+                    value={postText}
+                    onChange={(e) => setPostText(e.target.value)}
+                    placeholder="Bir şeyler paylaş..."
+                    rows={4}
+                  />
+                  <input
+                    ref={postImageInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePostImageChange}
+                    style={{ display: "none" }}
+                  />
 
-      {postImagePreview && (
-        <div
-          style={{
-            position: "relative",
-            marginTop: "10px",
-            borderRadius: "12px",
-            overflow: "hidden",
-            border: "1px solid #dce5de",
-            background: "#f7faf8",
-          }}
-        >
-          <img
-            src={postImagePreview}
-            alt="Seçilen fotoğraf önizlemesi"
-            style={{
-              display: "block",
-              width: "100%",
-              maxHeight: "360px",
-              objectFit: "contain",
-              background: "#0f1c15",
-            }}
-          />
-          <button
-            type="button"
-            onClick={clearSelectedPostImage}
-            style={{
-              position: "absolute",
-              top: "8px",
-              right: "8px",
-              padding: "5px 10px",
-              borderRadius: "999px",
-              border: "none",
-              background: "rgba(0, 0, 0, 0.72)",
-              color: "#fff",
-              fontSize: "0.8rem",
-              fontWeight: 600,
-              cursor: "pointer",
-            }}
-          >
-            ✕ Kaldır
-          </button>
-        </div>
-      )}
+                  {postImagePreview && (
+                    <div
+                      style={{
+                        position: "relative",
+                        marginTop: "10px",
+                        borderRadius: "12px",
+                        overflow: "hidden",
+                        border: "1px solid #dce5de",
+                        background: "#f7faf8",
+                      }}
+                    >
+                      <img
+                        src={postImagePreview}
+                        alt="Seçilen fotoğraf önizlemesi"
+                        style={{
+                          display: "block",
+                          width: "100%",
+                          maxHeight: "360px",
+                          objectFit: "contain",
+                          background: "#0f1c15",
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={clearSelectedPostImage}
+                        style={{
+                          position: "absolute",
+                          top: "8px",
+                          right: "8px",
+                          padding: "5px 10px",
+                          borderRadius: "999px",
+                          border: "none",
+                          background: "rgba(0, 0, 0, 0.72)",
+                          color: "#fff",
+                          fontSize: "0.8rem",
+                          fontWeight: 600,
+                          cursor: "pointer",
+                        }}
+                      >
+                        ✕ Kaldır
+                      </button>
+                    </div>
+                  )}
 
-      <div
-        className="composer-footer"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "10px",
-          flexWrap: "wrap",
-        }}
-      >
-        <button
-          type="button"
-          onClick={() => postImageInputRef.current?.click()}
-          disabled={loading || postImageUploading}
-          style={{
-            padding: "8px 14px",
-            borderRadius: "999px",
-            border: "1.5px solid #cfe0d5",
-            background: "#f5faf7",
-            color: "#173b2b",
-            fontWeight: 600,
-            fontSize: "0.86rem",
-            cursor: "pointer",
-          }}
-        >
-          {postImageFile ? "📷 Fotoğrafı Değiştir" : "📷 Fotoğraf Ekle"}
-        </button>
+                  <div
+                    className="composer-footer"
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: "10px",
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => postImageInputRef.current?.click()}
+                      disabled={loading || postImageUploading}
+                      style={{
+                        padding: "8px 14px",
+                        borderRadius: "999px",
+                        border: "1.5px solid #cfe0d5",
+                        background: "#f5faf7",
+                        color: "#173b2b",
+                        fontWeight: 600,
+                        fontSize: "0.86rem",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {postImageFile ? "📷 Fotoğrafı Değiştir" : "📷 Fotoğraf Ekle"}
+                    </button>
 
-        <button
-          type="submit"
-          disabled={
-            loading ||
-            postImageUploading ||
-            (!postText.trim() && !postImageFile)
-          }
-          className="composer-submit"
-        >
-          {postImageUploading
-            ? "Fotoğraf Yükleniyor..."
-            : loading
-              ? "Paylaşılıyor..."
-              : "📢 Paylaş"}
-        </button>
-      </div>
-    </form>
+                    <button
+                      type="submit"
+                      disabled={
+                        loading ||
+                        postImageUploading ||
+                        (!postText.trim() && !postImageFile)
+                      }
+                      className="composer-submit"
+                    >
+                      {postImageUploading
+                        ? "Fotoğraf Yükleniyor..."
+                        : loading
+                          ? "Paylaşılıyor..."
+                          : "📢 Paylaş"}
+                    </button>
+                  </div>
+                </form>
 
-    <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-      <div className="feed-tabs-bar" style={{ marginBottom: 0 }}>
-        <button
-          type="button"
-          onClick={() => setFeedTab("community")}
-          className={`feed-tab-btn ${
-            feedTab === "community" ? "active" : ""
-          }`}
-        >
-          <span>🌍 Topluluk</span>
-          <small>Herkesin Paylaşımlarını Gör</small>
-        </button>
-        <button
-          type="button"
-          onClick={() => setFeedTab("friends")}
-          className={`feed-tab-btn ${
-            feedTab === "friends" ? "active" : ""
-          }`}
-        >
-          <span>👥 Arkadaşlarım</span>
-          <small>Sadece Arkadaş Paylaşımlarını Gör</small>
-        </button>
-      </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                  <div className="feed-tabs-bar" style={{ marginBottom: 0 }}>
+                    <button
+                      type="button"
+                      onClick={() => setFeedTab("community")}
+                      className={`feed-tab-btn ${
+                        feedTab === "community" ? "active" : ""
+                      }`}
+                    >
+                      <span>🌍 Topluluk</span>
+                      <small>Herkesin Paylaşımlarını Gör</small>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFeedTab("friends")}
+                      className={`feed-tab-btn ${
+                        feedTab === "friends" ? "active" : ""
+                      }`}
+                    >
+                      <span>👥 Arkadaşlarım</span>
+                      <small>Sadece Arkadaş Paylaşımlarını Gör</small>
+                    </button>
+                  </div>
 
-      {postsLoading && <p>Gönderiler yükleniyor...</p>}
-      {!postsLoading && visiblePosts.length === 0 && (
-        <div className="empty-feed">
-          <span>🐺</span>
-          <h3>
-            {feedTab === "community"
-              ? "Henüz paylaşım yok."
-              : "Arkadaşlarının henüz paylaşımı yok."}
-          </h3>
-          <p>
-            {feedTab === "community"
-              ? "İlk paylaşımı sen yap!"
-              : "Arkadaşların paylaşım yaptığında burada görebileceksin."}
-          </p>
-        </div>
-      )}
-      {visiblePosts.map(renderPost)}
-    </div>
-  </div>
-)}
+                  {postsLoading && <p>Gönderiler yükleniyor...</p>}
+                  {!postsLoading && visiblePosts.length === 0 && (
+                    <div className="empty-feed">
+                      <span>🐺</span>
+                      <h3>
+                        {feedTab === "community"
+                          ? "Henüz paylaşım yok."
+                          : "Arkadaşlarının henüz paylaşımı yok."}
+                      </h3>
+                      <p>
+                        {feedTab === "community"
+                          ? "İlk paylaşımı sen yap!"
+                          : "Arkadaşların paylaşım yaptığında burada görebileceksin."}
+                      </p>
+                    </div>
+                  )}
+                  {visiblePosts.map(renderPost)}
+                </div>
+              </div>
+            )}
+
             {activePage === "Profilim" && (
               <div className="profile-page">
                 <div className="profile-card">
@@ -3655,6 +4123,8 @@ export default function App() {
             {message && <p className="auth-message">{message}</p>}
           </main>
         </div>
+
+        {renderBottomChatDock()}
       </div>
     );
   }
