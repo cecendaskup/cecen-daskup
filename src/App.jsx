@@ -4811,6 +4811,9 @@ export default function App() {
                 </div>
               </div>
             )}
+{activePage === "Duyurular" && (
+              <AnnouncementsSection currentUser={user} onNotify={setMessage} />
+            )}
 
             {activePage !== "Akış" &&
               activePage !== "Profilim" &&
@@ -4820,11 +4823,11 @@ export default function App() {
               activePage !== "ÜyeProfili" &&
               activePage !== "Kültürümüz" &&
               activePage !== "Köylerimiz" &&
-              activePage !== "Hakkımızda" && (
+              activePage !== "Hakkımızda" &&
+              activePage !== "Duyurular" && (
                 <div className="coming-soon">
                   <div>🐺</div>
                   <h2>{activePage}</h2>
-                  <p>Bu bölüm üzerinde çalışıyoruz.</p>
                   <button type="button" onClick={() => setActivePage("Akış")}>
                     Ana Akışa Dön
                   </button>
