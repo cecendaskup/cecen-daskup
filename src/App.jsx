@@ -3643,6 +3643,17 @@ export default function App() {
                       {profile?.last_name || user.user_metadata?.last_name}
                     </h2>
                     <p className="profile-username">@{getUsername()}</p>
+                    <p
+                      className="profile-email"
+                      style={{
+                        margin: "4px 0 0",
+                        fontSize: "0.85rem",
+                        color: "#68746c",
+                        wordBreak: "break-all",
+                      }}
+                    >
+                      {user.email}
+                    </p>
                   </div>
                   <div className="avatar-controls">
                     <input
