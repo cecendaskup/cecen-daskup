@@ -1862,10 +1862,47 @@ export default function App() {
 
   async function createPost(e) {
     e.preventDefault();
-    if (!postText.trim() || !user || loading) return;
+    if (
+      (!postText.trim() && !postImageFile) ||
+      !user ||
+      loading ||
+      postImageUploading
+    ) {
+      return;
+    }
+
     setLoading(true);
+    setPostImageUploading(!!postImageFile);
     setMessage("");
+
+    let uploadedImageUrl = null;
+    let uploadedFilePath = null;
+
     try {
+      if (postImageFile) {
+        const rawExt =
+          postImageFile.name.split(".").pop()?.toLowerCase() || "jpg";
+        const safeExt = rawExt.replace(/[^a-z0-9]/g, "") || "jpg";
+        uploadedFilePath = `${user.id}/${Date.now()}-${Math.random()
+          .toString(36)
+          .slice(2, 8)}.${safeExt}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from("post-images")
+          .upload(uploadedFilePath, postImageFile, {
+            contentType: postImageFile.type,
+            upsert: false,
+          });
+
+        if (uploadError) throw uploadError;
+
+        const { data: publicUrlData } = supabase.storage
+          .from("post-images")
+          .getPublicUrl(uploadedFilePath);
+
+        uploadedImageUrl = publicUrlData.publicUrl;
+      }
+
       const { data, error } = await supabase
         .from("posts")
         .insert({
@@ -1873,14 +1910,25 @@ export default function App() {
           author: getAuthor(),
           content: postText.trim(),
           visibility: postVisibility,
+          image_url: uploadedImageUrl,
         })
         .select()
         .single();
-      if (error) throw error;
+
+      if (error) {
+        if (uploadedFilePath) {
+          await supabase.storage
+            .from("post-images")
+            .remove([uploadedFilePath]);
+        }
+        throw error;
+      }
+
       const newPost = {
         id: data.id,
         user_id: data.user_id,
         text: data.content,
+        image_url: data.image_url || uploadedImageUrl,
         visibility: data.visibility || postVisibility,
         author: getAuthor(),
         avatar_url: profile?.avatar_url || null,
@@ -1889,46 +1937,19 @@ export default function App() {
         liked: false,
         comments: [],
       };
+
       setPosts((prev) => [newPost, ...prev]);
       setPostText("");
       setPostVisibility("public");
+      clearSelectedPostImage();
       setMessage("Paylaşımın başarıyla yayınlandı!");
     } catch (error) {
       setMessage("Paylaşım yapılamadı: " + error.message);
     } finally {
+      setPostImageUploading(false);
       setLoading(false);
     }
   }
-
-  async function savePostEdit(postId) {
-    if (!editingText.trim() || savingEdit) return;
-    setSavingEdit(true);
-    setMessage("");
-    try {
-      const { data, error } = await supabase
-        .from("posts")
-        .update({ content: editingText.trim() })
-        .eq("id", postId)
-        .eq("user_id", user.id)
-        .select()
-        .single();
-      if (error) throw error;
-      setPosts((prev) =>
-        prev.map((post) =>
-          post.id === postId ? { ...post, text: data.content } : post
-        )
-      );
-      setEditingPost(null);
-      setEditingText("");
-      setOpenMenu(null);
-      setMessage("Gönderin güncellendi.");
-    } catch (error) {
-      setMessage("Düzenleme yapılamadı: " + error.message);
-    } finally {
-      setSavingEdit(false);
-    }
-  }
-
   async function deletePost(postId) {
     if (!window.confirm("Bu gönderiyi ve yorumlarını silmek istiyor musun?")) {
       return;
