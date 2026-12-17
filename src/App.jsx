@@ -2206,7 +2206,7 @@ export default function App() {
             onClick={() => likePost(post.id)}
             disabled={!!busyLikes[post.id]}
           >
-            {post.liked ? "❤️ Beğeniyi Geri Çek" : "🤍 Beğen"}
+            {post.liked ? "❤️ Beğenildi" : "🤍 Beğen"} ({post.likes})
             {" "}({post.likes})
           </button>
           <button
