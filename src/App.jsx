@@ -1883,6 +1883,7 @@ export default function App() {
           user_id: user.id,
           author: getAuthor(),
           content: postText.trim(),
+          visibility: postVisibility,
         })
         .select()
         .single();
@@ -1891,6 +1892,7 @@ export default function App() {
         id: data.id,
         user_id: data.user_id,
         text: data.content,
+        visibility: data.visibility || postVisibility,
         author: getAuthor(),
         avatar_url: profile?.avatar_url || null,
         date: new Date(data.created_at).toLocaleString("tr-TR"),
@@ -1900,6 +1902,7 @@ export default function App() {
       };
       setPosts((prev) => [newPost, ...prev]);
       setPostText("");
+      setPostVisibility("public");
       setMessage("Paylaşımın başarıyla yayınlandı!");
     } catch (error) {
       setMessage("Paylaşım yapılamadı: " + error.message);
