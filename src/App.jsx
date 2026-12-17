@@ -2874,13 +2874,100 @@ export default function App() {
         rows={4}
         required
       />
-      <div className="composer-footer">
+      <input
+        ref={postImageInputRef}
+        type="file"
+        accept="image/*"
+        onChange={handlePostImageChange}
+        style={{ display: "none" }}
+      />
+
+      {postImagePreview && (
+        <div
+          style={{
+            position: "relative",
+            marginTop: "10px",
+            borderRadius: "12px",
+            overflow: "hidden",
+            border: "1px solid #dce5de",
+            background: "#f7faf8",
+          }}
+        >
+          <img
+            src={postImagePreview}
+            alt="Seçilen fotoğraf önizlemesi"
+            style={{
+              display: "block",
+              width: "100%",
+              maxHeight: "360px",
+              objectFit: "contain",
+              background: "#0f1c15",
+            }}
+          />
+          <button
+            type="button"
+            onClick={clearSelectedPostImage}
+            style={{
+              position: "absolute",
+              top: "8px",
+              right: "8px",
+              padding: "5px 10px",
+              borderRadius: "999px",
+              border: "none",
+              background: "rgba(0, 0, 0, 0.72)",
+              color: "#fff",
+              fontSize: "0.8rem",
+              fontWeight: 600,
+              cursor: "pointer",
+            }}
+          >
+            ✕ Kaldır
+          </button>
+        </div>
+      )}
+
+      <div
+        className="composer-footer"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "10px",
+          flexWrap: "wrap",
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => postImageInputRef.current?.click()}
+          disabled={loading || postImageUploading}
+          style={{
+            padding: "8px 14px",
+            borderRadius: "999px",
+            border: "1.5px solid #cfe0d5",
+            background: "#f5faf7",
+            color: "#173b2b",
+            fontWeight: 600,
+            fontSize: "0.86rem",
+            cursor: "pointer",
+          }}
+        >
+          {postImageFile ? "📷 Fotoğrafı Değiştir" : "📷 Fotoğraf Ekle"}
+        </button>
+
         <button
           type="submit"
-          disabled={loading || !postText.trim()}
+          disabled={
+            loading ||
+            postImageUploading ||
+            (!postText.trim() && !postImageFile)
+          }
           className="composer-submit"
         >
-          {loading ? "Paylaşılıyor..." : "📢 Paylaş"}
+          {postImageUploading
+            ? "Fotoğraf Yükleniyor..."
+            : loading
+              ? "Paylaşılıyor..."
+              : "📢 Paylaş"}
         </button>
       </div>
     </form>
