@@ -1,3 +1,4 @@
+/* === TEMEL AYARLAR === */
 * {
   margin: 0;
   padding: 0;
@@ -5,12 +6,15 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   background: #f5f5f0;
   color: #24352b;
+  -webkit-font-smoothing: antialiased;
 }
 
-button, input, textarea {
+button,
+input,
+textarea {
   font: inherit;
 }
 
@@ -18,31 +22,19 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+main {
+  width: 100%;
+}
+
+/* === GENEL HEADER & MENÜ === */
 header {
   background: #173b2b;
-  color: white;
-}
-
-/* Çeçen bayrağı renklerinde sol kenar şeridi */
-.social-app {
-  position: relative;
-}
-
-.social-app::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 18px;
-  height: 100vh;
-  background: linear-gradient(
-    to bottom,
-    #008000 0%,
-    #ffffff 50%,
-    #e32636 100%
-  );
-  z-index: 1000;
-  pointer-events: none;
+  color: #ffffff;
 }
 
 .site-brand {
@@ -90,19 +82,17 @@ nav {
 }
 
 nav a {
-  color: white;
+  color: #ffffff;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 700;
+  transition: color 0.2s ease;
 }
 
 nav a:hover {
   color: #d8c48c;
 }
 
-main {
-  width: 100%;
-}
-
+/* === GİRİŞ & ÜYELİK KARTLARI === */
 .auth-section {
   padding: 50px 15px;
   display: flex;
@@ -112,10 +102,10 @@ main {
 .auth-card {
   width: 100%;
   max-width: 440px;
-  background: white;
+  background: #ffffff;
   padding: 30px;
-  border-radius: 14px;
-  box-shadow: 0 5px 25px rgba(0,0,0,.09);
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(16, 45, 32, 0.09);
   text-align: center;
 }
 
@@ -143,15 +133,18 @@ main {
 .auth-form input,
 .password-field input {
   width: 100%;
-  padding: 13px;
-  border: 1px solid #d6ddd7;
-  border-radius: 7px;
+  padding: 13px 14px;
+  border: 1.5px solid #d6ddd7;
+  border-radius: 10px;
+  background: #f8faf8;
   outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .auth-form input:focus,
 .password-field input:focus {
-  border-color: #28734d;
+  border-color: #205638;
+  background: #ffffff;
 }
 
 .auth-form small {
@@ -162,44 +155,40 @@ main {
 
 .password-field {
   display: flex;
-  gap: 5px;
+  gap: 6px;
 }
 
 .password-field button {
-  border: 1px solid #d6ddd7;
+  border: 1.5px solid #d6ddd7;
   background: #f5f5f0;
-  border-radius: 7px;
+  border-radius: 10px;
   padding: 0 12px;
 }
 
 .auth-submit,
 .create-post button,
 .comments-section form button {
-  background: #205638;
-  color: white;
+  background: linear-gradient(135deg, #173b2b 0%, #205638 100%);
+  color: #ffffff;
   border: none;
-  border-radius: 7px;
-  padding: 13px 18px;
-  font-weight: bold;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 700;
+  transition: transform 0.15s ease, opacity 0.2s ease;
 }
 
-.auth-submit:hover,
-.create-post button:hover,
-.comments-section form button:hover {
-  background: #143b27;
-}
-
-.auth-submit:disabled,
-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
+.auth-submit:hover:not(:disabled),
+.create-post button:hover:not(:disabled),
+.comments-section form button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  opacity: 0.96;
 }
 
 .auth-message {
   margin-top: 15px;
   padding: 12px;
   background: #edf4ee;
-  border-radius: 7px;
+  border-radius: 10px;
   overflow-wrap: anywhere;
 }
 
@@ -212,58 +201,122 @@ button:disabled {
   border: none;
   background: transparent;
   color: #205638;
-  font-weight: bold;
+  font-weight: 700;
   margin-left: 6px;
 }
 
+.forgot-password {
+  display: block;
+  margin: 12px auto 0;
+  padding: 5px 10px;
+  border: none;
+  background: transparent;
+  color: #547b65;
+  font-size: 14px;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+/* === SOSYAL PLATFORM ANA YAPI === */
 .social-app {
+  position: relative;
   min-height: 100vh;
   background: #f0f2ed;
 }
 
-.social-header {
-  background: #173b2b;
-  padding: 15px 25px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+/* Sol kenar Çeçen bayrağı şeridi */
+.social-app::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    #008000 0%,
+    #ffffff 50%,
+    #e32636 100%
+  );
+  z-index: 1000;
+  pointer-events: none;
 }
 
-.social-brand {
+.social-header {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
-  color: white;
+  justify-content: space-between;
+  padding: 18px 32px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(216, 196, 140, 0.055) 0px,
+      rgba(216, 196, 140, 0.055) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    linear-gradient(90deg, #092418 0%, #173b2b 52%, #0f2d1f 100%);
+  border-bottom: 2px solid rgba(216, 196, 140, 0.5);
 }
 
-.social-brand img {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
-}
-
-.social-brand h1 {
-  font-size: 27px;
-}
-
-.social-brand p {
-  margin-top: 5px;
-}
-
-.social-brand .social-flag {
-  width: 75px;
-  height: 52px;
-  object-fit: cover;
-}
-
-.social-header .social-brand {
+.social-header .social-brand--left {
   display: flex;
   flex-direction: row;
-  justify-content: center;
   align-items: center;
-  gap: 18px;
-  width: 100%;
+  justify-content: flex-start;
+  gap: 22px;
+  width: auto;
+  z-index: 2;
+}
+
+.social-header .social-logo-large {
+  width: 144px;
+  height: 144px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.38));
+}
+
+.social-header-title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 18px;
+  border-left: 2px solid rgba(216, 196, 140, 0.5);
+}
+
+.social-header-title h1 {
+  font-size: 1.7rem;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #ffffff;
+}
+
+.social-header-title p {
+  margin: 0;
+  font-size: 1rem;
+  color: #e8dbb4;
+}
+
+.social-header-motif {
+  margin-right: 325px;
+  font-size: 1.1rem;
+  letter-spacing: 10px;
+  color: rgba(232, 219, 180, 0.42);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
 .social-header .member-nav {
@@ -280,15 +333,15 @@ button:disabled {
 }
 
 .social-header .member-nav a {
-  color: white;
+  color: #ffffff;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .social-layout {
   max-width: none;
   margin: 25px auto;
-  padding-left: 20px;
+  padding-left: 24px;
   padding-right: 330px;
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
@@ -300,13 +353,15 @@ button:disabled {
 .social-right,
 .social-main > *,
 .profile-page > * {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0,0,0,.05);
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(16, 45, 32, 0.05);
 }
 
+/* === SOL MENÜ (SIDEBAR) === */
 .social-sidebar {
   padding: 20px;
+  border: 1px solid #e4eae5;
 }
 
 .member-info {
@@ -315,22 +370,27 @@ button:disabled {
   flex-direction: column;
   gap: 8px;
   overflow-wrap: anywhere;
-  margin-bottom: 25px;
-}
-
-.member-avatar,
-.post-avatar {
-  background: #e8eee8;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
+  margin-bottom: 24px;
 }
 
 .member-avatar {
-  width: 75px;
-  height: 75px;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e7efe8 0%, #d5e4d8 100%);
+  border: 2px solid rgba(32, 86, 56, 0.3);
+  display: grid;
+  place-items: center;
   font-size: 38px;
   margin: auto;
+  overflow: hidden;
+}
+
+.member-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 .member-info small {
@@ -338,8 +398,10 @@ button:disabled {
 }
 
 .social-sidebar h3 {
-  font-size: 13px;
-  color: #89938b;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #7b867e;
   margin-bottom: 12px;
 }
 
@@ -347,12 +409,13 @@ button:disabled {
 .side-logout {
   width: 100%;
   text-align: left;
-  padding: 12px;
+  padding: 11px 13px;
   border: none;
-  border-radius: 7px;
+  border-radius: 10px;
   background: transparent;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
   color: #344a3b;
+  transition: background 0.16s ease, color 0.16s ease;
 }
 
 .side-link span {
@@ -363,141 +426,281 @@ button:disabled {
 .side-link.active {
   background: #e8f0e9;
   color: #174c2d;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .side-logout {
-  margin-top: 15px;
+  margin-top: 14px;
   color: #b52d2d;
-  background: #fff0f0;
+  background: #fff3f3;
+  font-weight: 600;
 }
 
+.side-logout:hover {
+  background: #ffe3e3;
+}
+
+/* === AKIŞ SEKMELERİ, PAYLAŞIM KUTUSU VE KARTLAR === */
 .social-main {
   min-width: 0;
 }
 
 .social-welcome {
-  padding: 23px;
-  margin-bottom: 20px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  border: 1px solid #e4eae5;
 }
 
 .social-welcome h2 {
   color: #173b2b;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .social-welcome p {
   color: #68746c;
 }
 
-.create-post {
-  padding: 22px;
-  margin-bottom: 20px;
+.feed-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-.create-post h3,
+.feed-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #dce5de;
+  background: #ffffff;
+  color: #24352b;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.feed-tab-btn small {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: #68746c;
+}
+
+.feed-tab-btn.active {
+  background: linear-gradient(135deg, #173b2b 0%, #205638 100%);
+  border-color: #173b2b;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(23, 59, 43, 0.18);
+}
+
+.feed-tab-btn.active small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.composer-card {
+  background: #ffffff;
+  border: 1px solid #e2e8e3;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(16, 45, 32, 0.05);
+}
+
+.composer-card h3,
 .feed h3 {
   color: #173b2b;
-  margin-bottom: 15px;
-}
-
-.create-post textarea,
-.post-card textarea {
-  width: 100%;
-  border: 1px solid #dce2dc;
-  border-radius: 8px;
-  padding: 13px;
-  resize: vertical;
   margin-bottom: 12px;
+  font-size: 1.05rem;
 }
 
-.create-post textarea {
-  min-height: 100px;
+.composer-card textarea {
+  width: 100%;
+  min-height: 104px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #dce5de;
+  background: #f7faf8;
+  color: #1f3327;
+  resize: vertical;
+  outline: none;
+  line-height: 1.6;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.composer-card textarea:focus {
+  background: #ffffff;
+  border-color: #205638;
+  box-shadow: 0 0 0 3px rgba(32, 86, 56, 0.12);
+}
+
+.composer-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.composer-submit {
+  background: linear-gradient(135deg, #173b2b 0%, #205638 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.composer-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(23, 59, 43, 0.2);
 }
 
 .feed {
   padding: 22px;
+  border: 1px solid #e4eae5;
 }
 
 .post-card {
-  border: 1px solid #e5e9e5;
-  border-radius: 10px;
-  padding: 17px;
-  margin-bottom: 15px;
+  border: 1px solid #e4eae5;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(16, 45, 32, 0.04);
   overflow-wrap: anywhere;
+  transition: box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  box-shadow: 0 6px 18px rgba(16, 45, 32, 0.07);
 }
 
 .post-author {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 15px;
+  gap: 14px;
+  margin-bottom: 14px;
 }
 
 .post-avatar {
-  width: 45px;
-  height: 45px;
-  min-width: 45px;
-  min-height: 45px;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e8eee8;
-  font-size: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.post-avatar img {
+.post-avatar:hover {
+  transform: scale(1.05);
+}
+
+.post-avatar.has-photo {
+  padding: 0;
+  background: transparent;
+  border: 2px solid #205638;
+  box-shadow: 0 4px 12px rgba(23, 59, 43, 0.16);
+}
+
+.post-avatar.has-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   border-radius: 50%;
   display: block;
 }
 
+.post-avatar.is-emoji {
+  background: linear-gradient(135deg, #e7efe8 0%, #d5e4d8 100%);
+  border: 2px solid rgba(32, 86, 56, 0.25);
+  box-shadow: 0 3px 10px rgba(23, 59, 43, 0.1);
+  font-size: 26px;
+}
+
+/* İsim alanı: çerçevesiz, temiz ve tıklanabilir */
+.profile-name-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  color: #173b2b;
+  transition: color 0.15s ease;
+}
+
+.profile-name-link:hover {
+  color: #236843;
+  text-decoration: underline;
+}
+
+.profile-name-link strong {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.15px;
+}
+
 .post-author small {
   display: block;
-  color: #89938b;
-  margin-top: 4px;
+  color: #7c877f;
+  font-size: 0.8rem;
+  margin-top: 3px;
 }
 
 .post-card > p {
   line-height: 1.7;
   white-space: pre-wrap;
-  margin-bottom: 15px;
+  color: #24352b;
+  margin-bottom: 14px;
 }
 
 .post-actions {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
   flex-wrap: wrap;
-  border-top: 1px solid #edf0ed;
+  border-top: 1px solid #eef2ef;
   padding-top: 12px;
 }
 
-.post-actions button,
-.post-card > div > button {
-  border: none;
-  background: #edf3ed;
+.post-actions button {
+  border: 1px solid transparent;
+  background: #f2f6f3;
   color: #205638;
-  padding: 9px 12px;
-  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  padding: 7px 14px;
+  transition: background 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
 }
 
+.post-actions button:hover:not(:disabled) {
+  background: #e3eee5;
+  border-color: rgba(32, 86, 56, 0.2);
+  transform: translateY(-1px);
+}
+
+/* === YORUMLAR === */
 .comments-section {
-  margin-top: 15px;
-  padding-top: 15px;
-  border-top: 1px solid #edf0ed;
+  background: #f7faf8;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 14px;
 }
 
 .comment-item {
-  background: #f5f7f4;
-  padding: 12px;
-  border-radius: 7px;
-  margin-bottom: 9px;
-  padding-right: 38px;
+  background: #ffffff;
+  border: 1px solid #e6ece7;
+  padding: 11px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
 }
 
 .comment-item p {
@@ -508,15 +711,21 @@ button:disabled {
 .comments-section form {
   display: flex;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .comments-section form input {
   min-width: 0;
   flex: 1;
-  padding: 11px;
-  border: 1px solid #dce2dc;
-  border-radius: 7px;
+  padding: 10px 14px;
+  border: 1.5px solid #dce5de;
+  border-radius: 10px;
+  background: #ffffff;
+  outline: none;
+}
+
+.comments-section form input:focus {
+  border-color: #205638;
 }
 
 .empty-feed,
@@ -536,6 +745,7 @@ button:disabled {
   margin: 12px 0;
 }
 
+/* === PROFİL SAYFASI === */
 .profile-page {
   display: flex;
   flex-direction: column;
@@ -547,7 +757,6 @@ button:disabled {
 .profile-page .feed {
   width: 100%;
   max-width: 850px;
-  padding: 22px;
 }
 
 .profile-card {
@@ -560,8 +769,9 @@ button:disabled {
   margin: 0 auto;
   padding: 30px;
   background: #ffffff;
+  border: 1px solid #e4eae5;
   border-radius: 18px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 18px rgba(16, 45, 32, 0.07);
 }
 
 .profile-left {
@@ -579,6 +789,7 @@ button:disabled {
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
+  border: 3px solid rgba(32, 86, 56, 0.25);
 }
 
 .profile-avatar-image,
@@ -622,42 +833,92 @@ button:disabled {
 
 .avatar-controls button {
   min-width: 190px;
-  padding: 12px 16px;
+  padding: 11px 16px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   background: #205638;
-  color: white;
+  color: #ffffff;
   font-size: 14px;
-  font-weight: bold;
+  font-weight: 700;
   white-space: nowrap;
-  cursor: pointer;
+  transition: background 0.2s ease;
 }
 
-.avatar-controls button:hover {
+.avatar-controls button:hover:not(:disabled) {
   background: #143b27;
 }
 
-.avatar-controls button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+/* === ÜYE ARAMA === */
+.member-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  margin-bottom: 16px;
+  background: #f6f8f6;
+  border: 1.5px solid #dce5de;
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.forgot-password {
-  display: block;
-  margin: 12px auto 0;
-  padding: 5px 10px;
+.member-search-box:focus-within {
+  background: #ffffff;
+  border-color: #205638;
+  box-shadow: 0 0 0 3px rgba(32, 86, 56, 0.12);
+}
+
+.member-search-box input {
+  flex: 1;
+  min-width: 0;
   border: none;
   background: transparent;
-  color: #547b65;
-  font-size: 14px;
-  cursor: pointer;
+  padding: 8px 10px;
+  color: #1f3327;
+  outline: none;
+  font-size: 0.96rem;
 }
 
-.forgot-password:hover {
-  text-decoration: underline;
+.member-search-btn {
+  background: linear-gradient(135deg, #173b2b 0%, #205638 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-/* Sağ sohbet paneli */
+.member-result-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px 15px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  border: 1px solid #e4eae5;
+  background: #fafcfb;
+}
+
+.member-result-meta small {
+  color: #68746c;
+}
+
+.member-action-btn {
+  background: #205638;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-weight: 600;
+}
+
+.member-action-btn:hover:not(:disabled) {
+  background: #143b27;
+}
+
+/* === SAĞ SOHBET PANELİ & MESAJLAŞMA === */
 .social-right.chat-panel {
   position: fixed;
   top: 0;
@@ -665,13 +926,13 @@ button:disabled {
   width: 310px;
   height: 100vh;
   z-index: 1200;
-  background: #ffffff;
-  border-left: 2px solid #dce5dc;
+  background: #f8faf8;
+  border-left: 2px solid rgba(32, 86, 56, 0.25);
   border-radius: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  box-shadow: -4px 0 18px rgba(0,0,0,.10);
+  box-shadow: -6px 0 24px rgba(16, 45, 32, 0.12);
   overflow: hidden;
 }
 
@@ -685,28 +946,32 @@ button:disabled {
 
 .chat-panel-header {
   flex-shrink: 0;
-  background: #173b2b;
-  color: white;
-  padding: 22px 17px;
+  background: linear-gradient(135deg, #102b1f 0%, #1b4632 100%);
+  color: #ffffff;
+  padding: 18px;
+  border-bottom: 1px solid rgba(216, 196, 140, 0.35);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
 .chat-panel-header small {
-  color: #d3e2d6;
+  color: #e8dbb4;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
 }
 
 .chat-panel-header button {
   background: transparent;
-  color: white;
+  color: #ffffff;
   border: none;
-  font-size: 25px;
+  font-size: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
 }
 
@@ -715,20 +980,28 @@ button:disabled {
   right: 18px;
   top: 15px;
   z-index: 1250;
-  background: #173b2b;
-  color: white;
-  border: none;
-  border-radius: 20px;
-  padding: 10px 15px;
-  font-weight: bold;
-  box-shadow: 0 4px 14px rgba(0,0,0,.2);
+  background: linear-gradient(135deg, #246642 0%, #163d29 100%);
+  color: #ffffff;
+  border: 1px solid rgba(232, 219, 180, 0.55);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.chat-panel-toggle:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 219, 180, 0.95);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
 }
 
 .chat-toggle-badge,
 .chat-unread-badge {
   background: #e53935;
-  color: white;
-  border-radius: 20px;
+  color: #ffffff;
+  border-radius: 999px;
   padding: 3px 7px;
   font-size: 11px;
   margin-left: 7px;
@@ -745,16 +1018,21 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 13px 8px;
-  border: none;
-  border-bottom: 1px solid #edf0ed;
-  background: white;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #e2e9e4;
+  border-bottom: 1px solid #e2e9e4;
+  background: #ffffff;
   text-align: left;
-  border-radius: 7px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(16, 45, 32, 0.04);
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
 }
 
 .chat-friend-item:hover {
-  background: #edf4ee;
+  background: #edf5ef;
+  border-color: #9ec0aa;
+  transform: translateX(-2px);
 }
 
 .chat-friend-avatar {
@@ -763,7 +1041,8 @@ button:disabled {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  background: #e8eee8;
+  background: linear-gradient(135deg, #e7efe8 0%, #d5e4d8 100%);
+  border: 2px solid rgba(32, 86, 56, 0.28);
   border-radius: 50%;
   font-size: 22px;
 }
@@ -771,7 +1050,7 @@ button:disabled {
 .chat-friend-info {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   flex: 1;
   min-width: 0;
 }
@@ -797,9 +1076,10 @@ button:disabled {
 .chat-back-button {
   background: #edf3ed;
   border: none;
-  border-radius: 7px;
+  border-radius: 8px;
   padding: 9px;
   color: #205638;
+  font-weight: 600;
   text-align: left;
 }
 
@@ -807,7 +1087,7 @@ button:disabled {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 13px 5px;
+  padding: 12px 6px;
   border-bottom: 1px solid #e5e9e5;
 }
 
@@ -815,46 +1095,88 @@ button:disabled {
   color: #758078;
 }
 
-.chat-panel-messages {
+.chat-panel-messages,
+.dm-messages-box {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 12px 5px;
-  background: #f5f7f4;
-  border-radius: 8px;
-}
-
-.chat-message {
-  max-width: 88%;
-  padding: 9px 11px;
+  padding: 14px;
+  background: #f2f6f3;
   border-radius: 12px;
+}
+
+.dm-messages-box {
+  min-height: 260px;
+  max-height: 420px;
+}
+
+.dm-message-row {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+}
+
+.dm-message-row.mine {
+  align-items: flex-end;
+}
+
+.dm-message-row.theirs {
+  align-items: flex-start;
+}
+
+.dm-bubble,
+.chat-message {
+  max-width: 78%;
+  width: fit-content;
+  padding: 10px 14px;
+  border-radius: 14px;
   overflow-wrap: anywhere;
+  word-break: break-word;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
+.dm-bubble p,
 .chat-message p {
-  line-height: 1.4;
-  font-size: 13px;
+  margin: 0;
+  line-height: 1.45;
+  font-size: 13.5px;
 }
 
+.dm-bubble small,
 .chat-message small {
   display: block;
   text-align: right;
   margin-top: 5px;
-  font-size: 10px;
+  font-size: 10.5px;
   color: #68746c;
 }
 
+.dm-message-row.mine .dm-bubble,
+.dm-message-row.mine .chat-message,
 .chat-message.mine {
   align-self: flex-end;
-  background: #d7ebff;
+  background: #1f4d31;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
 }
 
+.dm-message-row.mine .dm-bubble small,
+.dm-message-row.mine .chat-message small,
+.chat-message.mine small {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.dm-message-row.theirs .dm-bubble,
+.dm-message-row.theirs .chat-message,
 .chat-message.theirs {
   align-self: flex-start;
-  background: white;
+  background: #ffffff;
+  color: #1f2937;
+  border-bottom-left-radius: 4px;
 }
 
 .chat-panel-form {
@@ -868,22 +1190,195 @@ button:disabled {
   width: 0;
   min-width: 0;
   flex: 1;
-  border: 1px solid #dce2dc;
-  border-radius: 20px;
-  padding: 11px;
+  border: 1.5px solid #dce2dc;
+  border-radius: 999px;
+  padding: 10px 14px;
   outline: none;
+}
+
+.chat-panel-form input:focus {
+  border-color: #205638;
 }
 
 .chat-panel-form button {
   width: 42px;
+  height: 42px;
   flex-shrink: 0;
   border: none;
   border-radius: 50%;
   background: #205638;
-  color: white;
+  color: #ffffff;
 }
 
-/* Köylerimiz kartları */
+/* Tam sayfa mesajlaşma ekranı */
+.dm-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dm-card {
+  background: #ffffff;
+  border: 1px solid #e2e8e3;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(16, 45, 32, 0.05);
+}
+
+.dm-friend-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e7ece8;
+  background: #fafcfb;
+  margin-bottom: 10px;
+}
+
+.dm-open-btn {
+  background: #205638;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-weight: 600;
+}
+
+.dm-open-btn:hover {
+  background: #143b27;
+}
+
+.dm-thread-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #e6ece7;
+}
+
+.dm-input-bar {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.dm-input-bar input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #d5dfd7;
+  background: #f9fbf9;
+  outline: none;
+}
+
+.dm-input-bar input:focus {
+  background: #ffffff;
+  border-color: #205638;
+}
+
+.dm-input-bar button {
+  background: #205638;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-weight: 700;
+}
+
+/* Mesaj & sohbet silme butonları */
+.dm-delete-box-btn,
+.dm-toggle-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.dm-delete-box-btn {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.dm-delete-box-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.dm-toggle-delete-btn {
+  background: #f0f5f2;
+  color: #1f4d31;
+  border: 1px solid #cde0d4;
+}
+
+.dm-toggle-delete-btn:hover {
+  background: #e1ede6;
+}
+
+.dm-toggle-delete-btn.active {
+  background: #1f4d31;
+  color: #ffffff;
+  border-color: #1f4d31;
+}
+
+.dm-message-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.dm-message-row.mine .dm-message-actions {
+  justify-content: flex-end;
+}
+
+.dm-message-row.theirs .dm-message-actions {
+  justify-content: flex-start;
+}
+
+.dm-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #ffffff;
+  color: #4b5563;
+  border: 1px solid #d1d5db;
+  transition: all 0.18s ease;
+}
+
+.dm-action-btn:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.dm-action-btn.danger {
+  background: #fff5f5;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.dm-action-btn.danger:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+/* === KÖYLERİMİZ KARTLARI === */
 .koyler-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -903,7 +1398,7 @@ button:disabled {
 
 .koy-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
 .koy-card-image {
@@ -930,12 +1425,12 @@ button:disabled {
 .koy-card span {
   display: block;
   background: #205638;
-  color: white;
+  color: #ffffff;
   padding: 11px;
-  font-weight: bold;
+  font-weight: 700;
 }
 
-/* Yeni vitrin & giriş düzeni */
+/* === VİTRİN & GİRİŞ SAYFASI === */
 .daskup-landing {
   min-height: 100vh;
   background: #071b10;
@@ -955,7 +1450,6 @@ button:disabled {
   overflow: hidden;
 }
 
-/* Sağdan sola: yeşil, beyaz, kırmızı, beyaz, yeşil */
 .daskup-flag-stripes {
   width: 100%;
   height: 100%;
@@ -1039,7 +1533,6 @@ button:disabled {
   color: #e8dbb4;
 }
 
-/* Üst menüyü belirgin ve modern buton haline getirme */
 .daskup-top-nav {
   display: flex;
   align-items: center;
@@ -1133,7 +1626,6 @@ button:disabled {
   color: rgba(255, 255, 255, 0.94);
 }
 
-/* Alt fotoğraf kartları - yazısız sade kültür galerisi */
 .daskup-photo-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1170,7 +1662,7 @@ button:disabled {
   height: 185px;
 }
 
-/* Modern ve okunaklı Hakkımızda / Kültürümüz / İletişim modal içeriği */
+/* === İÇERİK / MODAL METİNLERİ === */
 .about-content {
   background: #ffffff;
   color: #1f3327;
@@ -1232,20 +1724,26 @@ button:disabled {
   border-bottom-color: #175c35;
 }
 
+/* === DUYARLILIK (RESPONSIVE) === */
+@media (max-width: 1180px) {
+  .social-header-motif {
+    display: none;
+  }
+}
+
 @media (max-width: 1050px) {
   .social-layout {
-    padding-right: 20px;
+    padding-right: 24px;
     grid-template-columns: 210px minmax(0, 1fr);
   }
 
   .chat-panel-toggle {
     right: 15px;
     top: 15px;
-    padding: 19px 28px;
-    font-size: 19px;
+    padding: 14px 20px;
+    font-size: 15px;
     font-weight: 800;
-    border-radius: 35px;
-    background: #28734d;
+    border-radius: 999px;
     z-index: 1900;
   }
 }
@@ -1276,7 +1774,7 @@ button:disabled {
     display: flex;
     flex-direction: column;
     width: 100%;
-    padding: 0 4px;
+    padding: 0 8px;
     margin: 12px auto;
     gap: 12px;
   }
@@ -1307,12 +1805,38 @@ button:disabled {
 }
 
 @media (max-width: 640px) {
+  .post-avatar {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    min-height: 50px;
+    font-size: 24px;
+  }
+
+  .social-header {
+    padding: 14px 18px;
+  }
+
+  .social-header .social-logo-large {
+    width: 96px;
+    height: 96px;
+  }
+
+  .social-header-title h1 {
+    font-size: 1.25rem;
+  }
+
+  .social-header-title p {
+    font-size: 0.85rem;
+  }
+
   .daskup-landing {
-    padding-right: 44px;
+    padding-right: 26px;
+    overflow-x: hidden;
   }
 
   .daskup-flag-rail {
-    width: 44px;
+    width: 26px;
   }
 
   .daskup-topbar {
@@ -1358,698 +1882,15 @@ button:disabled {
     font-size: 0.8rem;
   }
 
-  .daskup-photo-cards,
-  .daskup-photo-cards--three {
-    grid-template-columns: 1fr;
-  }
-
-  .daskup-photo-cards--three .daskup-photo-card {
-    height: 165px;
-  }
-}
-/* Modern Paylaşım, Akış ve Mesajlaşma Görünümü */
-.feed-tabs-bar {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.feed-tab-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid #dce5de;
-  background: #ffffff;
-  color: #24352b;
-  font-weight: 700;
-  transition: all 0.2s ease;
-}
-
-.feed-tab-btn small {
-  font-weight: 400;
-  font-size: 0.8rem;
-  color: #68746c;
-}
-
-.feed-tab-btn.active {
-  background: linear-gradient(135deg, #173b2b 0%, #205638 100%);
-  border-color: #173b2b;
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(23, 59, 43, 0.18);
-}
-
-.feed-tab-btn.active small {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.composer-card {
-  background: #ffffff;
-  border: 1px solid #e2e8e3;
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 22px;
-  box-shadow: 0 6px 20px rgba(16, 45, 32, 0.05);
-}
-
-.composer-card h3 {
-  color: #173b2b;
-  margin-bottom: 12px;
-  font-size: 1.05rem;
-}
-
-.composer-card textarea {
-  width: 100%;
-  min-height: 104px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid #d5dfd7;
-  background: #f9fbf9;
-  color: #1f3327;
-  resize: vertical;
-  outline: none;
-  line-height: 1.6;
-  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-}
-
-.composer-card textarea:focus {
-  background: #ffffff;
-  border-color: #205638;
-  box-shadow: 0 0 0 3px rgba(32, 86, 56, 0.12);
-}
-
-.composer-footer {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 12px;
-}
-
-.composer-submit {
-  background: #205638;
-  color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  padding: 11px 22px;
-  font-weight: 700;
-  transition: transform 0.15s ease, background 0.2s ease;
-}
-
-.composer-submit:hover:not(:disabled) {
-  background: #143b27;
-  transform: translateY(-1px);
-}
-
-.post-card {
-  border: 1px solid #e4eae5;
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 16px;
-  background: #ffffff;
-  box-shadow: 0 4px 14px rgba(16, 45, 32, 0.04);
-}
-
-.post-actions button {
-  font-weight: 600;
-  border-radius: 9px;
-  padding: 8px 14px;
-  transition: background 0.2s ease, transform 0.15s ease;
-}
-
-.post-actions button:hover:not(:disabled) {
-  background: #e1ece2;
-  transform: translateY(-1px);
-}
-
-.comments-section {
-  background: #f8faf8;
-  border-radius: 12px;
-  padding: 14px;
-  margin-top: 14px;
-  border-top: none;
-}
-
-/* Mesajlaşma ekranı modernizasyonu */
-.dm-shell {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.dm-card {
-  background: #ffffff;
-  border: 1px solid #e2e8e3;
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 6px 20px rgba(16, 45, 32, 0.05);
-}
-
-.dm-friend-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid #e7ece8;
-  background: #fafcfb;
-  margin-bottom: 10px;
-}
-
-.dm-open-btn {
-  background: #205638;
-  color: #ffffff;
-  border: none;
-  border-radius: 9px;
-  padding: 9px 14px;
-  font-weight: 600;
-}
-
-.dm-open-btn:hover {
-  background: #143b27;
-}
-
-.dm-thread-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid #e6ece7;
-}
-
-.dm-messages-box {
-  min-height: 260px;
-  max-height: 420px;
-  overflow-y: auto;
-  padding: 16px;
-  background: #f2f6f3;
-  border-radius: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.dm-bubble {
-  max-width: 75%;
-  padding: 11px 15px;
-  border-radius: 16px;
-  overflow-wrap: anywhere;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-}
-
-.dm-bubble p {
-  margin: 0;
-  line-height: 1.5;
-  font-size: 0.95rem;
-}
-
-.dm-bubble small {
-  display: block;
-  text-align: right;
-  margin-top: 5px;
-  font-size: 0.72rem;
-  opacity: 0.72;
-}
-
-.dm-bubble.mine {
-  align-self: flex-end;
-  background: #1e5638;
-  color: #ffffff;
-  border-bottom-right-radius: 4px;
-}
-
-.dm-bubble.theirs {
-  align-self: flex-start;
-  background: #ffffff;
-  color: #1f3327;
-  border-bottom-left-radius: 4px;
-}
-
-.dm-input-bar {
-  display: flex;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.dm-input-bar input {
-  flex: 1;
-  min-width: 0;
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid #d5dfd7;
-  background: #f9fbf9;
-  outline: none;
-}
-
-.dm-input-bar input:focus {
-  background: #ffffff;
-  border-color: #205638;
-}
-
-.dm-input-bar button {
-  background: #205638;
-  color: #ffffff;
-  border: none;
-  border-radius: 12px;
-  padding: 12px 20px;
-  font-weight: 700;
-}
-
-.chat-message.mine {
-  background: #1e5638;
-  color: #ffffff;
-}
-
-.chat-message.mine small {
-  color: rgba(255, 255, 255, 0.78);
-}
-
-@media (max-width: 600px) {
-  .feed-tabs-bar {
-    grid-template-columns: 1fr;
-  }
-
-  .dm-bubble {
-    max-width: 88%;
-  }
-}
-/* Modern Üye Arama Alanı ve Sonuç Kartları */
-.member-search-box {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px;
-  margin-bottom: 16px;
-  background: #f6f8f6;
-  border: 1px solid #dce5de;
-  border-radius: 14px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.member-search-box:focus-within {
-  background: #ffffff;
-  border-color: #205638;
-  box-shadow: 0 0 0 3px rgba(32, 86, 56, 0.12);
-}
-
-.member-search-box input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  background: transparent;
-  padding: 8px 10px;
-  color: #1f3327;
-  outline: none;
-  font-size: 0.96rem;
-}
-
-.member-search-btn {
-  background: linear-gradient(135deg, #173b2b 0%, #205638 100%);
-  color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  padding: 10px 18px;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: transform 0.15s ease, opacity 0.2s ease;
-}
-
-.member-search-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-.member-result-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 13px 15px;
-  margin-bottom: 10px;
-  border-radius: 12px;
-  border: 1px solid #e4eae5;
-  background: #fafcfb;
-}
-
-.member-result-meta small {
-  color: #68746c;
-}
-
-.member-action-btn {
-  background: #205638;
-  color: #ffffff;
-  border: none;
-  border-radius: 9px;
-  padding: 9px 14px;
-  font-weight: 600;
-}
-
-.member-action-btn:hover:not(:disabled) {
-  background: #143b27;
-}
-/* Giriş sonrası üst logoyu büyütüp sola alma ve başlıkla dengeleme */
-.social-header {
-  padding: 18px 32px;
-}
-
-.social-header .social-brand--left {
-  justify-content: flex-start;
-  gap: 24px;
-}
-
-.social-header .social-logo-large {
-  width: 144px;
-  height: 144px;
-  object-fit: contain;
-  flex-shrink: 0;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
-}
-
-.social-header-title {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-left: 18px;
-  border-left: 2px solid rgba(216, 196, 140, 0.45);
-}
-
-.social-header-title h1 {
-  font-size: 1.7rem;
-  letter-spacing: 1px;
-  margin: 0;
-  color: #ffffff;
-}
-
-.social-header-title p {
-  margin: 0;
-  font-size: 1rem;
-  color: #e8dbb4;
-}
-
-@media (max-width: 640px) {
-  .social-header {
-    padding: 14px 18px;
-  }
-
-  .social-header .social-logo-large {
-    width: 96px;
-    height: 96px;
-  }
-
-  .social-header-title h1 {
-    font-size: 1.25rem;
-  }
-
-  .social-header-title p {
-    font-size: 0.85rem;
-  }
-}
-/* Akıştaki gönderi kartları için modern profil fotoğrafı görünümü */
-.post-author {
-  gap: 14px;
-  align-items: center;
-}
-
-.post-avatar {
-  width: 58px;
-  height: 58px;
-  min-width: 58px;
-  min-height: 58px;
-  border-radius: 50%;
-  border: 2px solid #205638;
-  box-shadow: 0 4px 12px rgba(23, 59, 43, 0.16);
-  background: linear-gradient(135deg, #e7efe8 0%, #d8e5da 100%);
-  font-size: 28px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.post-avatar:hover {
-  transform: scale(1.06);
-  border-color: #143b27;
-  box-shadow: 0 6px 16px rgba(23, 59, 43, 0.24);
-}
-
-.post-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 50%;
-}
-
-.profile-name-link strong {
-  font-size: 1rem;
-  color: #173b2b;
-  letter-spacing: 0.15px;
-}
-/* Akıştaki gönderi kartları için modern profil fotoğrafı görünümü */
-.post-author {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 15px;
-}
-
-.post-avatar {
-  width: 58px;
-  height: 58px;
-  min-width: 58px;
-  min-height: 58px;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.post-avatar:hover {
-  transform: scale(1.06);
-}
-
-.post-avatar.has-photo {
-  padding: 0 !important;
-  background: transparent !important;
-  border: 2px solid #205638;
-  box-shadow: 0 4px 12px rgba(23, 59, 43, 0.18);
-}
-
-.post-avatar.has-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 50%;
-  display: block;
-}
-
-.post-avatar.is-emoji {
-  background: linear-gradient(135deg, #e7efe8 0%, #d5e4d8 100%) !important;
-  border: 2px solid rgba(32, 86, 56, 0.28);
-  box-shadow: 0 3px 10px rgba(23, 59, 43, 0.12);
-  font-size: 28px;
-}
-
-.profile-name-link strong {
-  font-size: 1rem;
-  color: #173b2b;
-  letter-spacing: 0.15px;
-}
-
-/* Üst header deseni, Kafkas motif şeridi ve sağ sohbet paneli */
-.social-header {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 32px;
-  background:
-    repeating-linear-gradient(
-      45deg,
-      rgba(216, 196, 140, 0.055) 0px,
-      rgba(216, 196, 140, 0.055) 2px,
-      transparent 2px,
-      transparent 16px
-    ),
-    repeating-linear-gradient(
-      -45deg,
-      rgba(255, 255, 255, 0.035) 0px,
-      rgba(255, 255, 255, 0.035) 2px,
-      transparent 2px,
-      transparent 16px
-    ),
-    linear-gradient(90deg, #092418 0%, #173b2b 52%, #0f2d1f 100%) !important;
-  border-bottom: 2px solid rgba(216, 196, 140, 0.5) !important;
-}
-
-.social-header .social-brand--left {
-  justify-content: flex-start;
-  gap: 22px;
-  width: auto;
-  z-index: 2;
-}
-
-.social-header .social-logo-large {
-  width: 144px;
-  height: 144px;
-  object-fit: contain;
-  flex-shrink: 0;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.38));
-}
-
-.social-header-title {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-left: 18px;
-  border-left: 2px solid rgba(216, 196, 140, 0.5);
-}
-
-.social-header-title h1 {
-  font-size: 1.7rem;
-  letter-spacing: 1px;
-  margin: 0;
-  color: #ffffff;
-}
-
-.social-header-title p {
-  margin: 0;
-  font-size: 1rem;
-  color: #e8dbb4;
-}
-
-.social-header-motif {
-  margin-right: 325px;
-  font-size: 1.1rem;
-  letter-spacing: 10px;
-  color: rgba(232, 219, 180, 0.42);
-  user-select: none;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-/* Sağdaki sohbet balonu ve Arkadaşların kutucukları */
-.chat-panel-toggle {
-  background: linear-gradient(135deg, #246642 0%, #163d29 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(232, 219, 180, 0.55) !important;
-  border-radius: 999px !important;
-  padding: 10px 18px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.3px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28) !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.chat-panel-toggle:hover {
-  transform: translateY(-2px);
-  border-color: rgba(232, 219, 180, 0.95) !important;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36) !important;
-}
-
-.social-right.chat-panel {
-  border-left: 2px solid rgba(32, 86, 56, 0.25) !important;
-  background: #f8faf8 !important;
-  box-shadow: -6px 0 24px rgba(16, 45, 32, 0.12) !important;
-}
-
-.chat-panel-header {
-  background: linear-gradient(135deg, #102b1f 0%, #1b4632 100%) !important;
-  border-bottom: 1px solid rgba(216, 196, 140, 0.35);
-  padding: 18px 18px !important;
-}
-
-.chat-panel-header small {
-  color: #e8dbb4 !important;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-}
-
-.chat-panel-friends {
-  padding: 12px !important;
-}
-
-.chat-friend-item {
-  margin-bottom: 8px !important;
-  border: 1px solid #e2e9e4 !important;
-  border-radius: 12px !important;
-  background: #ffffff !important;
-  padding: 11px 12px !important;
-  box-shadow: 0 2px 6px rgba(16, 45, 32, 0.04);
-  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-.chat-friend-item:hover {
-  background: #edf5ef !important;
-  border-color: #9ec0aa !important;
-  transform: translateX(-2px);
-  box-shadow: 0 4px 12px rgba(23, 59, 43, 0.09);
-}
-
-.chat-friend-avatar {
-  border: 2px solid rgba(32, 86, 56, 0.28);
-  background: linear-gradient(135deg, #e7efe8 0%, #d5e4d8 100%) !important;
-}
-
-@media (max-width: 1180px) {
-  .social-header-motif {
-    display: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .post-avatar {
-    width: 50px;
-    height: 50px;
-    min-width: 50px;
-    min-height: 50px;
-    font-size: 24px;
-  }
-
-  .social-header {
-    padding: 14px 18px;
-  }
-
-  .social-header .social-logo-large {
-    width: 96px;
-    height: 96px;
-  }
-
-  .social-header-title h1 {
-    font-size: 1.25rem;
-  }
-
-  .social-header-title p {
-    font-size: 0.85rem;
-  }
-}
-/* Mobilde hoş geldiniz metni ve altındaki üyelik kutusunu toparlama */
-@media (max-width: 640px) {
-  .daskup-landing {
-    padding-right: 26px !important;
-    overflow-x: hidden;
-  }
-
-  .daskup-flag-rail {
-    width: 26px !important;
-  }
-
   .daskup-hero {
-    padding: 18px 12px 24px !important;
-    gap: 16px !important;
+    padding: 18px 12px 24px;
+    gap: 16px;
     min-height: auto;
   }
 
   .daskup-hero-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 14px !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
     width: 100%;
   }
 
@@ -2059,203 +1900,41 @@ button:disabled {
   }
 
   .daskup-welcome-heading {
-    font-size: 1.45rem !important;
-    line-height: 1.25 !important;
-    margin-bottom: 10px !important;
+    font-size: 1.45rem;
+    line-height: 1.25;
+    margin-bottom: 10px;
   }
 
   .daskup-hero-desc {
-    font-size: 0.9rem !important;
-    line-height: 1.55 !important;
-    margin-bottom: 10px !important;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-bottom: 10px;
   }
 
   .daskup-hero-auth.auth-card {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 18px 14px !important;
+    width: 100%;
+    max-width: 100%;
+    padding: 18px 14px;
     border-radius: 14px;
   }
-}
-/* === MODERN MESAJ & SOHBET SİLME BUTONLARI === */
 
-/* Üst Header Butonları: Kutuyu Sil & Mesajı Sil */
-.dm-delete-box-btn,
-.dm-toggle-delete-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-}
-
-/* Kutuyu Sil (Soft Kırmızı-Gül Tonu) */
-.dm-delete-box-btn {
-  background: #fef2f2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
-}
-
-.dm-delete-box-btn:hover {
-  background: #fee2e2;
-  border-color: #fca5a5;
-  transform: translateY(-1px);
-  box-shadow: 0 3px 8px rgba(185, 28, 28, 0.14);
-}
-
-.dm-delete-box-btn:active {
-  transform: translateY(0);
-}
-
-/* Mesajı Sil (Sitenin Koyu Orman Yeşili Tonu) */
-.dm-toggle-delete-btn {
-  background: #f0f5f2;
-  color: #1f4d31;
-  border: 1px solid #cde0d4;
-}
-
-.dm-toggle-delete-btn:hover {
-  background: #e1ede6;
-  border-color: #a9cbb6;
-  transform: translateY(-1px);
-  box-shadow: 0 3px 8px rgba(31, 77, 49, 0.12);
-}
-
-/* Mesajı Sil Aktifken (İptal Durumu) */
-.dm-toggle-delete-btn.active {
-  background: #1f4d31;
-  color: #ffffff;
-  border-color: #1f4d31;
-  box-shadow: 0 3px 10px rgba(31, 77, 49, 0.22);
-}
-
-.dm-toggle-delete-btn.active:hover {
-  background: #173b25;
-}
-
-/* Mesaj Altı Aksiyon Alanı (Kendinden sil / Herkesten sil) */
-.dm-message-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  animation: fadeSlideDown 0.18s ease-out;
-}
-
-@keyframes fadeSlideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
+  .daskup-photo-cards,
+  .daskup-photo-cards--three {
+    grid-template-columns: 1fr;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .daskup-photo-cards--three .daskup-photo-card {
+    height: 165px;
   }
 }
 
-/* Kendinden sil & Herkesten sil Hap Butonları */
-.dm-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 600;
-  background: #ffffff;
-  color: #4b5563;
-  border: 1px solid #d1d5db;
-  cursor: pointer;
-  transition: all 0.18s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-}
+@media (max-width: 600px) {
+  .feed-tabs-bar {
+    grid-template-columns: 1fr;
+  }
 
-.dm-action-btn:hover {
-  background: #f3f4f6;
-  color: #111827;
-  border-color: #9ca3af;
-  transform: translateY(-1px);
-}
-
-/* Herkesten sil (Vurgulu Kırmızı Tehlike Tonu) */
-.dm-action-btn.danger {
-  background: #fff5f5;
-  color: #dc2626;
-  border-color: #fecaca;
-}
-
-.dm-action-btn.danger:hover {
-  background: #dc2626;
-  color: #ffffff;
-  border-color: #dc2626;
-  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
-}
-/* === GİDEN (SAĞDA) / GELEN (SOLDA) MESAJ HİZALAMA === */
-
-.dm-messages-box,
-.chat-panel-messages {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* Her mesaj satırı tam genişlikte flex kapsayıcı */
-.dm-message-row {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 100%;
-}
-
-/* Giden mesajlar: sağa yaslı */
-.dm-message-row.mine {
-  align-items: flex-end;
-}
-
-/* Gelen mesajlar: sola yaslı */
-.dm-message-row.theirs {
-  align-items: flex-start;
-}
-
-/* Balon genişlik sınırları ve köşe yuvarlamaları */
-.dm-bubble,
-.chat-message {
-  max-width: 78%;
-  width: fit-content;
-  word-break: break-word;
-}
-
-.dm-message-row.mine .dm-bubble,
-.dm-message-row.mine .chat-message {
-  background: #1f4d31;
-  color: #ffffff;
-  border-bottom-right-radius: 4px;
-}
-
-.dm-message-row.mine .dm-bubble small,
-.dm-message-row.mine .chat-message small {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.dm-message-row.theirs .dm-bubble,
-.dm-message-row.theirs .chat-message {
-  background: #f3f4f6;
-  color: #1f2937;
-  border-bottom-left-radius: 4px;
-}
-
-/* Silme aksiyon butonları da balonla aynı tarafta hizalansın */
-.dm-message-row.mine .dm-message-actions {
-  justify-content: flex-end;
-}
-
-.dm-message-row.theirs .dm-message-actions {
-  justify-content: flex-start;
+  .dm-bubble,
+  .chat-message {
+    max-width: 88%;
+  }
 }
