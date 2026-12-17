@@ -1,13 +1,14 @@
+ 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { supabase } from "./supabase";
 import "./style.css";
-
+ 
 const HERO_BANNER = "/hero-kafkasya.jpg";
 const SITE_ORIGIN = "https://cecen-daskup.bayammelik.workers.dev";
 const E2EE_STORAGE_PREFIX = "daskup_e2ee_priv_";
 const ADMIN_EMAILS = ["melik_bozkurt_58@hotmail.com"];
 const ADMIN_USERNAMES = ["melikbayam"];
-
+ 
 const VILLAGES_DATA = [
   {
     name: "Ağaçlı",
@@ -200,7 +201,7 @@ const VILLAGES_DATA = [
       "T.C. Biga Kaymakamlığı; Çınardere Köyü kuruluş kayıtları; yerel tarih yayınları.",
   },
 ];
-
+ 
 const CULTURE_ITEMS = [
   {
     name: "Geleneksel Kıyafetler",
@@ -239,7 +240,7 @@ const CULTURE_ITEMS = [
       "Türkiye Turizm Ansiklopedisi ('Galnış / Gılnış' kayıtları); Çeçenistan ve Kafkas mutfak kültürü kayıtları; ilgili yerel ve kültürel kaynaklar.",
   },
 ];
-
+ 
 const MENU_ITEMS = [
   { icon: "🏠", name: "Akış" },
   { icon: "👤", name: "Profilim" },
@@ -255,7 +256,7 @@ const MENU_ITEMS = [
   { icon: "🤝", name: "Topluluğumuz" },
   { icon: "📜", name: "Kurallar" },
 ];
-
+ 
 const MENU_BUTTON_STYLE = {
   display: "block",
   width: "100%",
@@ -266,14 +267,14 @@ const MENU_BUTTON_STYLE = {
   cursor: "pointer",
   borderRadius: "5px",
 };
-
+ 
 const FRIEND_ACTION_ROW_STYLE = {
   display: "flex",
   gap: "10px",
   marginTop: "10px",
   flexWrap: "wrap",
 };
-
+ 
 const ACCEPT_BTN_STYLE = {
   padding: "9px 18px",
   borderRadius: "999px",
@@ -285,7 +286,7 @@ const ACCEPT_BTN_STYLE = {
   cursor: "pointer",
   boxShadow: "0 2px 6px rgba(23, 59, 43, 0.18)",
 };
-
+ 
 const REJECT_BTN_STYLE = {
   padding: "9px 18px",
   borderRadius: "999px",
@@ -296,7 +297,7 @@ const REJECT_BTN_STYLE = {
   fontSize: "0.88rem",
   cursor: "pointer",
 };
-
+ 
 const GO_FRIENDS_BTN_STYLE = {
   marginTop: "12px",
   padding: "10px 20px",
@@ -308,7 +309,7 @@ const GO_FRIENDS_BTN_STYLE = {
   fontSize: "0.9rem",
   cursor: "pointer",
 };
-
+ 
 function toUrlSlug(text = "") {
   return text
     .toLowerCase()
@@ -323,7 +324,7 @@ function toUrlSlug(text = "") {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
-
+ 
 function bufferToBase64(buffer) {
   const bytes = new Uint8Array(buffer);
   let binary = "";
@@ -332,7 +333,7 @@ function bufferToBase64(buffer) {
   }
   return btoa(binary);
 }
-
+ 
 function base64ToBuffer(base64) {
   const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
@@ -341,16 +342,16 @@ function base64ToBuffer(base64) {
   }
   return bytes.buffer;
 }
-
+ 
 async function getOrCreateE2EEKeyPair(userId) {
   const storageKey = `${E2EE_STORAGE_PREFIX}${userId}`;
   const savedPrivateJwk = localStorage.getItem(storageKey);
-
+ 
   if (savedPrivateJwk) {
     const privateJwk = JSON.parse(savedPrivateJwk);
     const { kty, crv, x, y, d } = privateJwk;
     const publicJwk = { kty, crv, x, y, ext: true };
-
+ 
     const [privateKey, publicKey] = await Promise.all([
       window.crypto.subtle.importKey(
         "jwk",
@@ -367,34 +368,34 @@ async function getOrCreateE2EEKeyPair(userId) {
         []
       ),
     ]);
-
+ 
     return {
       privateKey,
       publicKey,
       publicKeyString: JSON.stringify(publicJwk),
     };
   }
-
+ 
   const keyPair = await window.crypto.subtle.generateKey(
     { name: "ECDH", namedCurve: "P-256" },
     true,
     ["deriveKey"]
   );
-
+ 
   const [privateJwk, publicJwk] = await Promise.all([
     window.crypto.subtle.exportKey("jwk", keyPair.privateKey),
     window.crypto.subtle.exportKey("jwk", keyPair.publicKey),
   ]);
-
+ 
   localStorage.setItem(storageKey, JSON.stringify(privateJwk));
-
+ 
   return {
     privateKey: keyPair.privateKey,
     publicKey: keyPair.publicKey,
     publicKeyString: JSON.stringify(publicJwk),
   };
 }
-
+ 
 async function deriveAesKey(privateKey, peerPublicKeyString) {
   const peerJwk = JSON.parse(peerPublicKeyString);
   const peerPublicKey = await window.crypto.subtle.importKey(
@@ -404,7 +405,7 @@ async function deriveAesKey(privateKey, peerPublicKeyString) {
     false,
     []
   );
-
+ 
   return window.crypto.subtle.deriveKey(
     { name: "ECDH", public: peerPublicKey },
     privateKey,
@@ -413,7 +414,7 @@ async function deriveAesKey(privateKey, peerPublicKeyString) {
     ["encrypt", "decrypt"]
   );
 }
-
+ 
 async function encryptWithAes(aesKey, plainText) {
   const encoder = new TextEncoder();
   const iv = window.crypto.getRandomValues(new Uint8Array(12));
@@ -422,13 +423,13 @@ async function encryptWithAes(aesKey, plainText) {
     aesKey,
     encoder.encode(plainText)
   );
-
+ 
   return {
     iv: bufferToBase64(iv),
     ciphertext: bufferToBase64(cipherBuffer),
   };
 }
-
+ 
 async function decryptWithAes(aesKey, envelope) {
   const decoder = new TextDecoder();
   const iv = new Uint8Array(base64ToBuffer(envelope.iv));
@@ -440,12 +441,12 @@ async function decryptWithAes(aesKey, envelope) {
   );
   return decoder.decode(plainBuffer);
 }
-
+ 
 function extractReportedUsername(targetText = "") {
   const match = String(targetText).match(/@([a-zA-Z0-9_]+)/);
   return match ? match[1].toLowerCase() : "";
 }
-
+ 
 function extractReportedPostId(targetText = "") {
   const match = String(targetText).match(/#gonderi-([^?\s#&]+)/);
   if (!match) return "";
@@ -455,7 +456,7 @@ function extractReportedPostId(targetText = "") {
     return match[1];
   }
 }
-
+ 
 export default function App() {
   const [mode, setMode] = useState("login");
   const [showAbout, setShowAbout] = useState(false);
@@ -478,7 +479,7 @@ export default function App() {
   const [myReports, setMyReports] = useState([]);
   const [myReportsLoading, setMyReportsLoading] = useState(false);
   const [myReportsError, setMyReportsError] = useState("");
-
+ 
   // Admin panel state
   const [adminReports, setAdminReports] = useState([]);
   const [adminReportsLoading, setAdminReportsLoading] = useState(false);
@@ -492,7 +493,7 @@ export default function App() {
   const [sanctionType, setSanctionType] = useState("warning");
   const [sanctionReason, setSanctionReason] = useState("");
   const [sanctionSubmitting, setSanctionSubmitting] = useState(false);
-
+ 
   const [deleteMode, setDeleteMode] = useState(false);
   const [dockOpen, setDockOpen] = useState(false);
   const [dockDeleteMode, setDockDeleteMode] = useState(false);
@@ -503,7 +504,7 @@ export default function App() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
+ 
   const [isResettingPassword, setIsResettingPassword] = useState(false);
   const [newPassword, setNewPassword] = useState("");
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
@@ -517,6 +518,10 @@ export default function App() {
   const [viewedProfile, setViewedProfile] = useState(null);
   const [viewedProfileLoading, setViewedProfileLoading] = useState(false);
   const [viewedProfileFriendCount, setViewedProfileFriendCount] = useState(null);
+  const [friendListModalUser, setFriendListModalUser] = useState(null);
+  const [friendListModalProfiles, setFriendListModalProfiles] = useState([]);
+  const [friendListModalLoading, setFriendListModalLoading] = useState(false);
+  const [friendListModalError, setFriendListModalError] = useState("");
   const [avatarLoading, setAvatarLoading] = useState(false);
   const avatarInputRef = useRef(null);
   const [authReady, setAuthReady] = useState(false);
@@ -535,7 +540,7 @@ export default function App() {
   const [activePage, setActivePage] = useState("Akış");
   const [activeVillageModal, setActiveVillageModal] = useState(null);
   const [activeCultureModal, setActiveCultureModal] = useState(null);
-
+ 
   const [feedTab, setFeedTab] = useState("community");
   const [memberSearch, setMemberSearch] = useState("");
   const [searchResults, setSearchResults] = useState([]);
@@ -554,6 +559,9 @@ export default function App() {
   const [unreadBySender, setUnreadBySender] = useState({});
   const [incomingNotice, setIncomingNotice] = useState("");
   const [friendRequestNotice, setFriendRequestNotice] = useState("");
+  const [userNotifications, setUserNotifications] = useState([]);
+  const [notificationsLoading, setNotificationsLoading] = useState(false);
+  const [notificationsError, setNotificationsError] = useState("");
   const [notificationPermission, setNotificationPermission] = useState(
     typeof window !== "undefined" && "Notification" in window
       ? Notification.permission
@@ -563,7 +571,7 @@ export default function App() {
   const [editingPost, setEditingPost] = useState(null);
   const [editingText, setEditingText] = useState("");
   const [savingEdit, setSavingEdit] = useState(false);
-
+ 
   const isAdmin = useMemo(() => {
     const emailLower = String(user?.email || "").trim().toLowerCase();
     const profileUsername = String(profile?.username || "").trim().toLowerCase();
@@ -574,7 +582,7 @@ export default function App() {
       ADMIN_USERNAMES.includes(metaUsername)
     );
   }, [user, profile]);
-
+ 
   const villageBySlug = useMemo(() => {
     const map = new Map();
     VILLAGES_DATA.forEach((v) => {
@@ -582,7 +590,7 @@ export default function App() {
     });
     return map;
   }, []);
-
+ 
   const cultureBySlug = useMemo(() => {
     const map = new Map();
     CULTURE_ITEMS.forEach((c) => {
@@ -590,7 +598,7 @@ export default function App() {
     });
     return map;
   }, []);
-
+ 
   const syncRouteState = (rawPath = window.location.pathname) => {
     const normalized = rawPath.replace(/\/+$/, "") || "/";
     setShowVillages(false);
@@ -600,7 +608,7 @@ export default function App() {
     setShowCommunityRules(false);
     setActiveVillageModal(null);
     setActiveCultureModal(null);
-
+ 
     if (normalized === "/koylerimiz") {
       setShowVillages(true);
       return "/koylerimiz";
@@ -635,7 +643,7 @@ export default function App() {
     }
     return "/";
   };
-
+ 
   function navigateToPath(path) {
     const normalized = path.replace(/\/+$/, "") || "/";
     if (window.location.pathname !== normalized) {
@@ -643,26 +651,26 @@ export default function App() {
     }
     syncRouteState(normalized);
   }
-
+ 
   function openVillageDetail(village) {
     navigateToPath(`/koylerimiz/${toUrlSlug(village.name)}`);
   }
-
+ 
   function openCultureDetail(culture) {
     navigateToPath(`/kulturumuz/${toUrlSlug(culture.name)}`);
   }
-
+ 
   function closePublicModal() {
     navigateToPath("/");
   }
-
+ 
   useEffect(() => {
     syncRouteState(window.location.pathname);
     const onPopState = () => syncRouteState(window.location.pathname);
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, [villageBySlug, cultureBySlug]);
-
+ 
   useEffect(() => {
     const normalized = window.location.pathname.replace(/\/+$/, "") || "/";
     let title = "ÇEÇEN DASKÜP – Çeçen Köyleri, Kültürü ve Dayanışma";
@@ -682,7 +690,7 @@ export default function App() {
       title = "Topluluk Kuralları | ÇEÇEN DASKÜP";
     }
     document.title = title;
-
+ 
     const canonicalEl = document.getElementById("canonical-link");
     if (canonicalEl) {
       canonicalEl.setAttribute(
@@ -699,7 +707,7 @@ export default function App() {
     activeVillageModal,
     activeCultureModal,
   ]);
-
+ 
   const villageNoticeBox = (
     <div
       style={{
@@ -721,7 +729,7 @@ export default function App() {
       kayıtta güncel yaşam ve iskân durumuna dair bilgi belirtilmiştir.
     </div>
   );
-
+ 
   const hakkimizdaIcerigi = (
     <div className="about-content">
       <h1>ÇEÇEN DASKÜP</h1>
@@ -781,7 +789,7 @@ export default function App() {
       <h3>ÇEÇEN DASKÜP – Köklerimiz Bir, Geleceğimiz Bir.</h3>
     </div>
   );
-
+ 
   const kulturumuzIcerigi = (
     <div className="about-content">
       <h1>ÇEÇEN KÜLTÜRÜ</h1>
@@ -821,7 +829,7 @@ export default function App() {
       </div>
     </div>
   );
-
+ 
   const iletisimIcerigi = (
     <div className="about-content">
       <h1>BİZİMLE İLETİŞİME GEÇİN</h1>
@@ -847,7 +855,7 @@ export default function App() {
       </p>
     </div>
   );
-
+ 
   const scrollToAuth = (nextMode = "login") => {
     setMode(nextMode);
     setMessage("");
@@ -857,7 +865,7 @@ export default function App() {
       });
     }, 30);
   };
-
+ 
   const getUsername = () => {
     const name =
       profile?.username ||
@@ -865,7 +873,7 @@ export default function App() {
       "";
     return typeof name === "string" ? name.trim() : "";
   };
-
+ 
   const openUserProfile = async (profileId) => {
     if (!profileId) return;
     if (profileId === user?.id) {
@@ -905,7 +913,7 @@ export default function App() {
       setViewedProfileLoading(false);
     }
   };
-
+ 
   const handleGoToReportedMemberProfile = async (reportItem) => {
     if (!reportItem) return;
     setAdminFeedback("");
@@ -923,7 +931,7 @@ export default function App() {
           return;
         }
       }
-
+ 
       const postId = extractReportedPostId(reportItem.target);
       if (postId) {
         const localPost = posts.find((p) => String(p.id) === String(postId));
@@ -942,7 +950,7 @@ export default function App() {
           return;
         }
       }
-
+ 
       setAdminFeedback(
         "Hedef alandan doğrudan bir üye profili eşleştirilemedi. @kullaniciadı veya gönderi bağlantısını kontrol edin."
       );
@@ -951,7 +959,7 @@ export default function App() {
       setAdminFeedback("Üye profili açılırken hata oluştu: " + err.message);
     }
   };
-
+ 
   const loadAdminReports = async () => {
     if (!user || !isAdmin) return;
     setAdminReportsLoading(true);
@@ -962,11 +970,11 @@ export default function App() {
         .select("id, reporter_id, target, reason, description, status, created_at, updated_at")
         .order("created_at", { ascending: false });
       if (error) throw error;
-
+ 
       const rows = data || [];
       const reporterIds = [...new Set(rows.map((r) => r.reporter_id).filter(Boolean))];
       let reporterMap = new Map();
-
+ 
       if (reporterIds.length > 0) {
         const { data: reporterProfiles, error: profErr } = await supabase
           .from("profiles")
@@ -976,13 +984,13 @@ export default function App() {
           reporterMap = new Map(reporterProfiles.map((p) => [p.id, p]));
         }
       }
-
+ 
       const enriched = rows.map((row) => ({
         ...row,
         status: row.status || "received",
         reporter_profile: reporterMap.get(row.reporter_id) || null,
       }));
-
+ 
       setAdminReports(enriched);
       if (selectedAdminReport) {
         const updatedSel = enriched.find((item) => item.id === selectedAdminReport.id) || null;
@@ -998,7 +1006,7 @@ export default function App() {
       setAdminReportsLoading(false);
     }
   };
-
+ 
   const updateAdminReportStatus = async (reportId, nextStatus) => {
     if (!user || !isAdmin || !reportId || adminActionBusyId) return;
     setAdminActionBusyId(reportId);
@@ -1012,7 +1020,7 @@ export default function App() {
         .select("id, reporter_id, target, reason, description, status, created_at, updated_at")
         .single();
       if (error) throw error;
-
+ 
       setAdminReports((prev) =>
         prev.map((item) =>
           item.id === reportId
@@ -1024,7 +1032,7 @@ export default function App() {
             : item
         )
       );
-
+ 
       if (selectedAdminReport?.id === reportId) {
         setSelectedAdminReport((prev) =>
           prev
@@ -1036,7 +1044,7 @@ export default function App() {
             : null
         );
       }
-
+ 
       setAdminFeedback(`Şikâyet durumu "${nextStatus}" olarak güncellendi.`);
     } catch (err) {
       console.error("Şikâyet durumu güncellenemedi:", err);
@@ -1048,7 +1056,7 @@ export default function App() {
       setAdminActionBusyId(null);
     }
   };
-
+ 
   const openSanctionDialog = (reportItem) => {
     if (!reportItem || !isAdmin) return;
     if (reportItem.status === "accepted") {
@@ -1060,11 +1068,11 @@ export default function App() {
     setSanctionReason(reportItem.description || reportItem.reason || "");
     setAdminFeedback("");
   };
-
+ 
   const resolveReportedMember = async (reportItem) => {
     if (!reportItem?.target) throw new Error("Şikâyet hedefi boş.");
     const targetText = String(reportItem.target).trim();
-
+ 
     const postId = extractReportedPostId(targetText);
     if (postId) {
       const localPost = posts.find((post) => String(post.id) === String(postId));
@@ -1093,7 +1101,7 @@ export default function App() {
         if (data) return data;
       }
     }
-
+ 
     const uuidMatch = targetText.match(/[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/i);
     if (uuidMatch) {
       const { data, error } = await supabase
@@ -1104,7 +1112,7 @@ export default function App() {
       if (error) throw error;
       if (data) return data;
     }
-
+ 
     let handle = extractReportedUsername(targetText);
     if (!handle && /^@?[a-zA-Z0-9_]{2,30}$/.test(targetText)) {
       handle = targetText.replace(/^@/, "");
@@ -1118,10 +1126,10 @@ export default function App() {
       if (error) throw error;
       if (data) return data;
     }
-
+ 
     throw new Error("Şikâyet hedefinden üye otomatik olarak bulunamadı. Hedefin @kullanıcıadı veya #gonderi-ID biçiminde olduğundan emin olun.");
   };
-
+ 
   const applySanctionToReport = async () => {
     if (!user || !isAdmin || !sanctionModalReport || sanctionSubmitting) return;
     const reason = sanctionReason.trim();
@@ -1129,7 +1137,7 @@ export default function App() {
       setAdminFeedback("Ceza gerekçesini yazmalısınız.");
       return;
     }
-
+ 
     setSanctionSubmitting(true);
     setAdminFeedback("");
     let member = null;
@@ -1140,21 +1148,21 @@ export default function App() {
       if (member.id === user.id) {
         throw new Error("Yönetici kendi hesabına bu panel üzerinden ceza veremez.");
       }
-
+ 
       const startsAt = new Date();
       let endsAt = null;
       let accountStatus = member.account_status || "active";
       let restrictedUntil = member.restricted_until || null;
       let warningCount = Number(member.warning_count) || 0;
       let sanctionTypeValue = sanctionType;
-
+ 
       const durationDays = {
         restriction_1_day: 1,
         restriction_7_days: 7,
         restriction_30_days: 30,
         restriction_1_year: 365,
       };
-
+ 
       if (sanctionType === "warning") {
         warningCount += 1;
       } else if (sanctionType === "permanent_ban") {
@@ -1166,7 +1174,7 @@ export default function App() {
         accountStatus = "restricted";
         restrictedUntil = endsAt.toISOString();
       }
-
+ 
       const profilePatch = {
         account_status: accountStatus,
         restricted_until: restrictedUntil,
@@ -1179,7 +1187,7 @@ export default function App() {
         ban_reason: member.ban_reason,
         warning_count: member.warning_count,
       };
-
+ 
       const { data: updatedProfile, error: profileError } = await supabase
         .from("profiles")
         .update(profilePatch)
@@ -1191,7 +1199,7 @@ export default function App() {
         throw new Error("Üye profili güncellenemedi. Yönetici kimliği veya profiles UPDATE RLS politikasını kontrol edin.");
       }
       profileWasUpdated = true;
-
+ 
       const { error: sanctionError } = await supabase
         .from("user_sanctions")
         .insert({
@@ -1201,6 +1209,7 @@ export default function App() {
           reason,
           starts_at: startsAt.toISOString(),
           ends_at: endsAt ? endsAt.toISOString() : null,
+          report_id: sanctionModalReport.id,
         });
       if (sanctionError) {
         // Ceza kaydı oluşturulamazsa profil değişikliğini geri al.
@@ -1208,7 +1217,16 @@ export default function App() {
         profileWasUpdated = false;
         throw sanctionError;
       }
-
+ 
+      const sanctionLabels = {
+        warning: "Uyarı",
+        restriction_1_day: "1 günlük kısıtlama",
+        restriction_7_days: "7 günlük kısıtlama",
+        restriction_30_days: "30 günlük kısıtlama",
+        restriction_1_year: "1 yıllık kısıtlama",
+        permanent_ban: "Kalıcı engelleme",
+      };
+      const sanctionLabel = sanctionLabels[sanctionTypeValue] || "Topluluk yaptırımı";
       const nowIso = new Date().toISOString();
       const { data: reportData, error: reportError } = await supabase
         .from("reports")
@@ -1216,7 +1234,7 @@ export default function App() {
         .eq("id", sanctionModalReport.id)
         .select("id, status, updated_at")
         .single();
-
+ 
       if (!reportError) {
         setAdminReports((prev) => prev.map((item) =>
           item.id === sanctionModalReport.id
@@ -1227,20 +1245,45 @@ export default function App() {
           setSelectedAdminReport((prev) => prev ? { ...prev, status: "accepted", updated_at: nowIso } : null);
         }
       }
-
+ 
+      // Ceza bildirimi hem yaptırım uygulanan üyeye hem de şikâyeti
+      // oluşturan üyeye gönderilir. Bildirim hatası, uygulanmış cezayı geri almaz.
+      const notificationRows = [
+        {
+          user_id: member.id,
+          title: "Hesabınıza topluluk yaptırımı uygulandı",
+          message: `${sanctionLabel}. Gerekçe: ${reason}`,
+          type: "sanction",
+          is_read: false,
+          related_report_id: sanctionModalReport.id,
+        },
+      ];
+      const reporterId = sanctionModalReport.reporter_id;
+      if (reporterId && reporterId !== member.id && reporterId !== user.id) {
+        notificationRows.push({
+          user_id: reporterId,
+          title: "Şikâyetiniz sonuçlandırıldı",
+          message: `Şikâyetiniz incelendi ve kabul edildi. İlgili üyeye ${sanctionLabel.toLocaleLowerCase("tr-TR")} uygulandı.`,
+          type: "report_resolved",
+          is_read: false,
+          related_report_id: sanctionModalReport.id,
+        });
+      }
+ 
+      let notificationErrorMessage = "";
+      const { error: notificationError } = await supabase
+        .from("notifications")
+        .insert(notificationRows);
+      if (notificationError) {
+        console.error("Ceza/şikâyet bildirimleri oluşturulamadı:", notificationError);
+        notificationErrorMessage = ` Bildirimler gönderilemedi: ${notificationError.message}. notifications INSERT RLS politikasını kontrol edin.`;
+      }
+ 
       setSanctionModalReport(null);
       if (reportError) {
-        setAdminFeedback(`Ceza @${member.username || "üye"} hesabına uygulandı; ancak şikâyet durumu güncellenemedi: ${reportError.message}`);
+        setAdminFeedback(`Ceza @${member.username || "üye"} hesabına uygulandı; ancak şikâyet durumu güncellenemedi: ${reportError.message}.${notificationErrorMessage}`);
       } else {
-        const sanctionLabels = {
-          warning: "Uyarı",
-          restriction_1_day: "1 günlük kısıtlama",
-          restriction_7_days: "7 günlük kısıtlama",
-          restriction_30_days: "30 günlük kısıtlama",
-          restriction_1_year: "1 yıllık kısıtlama",
-          permanent_ban: "Kalıcı engelleme",
-        };
-        setAdminFeedback(`${sanctionLabels[sanctionType]} @${member.username || "üye"} hesabına uygulandı ve şikâyet kabul edildi.`);
+        setAdminFeedback(`${sanctionLabel} @${member.username || "üye"} hesabına uygulandı ve şikâyet kabul edildi.${notificationErrorMessage}`);
       }
     } catch (err) {
       console.error("Ceza uygulanamadı:", err);
@@ -1252,7 +1295,7 @@ export default function App() {
       setSanctionSubmitting(false);
     }
   };
-
+ 
   const uploadAvatar = async (e) => {
     const file = e.target.files?.[0];
     if (!file || !user) return;
@@ -1294,7 +1337,7 @@ export default function App() {
       e.target.value = "";
     }
   };
-
+ 
   const removeAvatar = async () => {
     if (!user || !profile?.avatar_url || avatarLoading) return;
     if (!window.confirm("Profil fotoğrafını kaldırmak istiyor musun?")) return;
@@ -1319,12 +1362,12 @@ export default function App() {
       setAvatarLoading(false);
     }
   };
-
+ 
   const getAuthor = () => {
     const name = getUsername();
     return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
   };
-
+ 
   const formatLastSeen = (lastSeenAt) => {
     if (!lastSeenAt) return "Henüz aktiflik bilgisi yok";
     const difference = Math.max(0, Date.now() - new Date(lastSeenAt).getTime());
@@ -1336,18 +1379,18 @@ export default function App() {
     const days = Math.floor(hours / 24);
     return `${days} gün önce aktifti`;
   };
-
+ 
   const isOnline = (lastSeenAt) => {
     if (!lastSeenAt) return false;
     return Date.now() - new Date(lastSeenAt).getTime() < 2 * 60 * 1000;
   };
-
+ 
   const renderPersonAvatar = (person, size = 46, darkBg = false) => {
     const label =
       `${person?.first_name || ""} ${person?.last_name || ""}`.trim() ||
       person?.username ||
       "Üye";
-
+ 
     return (
       <div
         style={{
@@ -1388,7 +1431,7 @@ export default function App() {
       </div>
     );
   };
-
+ 
   const requestBrowserNotificationPermission = async () => {
     if (!("Notification" in window)) {
       setNotificationPermission("unsupported");
@@ -1406,7 +1449,7 @@ export default function App() {
       console.error("Bildirim izni hatası:", error);
     }
   };
-
+ 
   const fetchUnreadCount = async () => {
     const {
       data: { user: currentUser },
@@ -1426,7 +1469,7 @@ export default function App() {
     }
     setUnreadCount(count || 0);
   };
-
+ 
   const fetchUnreadBySender = async () => {
     if (!user) {
       setUnreadBySender({});
@@ -1447,7 +1490,7 @@ export default function App() {
     });
     setUnreadBySender(counts);
   };
-
+ 
   useEffect(() => {
     if (!user) {
       setUnreadCount(0);
@@ -1459,10 +1502,10 @@ export default function App() {
       fetchUnreadCount();
       fetchUnreadBySender();
     }, 10000);
-
+ 
     return () => clearInterval(interval);
   }, [user]);
-
+ 
   useEffect(() => {
     if (!user) return;
     const channel = supabase
@@ -1508,7 +1551,7 @@ export default function App() {
       supabase.removeChannel(channel);
     };
   }, [user, selectedFriend]);
-
+ 
   async function resolveMessageContent(msg, currentUserId, keys, peerPublicKey) {
     if (!msg?.e2ee_payload || !keys?.privateKey || !peerPublicKey) {
       return msg.content;
@@ -1517,11 +1560,11 @@ export default function App() {
       msg.sender_id === currentUserId
         ? msg.e2ee_payload.for_sender || msg.e2ee_payload.for_receiver
         : msg.e2ee_payload.for_receiver;
-
+ 
     if (!envelope?.iv || !envelope?.ciphertext) {
       return msg.content;
     }
-
+ 
     try {
       const aesKey = await deriveAesKey(keys.privateKey, peerPublicKey);
       return await decryptWithAes(aesKey, envelope);
@@ -1530,7 +1573,7 @@ export default function App() {
       return "🔒 Bu cihazda anahtar bulunamadığı için mesaj çözülemedi.";
     }
   }
-
+ 
   const loadMessages = async (friendId) => {
     if (!user || !friendId) return;
     setMessagesLoading(true);
@@ -1550,7 +1593,7 @@ export default function App() {
         if (msg.receiver_id === user.id && msg.deleted_by_receiver) return false;
         return true;
       });
-
+ 
       const peerProfile =
         friendProfiles.find((f) => f.id === friendId) || selectedFriend;
       const decryptedMessages = await Promise.all(
@@ -1579,13 +1622,13 @@ export default function App() {
     }
     setMessagesLoading(false);
   };
-
+ 
   const deleteConversation = async (friendId) => {
     if (!user || !friendId) return;
     if (!window.confirm("Bu kişiyle olan mesaj kutunu silmek istiyor musun?")) {
       return;
     }
-
+ 
     try {
       const [sentRes, receivedRes] = await Promise.all([
         supabase
@@ -1599,10 +1642,10 @@ export default function App() {
           .eq("sender_id", friendId)
           .eq("receiver_id", user.id),
       ]);
-
+ 
       if (sentRes.error) throw sentRes.error;
       if (receivedRes.error) throw receivedRes.error;
-
+ 
       setMessages([]);
       setSelectedFriend(null);
       setDeleteMode(false);
@@ -1615,60 +1658,60 @@ export default function App() {
       setMessage("Mesaj kutusu silinemedi: " + error.message);
     }
   };
-
+ 
   const deleteMessageForMe = async (msg) => {
     if (!user || !msg?.id) return;
     const patch =
       msg.sender_id === user.id
         ? { deleted_by_sender: true }
         : { deleted_by_receiver: true };
-
+ 
     const { error } = await supabase
       .from("direct_messages")
       .update(patch)
       .eq("id", msg.id);
-
+ 
     if (error) {
       setMessage("Mesaj silinemedi: " + error.message);
       return;
     }
     setMessages((prev) => prev.filter((item) => item.id !== msg.id));
   };
-
+ 
   const deleteMessageForEveryone = async (msg) => {
     if (!user || !msg?.id || msg.sender_id !== user.id) return;
-
+ 
     const { data, error } = await supabase
       .from("direct_messages")
       .delete()
       .eq("id", msg.id)
       .eq("sender_id", user.id)
       .select();
-
+ 
     if (error) {
       setMessage("Mesaj herkesten silinemedi: " + error.message);
       return;
     }
-
+ 
     if (!data || data.length === 0) {
       setMessage("Mesaj veritabanından silinemedi.");
       return;
     }
-
+ 
     setMessages((prev) => prev.filter((item) => item.id !== msg.id));
   };
-
+ 
   async function dispatchDirectMessage(rawText) {
     if (!user || !selectedFriend || !rawText.trim()) return false;
     const plainContent = rawText.trim();
-
+ 
     let payloadToInsert = {
       sender_id: user.id,
       receiver_id: selectedFriend.id,
       content: plainContent,
       e2ee_payload: null,
     };
-
+ 
     if (e2eeKeys?.privateKey && selectedFriend?.public_key) {
       try {
         const aesKey = await deriveAesKey(
@@ -1692,22 +1735,22 @@ export default function App() {
         return false;
       }
     }
-
+ 
     const { data, error } = await supabase
       .from("direct_messages")
       .insert(payloadToInsert)
       .select()
       .single();
-
+ 
     if (error) {
       setMessage("Mesaj gönderilemedi: " + error.message);
       return false;
     }
-
+ 
     setMessages((prev) => [...prev, { ...data, content: plainContent }]);
     return true;
   }
-
+ 
   const sendMessage = async (e) => {
     e.preventDefault();
     if (!user || !selectedFriend || !messageText.trim() || sendingMessage) {
@@ -1720,7 +1763,7 @@ export default function App() {
     }
     setSendingMessage(false);
   };
-
+ 
   const handleDockSendMessage = async (e) => {
     e.preventDefault();
     if (!user || !selectedFriend || !dockMessageText.trim() || dockSending) {
@@ -1733,7 +1776,89 @@ export default function App() {
     }
     setDockSending(false);
   };
-
+ 
+  const loadUserNotifications = async () => {
+    if (!user) return;
+    setNotificationsLoading(true);
+    setNotificationsError("");
+    try {
+      const { data, error } = await supabase
+        .from("notifications")
+        .select("id, title, message, type, is_read, related_report_id, related_sanction_id, created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      setUserNotifications(data || []);
+    } catch (error) {
+      console.error("Bildirimler yüklenemedi:", error);
+      setNotificationsError("Bildirimler yüklenemedi: " + error.message);
+    } finally {
+      setNotificationsLoading(false);
+    }
+  };
+ 
+  const markNotificationRead = async (notificationId) => {
+    if (!user || !notificationId) return;
+    const { error } = await supabase
+      .from("notifications")
+      .update({ is_read: true })
+      .eq("id", notificationId)
+      .eq("user_id", user.id);
+    if (error) {
+      console.error("Bildirim okundu yapılamadı:", error);
+      setNotificationsError("Bildirim güncellenemedi: " + error.message);
+      return;
+    }
+    setUserNotifications((prev) => prev.map((item) =>
+      item.id === notificationId ? { ...item, is_read: true } : item
+    ));
+  };
+ 
+  const openFriendList = async (person, isOwnProfile = false) => {
+    const profileId = isOwnProfile ? user?.id : person?.id;
+    if (!profileId) return;
+    setFriendListModalUser({
+      id: profileId,
+      name: isOwnProfile
+        ? `${profile?.first_name || user?.user_metadata?.first_name || ""} ${profile?.last_name || user?.user_metadata?.last_name || ""}`.trim() || "Profilim"
+        : `${person?.first_name || ""} ${person?.last_name || ""}`.trim() || person?.username || "Üye",
+    });
+    setFriendListModalProfiles([]);
+    setFriendListModalError("");
+    setFriendListModalLoading(true);
+    try {
+      const { data, error } = await supabase.rpc("get_public_friends", { profile_uuid: profileId });
+      if (error) throw error;
+      setFriendListModalProfiles(data || []);
+    } catch (error) {
+      console.error("Arkadaş listesi yüklenemedi:", error);
+      setFriendListModalError("Arkadaş listesi yüklenemedi: " + error.message);
+    } finally {
+      setFriendListModalLoading(false);
+    }
+  };
+ 
+  useEffect(() => {
+    if (!user) {
+      setUserNotifications([]);
+      return;
+    }
+    loadUserNotifications();
+    const channel = supabase
+      .channel(`user-notifications-${user.id}`)
+      .on("postgres_changes", {
+        event: "INSERT",
+        schema: "public",
+        table: "notifications",
+        filter: `user_id=eq.${user.id}`,
+      }, (payload) => {
+        setUserNotifications((prev) => [payload.new, ...prev].slice(0, 100));
+      })
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [user]);
+ 
   const loadFriendships = async () => {
     if (!user) return;
     const { data, error } = await supabase
@@ -1777,7 +1902,7 @@ export default function App() {
     setFriendProfiles(profileList.filter((p) => friendIds.includes(p.id)));
     setIncomingProfiles(profileList.filter((p) => incomingIds.includes(p.id)));
   };
-
+ 
   useEffect(() => {
     if (!user) return;
     const channel = supabase
@@ -1841,7 +1966,7 @@ export default function App() {
       supabase.removeChannel(channel);
     };
   }, [user]);
-
+ 
   const respondFriendRequest = async (requesterId, status) => {
     if (!user) return;
     if (status === "rejected") {
@@ -1879,7 +2004,7 @@ export default function App() {
     setMessage("Arkadaşlık isteği kabul edildi! 🐺");
     await loadFriendships();
   };
-
+ 
   const removeFriend = async (friendId) => {
     if (!user) return;
     if (!window.confirm("Bu kişiyi arkadaşlarından silmek istediğine emin misin?")) {
@@ -1917,7 +2042,7 @@ export default function App() {
       }
     }
   };
-
+ 
   useEffect(() => {
     if (user) {
       loadFriendships();
@@ -1927,7 +2052,7 @@ export default function App() {
       setIncomingProfiles([]);
     }
   }, [user]);
-
+ 
   const searchMembers = async () => {
     const search = memberSearch.trim();
     if (!search || !user) {
@@ -1950,7 +2075,7 @@ export default function App() {
     }
     setSearchLoading(false);
   };
-
+ 
   const sendFriendRequest = async (receiverId) => {
     if (!user || friendActionLoading) return;
     setFriendActionLoading(true);
@@ -1984,7 +2109,7 @@ export default function App() {
       setFriendActionLoading(false);
     }
   };
-
+ 
   const cancelFriendRequest = async (friendshipId) => {
     if (!user || friendActionLoading) return;
     setFriendActionLoading(true);
@@ -2005,7 +2130,7 @@ export default function App() {
       setFriendActionLoading(false);
     }
   };
-
+ 
   useEffect(() => {
     let mounted = true;
     async function checkSession() {
@@ -2031,7 +2156,7 @@ export default function App() {
       subscription.unsubscribe();
     };
   }, []);
-
+ 
   useEffect(() => {
     if (!user) return;
     let updating = false;
@@ -2061,7 +2186,7 @@ export default function App() {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [user]);
-
+ 
   useEffect(() => {
     if (!user?.id) return;
     try {
@@ -2073,7 +2198,7 @@ export default function App() {
       console.warn("Paylaşım tercihi okunamadı:", error);
     }
   }, [user?.id]);
-
+ 
   useEffect(() => {
     let active = true;
     async function loadProfile() {
@@ -2111,13 +2236,13 @@ export default function App() {
       active = false;
     };
   }, [user]);
-
+ 
   useEffect(() => {
     if (user && isAdmin && activePage === "Yönetici Paneli") {
       loadAdminReports();
     }
   }, [user, isAdmin, activePage]);
-
+ 
   useEffect(() => {
     let active = true;
     async function loadPosts() {
@@ -2218,7 +2343,7 @@ export default function App() {
       active = false;
     };
   }, [user]);
-
+ 
   useEffect(() => {
     if (!user || posts.length === 0) return;
     const match = window.location.hash.match(/^#gonderi-(.+)$/);
@@ -2239,7 +2364,7 @@ export default function App() {
     const frame = window.requestAnimationFrame(scrollToPost);
     return () => window.cancelAnimationFrame(frame);
   }, [user, posts]);
-
+ 
   async function handleAuth(e) {
     e.preventDefault();
     setMessage("");
@@ -2301,7 +2426,7 @@ export default function App() {
       setLoading(false);
     }
   }
-
+ 
   const handlePasswordReset = async () => {
     if (!email.trim()) {
       setMessage("Önce e-posta adresinizi yazın.");
@@ -2324,7 +2449,7 @@ export default function App() {
       setLoading(false);
     }
   };
-
+ 
   const handleUpdatePassword = async (e) => {
     e.preventDefault();
     setMessage("");
@@ -2354,7 +2479,7 @@ export default function App() {
       setLoading(false);
     }
   };
-
+ 
   async function handleLogout() {
     setLoading(true);
     const { error } = await supabase.auth.signOut();
@@ -2384,7 +2509,7 @@ export default function App() {
     }
     setLoading(false);
   }
-
+ 
   const clearSelectedPostImage = () => {
     if (postImagePreview) {
       URL.revokeObjectURL(postImagePreview);
@@ -2395,33 +2520,33 @@ export default function App() {
       postImageInputRef.current.value = "";
     }
   };
-
+ 
   const handlePostImageChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
+ 
     if (!file.type.startsWith("image/")) {
       setMessage("Lütfen geçerli bir fotoğraf dosyası seçin.");
       e.target.value = "";
       return;
     }
-
+ 
     const maxBytes = 6 * 1024 * 1024;
     if (file.size > maxBytes) {
       setMessage("Fotoğraf boyutu en fazla 6 MB olabilir.");
       e.target.value = "";
       return;
     }
-
+ 
     if (postImagePreview) {
       URL.revokeObjectURL(postImagePreview);
     }
-
+ 
     setMessage("");
     setPostImageFile(file);
     setPostImagePreview(URL.createObjectURL(file));
   };
-
+ 
   async function createPost(e) {
     e.preventDefault();
     if (
@@ -2432,14 +2557,14 @@ export default function App() {
     ) {
       return;
     }
-
+ 
     setLoading(true);
     setPostImageUploading(!!postImageFile);
     setMessage("");
-
+ 
     let uploadedImageUrl = null;
     let uploadedFilePath = null;
-
+ 
     try {
       if (postImageFile) {
         const rawExt =
@@ -2448,23 +2573,23 @@ export default function App() {
         uploadedFilePath = `${user.id}/${Date.now()}-${Math.random()
           .toString(36)
           .slice(2, 8)}.${safeExt}`;
-
+ 
         const { error: uploadError } = await supabase.storage
           .from("post-images")
           .upload(uploadedFilePath, postImageFile, {
             contentType: postImageFile.type,
             upsert: false,
           });
-
+ 
         if (uploadError) throw uploadError;
-
+ 
         const { data: publicUrlData } = supabase.storage
           .from("post-images")
           .getPublicUrl(uploadedFilePath);
-
+ 
         uploadedImageUrl = publicUrlData.publicUrl;
       }
-
+ 
       const { data, error } = await supabase
         .from("posts")
         .insert({
@@ -2476,7 +2601,7 @@ export default function App() {
         })
         .select()
         .single();
-
+ 
       if (error) {
         if (uploadedFilePath) {
           await supabase.storage
@@ -2485,7 +2610,7 @@ export default function App() {
         }
         throw error;
       }
-
+ 
       const newPost = {
         id: data.id,
         user_id: data.user_id,
@@ -2499,7 +2624,7 @@ export default function App() {
         liked: false,
         comments: [],
       };
-
+ 
       setPosts((prev) => [newPost, ...prev]);
       setPostText("");
       setPostVisibility(defaultPostVisibility);
@@ -2512,7 +2637,7 @@ export default function App() {
       setLoading(false);
     }
   }
-
+ 
   async function savePostEdit(postId) {
     if (!user || !editingText.trim() || savingEdit) return;
     setSavingEdit(true);
@@ -2542,24 +2667,24 @@ export default function App() {
       setSavingEdit(false);
     }
   }
-
+ 
   async function deletePost(postId) {
     if (!user) return;
     setMessage("");
-
+ 
     const targetPost = posts.find((p) => p.id === postId);
-
+ 
     const { error } = await supabase
       .from("posts")
       .delete()
       .eq("id", postId)
       .eq("user_id", user.id);
-
+ 
     if (error) {
       setMessage("Gönderi silinemedi: " + error.message);
       return;
     }
-
+ 
     if (targetPost?.image_url) {
       try {
         const marker = "/object/public/post-images/";
@@ -2578,11 +2703,11 @@ export default function App() {
         console.error("Görsel silinemedi:", storageErr);
       }
     }
-
+ 
     setPosts((prev) => prev.filter((p) => p.id !== postId));
     setMessage("Gönderi silindi.");
   }
-
+ 
   async function deleteComment(postId, commentId) {
     if (!window.confirm("Bu yorumu silmek istiyor musun?")) return;
     try {
@@ -2613,7 +2738,7 @@ export default function App() {
       setMessage("Yorum silinemedi: " + error.message);
     }
   }
-
+ 
   async function likePost(postId) {
     if (!user || busyLikes[postId]) return;
     setBusyLikes((prev) => ({ ...prev, [postId]: true }));
@@ -2660,7 +2785,7 @@ export default function App() {
       setBusyLikes((prev) => ({ ...prev, [postId]: false }));
     }
   }
-
+ 
   async function addComment(postId) {
     const content = commentTexts[postId]?.trim();
     if (!content || !user || busyComments[postId]) return;
@@ -2695,7 +2820,7 @@ export default function App() {
       setBusyComments((prev) => ({ ...prev, [postId]: false }));
     }
   }
-
+ 
   function renderFriendRequestActions(personId) {
     return (
       <div style={FRIEND_ACTION_ROW_STYLE}>
@@ -2716,7 +2841,7 @@ export default function App() {
       </div>
     );
   }
-
+ 
   function renderPost(post) {
     const isOwner = post.user_id === user.id;
     return (
@@ -2907,7 +3032,7 @@ export default function App() {
               💬 Yorum ({post.comments.length})
             </button>
           </div>
-
+ 
           <span
             style={{
               marginLeft: "auto",
@@ -2931,7 +3056,7 @@ export default function App() {
               : "🌍 Herkese Açık"}
           </span>
         </div>
-
+ 
         {openComments[post.id] && (
           <div style={{ marginTop: "10px" }}>
             {post.comments.map((c) => (
@@ -2984,11 +3109,11 @@ export default function App() {
       </article>
     );
   }
-
+ 
   const isFriendOrSelf = (post) =>
     post.user_id === user?.id ||
     friendProfiles.some((friend) => friend.id === post.user_id);
-
+ 
   const visiblePosts = posts.filter((post) => {
     const isFriendsOnly = post.visibility === "friends";
     if (feedTab === "community") {
@@ -2996,14 +3121,14 @@ export default function App() {
     }
     return isFriendOrSelf(post);
   });
-
+ 
   const filteredAdminReports = useMemo(() => {
     return adminReports.filter((item) => {
       if (adminStatusFilter === "all") return true;
       return item.status === adminStatusFilter;
     });
   }, [adminReports, adminStatusFilter]);
-
+ 
   const reportHistoryForCurrentContext = useMemo(() => {
     const queryText = (
       targetHistorySearch.trim() ||
@@ -3024,7 +3149,7 @@ export default function App() {
       );
     });
   }, [adminReports, targetHistorySearch, selectedAdminReport]);
-
+ 
   const renderBottomChatDock = () => (
     <div
       style={{
@@ -3142,7 +3267,7 @@ export default function App() {
                 )}
               </div>
             </div>
-
+ 
             <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
               {selectedFriend && (
                 <>
@@ -3202,7 +3327,7 @@ export default function App() {
               </button>
             </div>
           </div>
-
+ 
           {!selectedFriend ? (
             <div
               style={{
@@ -3393,7 +3518,7 @@ export default function App() {
                             {isMine && msg.read_at ? " ✓✓" : ""}
                           </div>
                         </div>
-
+ 
                         {dockDeleteMode && (
                           <div style={{ display: "flex", gap: "5px" }}>
                             <button
@@ -3435,7 +3560,7 @@ export default function App() {
                   })
                 )}
               </div>
-
+ 
               <form
                 onSubmit={handleDockSendMessage}
                 style={{
@@ -3481,7 +3606,7 @@ export default function App() {
           )}
         </div>
       )}
-
+ 
       <button
         type="button"
         onClick={() => {
@@ -3533,7 +3658,7 @@ export default function App() {
       </button>
     </div>
   );
-
+ 
   const saveSettingsPassword = async (e) => {
     e.preventDefault();
     if (!user?.email) {
@@ -3583,7 +3708,7 @@ export default function App() {
       setSettingsSaving(false);
     }
   };
-
+ 
   const handleSettingsPasswordReset = async () => {
     if (!user?.email) {
       setMessage("Hesap e-posta adresi bulunamadı. Lütfen destek alın.");
@@ -3603,7 +3728,7 @@ export default function App() {
       setSettingsSaving(false);
     }
   };
-
+ 
   const saveDefaultPostVisibility = (visibility) => {
     setDefaultPostVisibility(visibility);
     setPostVisibility(visibility);
@@ -3614,9 +3739,9 @@ export default function App() {
       setMessage("Tercih kaydedilemedi: " + error.message);
     }
   };
-
+ 
   const getPostLink = (postId) => `${SITE_ORIGIN}/#gonderi-${encodeURIComponent(postId)}`;
-
+ 
   const copyPostLink = async (postId) => {
     const link = getPostLink(postId);
     try {
@@ -3627,7 +3752,7 @@ export default function App() {
     }
     setOpenMenu(null);
   };
-
+ 
   const openPostReport = (post) => {
     setReportTarget(getPostLink(post.id));
     setReportReason("Terör / Şiddet");
@@ -3637,7 +3762,7 @@ export default function App() {
     setSettingsDrawerOpen(true);
     setOpenMenu(null);
   };
-
+ 
   const getReportStatusLabel = (status) =>
     ({
       received: "Yeni şikâyet",
@@ -3645,7 +3770,7 @@ export default function App() {
       accepted: "Kabul edildi",
       rejected: "Reddedildi",
     }[status] || status || "Yeni şikâyet");
-
+ 
   const getReportStatusBadgeStyle = (status) => {
     if (status === "accepted") {
       return { background: "#e6f4ea", color: "#137333", border: "1px solid #b7e1cd" };
@@ -3658,7 +3783,7 @@ export default function App() {
     }
     return { background: "#eef3f0", color: "#173b2b", border: "1px solid #cddbd3" };
   };
-
+ 
   const loadMyReports = async () => {
     if (!user) return;
     setMyReportsLoading(true);
@@ -3678,7 +3803,7 @@ export default function App() {
       setMyReportsLoading(false);
     }
   };
-
+ 
   const submitReport = async (e) => {
     e.preventDefault();
     if (!user) return;
@@ -3708,25 +3833,46 @@ export default function App() {
       setReportSending(false);
     }
   };
-
+ 
   const communityRulesContent = (
     <div className="about-content">
-      <h1>Topluluk Kuralları</h1>
-      <p>ÇEÇEN DASKÜP, üyelerin güvenli, saygılı ve dayanışma içinde iletişim kurabildiği bir topluluk alanıdır. Platformu kullanan herkes aşağıdaki kurallara uymayı kabul eder.</p>
+      <h1>Topluluk Kuralları ve Yaptırımlar</h1>
+      <p>ÇEÇEN DASKÜP; Çeçen kültürünü, dayanışmayı ve saygılı iletişimi destekleyen bir topluluk alanıdır. Üyelerimizden aşağıdaki kurallara uymalarını bekleriz. Kurallar üyelik öncesinde de herkesin incelemesine açıktır.</p>
+      <h2>1. Davranış kuralları</h2>
       <ol>
-        <li><strong>Saygılı iletişim:</strong> Hakaret, aşağılama, tehdit, taciz ve hedef gösterme içeren davranışlara izin verilmez.</li>
-        <li><strong>Nefret söylemi yok:</strong> Kimlik, köken veya başka kişisel özellikler üzerinden nefret ve ayrımcılık içeren paylaşımlar yasaktır.</li>
-        <li><strong>Şiddet ve istismar:</strong> Terör propagandası, şiddeti teşvik eden içerikler ve cinsel istismar içerikleri paylaşılamaz.</li>
-        <li><strong>Uygunsuz içerik:</strong> Pornografik, açık cinsel içerikli veya başkalarını rahatsız edebilecek içerikler yayımlanamaz.</li>
-        <li><strong>Spam ve sahte hesap:</strong> Yanıltıcı kimlik kullanımı, istenmeyen reklam, dolandırıcılık ve tekrarlanan spam paylaşımlar yasaktır.</li>
-        <li><strong>Gizlilik:</strong> Başka kişilerin özel bilgileri, fotoğrafları veya yazışmaları izinsiz yayımlanmamalıdır.</li>
-        <li><strong>Kültürel mirasa saygı:</strong> Çeçen tarihine, kültürüne ve topluluk üyelerine yönelik paylaşımlarda doğru bilgi ve karşılıklı saygı gözetilmelidir.</li>
-        <li><strong>Şikâyet ve moderasyon:</strong> Kurallara aykırı olduğunu düşündüğünüz hesap veya içerikleri Ayarlar bölümünden bildirebilirsiniz.</li>
+        <li><strong>Saygılı iletişim:</strong> Hakaret, aşağılama, tehdit, taciz, zorbalık ve hedef gösterme yasaktır.</li>
+        <li><strong>Nefret söylemi ve ayrımcılık:</strong> Köken, kimlik veya kişisel özellikler üzerinden nefret ve ayrımcılık içeren içeriklere izin verilmez.</li>
+        <li><strong>Şiddet ve istismar:</strong> Şiddeti teşvik, terör propagandası, tehdit, cinsel istismar veya istismarı normalleştiren içerikler yasaktır.</li>
+        <li><strong>Cinsel içerik:</strong> Pornografik, açık cinsel veya rıza dışı mahrem içerikler paylaşılamaz.</li>
+        <li><strong>Spam, dolandırıcılık ve sahte hesap:</strong> Yanıltıcı kimlik, kimliğe bürünme, tekrarlanan istenmeyen reklam, dolandırıcılık ve kötüye kullanım yasaktır.</li>
+        <li><strong>Gizlilik:</strong> Başka kişilerin adres, telefon, özel fotoğraf veya yazışmaları izinsiz yayımlanamaz.</li>
+        <li><strong>Kültürel mirasa saygı:</strong> Çeçen tarihine, kültürüne ve topluluk üyelerine yönelik paylaşımlarda saygı ve iyi niyet gözetilmelidir.</li>
+        <li><strong>Platform güvenliği:</strong> Güvenlik önlemlerini aşmaya, hesaplara izinsiz erişmeye veya platformun işleyişini bozmaya yönelik davranışlar yasaktır.</li>
       </ol>
-      <p>Kurallara aykırı davranışlar incelenebilir; içeriğin kaldırılması veya hesabın kısıtlanması gibi işlemler uygulanabilir.</p>
+      <h2>2. Yaptırım türleri</h2>
+      <ul>
+        <li><strong>Uyarı:</strong> İhlalin niteliği daha hafifse veya ilk kez gerçekleşmişse üyeye kural ihlali bildirilir.</li>
+        <li><strong>1 günlük kısıtlama:</strong> Tekrarlanan düşük düzeyli ihlallerde üyenin platformdaki etkileşimleri 1 gün süreyle kısıtlanabilir.</li>
+        <li><strong>7 günlük kısıtlama:</strong> Uyarıya rağmen devam eden veya daha belirgin zarar oluşturan davranışlarda uygulanabilir.</li>
+        <li><strong>30 günlük kısıtlama:</strong> Ağır nitelikteki ihlallerde veya tekrarlanan ihlallerde uygulanabilir.</li>
+        <li><strong>1 yıllık kısıtlama:</strong> Çok ağır, süreklilik gösteren veya topluluk güvenliğini ciddi biçimde etkileyen ihlallerde uygulanabilir.</li>
+        <li><strong>Kalıcı engelleme:</strong> Şiddet tehdidi, istismar, ciddi taciz, dolandırıcılık, güvenliğe yönelik ağır saldırılar veya ağır ve tekrarlanan ihlallerde hesabın kalıcı olarak kapatılması uygulanabilir.</li>
+      </ul>
+      <h2>3. Hangi durumda hangi ceza uygulanır?</h2>
+      <p>Yaptırım belirlenirken ihlalin ağırlığı, kasıt, tekrar durumu, ortaya çıkan zarar, üyeye daha önce uyarı verilip verilmediği ve topluluk güvenliğine etkisi birlikte değerlendirilir. Örneğin:</p>
+      <ul>
+        <li>İlk kez gerçekleşen, sınırlı etkili nezaketsiz davranış: genellikle uyarı.</li>
+        <li>Uyarıdan sonra devam eden hakaret, spam veya rahatsız edici davranış: 1 veya 7 günlük kısıtlama.</li>
+        <li>Tekrarlanan taciz, hedef gösterme, dolandırıcılık girişimi veya ciddi gizlilik ihlali: 30 günlük ya da 1 yıllık kısıtlama.</li>
+        <li>Ağır tehdit, istismar, şiddeti teşvik, ciddi güvenlik ihlali veya ağır ve tekrarlanan ihlaller: kalıcı engelleme.</li>
+      </ul>
+      <p><strong>Önemli:</strong> Bu örnekler otomatik ve değişmez bir ceza tarifesi değildir. Yönetim, olayın koşullarına göre daha hafif veya daha ağır bir yaptırım seçebilir. Gerekli durumlarda hukuka aykırı içerikler ilgili mercilere bildirilebilir.</p>
+      <h2>4. Şikâyet ve inceleme</h2>
+      <p>Kurallara aykırı olduğunu düşündüğünüz hesap veya içerikleri Ayarlar bölümünden bildirebilirsiniz. Şikâyetler yönetim tarafından incelenir. Şikâyet sahibine inceleme sonucu, hakkında işlem yapılan üyeye ise uygulanan yaptırım ve gerekçesi bildirim yoluyla iletilir. Şikâyet göndermek, bildirimin mutlaka kabul edileceği anlamına gelmez.</p>
+      <p>Platformu kullanmaya devam eden üyeler bu kurallara uymayı kabul eder. Kurallar, topluluğun ihtiyaçlarına göre güncellenebilir.</p>
     </div>
   );
-
+ 
   const renderSettingsDrawer = () => settingsDrawerOpen && (
     <div onClick={() => setSettingsDrawerOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 12000, background: "rgba(0,0,0,.42)" }}>
       <style>{`@keyframes settingsDrawerSlideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }`}</style>
@@ -3743,6 +3889,9 @@ export default function App() {
           .settings-drawer input:focus, .settings-drawer select:focus, .settings-drawer textarea:focus { outline: 2px solid rgba(40,96,68,.18); border-color: #286044; }
           .profile-side-panel { display:flex; flex-direction:column; align-items:flex-end; justify-content:center; gap:10px; margin-left:auto; min-width:160px; }
           .profile-friend-count { display:flex; align-items:center; gap:8px; border:1px solid #dce8df; background:linear-gradient(135deg,#f7fbf8,#edf5ef); color:#173b2b; border-radius:14px; padding:11px 15px; font-weight:800; box-shadow:0 4px 12px rgba(23,59,43,.07); white-space:nowrap; }
+          .profile-friend-count-button { cursor:pointer; font:inherit; font-size:1.08rem; padding:15px 19px; min-height:58px; border:2px solid #b9d0c0; }
+          .profile-friend-count-button:hover:not(:disabled) { background:linear-gradient(135deg,#eaf4ed,#dcebe0); transform:translateY(-1px); box-shadow:0 7px 17px rgba(23,59,43,.14); }
+          .profile-friend-count-button:disabled { opacity:.6; cursor:not-allowed; }
           .profile-friend-action { min-width:160px; border-radius:12px; padding:11px 15px; font-weight:750; cursor:pointer; transition:all .16s ease; }
           .profile-friend-action.add { border:1px solid #173b2b; background:linear-gradient(135deg,#173b2b,#286044); color:#fff; box-shadow:0 4px 12px rgba(23,59,43,.15); }
           .profile-friend-action.remove { border:1px solid #f0caca; background:#fff7f6; color:#a52b25; }
@@ -3850,7 +3999,7 @@ export default function App() {
       </section>
     </div>
   );
-
+ 
   const renderVillageModal = () =>
     activeVillageModal && (
       <div
@@ -3944,7 +4093,7 @@ export default function App() {
         </div>
       </div>
     );
-
+ 
   const renderCultureModal = () =>
     activeCultureModal && (
       <div
@@ -4051,7 +4200,7 @@ export default function App() {
         </div>
       </div>
     );
-
+ 
   const renderModalShell = (isOpen, maxWidth, children) =>
     isOpen && (
       <div
@@ -4104,7 +4253,7 @@ export default function App() {
         </div>
       </div>
     );
-
+ 
   const renderPublicModals = () => (
     <>
       {renderModalShell(showAbout, "850px", hakkimizdaIcerigi)}
@@ -4142,7 +4291,7 @@ export default function App() {
       {renderCultureModal()}
     </>
   );
-
+ 
   const renderAdminPanel = () => {
     if (!isAdmin) {
       return (
@@ -4156,7 +4305,7 @@ export default function App() {
         </div>
       );
     }
-
+ 
     return (
       <div
         className="feed"
@@ -4198,7 +4347,7 @@ export default function App() {
             {adminReportsLoading ? "Yenileniyor..." : "🔄 Listeyi Yenile"}
           </button>
         </div>
-
+ 
         <div
           style={{
             display: "flex",
@@ -4247,13 +4396,13 @@ export default function App() {
             );
           })}
         </div>
-
+ 
         {adminReportsError && (
           <p role="alert" className="auth-message">
             {adminReportsError}
           </p>
         )}
-
+ 
         {adminFeedback && (
           <div
             role="status"
@@ -4270,7 +4419,7 @@ export default function App() {
             {adminFeedback}
           </div>
         )}
-
+ 
         {selectedAdminReport && (
           <section
             className="post-card"
@@ -4320,7 +4469,7 @@ export default function App() {
                 </button>
               </div>
             </div>
-
+ 
             <div style={{ display: "grid", gap: "6px", fontSize: "0.9rem" }}>
               <div>
                 <strong>Hedef:</strong>{" "}
@@ -4365,7 +4514,7 @@ export default function App() {
                 </p>
               </div>
             </div>
-
+ 
             <div
               style={{
                 display: "flex",
@@ -4428,12 +4577,12 @@ export default function App() {
             </div>
           </section>
         )}
-
+ 
         <div className="post-card">
           <h3 style={{ marginTop: 0, color: "#173b2b" }}>
             📋 Gelen Şikâyetler ({filteredAdminReports.length})
           </h3>
-
+ 
           {adminReportsLoading ? (
             <p>Şikâyetler yükleniyor...</p>
           ) : filteredAdminReports.length === 0 ? (
@@ -4491,7 +4640,7 @@ export default function App() {
                         {getReportStatusLabel(report.status)}
                       </span>
                     </div>
-
+ 
                     <p
                       style={{
                         margin: "8px 0",
@@ -4501,7 +4650,7 @@ export default function App() {
                     >
                       {report.description}
                     </p>
-
+ 
                     <div
                       style={{
                         display: "flex",
@@ -4517,7 +4666,7 @@ export default function App() {
                           ? new Date(report.created_at).toLocaleString("tr-TR")
                           : "—"}
                       </small>
-
+ 
                       <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
                         <button
                           type="button"
@@ -4620,7 +4769,7 @@ export default function App() {
             </div>
           )}
         </div>
-
+ 
         <div className="post-card">
           <h3 style={{ marginTop: 0, color: "#173b2b" }}>
             🕒 Şikâyet Geçmişi
@@ -4663,7 +4812,7 @@ export default function App() {
               </button>
             )}
           </div>
-
+ 
           {reportHistoryForCurrentContext.length === 0 ? (
             <p style={{ color: "#68746c" }}>
               Bu kriterle eşleşen geçmiş şikâyet kaydı bulunamadı.
@@ -4718,7 +4867,7 @@ export default function App() {
             </div>
           )}
         </div>
-
+ 
         {sanctionModalReport && (
           <div className="sanction-modal-backdrop" role="presentation">
             <section className="sanction-modal" role="dialog" aria-modal="true" aria-labelledby="sanction-modal-title">
@@ -4729,7 +4878,7 @@ export default function App() {
                 </div>
                 <button type="button" className="sanction-close-btn" onClick={() => setSanctionModalReport(null)} disabled={sanctionSubmitting}>✕</button>
               </div>
-
+ 
               <label htmlFor="sanction-type">Uygulanacak işlem</label>
               <select id="sanction-type" value={sanctionType} onChange={(e) => setSanctionType(e.target.value)} disabled={sanctionSubmitting}>
                 <option value="warning">Uyarı</option>
@@ -4739,10 +4888,10 @@ export default function App() {
                 <option value="restriction_1_year">1 yıl kısıtlama</option>
                 <option value="permanent_ban">Kalıcı engelleme</option>
               </select>
-
+ 
               <label htmlFor="sanction-reason">Ceza gerekçesi</label>
               <textarea id="sanction-reason" rows={4} value={sanctionReason} onChange={(e) => setSanctionReason(e.target.value)} placeholder="Ceza gerekçesini açıklayın..." disabled={sanctionSubmitting} />
-
+ 
               <p className="sanction-modal-note">
                 {sanctionType === "warning" && "Uyarı kaydedilecek ve üyenin uyarı sayısı bir artırılacak."}
                 {sanctionType === "restriction_1_day" && "Üyenin etkileşimleri 1 gün boyunca kısıtlanacak."}
@@ -4751,7 +4900,7 @@ export default function App() {
                 {sanctionType === "restriction_1_year" && "Üyenin etkileşimleri 365 gün boyunca kısıtlanacak."}
                 {sanctionType === "permanent_ban" && "Üyenin hesabı kalıcı olarak engellenecek."}
               </p>
-
+ 
               <div className="sanction-modal-actions">
                 <button type="button" className="sanction-cancel-btn" onClick={() => setSanctionModalReport(null)} disabled={sanctionSubmitting}>Vazgeç</button>
                 <button type="button" className="sanction-submit-btn" onClick={applySanctionToReport} disabled={sanctionSubmitting || !sanctionReason.trim()}>
@@ -4764,7 +4913,7 @@ export default function App() {
       </div>
     );
   };
-
+ 
   if (!authReady) {
     return (
       <div className="auth-card">
@@ -4773,7 +4922,7 @@ export default function App() {
       </div>
     );
   }
-
+ 
   if (isResettingPassword) {
     return (
       <section id="uyelik" className="auth-section">
@@ -4815,7 +4964,7 @@ export default function App() {
       </section>
     );
   }
-
+ 
   if (user) {
     return (
       <div className="social-app">
@@ -4848,10 +4997,31 @@ export default function App() {
             </div>
           </div>
         </header>
-
+ 
         {renderPublicModals()}
         {renderSettingsDrawer()}
-
+        {friendListModalUser && (
+          <div onClick={() => setFriendListModalUser(null)} style={{ position: "fixed", inset: 0, zIndex: 13000, background: "rgba(0,0,0,.48)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+            <section role="dialog" aria-modal="true" aria-label={`${friendListModalUser.name} arkadaş listesi`} onClick={(e) => e.stopPropagation()} style={{ width: "min(520px, 96vw)", maxHeight: "80vh", overflowY: "auto", background: "#fff", borderRadius: 18, padding: 20, boxShadow: "0 18px 50px rgba(0,0,0,.24)" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 14 }}>
+                <h3 style={{ margin: 0, color: "#173b2b" }}>👥 {friendListModalUser.name} — Arkadaşları</h3>
+                <button type="button" onClick={() => setFriendListModalUser(null)} aria-label="Kapat" style={{ border: 0, background: "#f1f5f2", borderRadius: 9, padding: "8px 12px", cursor: "pointer" }}>✕</button>
+              </div>
+              {friendListModalLoading ? <p>Arkadaş listesi yükleniyor...</p> : null}
+              {friendListModalError ? <p style={{ color: "#a52b25" }}>{friendListModalError}</p> : null}
+              {!friendListModalLoading && !friendListModalError && friendListModalProfiles.length === 0 ? <p>Henüz kabul edilmiş arkadaşlık bulunmuyor.</p> : null}
+              <div style={{ display: "grid", gap: 9 }}>
+                {friendListModalProfiles.map((person) => (
+                  <button key={person.id} type="button" onClick={() => { setFriendListModalUser(null); openUserProfile(person.id); }} style={{ display: "flex", alignItems: "center", gap: 12, textAlign: "left", border: "1px solid #e0e9e3", background: "#fbfdfb", borderRadius: 12, padding: 10, cursor: "pointer" }}>
+                    {renderPersonAvatar(person, 46)}
+                    <span style={{ minWidth: 0 }}><strong>{`${person.first_name || ""} ${person.last_name || ""}`.trim() || person.username || "Üye"}</strong><small style={{ display: "block", color: "#68746c" }}>@{person.username || "kullanıcı"}</small></span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+ 
         <div className="social-layout">
           <aside className="social-sidebar">
             <div
@@ -4968,7 +5138,7 @@ export default function App() {
                       {unreadCount > 99 ? "99+" : unreadCount}
                     </span>
                   )}
-                  {item.name === "Bildirimler" && incomingProfiles.length > 0 && (
+                  {item.name === "Bildirimler" && (incomingProfiles.length + userNotifications.filter((n) => !n.is_read).length) > 0 && (
                     <span
                       style={{
                         background: "#e53935",
@@ -4986,9 +5156,9 @@ export default function App() {
                         boxSizing: "border-box",
                       }}
                     >
-                      {incomingProfiles.length > 99
+                      {(incomingProfiles.length + userNotifications.filter((n) => !n.is_read).length) > 99
                         ? "99+"
-                        : incomingProfiles.length}
+                        : incomingProfiles.length + userNotifications.filter((n) => !n.is_read).length}
                     </span>
                   )}
                 </button>
@@ -5028,7 +5198,7 @@ export default function App() {
               🚪 Çıkış Yap
             </button>
           </aside>
-
+ 
           <main className="social-main">
             <div className="social-welcome">
               <h2>
@@ -5042,7 +5212,7 @@ export default function App() {
                 ÇEÇEN DASKÜP ailesine hoş geldin. Birlikte daha güçlüyüz!
               </p>
             </div>
-
+ 
             {friendRequestNotice && (
               <div
                 style={{
@@ -5069,7 +5239,7 @@ export default function App() {
                 </button>
               </div>
             )}
-
+ 
             {activePage === "Akış" && (
               <div
                 className="feed"
@@ -5117,7 +5287,7 @@ export default function App() {
                     >
                       🌍 Herkese Açık
                     </button>
-
+ 
                     <button
                       type="button"
                       onClick={() => setPostVisibility("friends")}
@@ -5141,7 +5311,7 @@ export default function App() {
                       👥 Sadece Arkadaşlarım
                     </button>
                   </div>
-
+ 
                   <h3>🐺 Aklından neler geçiyor?</h3>
                   <textarea
                     value={postText}
@@ -5199,7 +5369,7 @@ export default function App() {
                       </button>
                     </div>
                   )}
-
+ 
                   <div
                     className="composer-footer"
                     style={{
@@ -5227,7 +5397,7 @@ export default function App() {
                     >
                       {postImageFile ? "📷 Fotoğrafı Değiştir" : "📷 Fotoğraf Ekle"}
                     </button>
-
+ 
                     <button
                       type="submit"
                       disabled={
@@ -5245,7 +5415,7 @@ export default function App() {
                     </button>
                   </div>
                 </form>
-
+ 
                 <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                   <div className="feed-tabs-bar" style={{ marginBottom: 0 }}>
                     <button
@@ -5269,7 +5439,7 @@ export default function App() {
                       <small>Sadece Arkadaş Paylaşımlarını Gör</small>
                     </button>
                   </div>
-
+ 
                   {postsLoading && <p>Gönderiler yükleniyor...</p>}
                   {!postsLoading && visiblePosts.length === 0 && (
                     <div className="empty-feed">
@@ -5290,9 +5460,9 @@ export default function App() {
                 </div>
               </div>
             )}
-
+ 
             {activePage === "Yönetici Paneli" && renderAdminPanel()}
-
+ 
             {activePage === "Profilim" && (
               <div className="profile-page">
                 <div className="profile-card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}>
@@ -5326,7 +5496,9 @@ export default function App() {
                     </p>
                   </div>
                   <div className="profile-side-panel">
-                    <div className="profile-friend-count"><span>👥</span><span>{friendProfiles.length} arkadaş</span></div>
+                    <button type="button" className="profile-friend-count profile-friend-count-button" onClick={() => openFriendList(null, true)} aria-label="Arkadaş listemi görüntüle" style={{ cursor: "pointer", fontSize: "1.08rem", padding: "15px 19px", minHeight: 58, border: "2px solid #b9d0c0" }}>
+                      <span style={{ fontSize: 22 }}>👥</span><span>{friendProfiles.length} arkadaş</span><span aria-hidden="true">→</span>
+                    </button>
                   </div>
                   <div className="avatar-controls">
                     <input
@@ -5370,7 +5542,7 @@ export default function App() {
                 </div>
               </div>
             )}
-
+ 
             {activePage === "ÜyeProfili" && (
               <div className="profile-page">
                 <button
@@ -5408,7 +5580,9 @@ export default function App() {
                         </p>
                       </div>
                       <div className="profile-side-panel">
-                        <div className="profile-friend-count"><span>👥</span><span>{viewedProfileFriendCount === null ? "Sayı yüklenemedi" : `${viewedProfileFriendCount} arkadaş`}</span></div>
+                        <button type="button" className="profile-friend-count profile-friend-count-button" onClick={() => openFriendList(viewedProfile)} disabled={viewedProfileFriendCount === null} aria-label="Bu üyenin arkadaş listesini görüntüle" style={{ cursor: "pointer", fontSize: "1.08rem", padding: "15px 19px", minHeight: 58, border: "2px solid #b9d0c0" }}>
+                          <span style={{ fontSize: 22 }}>👥</span><span>{viewedProfileFriendCount === null ? "Sayı yüklenemedi" : `${viewedProfileFriendCount} arkadaş`}</span><span aria-hidden="true">→</span>
+                        </button>
                         {(() => {
                           const relation = friendships.find(
                             (item) =>
@@ -5448,7 +5622,7 @@ export default function App() {
                 )}
               </div>
             )}
-
+ 
             {activePage === "Mesajlar" && (
               <div className="dm-shell">
                 <div className="dm-card">
@@ -5516,7 +5690,7 @@ export default function App() {
                     ))
                   )}
                 </div>
-
+ 
                 {selectedFriend && (
                   <div className="dm-card">
                     <div className="dm-thread-header">
@@ -5569,7 +5743,7 @@ export default function App() {
                         </button>
                       </div>
                     </div>
-
+ 
                     <div className="dm-messages-box">
                       {messagesLoading ? (
                         <p>Mesajlar yükleniyor...</p>
@@ -5628,7 +5802,7 @@ export default function App() {
                         })
                       )}
                     </div>
-
+ 
                     <form onSubmit={sendMessage} className="dm-input-bar">
                       <input
                         type="text"
@@ -5647,7 +5821,7 @@ export default function App() {
                 )}
               </div>
             )}
-
+ 
             {activePage === "Arkadaşlar" && (
               <div className="friends-page">
                 <div className="feed">
@@ -5727,7 +5901,7 @@ export default function App() {
                       <p style={{ color: "#68746c" }}>Üye bulunamadı.</p>
                     )}
                 </div>
-
+ 
                 <div className="feed">
                   <h3>👥 Arkadaşlarım</h3>
                   {friendProfiles.length === 0 ? (
@@ -5815,7 +5989,7 @@ export default function App() {
                     ))
                   )}
                 </div>
-
+ 
                 <div className="feed">
                   <h3>📩 Gelen Arkadaşlık İstekleri</h3>
                   {incomingProfiles.length === 0 ? (
@@ -5843,7 +6017,7 @@ export default function App() {
                     ))
                   )}
                 </div>
-
+ 
                 <div className="feed">
                   <h3>📨 Gönderdiğim İstekler</h3>
                   {friendships.filter(
@@ -5883,11 +6057,37 @@ export default function App() {
                 </div>
               </div>
             )}
-
+ 
             {activePage === "Bildirimler" && (
               <div className="friends-page">
                 <div className="feed">
                   <h3>🔔 Bildirimler</h3>
+                  <section style={{ marginBottom: 20 }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                      <h4 style={{ margin: 0 }}>📣 Hesap ve şikâyet bildirimleri</h4>
+                      <button type="button" onClick={loadUserNotifications} disabled={notificationsLoading}>
+                        {notificationsLoading ? "Yükleniyor..." : "Yenile"}
+                      </button>
+                    </div>
+                    {notificationsError && <p style={{ color: "#a52b25" }}>{notificationsError}</p>}
+                    {notificationsLoading && userNotifications.length === 0 ? <p>Bildirimler yükleniyor...</p> : null}
+                    {!notificationsLoading && userNotifications.length === 0 && !notificationsError ? <p>Henüz hesabına ait bir bildirim yok.</p> : null}
+                    <div style={{ display: "grid", gap: 9, marginTop: 10 }}>
+                      {userNotifications.map((item) => (
+                        <article key={item.id} style={{ border: item.is_read ? "1px solid #e2e8e4" : "1px solid #9dbda7", background: item.is_read ? "#fff" : "#f0f7f2", borderRadius: 12, padding: 13 }}>
+                          <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "flex-start" }}>
+                            <strong>{item.title || "Bildirim"}</strong>
+                            {!item.is_read && <span style={{ fontSize: 12, fontWeight: 700, color: "#286044" }}>Yeni</span>}
+                          </div>
+                          <p style={{ margin: "7px 0", whiteSpace: "pre-wrap" }}>{item.message}</p>
+                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                            <small style={{ color: "#68746c" }}>{item.created_at ? new Date(item.created_at).toLocaleString("tr-TR") : ""}</small>
+                            {!item.is_read && <button type="button" onClick={() => markNotificationRead(item.id)}>Okundu olarak işaretle</button>}
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
                   <div
                     style={{
                       padding: "15px",
@@ -5956,7 +6156,7 @@ export default function App() {
                 </div>
               </div>
             )}
-
+ 
             {activePage !== "Akış" &&
               activePage !== "Yönetici Paneli" &&
               activePage !== "Profilim" &&
@@ -5979,12 +6179,12 @@ export default function App() {
             {message && <p className="auth-message">{message}</p>}
           </main>
         </div>
-
+ 
         {renderBottomChatDock()}
       </div>
     );
   }
-
+ 
   return (
     <div className="daskup-landing">
       <aside className="daskup-flag-rail" aria-label="Çeçenistan Bayrağı Şeridi">
@@ -5996,7 +6196,7 @@ export default function App() {
           <span className="flag-stripe-green-edge" />
         </div>
       </aside>
-
+ 
       <header className="daskup-topbar">
         <a
           href="#anasayfa"
@@ -6018,7 +6218,7 @@ export default function App() {
             </p>
           </div>
         </a>
-
+ 
         <nav className="daskup-top-nav" aria-label="Ana Menü">
           <a
             href="/koylerimiz"
@@ -6085,9 +6285,9 @@ export default function App() {
           </a>
         </nav>
       </header>
-
+ 
       {renderPublicModals()}
-
+ 
       <main id="anasayfa" className="daskup-main">
         <section
           className="daskup-hero"
@@ -6110,7 +6310,7 @@ export default function App() {
                 <a href="/topluluk-kurallari" onClick={(e) => { e.preventDefault(); navigateToPath("/topluluk-kurallari"); }} style={{ color: "#fff", textDecoration: "underline", fontWeight: 700 }}>📜 Topluluk Kuralları</a>
               </p>
             </div>
-
+ 
             <div id="uyelik" className="auth-card daskup-hero-auth">
               <div className="auth-icon">🐺</div>
               <h2>{mode === "login" ? "Hoş Geldiniz" : "Aramıza Katıl"}</h2>
@@ -6234,7 +6434,7 @@ export default function App() {
               )}
             </div>
           </div>
-
+ 
           <div className="daskup-photo-cards daskup-photo-cards--three">
             <div
               className="daskup-photo-card"
