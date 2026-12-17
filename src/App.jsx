@@ -1848,6 +1848,8 @@ export default function App() {
       setDockOpen(false);
       setDockDeleteMode(false);
       setIncomingNotice("");
+      setFriendRequestNotice("");
+      setSearchResults([]);
       setActivePage("Akış");
       setMessage("");
     }
@@ -2051,7 +2053,7 @@ export default function App() {
     setPosts((prev) => prev.filter((p) => p.id !== postId));
     setMessage("Gönderi silindi.");
   }
-  
+
   async function deleteComment(postId, commentId) {
     if (!window.confirm("Bu yorumu silmek istiyor musun?")) return;
     try {
@@ -2380,6 +2382,56 @@ export default function App() {
               : "🌍 Herkese Açık"}
           </span>
         </div>
+
+        {openComments[post.id] && (
+          <div style={{ marginTop: "10px" }}>
+            {post.comments.map((c) => (
+              <div
+                key={c.id}
+                className="comment-item"
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "8px",
+                }}
+              >
+                <div>
+                  <strong>{c.author}</strong>: {c.content}
+                </div>
+                {c.user_id === user.id && (
+                  <button
+                    type="button"
+                    onClick={() => deleteComment(post.id, c.id)}
+                  >
+                    🗑️
+                  </button>
+                )}
+              </div>
+            ))}
+            <div style={{ display: "flex", gap: "8px", marginTop: "8px" }}>
+              <input
+                type="text"
+                placeholder="Yorum yaz..."
+                value={commentTexts[post.id] || ""}
+                onChange={(e) =>
+                  setCommentTexts((prev) => ({
+                    ...prev,
+                    [post.id]: e.target.value,
+                  }))
+                }
+                style={{ flex: 1 }}
+              />
+              <button
+                type="button"
+                disabled={busyComments[post.id]}
+                onClick={() => addComment(post.id)}
+              >
+                Gönder
+              </button>
+            </div>
+          </div>
+        )}
       </article>
     );
   }
@@ -3258,7 +3310,8 @@ export default function App() {
         {renderPublicModals()}
 
         <div className="social-layout">
-          <div className="member-info">
+          <aside className="social-sidebar">
+            <div className="member-info">
               <div
                 className={`member-avatar ${
                   profile?.avatar_url ? "has-photo" : "is-emoji"
