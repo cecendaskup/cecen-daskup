@@ -3670,7 +3670,7 @@ export default function App() {
                         background: "#f7faf8",
                       }}
                     >
-                      <img
+                     <img
                         src={postImagePreview}
                         alt="Seçilen fotoğraf önizlemesi"
                         style={{
@@ -3678,7 +3678,7 @@ export default function App() {
                           width: "100%",
                           maxHeight: "360px",
                           objectFit: "contain",
-                          background: "#0f1c15",
+                          background: "#f7faf8",
                         }}
                       />
                       <button
