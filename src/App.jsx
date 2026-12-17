@@ -488,6 +488,10 @@ export default function App() {
   const [adminActionBusyId, setAdminActionBusyId] = useState(null);
   const [adminFeedback, setAdminFeedback] = useState("");
   const [targetHistorySearch, setTargetHistorySearch] = useState("");
+  const [sanctionModalReport, setSanctionModalReport] = useState(null);
+  const [sanctionType, setSanctionType] = useState("warning");
+  const [sanctionReason, setSanctionReason] = useState("");
+  const [sanctionSubmitting, setSanctionSubmitting] = useState(false);
 
   const [deleteMode, setDeleteMode] = useState(false);
   const [dockOpen, setDockOpen] = useState(false);
@@ -1042,6 +1046,210 @@ export default function App() {
       );
     } finally {
       setAdminActionBusyId(null);
+    }
+  };
+
+  const openSanctionDialog = (reportItem) => {
+    if (!reportItem || !isAdmin) return;
+    if (reportItem.status === "accepted") {
+      setAdminFeedback("Bu şikâyet daha önce kabul edilmiş. Aynı şikâyet üzerinden tekrar ceza verilemez.");
+      return;
+    }
+    setSanctionModalReport(reportItem);
+    setSanctionType("warning");
+    setSanctionReason(reportItem.description || reportItem.reason || "");
+    setAdminFeedback("");
+  };
+
+  const resolveReportedMember = async (reportItem) => {
+    if (!reportItem?.target) throw new Error("Şikâyet hedefi boş.");
+    const targetText = String(reportItem.target).trim();
+
+    const postId = extractReportedPostId(targetText);
+    if (postId) {
+      const localPost = posts.find((post) => String(post.id) === String(postId));
+      if (localPost?.user_id) {
+        const { data, error } = await supabase
+          .from("profiles")
+          .select("id, username, account_status, restricted_until, ban_reason, warning_count")
+          .eq("id", localPost.user_id)
+          .maybeSingle();
+        if (error) throw error;
+        if (data) return data;
+      }
+      const { data: dbPost, error: postError } = await supabase
+        .from("posts")
+        .select("user_id")
+        .eq("id", postId)
+        .maybeSingle();
+      if (postError) throw postError;
+      if (dbPost?.user_id) {
+        const { data, error } = await supabase
+          .from("profiles")
+          .select("id, username, account_status, restricted_until, ban_reason, warning_count")
+          .eq("id", dbPost.user_id)
+          .maybeSingle();
+        if (error) throw error;
+        if (data) return data;
+      }
+    }
+
+    const uuidMatch = targetText.match(/[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/i);
+    if (uuidMatch) {
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("id, username, account_status, restricted_until, ban_reason, warning_count")
+        .eq("id", uuidMatch[0])
+        .maybeSingle();
+      if (error) throw error;
+      if (data) return data;
+    }
+
+    let handle = extractReportedUsername(targetText);
+    if (!handle && /^@?[a-zA-Z0-9_]{2,30}$/.test(targetText)) {
+      handle = targetText.replace(/^@/, "");
+    }
+    if (handle) {
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("id, username, account_status, restricted_until, ban_reason, warning_count")
+        .ilike("username", handle)
+        .maybeSingle();
+      if (error) throw error;
+      if (data) return data;
+    }
+
+    throw new Error("Şikâyet hedefinden üye otomatik olarak bulunamadı. Hedefin @kullanıcıadı veya #gonderi-ID biçiminde olduğundan emin olun.");
+  };
+
+  const applySanctionToReport = async () => {
+    if (!user || !isAdmin || !sanctionModalReport || sanctionSubmitting) return;
+    const reason = sanctionReason.trim();
+    if (!reason) {
+      setAdminFeedback("Ceza gerekçesini yazmalısınız.");
+      return;
+    }
+
+    setSanctionSubmitting(true);
+    setAdminFeedback("");
+    let member = null;
+    let previousProfileValues = null;
+    let profileWasUpdated = false;
+    try {
+      member = await resolveReportedMember(sanctionModalReport);
+      if (member.id === user.id) {
+        throw new Error("Yönetici kendi hesabına bu panel üzerinden ceza veremez.");
+      }
+
+      const startsAt = new Date();
+      let endsAt = null;
+      let accountStatus = member.account_status || "active";
+      let restrictedUntil = member.restricted_until || null;
+      let warningCount = Number(member.warning_count) || 0;
+      let sanctionTypeValue = sanctionType;
+
+      const durationDays = {
+        restriction_1_day: 1,
+        restriction_7_days: 7,
+        restriction_30_days: 30,
+        restriction_1_year: 365,
+      };
+
+      if (sanctionType === "warning") {
+        warningCount += 1;
+      } else if (sanctionType === "permanent_ban") {
+        accountStatus = "banned";
+      } else {
+        const days = durationDays[sanctionType];
+        if (!days) throw new Error("Geçersiz ceza türü seçildi.");
+        endsAt = new Date(startsAt.getTime() + days * 24 * 60 * 60 * 1000);
+        accountStatus = "restricted";
+        restrictedUntil = endsAt.toISOString();
+      }
+
+      const profilePatch = {
+        account_status: accountStatus,
+        restricted_until: restrictedUntil,
+        ban_reason: reason,
+        warning_count: warningCount,
+      };
+      previousProfileValues = {
+        account_status: member.account_status,
+        restricted_until: member.restricted_until,
+        ban_reason: member.ban_reason,
+        warning_count: member.warning_count,
+      };
+
+      const { data: updatedProfile, error: profileError } = await supabase
+        .from("profiles")
+        .update(profilePatch)
+        .eq("id", member.id)
+        .select("id")
+        .maybeSingle();
+      if (profileError) throw profileError;
+      if (!updatedProfile?.id) {
+        throw new Error("Üye profili güncellenemedi. Yönetici kimliği veya profiles UPDATE RLS politikasını kontrol edin.");
+      }
+      profileWasUpdated = true;
+
+      const { error: sanctionError } = await supabase
+        .from("user_sanctions")
+        .insert({
+          user_id: member.id,
+          admin_id: user.id,
+          sanction_type: sanctionTypeValue,
+          reason,
+          starts_at: startsAt.toISOString(),
+          ends_at: endsAt ? endsAt.toISOString() : null,
+        });
+      if (sanctionError) {
+        // Ceza kaydı oluşturulamazsa profil değişikliğini geri al.
+        await supabase.from("profiles").update(previousProfileValues).eq("id", member.id);
+        profileWasUpdated = false;
+        throw sanctionError;
+      }
+
+      const nowIso = new Date().toISOString();
+      const { data: reportData, error: reportError } = await supabase
+        .from("reports")
+        .update({ status: "accepted", updated_at: nowIso })
+        .eq("id", sanctionModalReport.id)
+        .select("id, status, updated_at")
+        .single();
+
+      if (!reportError) {
+        setAdminReports((prev) => prev.map((item) =>
+          item.id === sanctionModalReport.id
+            ? { ...item, status: reportData?.status || "accepted", updated_at: reportData?.updated_at || nowIso }
+            : item
+        ));
+        if (selectedAdminReport?.id === sanctionModalReport.id) {
+          setSelectedAdminReport((prev) => prev ? { ...prev, status: "accepted", updated_at: nowIso } : null);
+        }
+      }
+
+      setSanctionModalReport(null);
+      if (reportError) {
+        setAdminFeedback(`Ceza @${member.username || "üye"} hesabına uygulandı; ancak şikâyet durumu güncellenemedi: ${reportError.message}`);
+      } else {
+        const sanctionLabels = {
+          warning: "Uyarı",
+          restriction_1_day: "1 günlük kısıtlama",
+          restriction_7_days: "7 günlük kısıtlama",
+          restriction_30_days: "30 günlük kısıtlama",
+          restriction_1_year: "1 yıllık kısıtlama",
+          permanent_ban: "Kalıcı engelleme",
+        };
+        setAdminFeedback(`${sanctionLabels[sanctionType]} @${member.username || "üye"} hesabına uygulandı ve şikâyet kabul edildi.`);
+      }
+    } catch (err) {
+      console.error("Ceza uygulanamadı:", err);
+      if (profileWasUpdated && member && previousProfileValues) {
+        await supabase.from("profiles").update(previousProfileValues).eq("id", member.id);
+      }
+      setAdminFeedback("Ceza uygulanamadı: " + (err?.message || "Bilinmeyen hata"));
+    } finally {
+      setSanctionSubmitting(false);
     }
   };
 
@@ -4187,12 +4395,10 @@ export default function App() {
               <button
                 type="button"
                 disabled={adminActionBusyId === selectedAdminReport.id}
-                onClick={() =>
-                  updateAdminReportStatus(selectedAdminReport.id, "accepted")
-                }
+                onClick={() => openSanctionDialog(selectedAdminReport)}
                 style={ACCEPT_BTN_STYLE}
               >
-                ✅ Kabul Et
+                ⚖️ Ceza Ver ve Kabul Et
               </button>
               <button
                 type="button"
@@ -4354,9 +4560,10 @@ export default function App() {
                         <button
                           type="button"
                           disabled={isBusy}
-                          onClick={() =>
-                            updateAdminReportStatus(report.id, "accepted")
-                          }
+                          onClick={() => {
+                            setSelectedAdminReport(report);
+                            openSanctionDialog(report);
+                          }}
                           style={{
                             padding: "6px 12px",
                             borderRadius: "999px",
@@ -4368,7 +4575,7 @@ export default function App() {
                             cursor: "pointer",
                           }}
                         >
-                          Kabul Et
+                          Ceza Ver / Kabul Et
                         </button>
                         <button
                           type="button"
@@ -4511,6 +4718,49 @@ export default function App() {
             </div>
           )}
         </div>
+
+        {sanctionModalReport && (
+          <div className="sanction-modal-backdrop" role="presentation">
+            <section className="sanction-modal" role="dialog" aria-modal="true" aria-labelledby="sanction-modal-title">
+              <div className="sanction-modal-header">
+                <div>
+                  <h3 id="sanction-modal-title">⚖️ Şikâyeti Kabul Et ve Ceza Uygula</h3>
+                  <p>Hedef: {sanctionModalReport.target}</p>
+                </div>
+                <button type="button" className="sanction-close-btn" onClick={() => setSanctionModalReport(null)} disabled={sanctionSubmitting}>✕</button>
+              </div>
+
+              <label htmlFor="sanction-type">Uygulanacak işlem</label>
+              <select id="sanction-type" value={sanctionType} onChange={(e) => setSanctionType(e.target.value)} disabled={sanctionSubmitting}>
+                <option value="warning">Uyarı</option>
+                <option value="restriction_1_day">1 gün kısıtlama</option>
+                <option value="restriction_7_days">7 gün kısıtlama</option>
+                <option value="restriction_30_days">30 gün kısıtlama</option>
+                <option value="restriction_1_year">1 yıl kısıtlama</option>
+                <option value="permanent_ban">Kalıcı engelleme</option>
+              </select>
+
+              <label htmlFor="sanction-reason">Ceza gerekçesi</label>
+              <textarea id="sanction-reason" rows={4} value={sanctionReason} onChange={(e) => setSanctionReason(e.target.value)} placeholder="Ceza gerekçesini açıklayın..." disabled={sanctionSubmitting} />
+
+              <p className="sanction-modal-note">
+                {sanctionType === "warning" && "Uyarı kaydedilecek ve üyenin uyarı sayısı bir artırılacak."}
+                {sanctionType === "restriction_1_day" && "Üyenin etkileşimleri 1 gün boyunca kısıtlanacak."}
+                {sanctionType === "restriction_7_days" && "Üyenin etkileşimleri 7 gün boyunca kısıtlanacak."}
+                {sanctionType === "restriction_30_days" && "Üyenin etkileşimleri 30 gün boyunca kısıtlanacak."}
+                {sanctionType === "restriction_1_year" && "Üyenin etkileşimleri 365 gün boyunca kısıtlanacak."}
+                {sanctionType === "permanent_ban" && "Üyenin hesabı kalıcı olarak engellenecek."}
+              </p>
+
+              <div className="sanction-modal-actions">
+                <button type="button" className="sanction-cancel-btn" onClick={() => setSanctionModalReport(null)} disabled={sanctionSubmitting}>Vazgeç</button>
+                <button type="button" className="sanction-submit-btn" onClick={applySanctionToReport} disabled={sanctionSubmitting || !sanctionReason.trim()}>
+                  {sanctionSubmitting ? "Uygulanıyor..." : "Cezayı Uygula ve Şikâyeti Kabul Et"}
+                </button>
+              </div>
+            </section>
+          </div>
+        )}
       </div>
     );
   };
