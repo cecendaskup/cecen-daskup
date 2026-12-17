@@ -251,6 +251,7 @@ const MENU_ITEMS = [
   { icon: "🖼️", name: "Fotoğraf Galerisi" },
   { icon: "📢", name: "Duyurular" },
   { icon: "🤝", name: "Topluluğumuz" },
+  { icon: "📜", name: "Kurallar" },
 ];
 
 const MENU_BUTTON_STYLE = {
@@ -444,6 +445,18 @@ export default function App() {
   const [showCulture, setShowCulture] = useState(false);
   const [showContact, setShowContact] = useState(false);
   const [showVillages, setShowVillages] = useState(false);
+  const [showCommunityRules, setShowCommunityRules] = useState(false);
+  const [settingsDrawerOpen, setSettingsDrawerOpen] = useState(false);
+  const [settingsTab, setSettingsTab] = useState("Hesap");
+  const [settingsNewPassword, setSettingsNewPassword] = useState("");
+  const [settingsConfirmPassword, setSettingsConfirmPassword] = useState("");
+  const [settingsSaving, setSettingsSaving] = useState(false);
+  const [defaultPostVisibility, setDefaultPostVisibility] = useState("public");
+  const [reportTarget, setReportTarget] = useState("");
+  const [reportReason, setReportReason] = useState("Terör / Şiddet");
+  const [reportDescription, setReportDescription] = useState("");
+  const [reportSending, setReportSending] = useState(false);
+  const [reportFeedback, setReportFeedback] = useState("");
   const [deleteMode, setDeleteMode] = useState(false);
   const [dockOpen, setDockOpen] = useState(false);
   const [dockDeleteMode, setDockDeleteMode] = useState(false);
@@ -536,6 +549,7 @@ export default function App() {
     setShowCulture(false);
     setShowAbout(false);
     setShowContact(false);
+    setShowCommunityRules(false);
     setActiveVillageModal(null);
     setActiveCultureModal(null);
 
@@ -566,6 +580,10 @@ export default function App() {
     if (normalized === "/iletisim") {
       setShowContact(true);
       return "/iletisim";
+    }
+    if (normalized === "/topluluk-kurallari") {
+      setShowCommunityRules(true);
+      return "/topluluk-kurallari";
     }
     return "/";
   };
@@ -612,6 +630,8 @@ export default function App() {
       title = "Hakkımızda | ÇEÇEN DASKÜP";
     } else if (showContact || normalized === "/iletisim") {
       title = "İletişim | ÇEÇEN DASKÜP";
+    } else if (showCommunityRules || normalized === "/topluluk-kurallari") {
+      title = "Topluluk Kuralları | ÇEÇEN DASKÜP";
     }
     document.title = title;
 
@@ -627,6 +647,7 @@ export default function App() {
     showCulture,
     showAbout,
     showContact,
+    showCommunityRules,
     activeVillageModal,
     activeCultureModal,
   ]);
@@ -1624,6 +1645,18 @@ export default function App() {
   }, [user]);
 
   useEffect(() => {
+    if (!user?.id) return;
+    try {
+      const savedVisibility = window.localStorage.getItem(`daskup_post_visibility_${user.id}`);
+      const nextVisibility = savedVisibility === "friends" ? "friends" : "public";
+      setDefaultPostVisibility(nextVisibility);
+      setPostVisibility(nextVisibility);
+    } catch (error) {
+      console.warn("Paylaşım tercihi okunamadı:", error);
+    }
+  }, [user?.id]);
+
+  useEffect(() => {
     let active = true;
     async function loadProfile() {
       if (!user) {
@@ -2022,7 +2055,7 @@ export default function App() {
 
       setPosts((prev) => [newPost, ...prev]);
       setPostText("");
-      setPostVisibility("public");
+      setPostVisibility(defaultPostVisibility);
       clearSelectedPostImage();
       setMessage("Paylaşımın başarıyla yayınlandı!");
     } catch (error) {
@@ -3006,6 +3039,162 @@ export default function App() {
     </div>
   );
 
+  const saveSettingsPassword = async (e) => {
+    e.preventDefault();
+    if (settingsNewPassword.length < 6) {
+      setMessage("Yeni şifre en az 6 karakter olmalıdır.");
+      return;
+    }
+    if (settingsNewPassword !== settingsConfirmPassword) {
+      setMessage("Şifreler birbiriyle eşleşmiyor.");
+      return;
+    }
+    setSettingsSaving(true);
+    setMessage("");
+    try {
+      const { error } = await supabase.auth.updateUser({ password: settingsNewPassword });
+      if (error) throw error;
+      setSettingsNewPassword("");
+      setSettingsConfirmPassword("");
+      setMessage("Şifren başarıyla güncellendi.");
+    } catch (error) {
+      setMessage("Şifre güncellenemedi: " + error.message);
+    } finally {
+      setSettingsSaving(false);
+    }
+  };
+
+  const saveDefaultPostVisibility = (visibility) => {
+    setDefaultPostVisibility(visibility);
+    setPostVisibility(visibility);
+    try {
+      if (user?.id) window.localStorage.setItem(`daskup_post_visibility_${user.id}`, visibility);
+      setMessage("Varsayılan paylaşım görünürlüğün kaydedildi.");
+    } catch (error) {
+      setMessage("Tercih kaydedilemedi: " + error.message);
+    }
+  };
+
+  const submitReport = async (e) => {
+    e.preventDefault();
+    if (!user) return;
+    if (!reportTarget.trim() || !reportDescription.trim()) {
+      setReportFeedback("Lütfen ilgili hesap/içerik alanını ve açıklamayı doldurun.");
+      return;
+    }
+    setReportSending(true);
+    setReportFeedback("");
+    try {
+      const { error } = await supabase.from("reports").insert({
+        reporter_id: user.id,
+        target: reportTarget.trim(),
+        reason: reportReason,
+        description: reportDescription.trim(),
+      });
+      if (error) throw error;
+      setReportFeedback("Şikâyetiniz alındı. Bildiriminiz incelenmek üzere iletildi.");
+      setReportTarget("");
+      setReportDescription("");
+    } catch (error) {
+      console.error("Şikâyet gönderilemedi:", error);
+      setReportFeedback("Şikâyet kaydedilemedi. reports tablosunun alanlarını ve RLS izinlerini kontrol edin. " + error.message);
+    } finally {
+      setReportSending(false);
+    }
+  };
+
+  const communityRulesContent = (
+    <div className="about-content">
+      <h1>Topluluk Kuralları</h1>
+      <p>ÇEÇEN DASKÜP, üyelerin güvenli, saygılı ve dayanışma içinde iletişim kurabildiği bir topluluk alanıdır. Platformu kullanan herkes aşağıdaki kurallara uymayı kabul eder.</p>
+      <ol>
+        <li><strong>Saygılı iletişim:</strong> Hakaret, aşağılama, tehdit, taciz ve hedef gösterme içeren davranışlara izin verilmez.</li>
+        <li><strong>Nefret söylemi yok:</strong> Kimlik, köken veya başka kişisel özellikler üzerinden nefret ve ayrımcılık içeren paylaşımlar yasaktır.</li>
+        <li><strong>Şiddet ve istismar:</strong> Terör propagandası, şiddeti teşvik eden içerikler ve cinsel istismar içerikleri paylaşılamaz.</li>
+        <li><strong>Uygunsuz içerik:</strong> Pornografik, açık cinsel içerikli veya başkalarını rahatsız edebilecek içerikler yayımlanamaz.</li>
+        <li><strong>Spam ve sahte hesap:</strong> Yanıltıcı kimlik kullanımı, istenmeyen reklam, dolandırıcılık ve tekrarlanan spam paylaşımlar yasaktır.</li>
+        <li><strong>Gizlilik:</strong> Başka kişilerin özel bilgileri, fotoğrafları veya yazışmaları izinsiz yayımlanmamalıdır.</li>
+        <li><strong>Kültürel mirasa saygı:</strong> Çeçen tarihine, kültürüne ve topluluk üyelerine yönelik paylaşımlarda doğru bilgi ve karşılıklı saygı gözetilmelidir.</li>
+        <li><strong>Şikâyet ve moderasyon:</strong> Kurallara aykırı olduğunu düşündüğünüz hesap veya içerikleri Ayarlar bölümünden bildirebilirsiniz.</li>
+      </ol>
+      <p>Kurallara aykırı davranışlar incelenebilir; içeriğin kaldırılması veya hesabın kısıtlanması gibi işlemler uygulanabilir.</p>
+    </div>
+  );
+
+  const renderSettingsDrawer = () => settingsDrawerOpen && (
+    <div onClick={() => setSettingsDrawerOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 12000, background: "rgba(0,0,0,.42)" }}>
+      <style>{`@keyframes settingsDrawerSlideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }`}</style>
+      <section onClick={(e) => e.stopPropagation()} aria-label="Ayarlar" style={{ position: "absolute", top: 0, bottom: 0, left: 0, width: "min(440px, 94vw)", overflowY: "auto", animation: "settingsDrawerSlideIn .24s ease-out", background: "#fff", boxShadow: "8px 0 28px rgba(0,0,0,.2)", padding: "22px", boxSizing: "border-box" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid #e4ebe6", paddingBottom: 14, marginBottom: 14 }}>
+          <h2 style={{ margin: 0, color: "#173b2b" }}>⚙️ Ayarlar</h2>
+          <button type="button" onClick={() => setSettingsDrawerOpen(false)} aria-label="Ayarları kapat" style={{ border: 0, background: "#f2f5f3", borderRadius: 8, padding: "8px 12px", cursor: "pointer", fontSize: 18 }}>✕</button>
+        </div>
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 18 }}>
+          {["Hesap", "Gizlilik", "Şikâyet Et", "Kurallar"].map((tab) => (
+            <button key={tab} type="button" onClick={() => { setSettingsTab(tab); setReportFeedback(""); }} style={{ border: settingsTab === tab ? "1px solid #173b2b" : "1px solid #dce5de", background: settingsTab === tab ? "#173b2b" : "#f7faf8", color: settingsTab === tab ? "#fff" : "#294536", borderRadius: 999, padding: "8px 12px", cursor: "pointer", fontWeight: 600 }}>{tab}</button>
+          ))}
+        </div>
+        {settingsTab === "Hesap" && (
+          <div>
+            <h3>Hesap Bilgileri</h3>
+            <p><strong>Ad-soyad:</strong> {`${profile?.first_name || user?.user_metadata?.first_name || ""} ${profile?.last_name || user?.user_metadata?.last_name || ""}`.trim() || "Belirtilmemiş"}</p>
+            <p><strong>Kullanıcı adı:</strong> @{profile?.username || user?.user_metadata?.username || "kullanıcı"}</p>
+            <p><strong>E-posta:</strong> {user?.email || "—"}</p>
+            <hr />
+            <h3>Şifre Değiştir</h3>
+            <form onSubmit={saveSettingsPassword} style={{ display: "grid", gap: 10 }}>
+              <input type="password" value={settingsNewPassword} onChange={(e) => setSettingsNewPassword(e.target.value)} placeholder="Yeni şifre (en az 6 karakter)" minLength={6} required />
+              <input type="password" value={settingsConfirmPassword} onChange={(e) => setSettingsConfirmPassword(e.target.value)} placeholder="Yeni şifreyi tekrar girin" minLength={6} required />
+              <button type="submit" disabled={settingsSaving} className="auth-submit">{settingsSaving ? "Güncelleniyor..." : "Şifreyi Güncelle"}</button>
+            </form>
+            <hr />
+            <h3>Tarayıcı Bildirimleri</h3>
+            <p>İzin durumu: <strong>{notificationPermission === "granted" ? "İzin verildi" : notificationPermission === "denied" ? "Engellendi" : notificationPermission === "default" ? "Henüz karar verilmedi" : "Bu tarayıcı desteklemiyor"}</strong></p>
+            <button type="button" onClick={requestBrowserNotificationPermission} disabled={notificationPermission === "unsupported" || notificationPermission === "granted"}>Bildirim İznini Kontrol Et / İzin Ver</button>
+          </div>
+        )}
+        {settingsTab === "Gizlilik" && (
+          <div>
+            <h3>Varsayılan Paylaşım Görünürlüğü</h3>
+            <p>Yeni gönderilerinde başlangıçta kullanılacak görünürlüğü seç.</p>
+            <div style={{ display: "grid", gap: 10 }}>
+              <button type="button" onClick={() => saveDefaultPostVisibility("public")} style={{ padding: 12, borderRadius: 10, border: defaultPostVisibility === "public" ? "2px solid #173b2b" : "1px solid #dce5de", background: defaultPostVisibility === "public" ? "#eef5f0" : "#fff", textAlign: "left" }}>🌍 Herkese Açık {defaultPostVisibility === "public" ? "✓" : ""}</button>
+              <button type="button" onClick={() => saveDefaultPostVisibility("friends")} style={{ padding: 12, borderRadius: 10, border: defaultPostVisibility === "friends" ? "2px solid #173b2b" : "1px solid #dce5de", background: defaultPostVisibility === "friends" ? "#eef5f0" : "#fff", textAlign: "left" }}>👥 Sadece Arkadaşlarım {defaultPostVisibility === "friends" ? "✓" : ""}</button>
+            </div>
+            <hr />
+            <h3>Aktiflik Bilgisi</h3>
+            <p>Çevrimiçi ve son görülme bilgileri şu anda platform genelinde standart olarak açık tutulmaktadır. Bu ayar henüz kullanıcı bazında değiştirilememektedir.</p>
+          </div>
+        )}
+        {settingsTab === "Şikâyet Et" && (
+          <div>
+            <h3>Hesap veya İçerik Bildir</h3>
+            <form onSubmit={submitReport} style={{ display: "grid", gap: 10 }}>
+              <label>İlgili hesap / içerik bağlantısı veya açıklayıcı bilgi</label>
+              <input value={reportTarget} onChange={(e) => setReportTarget(e.target.value)} placeholder="@kullanıcı veya içerik bağlantısı" required />
+              <label>Şikâyet nedeni</label>
+              <select value={reportReason} onChange={(e) => setReportReason(e.target.value)}>
+                {["Terör / Şiddet", "Cinsel İstismar", "Pornografik İçerik", "Taciz / Hakaret / Küfür", "Nefret Söylemi", "Spam / Sahte Hesap"].map((reason) => <option key={reason} value={reason}>{reason}</option>)}
+              </select>
+              <label>Açıklama</label>
+              <textarea value={reportDescription} onChange={(e) => setReportDescription(e.target.value)} rows={5} placeholder="Şikâyetinizin nedenini açıklayın..." required />
+              <button type="submit" disabled={reportSending} className="auth-submit">{reportSending ? "Gönderiliyor..." : "Şikâyeti Gönder"}</button>
+            </form>
+            {reportFeedback && <p role="status" className="auth-message">{reportFeedback}</p>}
+          </div>
+        )}
+        {settingsTab === "Kurallar" && (
+          <div>
+            <h3>Topluluk Kuralları</h3>
+            <ul><li>Saygılı ve ayrımcılıktan uzak iletişim kurun.</li><li>Şiddet, istismar ve pornografik içerik paylaşmayın.</li><li>Spam, sahte hesap ve dolandırıcılıktan kaçının.</li><li>Başkalarının gizliliğine ve kültürel değerlere saygı gösterin.</li></ul>
+            <button type="button" className="auth-submit" onClick={() => { setSettingsDrawerOpen(false); navigateToPath("/topluluk-kurallari"); }}>Tüm Topluluk Kurallarını Görüntüle</button>
+          </div>
+        )}
+        {message && settingsTab === "Hesap" && <p className="auth-message">{message}</p>}
+      </section>
+    </div>
+  );
+
   const renderVillageModal = () =>
     activeVillageModal && (
       <div
@@ -3265,6 +3454,7 @@ export default function App() {
       {renderModalShell(showAbout, "850px", hakkimizdaIcerigi)}
       {renderModalShell(showCulture, "850px", kulturumuzIcerigi)}
       {renderModalShell(showContact, "850px", iletisimIcerigi)}
+      {renderModalShell(showCommunityRules, "850px", communityRulesContent)}
       {renderModalShell(
         showVillages,
         "1000px",
@@ -3382,6 +3572,7 @@ export default function App() {
         </header>
 
         {renderPublicModals()}
+        {renderSettingsDrawer()}
 
         <div className="social-layout">
           <aside className="social-sidebar">
@@ -3449,6 +3640,10 @@ export default function App() {
                     }
                     if (item.name === "Hakkımızda") {
                       navigateToPath("/hakkimizda");
+                      return;
+                    }
+                    if (item.name === "Kurallar") {
+                      navigateToPath("/topluluk-kurallari");
                       return;
                     }
                     setActivePage(item.name);
@@ -3521,6 +3716,13 @@ export default function App() {
                 </button>
               </React.Fragment>
             ))}
+            <button
+              type="button"
+              className="side-link"
+              onClick={() => { setSettingsTab("Hesap"); setSettingsDrawerOpen(true); }}
+            >
+              <span>⚙️</span><span>Ayarlar</span>
+            </button>
             <button
               type="button"
               className="side-logout"
@@ -4528,6 +4730,14 @@ export default function App() {
             <span>İletişim</span>
           </a>
           <a
+            href="/topluluk-kurallari"
+            className="daskup-nav-item"
+            onClick={(e) => { e.preventDefault(); navigateToPath("/topluluk-kurallari"); }}
+          >
+            <span className="daskup-nav-icon">📜</span>
+            <span>Kurallar</span>
+          </a>
+          <a
             href="#uyelik"
             className="daskup-nav-item daskup-nav-login"
             onClick={(e) => {
@@ -4561,6 +4771,9 @@ export default function App() {
                 haberdar olun.
               </p>
               <strong>Birlikte Daha Güçlüyüz</strong>
+              <p style={{ marginTop: "12px" }}>
+                <a href="/topluluk-kurallari" onClick={(e) => { e.preventDefault(); navigateToPath("/topluluk-kurallari"); }} style={{ color: "#fff", textDecoration: "underline", fontWeight: 700 }}>📜 Topluluk Kuralları</a>
+              </p>
             </div>
 
             <div id="uyelik" className="auth-card daskup-hero-auth">
