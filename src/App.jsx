@@ -4250,6 +4250,7 @@ export default function App() {
           style={{
             position: "relative",
             background: "#fff",
+            color: "#24352b",
             width: "100%",
             maxWidth,
             maxHeight: "85vh",
