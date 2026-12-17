@@ -3005,6 +3005,26 @@ export default function App() {
                     required
                   />
                   <div className="composer-footer">
+                    <select
+                      value={postVisibility}
+                      onChange={(e) => setPostVisibility(e.target.value)}
+                      aria-label="Paylaşım görünürlüğü"
+                      style={{
+                        padding: "9px 12px",
+                        borderRadius: "999px",
+                        border: "1.5px solid #dce5de",
+                        background: "#f7faf8",
+                        color: "#173b2b",
+                        fontWeight: 600,
+                        fontSize: "0.88rem",
+                        outline: "none",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <option value="public">🌍 Herkese Açık</option>
+                      <option value="friends">👥 Sadece Arkadaşlarım</option>
+                    </select>
+
                     <button
                       type="submit"
                       disabled={loading || !postText.trim()}
