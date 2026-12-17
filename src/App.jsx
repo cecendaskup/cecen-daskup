@@ -1951,30 +1951,44 @@ export default function App() {
       setLoading(false);
     }
   }
-  async function deletePost(postId) {
-    if (!window.confirm("Bu gönderiyi ve yorumlarını silmek istiyor musun?")) {
+ async function deletePost(postId) {
+    if (!user) return;
+    setMessage("");
+
+    const targetPost = posts.find((p) => p.id === postId);
+
+    const { error } = await supabase
+      .from("posts")
+      .delete()
+      .eq("id", postId)
+      .eq("user_id", user.id);
+
+    if (error) {
+      setMessage("Gönderi silinemedi: " + error.message);
       return;
     }
-    setMessage("");
-    try {
-      const { data, error } = await supabase
-        .from("posts")
-        .delete()
-        .eq("id", postId)
-        .eq("user_id", user.id)
-        .select("id");
-      if (error) throw error;
-      if (!data || data.length === 0) {
-        throw new Error(
-          "Gönderi silinemedi. Yetkinizi veya RLS ayarlarını kontrol edin."
-        );
+
+    if (targetPost?.image_url) {
+      try {
+        const marker = "/object/public/post-images/";
+        const idx = targetPost.image_url.indexOf(marker);
+        if (idx !== -1) {
+          const storagePath = decodeURIComponent(
+            targetPost.image_url.slice(idx + marker.length).split("?")[0]
+          );
+          if (storagePath) {
+            await supabase.storage
+              .from("post-images")
+              .remove([storagePath]);
+          }
+        }
+      } catch (storageErr) {
+        console.error("Görsel silinemedi:", storageErr);
       }
-      setPosts((prev) => prev.filter((post) => post.id !== postId));
-      setOpenMenu(null);
-      setMessage("Gönderi silindi.");
-    } catch (error) {
-      setMessage("Silme işlemi başarısız: " + error.message);
     }
+
+    setPosts((prev) => prev.filter((p) => p.id !== postId));
+    setMessage("Gönderi silindi.");
   }
 
   async function deleteComment(postId, commentId) {
