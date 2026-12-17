@@ -458,6 +458,9 @@ export default function App() {
   const [reportDescription, setReportDescription] = useState("");
   const [reportSending, setReportSending] = useState(false);
   const [reportFeedback, setReportFeedback] = useState("");
+  const [myReports, setMyReports] = useState([]);
+  const [myReportsLoading, setMyReportsLoading] = useState(false);
+  const [myReportsError, setMyReportsError] = useState("");
   const [deleteMode, setDeleteMode] = useState(false);
   const [dockOpen, setDockOpen] = useState(false);
   const [dockDeleteMode, setDockDeleteMode] = useState(false);
@@ -3187,6 +3190,33 @@ export default function App() {
     setOpenMenu(null);
   };
 
+  const getReportStatusLabel = (status) => ({
+    received: "Alındı",
+    reviewing: "İnceleniyor",
+    resolved: "İşlem yapıldı",
+    rejected: "İşlem yapılmadı",
+  }[status] || status || "Alındı");
+
+  const loadMyReports = async () => {
+    if (!user) return;
+    setMyReportsLoading(true);
+    setMyReportsError("");
+    try {
+      const { data, error } = await supabase
+        .from("reports")
+        .select("id, target, reason, description, status, created_at, updated_at")
+        .eq("reporter_id", user.id)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      setMyReports(data || []);
+    } catch (error) {
+      console.error("Şikâyet geçmişi alınamadı:", error);
+      setMyReportsError("Şikâyet geçmişi yüklenemedi. reports tablosunun SELECT RLS politikasını kontrol edin. " + error.message);
+    } finally {
+      setMyReportsLoading(false);
+    }
+  };
+
   const submitReport = async (e) => {
     e.preventDefault();
     if (!user) return;
@@ -3204,9 +3234,10 @@ export default function App() {
         description: reportDescription.trim(),
       });
       if (error) throw error;
-      setReportFeedback("Şikâyetiniz alındı. Bildiriminiz incelenmek üzere iletildi.");
+      setReportFeedback("Şikâyetiniz alındı. Şikâyetlerim bölümünden durumunu takip edebilirsiniz.");
       setReportTarget("");
       setReportDescription("");
+      await loadMyReports();
     } catch (error) {
       console.error("Şikâyet gönderilemedi:", error);
       setReportFeedback("Şikâyet kaydedilemedi. reports tablosunun alanlarını ve RLS izinlerini kontrol edin. " + error.message);
@@ -3242,8 +3273,8 @@ export default function App() {
           <button type="button" onClick={() => setSettingsDrawerOpen(false)} aria-label="Ayarları kapat" style={{ border: 0, background: "#f2f5f3", borderRadius: 8, padding: "8px 12px", cursor: "pointer", fontSize: 18 }}>✕</button>
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 18 }}>
-          {["Hesap", "Gizlilik", "Şikâyet Et", "Kurallar"].map((tab) => (
-            <button key={tab} type="button" onClick={() => { setSettingsTab(tab); setReportFeedback(""); }} style={{ border: settingsTab === tab ? "1px solid #173b2b" : "1px solid #dce5de", background: settingsTab === tab ? "#173b2b" : "#f7faf8", color: settingsTab === tab ? "#fff" : "#294536", borderRadius: 999, padding: "8px 12px", cursor: "pointer", fontWeight: 600 }}>{tab}</button>
+          {["Hesap", "Gizlilik", "Şikâyet Et", "Şikâyetlerim", "Kurallar"].map((tab) => (
+            <button key={tab} type="button" onClick={() => { setSettingsTab(tab); setReportFeedback(""); if (tab === "Şikâyetlerim") loadMyReports(); }} style={{ border: settingsTab === tab ? "1px solid #173b2b" : "1px solid #dce5de", background: settingsTab === tab ? "#173b2b" : "#f7faf8", color: settingsTab === tab ? "#fff" : "#294536", borderRadius: 999, padding: "8px 12px", cursor: "pointer", fontWeight: 600 }}>{tab}</button>
           ))}
         </div>
         {settingsTab === "Hesap" && (
@@ -3299,6 +3330,32 @@ export default function App() {
               <button type="submit" disabled={reportSending} className="auth-submit">{reportSending ? "Gönderiliyor..." : "Şikâyeti Gönder"}</button>
             </form>
             {reportFeedback && <p role="status" className="auth-message">{reportFeedback}</p>}
+          </div>
+        )}
+        {settingsTab === "Şikâyetlerim" && (
+          <div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+              <h3>Şikâyet Geçmişim</h3>
+              <button type="button" onClick={loadMyReports} disabled={myReportsLoading} style={{ border: "1px solid #dce5de", borderRadius: 8, padding: "7px 10px", background: "#f7faf8", cursor: "pointer" }}>{myReportsLoading ? "Yükleniyor..." : "Yenile"}</button>
+            </div>
+            <p style={{ color: "#66736b", fontSize: 13 }}>Yalnızca kendi gönderdiğin şikâyetleri ve güncel durumlarını görebilirsin.</p>
+            {myReportsError && <p role="alert" className="auth-message">{myReportsError}</p>}
+            {myReportsLoading ? <p>Şikâyetlerin yükleniyor...</p> : myReports.length === 0 ? <p>Henüz gönderilmiş bir şikâyetin bulunmuyor.</p> : (
+              <div style={{ display: "grid", gap: 12 }}>
+                {myReports.map((report) => (
+                  <article key={report.id} style={{ border: "1px solid #dce5de", borderRadius: 12, padding: 12, background: "#fbfdfb" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                      <strong>{report.reason}</strong>
+                      <span style={{ borderRadius: 999, padding: "5px 9px", background: report.status === "resolved" ? "#e6f4ea" : report.status === "rejected" ? "#fcebea" : "#eef2f5", color: "#294536", fontSize: 12, fontWeight: 700 }}>{getReportStatusLabel(report.status)}</span>
+                    </div>
+                    <p style={{ margin: "8px 0", fontSize: 13, overflowWrap: "anywhere" }}><strong>Hesap / içerik:</strong> {report.target}</p>
+                    <p style={{ margin: "8px 0", fontSize: 13 }}>{report.description}</p>
+                    <small style={{ color: "#66736b" }}>Gönderilme: {report.created_at ? new Date(report.created_at).toLocaleString("tr-TR") : "—"}</small>
+                    {report.updated_at && report.updated_at !== report.created_at && <small style={{ display: "block", color: "#66736b", marginTop: 3 }}>Son güncelleme: {new Date(report.updated_at).toLocaleString("tr-TR")}</small>}
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         )}
         {settingsTab === "Kurallar" && (
