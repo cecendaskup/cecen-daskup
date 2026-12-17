@@ -470,6 +470,10 @@ export default function App() {
   const [postsLoading, setPostsLoading] = useState(false);
   const [postText, setPostText] = useState("");
   const [postVisibility, setPostVisibility] = useState("public");
+  const [postImageFile, setPostImageFile] = useState(null);
+  const [postImagePreview, setPostImagePreview] = useState("");
+  const [postImageUploading, setPostImageUploading] = useState(false);
+  const postImageInputRef = useRef(null);
   const [commentTexts, setCommentTexts] = useState({});
   const [openComments, setOpenComments] = useState({});
   const [busyLikes, setBusyLikes] = useState({});
