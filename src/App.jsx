@@ -75,7 +75,7 @@ const VILLAGES_DATA = [
     summary:
       "Muş Merkez'e bağlı Eski Şaskan, resmî kayıtlarda Aydıngün adıyla da geçen ve Muş ovasında yer alan köklü bir Kafkas muhacir köyüdür. 1864 sonrası büyük göç dalgasında Kuzey Kafkasya'dan ayrılan Çeçen-İnguş toplulukları ile özellikle İnguşların Galgay koluna mensup ailelerin iskân edildiği yerleşimlerden biridir.\n\nGöç sonrası ilk yıllarda zorlu iklim ve salgın hastalık koşullarına rağmen ayakta kalmayı başaran köy halkı, ovadaki tarım ve hayvancılık faaliyetleriyle yerleşik düzeni pekiştirmiştir. Bölgedeki diğer Vaynakh yerleşimleriyle sıkı akrabalık bağlarına sahip olan köy, tarihsel kimliğini koruyan önemli yerleşimlerdendir.",
     source:
-      "DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
+      "DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili göç kayıtları.",
   },
   {
     name: "Kıyıbaşı",
@@ -915,6 +915,53 @@ export default function App() {
     return Date.now() - new Date(lastSeenAt).getTime() < 2 * 60 * 1000;
   };
 
+  const renderPersonAvatar = (person, size = 46, darkBg = false) => {
+    const label =
+      `${person?.first_name || ""} ${person?.last_name || ""}`.trim() ||
+      person?.username ||
+      "Üye";
+
+    return (
+      <div
+        style={{
+          width: `${size}px`,
+          height: `${size}px`,
+          borderRadius: "50%",
+          overflow: "hidden",
+          flexShrink: 0,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: person?.avatar_url
+            ? "#eef5f0"
+            : darkBg
+              ? "rgba(255, 255, 255, 0.14)"
+              : "#eef5f0",
+          border: darkBg
+            ? "1.5px solid rgba(255, 255, 255, 0.28)"
+            : "2px solid #173b2b",
+          fontSize: `${Math.round(size * 0.48)}px`,
+          boxShadow: darkBg ? "none" : "0 2px 6px rgba(23, 59, 43, 0.12)",
+        }}
+      >
+        {person?.avatar_url ? (
+          <img
+            src={person.avatar_url}
+            alt={`${label} profil fotoğrafı`}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              display: "block",
+            }}
+          />
+        ) : (
+          "🐺"
+        )}
+      </div>
+    );
+  };
+
   const requestBrowserNotificationPermission = async () => {
     if (!("Notification" in window)) {
       setNotificationPermission("unsupported");
@@ -1291,7 +1338,9 @@ export default function App() {
     }
     const { data: profiles, error: profileError } = await supabase
       .from("profiles")
-      .select("id, username, first_name, last_name, last_seen_at, public_key")
+      .select(
+        "id, username, first_name, last_name, avatar_url, last_seen_at, public_key"
+      )
       .in("id", allIds);
     if (profileError) {
       console.error("Üye profilleri yüklenemedi:", profileError);
@@ -1319,7 +1368,7 @@ export default function App() {
           if (request.status !== "pending") return;
           const { data: sender, error } = await supabase
             .from("profiles")
-            .select("id, username, first_name, last_name")
+            .select("id, username, first_name, last_name, avatar_url")
             .eq("id", request.requester_id)
             .maybeSingle();
           if (error) {
@@ -1449,7 +1498,7 @@ export default function App() {
     setSearchLoading(true);
     const { data, error } = await supabase
       .from("profiles")
-      .select("id, username, first_name, last_name")
+      .select("id, username, first_name, last_name, avatar_url")
       .ilike("username", `%${search}%`)
       .neq("id", user.id)
       .limit(20);
@@ -2454,7 +2503,7 @@ export default function App() {
         position: "fixed",
         right: "20px",
         bottom: 0,
-        width: dockOpen ? "340px" : "240px",
+        width: dockOpen ? "380px" : "250px",
         maxWidth: "calc(100vw - 24px)",
         zIndex: 9500,
         fontFamily: "inherit",
@@ -2472,7 +2521,7 @@ export default function App() {
             overflow: "hidden",
             display: "flex",
             flexDirection: "column",
-            height: "410px",
+            height: "430px",
           }}
         >
           <div
@@ -2511,6 +2560,7 @@ export default function App() {
                   ←
                 </button>
               )}
+              {selectedFriend && renderPersonAvatar(selectedFriend, 34, true)}
               <div style={{ minWidth: 0 }}>
                 <div
                   style={{
@@ -2666,7 +2716,7 @@ export default function App() {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
-                        gap: "8px",
+                        gap: "10px",
                         width: "100%",
                         padding: "9px 11px",
                         background: "#ffffff",
@@ -2676,43 +2726,54 @@ export default function App() {
                         textAlign: "left",
                       }}
                     >
-                      <div style={{ minWidth: 0 }}>
-                        <div
-                          style={{
-                            fontWeight: 600,
-                            fontSize: "0.86rem",
-                            color: "#173b2b",
-                            whiteSpace: "nowrap",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                          }}
-                        >
-                          {friend.first_name} {friend.last_name}
-                        </div>
-                        <div style={{ fontSize: "0.75rem", color: "#68746c" }}>
-                          @{friend.username}
-                        </div>
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "5px",
-                            marginTop: "3px",
-                            fontSize: "0.7rem",
-                            color: online ? "#16a34a" : "#7b8780",
-                          }}
-                        >
-                          <span
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "10px",
+                          minWidth: 0,
+                          flex: 1,
+                        }}
+                      >
+                        {renderPersonAvatar(friend, 42)}
+                        <div style={{ minWidth: 0 }}>
+                          <div
                             style={{
-                              width: "7px",
-                              height: "7px",
-                              borderRadius: "50%",
-                              background: online ? "#22c55e" : "#9ca3af",
-                              display: "inline-block",
-                              flexShrink: 0,
+                              fontWeight: 600,
+                              fontSize: "0.86rem",
+                              color: "#173b2b",
+                              whiteSpace: "nowrap",
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
                             }}
-                          />
-                          <span>{formatLastSeen(friend.last_seen_at)}</span>
+                          >
+                            {friend.first_name} {friend.last_name}
+                          </div>
+                          <div style={{ fontSize: "0.75rem", color: "#68746c" }}>
+                            @{friend.username}
+                          </div>
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "5px",
+                              marginTop: "3px",
+                              fontSize: "0.7rem",
+                              color: online ? "#16a34a" : "#7b8780",
+                            }}
+                          >
+                            <span
+                              style={{
+                                width: "7px",
+                                height: "7px",
+                                borderRadius: "50%",
+                                background: online ? "#22c55e" : "#9ca3af",
+                                display: "inline-block",
+                                flexShrink: 0,
+                              }}
+                            />
+                            <span>{formatLastSeen(friend.last_seen_at)}</span>
+                          </div>
                         </div>
                       </div>
                       {badge > 0 && (
@@ -3887,7 +3948,16 @@ export default function App() {
                     <p>Henüz arkadaşın bulunmuyor.</p>
                   ) : (
                     friendProfiles.map((friend) => (
-                      <div className="dm-friend-row" key={friend.id}>
+                      <div
+                        className="dm-friend-row"
+                        key={friend.id}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "12px",
+                        }}
+                      >
+                        {renderPersonAvatar(friend, 48)}
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <strong>
                             {friend.first_name} {friend.last_name}
@@ -3924,13 +3994,22 @@ export default function App() {
                 {selectedFriend && (
                   <div className="dm-card">
                     <div className="dm-thread-header">
-                      <div>
-                        <h3 style={{ margin: 0 }}>
-                          💬 {selectedFriend.first_name} {selectedFriend.last_name}
-                        </h3>
-                        <small style={{ color: "#68746c" }}>
-                          @{selectedFriend.username}
-                        </small>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "12px",
+                        }}
+                      >
+                        {renderPersonAvatar(selectedFriend, 46)}
+                        <div>
+                          <h3 style={{ margin: 0 }}>
+                            💬 {selectedFriend.first_name} {selectedFriend.last_name}
+                          </h3>
+                          <small style={{ color: "#68746c" }}>
+                            @{selectedFriend.username}
+                          </small>
+                        </div>
                       </div>
                       <div
                         style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}
@@ -4081,13 +4160,23 @@ export default function App() {
                       );
                       return (
                         <div className="member-result-card" key={member.id}>
-                          <div className="member-result-meta">
-                            <strong>
-                              {member.first_name} {member.last_name}
-                            </strong>
-                            <p style={{ margin: "2px 0 0", color: "#68746c" }}>
-                              @{member.username}
-                            </p>
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "12px",
+                              minWidth: 0,
+                            }}
+                          >
+                            {renderPersonAvatar(member, 48)}
+                            <div className="member-result-meta">
+                              <strong>
+                                {member.first_name} {member.last_name}
+                              </strong>
+                              <p style={{ margin: "2px 0 0", color: "#68746c" }}>
+                                @{member.username}
+                              </p>
+                            </div>
                           </div>
                           <button
                             type="button"
@@ -4130,35 +4219,44 @@ export default function App() {
                           flexWrap: "wrap",
                         }}
                       >
-                        <div>
-                          <strong>
-                            {friend.first_name} {friend.last_name}
-                          </strong>
-                          <p>@{friend.username}</p>
-                          <div
-                            style={{
-                              display: "flex",
-                              alignItems: "center",
-                              gap: "6px",
-                              marginTop: "5px",
-                              fontSize: "12px",
-                              color: isOnline(friend.last_seen_at)
-                                ? "#16a34a"
-                                : "#888",
-                            }}
-                          >
-                            <span
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "12px",
+                          }}
+                        >
+                          {renderPersonAvatar(friend, 48)}
+                          <div>
+                            <strong>
+                              {friend.first_name} {friend.last_name}
+                            </strong>
+                            <p style={{ margin: "2px 0 0" }}>@{friend.username}</p>
+                            <div
                               style={{
-                                width: "9px",
-                                height: "9px",
-                                borderRadius: "50%",
-                                background: isOnline(friend.last_seen_at)
-                                  ? "#22c55e"
-                                  : "#9ca3af",
-                                display: "inline-block",
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "6px",
+                                marginTop: "5px",
+                                fontSize: "12px",
+                                color: isOnline(friend.last_seen_at)
+                                  ? "#16a34a"
+                                  : "#888",
                               }}
-                            />
-                            {formatLastSeen(friend.last_seen_at)}
+                            >
+                              <span
+                                style={{
+                                  width: "9px",
+                                  height: "9px",
+                                  borderRadius: "50%",
+                                  background: isOnline(friend.last_seen_at)
+                                    ? "#22c55e"
+                                    : "#9ca3af",
+                                  display: "inline-block",
+                                }}
+                              />
+                              {formatLastSeen(friend.last_seen_at)}
+                            </div>
                           </div>
                         </div>
                         <button
@@ -4190,10 +4288,21 @@ export default function App() {
                   ) : (
                     incomingProfiles.map((person) => (
                       <div className="comment-item" key={person.id}>
-                        <strong>
-                          {person.first_name} {person.last_name}
-                        </strong>
-                        <p>@{person.username}</p>
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "12px",
+                          }}
+                        >
+                          {renderPersonAvatar(person, 48)}
+                          <div>
+                            <strong>
+                              {person.first_name} {person.last_name}
+                            </strong>
+                            <p style={{ margin: "2px 0 0" }}>@{person.username}</p>
+                          </div>
+                        </div>
                         {renderFriendRequestActions(person.id)}
                       </div>
                     ))
@@ -4283,10 +4392,21 @@ export default function App() {
                   ) : (
                     incomingProfiles.map((person) => (
                       <div className="comment-item" key={person.id}>
-                        <strong>
-                          {person.first_name} {person.last_name}
-                        </strong>
-                        <p>@{person.username}</p>
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "12px",
+                          }}
+                        >
+                          {renderPersonAvatar(person, 48)}
+                          <div>
+                            <strong>
+                              {person.first_name} {person.last_name}
+                            </strong>
+                            <p style={{ margin: "2px 0 0" }}>@{person.username}</p>
+                          </div>
+                        </div>
                         {renderFriendRequestActions(person.id)}
                       </div>
                     ))
