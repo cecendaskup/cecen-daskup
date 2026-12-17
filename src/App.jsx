@@ -2360,7 +2360,7 @@ export default function App() {
               borderRadius: "12px",
               overflow: "hidden",
               border: "1px solid #e2e8e4",
-              background: "#0f1c15",
+              background: "#f5f7f6",
             }}
           >
             <img
@@ -2376,7 +2376,7 @@ export default function App() {
               }}
             />
           </div>
-        )}
+        )}     
         <div
           className="post-actions"
           style={{
