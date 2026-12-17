@@ -1662,6 +1662,7 @@ export default function App() {
           return {
             id: post.id,
             text: post.content,
+            image_url: post.image_url || null,
             visibility: post.visibility || "public",
             user_id: post.user_id,
             author: displayAuthor(post.user_id, post.author),
