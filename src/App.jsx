@@ -3290,8 +3290,24 @@ export default function App() {
   if (user) {
     return (
       <div className="social-app">
-        <header className="social-header">
-          <div className="social-brand social-brand--left">
+        <header
+          className="social-header"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <div
+            className="social-brand social-brand--left"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "14px",
+              textAlign: "left",
+            }}
+          >
             <img
               src="/cecen-logo.png.png"
               alt="ÇEÇEN DASKÜP"
@@ -3301,9 +3317,6 @@ export default function App() {
               <h1>ÇEÇEN DASKÜP</h1>
               <p>Çeçen Dayanışma, Sosyal ve Kültürel Platform</p>
             </div>
-          </div>
-          <div className="social-header-motif" aria-hidden="true">
-            ◈ ✦ ◈ ✦ ◈
           </div>
         </header>
 
