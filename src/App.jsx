@@ -5743,7 +5743,7 @@ export default function App() {
                           <span>
                             {viewedProfileFriendCount === null
                               ? "Sayı yüklenemedi"
-                              : `${viewedProfileFriendCount} arkadaş →`}
+                              : `${viewedProfileFriendCount} Arkadaş →`}
                           </span>
                         </button>
 
