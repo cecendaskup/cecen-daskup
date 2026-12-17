@@ -5492,7 +5492,16 @@ export default function App() {
  
             {activePage === "Profilim" && (
               <div className="profile-page">
-                <div className="profile-card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}>
+                <div
+                  className="profile-card"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 24,
+                    flexWrap: "wrap",
+                  }}
+                >
                   <div className="profile-left">
                     <div className="profile-avatar-wrapper">
                       {profile?.avatar_url ? (
@@ -5522,12 +5531,44 @@ export default function App() {
                       {user.email}
                     </p>
                   </div>
-                  <div className="profile-side-panel" style={{ display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "center", gap: 10, width: 220, minWidth: 220, marginLeft: "auto" }}>
-                    <button type="button" className="profile-friend-count profile-friend-count-button" onClick={() => openFriendList(null, true)} aria-label="Arkadaş listemi görüntüle" style={{ cursor: "pointer", fontSize: "1.08rem", padding: "15px 19px", minHeight: 58, width: "100%", minWidth: 220, boxSizing: "border-box", border: "2px solid #b9d0c0", justifyContent: "center" }}>
-                      <span style={{ fontSize: 22 }}>👥</span><span>{friendProfiles.length} arkadaş</span><span aria-hidden="true">→</span>
+
+                  <div
+                    className="profile-actions-column"
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "stretch",
+                      gap: 12,
+                      width: 240,
+                      minWidth: 220,
+                      marginLeft: "auto",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => openFriendList(null, true)}
+                      aria-label="Arkadaş listemi görüntüle"
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 8,
+                        width: "100%",
+                        minHeight: 50,
+                        padding: "12px 20px",
+                        borderRadius: 999,
+                        border: "1.5px solid #d5e4da",
+                        background: "#f2f7f4",
+                        color: "#173b2b",
+                        fontWeight: 700,
+                        fontSize: "1rem",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <span>👥</span>
+                      <span>{friendProfiles.length} arkadaş →</span>
                     </button>
-                  </div>
-                  <div className="avatar-controls">
+
                     <input
                       ref={avatarInputRef}
                       type="file"
@@ -5535,10 +5576,27 @@ export default function App() {
                       onChange={uploadAvatar}
                       style={{ display: "none" }}
                     />
+
                     <button
                       type="button"
                       onClick={() => avatarInputRef.current?.click()}
                       disabled={avatarLoading}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 8,
+                        width: "100%",
+                        minHeight: 50,
+                        padding: "12px 20px",
+                        borderRadius: 999,
+                        border: "none",
+                        background: "linear-gradient(135deg, #173b2b 0%, #205638 100%)",
+                        color: "#ffffff",
+                        fontWeight: 700,
+                        fontSize: "0.98rem",
+                        cursor: "pointer",
+                      }}
                     >
                       {avatarLoading
                         ? "İşleniyor..."
@@ -5546,11 +5604,28 @@ export default function App() {
                           ? "📷 Fotoğrafı Değiştir"
                           : "📷 Fotoğraf Ekle"}
                     </button>
+
                     {profile?.avatar_url && (
                       <button
                         type="button"
                         onClick={removeAvatar}
                         disabled={avatarLoading}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: 8,
+                          width: "100%",
+                          minHeight: 50,
+                          padding: "12px 20px",
+                          borderRadius: 999,
+                          border: "1.5px solid #f2c8c8",
+                          background: "#fff6f6",
+                          color: "#b42318",
+                          fontWeight: 700,
+                          fontSize: "0.98rem",
+                          cursor: "pointer",
+                        }}
                       >
                         🗑️ Fotoğrafı Kaldır
                       </button>
