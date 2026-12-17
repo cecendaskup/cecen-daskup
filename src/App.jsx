@@ -2782,7 +2782,7 @@ export default function App() {
               </div>
             )}
 
-           activePage === "Akış" && (
+           {activePage === "Akış" && (
   <div
     className="feed"
     style={{ display: "flex", flexDirection: "column", gap: "12px" }}
@@ -2917,7 +2917,6 @@ export default function App() {
     </div>
   </div>
 )}
-
             {activePage === "Profilim" && (
               <div className="profile-page">
                 <div className="profile-card">
