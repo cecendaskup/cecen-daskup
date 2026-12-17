@@ -484,7 +484,7 @@ export default function App() {
   const [profile, setProfile] = useState(null);
   const [viewedProfile, setViewedProfile] = useState(null);
   const [viewedProfileLoading, setViewedProfileLoading] = useState(false);
-  const [viewedProfileFriendCount, setViewedProfileFriendCount] = useState(0);
+  const [viewedProfileFriendCount, setViewedProfileFriendCount] = useState(null);
   const [avatarLoading, setAvatarLoading] = useState(false);
   const avatarInputRef = useRef(null);
   const [authReady, setAuthReady] = useState(false);
@@ -831,6 +831,7 @@ export default function App() {
       return;
     }
     setViewedProfileLoading(true);
+    setViewedProfileFriendCount(null);
     try {
       const { data, error } = await supabase
         .from("profiles")
@@ -849,7 +850,7 @@ export default function App() {
       );
       if (countError) {
         console.error("Profil arkadaş sayısı alınamadı:", countError);
-        setViewedProfileFriendCount(0);
+        setViewedProfileFriendCount(null);
       } else {
         setViewedProfileFriendCount(Number(friendCount) || 0);
       }
@@ -1513,6 +1514,18 @@ export default function App() {
     }
     setMessage("Arkadaş listenden kaldırıldı. 🐺");
     await loadFriendships();
+    if (viewedProfile?.id === friendId) {
+      const { data: updatedCount, error: countError } = await supabase.rpc(
+        "get_public_friend_count",
+        { profile_uuid: friendId }
+      );
+      if (countError) {
+        console.error("Profil arkadaş sayısı güncellenemedi:", countError);
+        setViewedProfileFriendCount(null);
+      } else {
+        setViewedProfileFriendCount(Number(updatedCount) || 0);
+      }
+    }
   };
 
   useEffect(() => {
@@ -3278,14 +3291,32 @@ export default function App() {
   const renderSettingsDrawer = () => settingsDrawerOpen && (
     <div onClick={() => setSettingsDrawerOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 12000, background: "rgba(0,0,0,.42)" }}>
       <style>{`@keyframes settingsDrawerSlideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }`}</style>
-      <section onClick={(e) => e.stopPropagation()} aria-label="Ayarlar" style={{ position: "absolute", top: 0, bottom: 0, left: 0, width: "min(440px, 94vw)", overflowY: "auto", animation: "settingsDrawerSlideIn .24s ease-out", background: "#fff", boxShadow: "8px 0 28px rgba(0,0,0,.2)", padding: "22px", boxSizing: "border-box" }}>
+      <section className="settings-drawer" onClick={(e) => e.stopPropagation()} aria-label="Ayarlar" style={{ position: "absolute", top: 0, bottom: 0, left: 0, width: "min(440px, 94vw)", overflowY: "auto", animation: "settingsDrawerSlideIn .24s ease-out", background: "#fff", boxShadow: "8px 0 28px rgba(0,0,0,.2)", padding: "22px", boxSizing: "border-box" }}>
+        <style>{`
+          .settings-drawer button { transition: transform .16s ease, box-shadow .16s ease, background .16s ease; font-family: inherit; }
+          .settings-drawer button:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(23,59,43,.12); }
+          .settings-drawer button:disabled { opacity: .55; cursor: not-allowed !important; }
+          .settings-drawer .settings-tab-btn { border: 1px solid #dce8df; background: #f6faf7; color: #294536; border-radius: 12px; padding: 10px 13px; cursor: pointer; font-weight: 700; box-shadow: 0 2px 5px rgba(23,59,43,.04); }
+          .settings-drawer .settings-tab-btn.active { border-color: #173b2b; background: linear-gradient(135deg,#173b2b,#286044); color: #fff; box-shadow: 0 5px 13px rgba(23,59,43,.18); }
+          .settings-drawer .settings-action-btn { border: 1px solid #d7e4da; border-radius: 11px; padding: 10px 14px; background: #f7faf8; color: #234b35; font-weight: 700; cursor: pointer; }
+          .settings-drawer .settings-primary-btn { border: 1px solid #173b2b; border-radius: 11px; padding: 11px 15px; background: linear-gradient(135deg,#173b2b,#286044); color: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 4px 11px rgba(23,59,43,.14); }
+          .settings-drawer input, .settings-drawer select, .settings-drawer textarea { border: 1px solid #d7e2da; border-radius: 10px; padding: 11px 12px; font: inherit; }
+          .settings-drawer input:focus, .settings-drawer select:focus, .settings-drawer textarea:focus { outline: 2px solid rgba(40,96,68,.18); border-color: #286044; }
+          .profile-side-panel { display:flex; flex-direction:column; align-items:flex-end; justify-content:center; gap:10px; margin-left:auto; min-width:160px; }
+          .profile-friend-count { display:flex; align-items:center; gap:8px; border:1px solid #dce8df; background:linear-gradient(135deg,#f7fbf8,#edf5ef); color:#173b2b; border-radius:14px; padding:11px 15px; font-weight:800; box-shadow:0 4px 12px rgba(23,59,43,.07); white-space:nowrap; }
+          .profile-friend-action { min-width:160px; border-radius:12px; padding:11px 15px; font-weight:750; cursor:pointer; transition:all .16s ease; }
+          .profile-friend-action.add { border:1px solid #173b2b; background:linear-gradient(135deg,#173b2b,#286044); color:#fff; box-shadow:0 4px 12px rgba(23,59,43,.15); }
+          .profile-friend-action.remove { border:1px solid #f0caca; background:#fff7f6; color:#a52b25; }
+          .profile-friend-action:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 6px 15px rgba(23,59,43,.13); }
+          @media (max-width:560px) { .profile-side-panel { width:100%; flex-direction:row; align-items:center; justify-content:flex-start; flex-wrap:wrap; margin-left:0; } .profile-friend-count,.profile-friend-action { min-width:0; } }
+        `}</style>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid #e4ebe6", paddingBottom: 14, marginBottom: 14 }}>
           <h2 style={{ margin: 0, color: "#173b2b" }}>⚙️ Ayarlar</h2>
           <button type="button" onClick={() => setSettingsDrawerOpen(false)} aria-label="Ayarları kapat" style={{ border: 0, background: "#f2f5f3", borderRadius: 8, padding: "8px 12px", cursor: "pointer", fontSize: 18 }}>✕</button>
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 18 }}>
           {["Hesap", "Gizlilik", "Şikâyet Et", "Şikâyetlerim", "Kurallar"].map((tab) => (
-            <button key={tab} type="button" onClick={() => { setSettingsTab(tab); setReportFeedback(""); if (tab === "Şikâyetlerim") loadMyReports(); }} style={{ border: settingsTab === tab ? "1px solid #173b2b" : "1px solid #dce5de", background: settingsTab === tab ? "#173b2b" : "#f7faf8", color: settingsTab === tab ? "#fff" : "#294536", borderRadius: 999, padding: "8px 12px", cursor: "pointer", fontWeight: 600 }}>{tab}</button>
+            <button key={tab} type="button" className={`settings-tab-btn ${settingsTab === tab ? "active" : ""}`} onClick={() => { setSettingsTab(tab); setReportFeedback(""); if (tab === "Şikâyetlerim") loadMyReports(); }}>{tab}</button>
           ))}
         </div>
         {settingsTab === "Hesap" && (
@@ -3300,16 +3331,16 @@ export default function App() {
               <input type="password" value={settingsCurrentPassword} onChange={(e) => setSettingsCurrentPassword(e.target.value)} placeholder="Mevcut şifren" autoComplete="current-password" required />
               <input type="password" value={settingsNewPassword} onChange={(e) => setSettingsNewPassword(e.target.value)} placeholder="Yeni şifre (en az 6 karakter)" minLength={6} autoComplete="new-password" required />
               <input type="password" value={settingsConfirmPassword} onChange={(e) => setSettingsConfirmPassword(e.target.value)} placeholder="Yeni şifreyi tekrar girin" minLength={6} autoComplete="new-password" required />
-              <button type="submit" disabled={settingsSaving} className="auth-submit">{settingsSaving ? "Doğrulanıyor ve güncelleniyor..." : "Şifreyi Güncelle"}</button>
+              <button type="submit" disabled={settingsSaving} className="settings-primary-btn">{settingsSaving ? "Doğrulanıyor ve güncelleniyor..." : "Şifreyi Güncelle"}</button>
             </form>
-            <button type="button" onClick={handleSettingsPasswordReset} disabled={settingsSaving} style={{ marginTop: 10, border: 0, background: "transparent", color: "#176b45", textDecoration: "underline", cursor: "pointer", padding: 0, fontWeight: 600 }}>
+            <button type="button" onClick={handleSettingsPasswordReset} disabled={settingsSaving} className="settings-action-btn" style={{ marginTop: 10 }}>
               Şifremi Unuttum
             </button>
             <p style={{ fontSize: 12, color: "#66736b", marginTop: 6 }}>Mevcut şifreni hatırlamıyorsan kayıtlı e-posta adresine şifre sıfırlama bağlantısı gönderebilirsin.</p>
             <hr />
             <h3>Tarayıcı Bildirimleri</h3>
             <p>İzin durumu: <strong>{notificationPermission === "granted" ? "İzin verildi" : notificationPermission === "denied" ? "Engellendi" : notificationPermission === "default" ? "Henüz karar verilmedi" : "Bu tarayıcı desteklemiyor"}</strong></p>
-            <button type="button" onClick={requestBrowserNotificationPermission} disabled={notificationPermission === "unsupported" || notificationPermission === "granted"}>Bildirim İznini Kontrol Et / İzin Ver</button>
+            <button type="button" onClick={requestBrowserNotificationPermission} disabled={notificationPermission === "unsupported" || notificationPermission === "granted"} className="settings-action-btn">Bildirim İznini Kontrol Et / İzin Ver</button>
           </div>
         )}
         {settingsTab === "Gizlilik" && (
@@ -3317,8 +3348,8 @@ export default function App() {
             <h3>Varsayılan Paylaşım Görünürlüğü</h3>
             <p>Yeni gönderilerinde başlangıçta kullanılacak görünürlüğü seç.</p>
             <div style={{ display: "grid", gap: 10 }}>
-              <button type="button" onClick={() => saveDefaultPostVisibility("public")} style={{ padding: 12, borderRadius: 10, border: defaultPostVisibility === "public" ? "2px solid #173b2b" : "1px solid #dce5de", background: defaultPostVisibility === "public" ? "#eef5f0" : "#fff", textAlign: "left" }}>🌍 Herkese Açık {defaultPostVisibility === "public" ? "✓" : ""}</button>
-              <button type="button" onClick={() => saveDefaultPostVisibility("friends")} style={{ padding: 12, borderRadius: 10, border: defaultPostVisibility === "friends" ? "2px solid #173b2b" : "1px solid #dce5de", background: defaultPostVisibility === "friends" ? "#eef5f0" : "#fff", textAlign: "left" }}>👥 Sadece Arkadaşlarım {defaultPostVisibility === "friends" ? "✓" : ""}</button>
+              <button type="button" onClick={() => saveDefaultPostVisibility("public")} className="settings-action-btn" style={{ padding: 12, textAlign: "left", border: defaultPostVisibility === "public" ? "2px solid #173b2b" : "1px solid #dce5de", background: defaultPostVisibility === "public" ? "#eef5f0" : "#fff" }}>🌍 Herkese Açık {defaultPostVisibility === "public" ? "✓" : ""}</button>
+              <button type="button" onClick={() => saveDefaultPostVisibility("friends")} className="settings-action-btn" style={{ padding: 12, textAlign: "left", border: defaultPostVisibility === "friends" ? "2px solid #173b2b" : "1px solid #dce5de", background: defaultPostVisibility === "friends" ? "#eef5f0" : "#fff" }}>👥 Sadece Arkadaşlarım {defaultPostVisibility === "friends" ? "✓" : ""}</button>
             </div>
             <hr />
             <h3>Aktiflik Bilgisi</h3>
@@ -3338,7 +3369,7 @@ export default function App() {
               </select>
               <label>Açıklama</label>
               <textarea value={reportDescription} onChange={(e) => setReportDescription(e.target.value)} rows={5} placeholder="Şikâyetinizin nedenini açıklayın..." required />
-              <button type="submit" disabled={reportSending} className="auth-submit">{reportSending ? "Gönderiliyor..." : "Şikâyeti Gönder"}</button>
+              <button type="submit" disabled={reportSending} className="settings-primary-btn">{reportSending ? "Gönderiliyor..." : "Şikâyeti Gönder"}</button>
             </form>
             {reportFeedback && <p role="status" className="auth-message">{reportFeedback}</p>}
           </div>
@@ -3347,7 +3378,7 @@ export default function App() {
           <div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
               <h3>Şikâyet Geçmişim</h3>
-              <button type="button" onClick={loadMyReports} disabled={myReportsLoading} style={{ border: "1px solid #dce5de", borderRadius: 8, padding: "7px 10px", background: "#f7faf8", cursor: "pointer" }}>{myReportsLoading ? "Yükleniyor..." : "Yenile"}</button>
+              <button type="button" onClick={loadMyReports} disabled={myReportsLoading} className="settings-action-btn" style={{ padding: "7px 10px" }}>{myReportsLoading ? "Yükleniyor..." : "Yenile"}</button>
             </div>
             <p style={{ color: "#66736b", fontSize: 13 }}>Yalnızca kendi gönderdiğin şikâyetleri ve güncel durumlarını görebilirsin.</p>
             {myReportsError && <p role="alert" className="auth-message">{myReportsError}</p>}
@@ -3373,7 +3404,7 @@ export default function App() {
           <div>
             <h3>Topluluk Kuralları</h3>
             <ul><li>Saygılı ve ayrımcılıktan uzak iletişim kurun.</li><li>Şiddet, istismar ve pornografik içerik paylaşmayın.</li><li>Spam, sahte hesap ve dolandırıcılıktan kaçının.</li><li>Başkalarının gizliliğine ve kültürel değerlere saygı gösterin.</li></ul>
-            <button type="button" className="auth-submit" onClick={() => { setSettingsDrawerOpen(false); navigateToPath("/topluluk-kurallari"); }}>Tüm Topluluk Kurallarını Görüntüle</button>
+            <button type="button" className="settings-primary-btn" onClick={() => { setSettingsDrawerOpen(false); navigateToPath("/topluluk-kurallari"); }}>Tüm Topluluk Kurallarını Görüntüle</button>
           </div>
         )}
         {message && settingsTab === "Hesap" && <p className="auth-message">{message}</p>}
@@ -4183,7 +4214,7 @@ export default function App() {
 
             {activePage === "Profilim" && (
               <div className="profile-page">
-                <div className="profile-card">
+                <div className="profile-card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}>
                   <div className="profile-left">
                     <div className="profile-avatar-wrapper">
                       {profile?.avatar_url ? (
@@ -4201,9 +4232,6 @@ export default function App() {
                       {profile?.last_name || user.user_metadata?.last_name}
                     </h2>
                     <p className="profile-username">@{getUsername()}</p>
-                    <p style={{ margin: "6px 0", color: "#52645a", fontWeight: 600 }}>
-                      👥 {friendProfiles.length} arkadaş
-                    </p>
                     <p
                       className="profile-email"
                       style={{
@@ -4215,6 +4243,9 @@ export default function App() {
                     >
                       {user.email}
                     </p>
+                  </div>
+                  <div className="profile-side-panel">
+                    <div className="profile-friend-count"><span>👥</span><span>{friendProfiles.length} arkadaş</span></div>
                   </div>
                   <div className="avatar-controls">
                     <input
@@ -4274,7 +4305,7 @@ export default function App() {
                   <p>Profil yükleniyor...</p>
                 ) : viewedProfile ? (
                   <>
-                    <div className="profile-card">
+                    <div className="profile-card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}>
                       <div className="profile-left">
                         <div className="profile-avatar-wrapper">
                           {viewedProfile.avatar_url ? (
@@ -4282,7 +4313,6 @@ export default function App() {
                               src={viewedProfile.avatar_url}
                               alt="Profil fotoğrafı"
                               className="profile-avatar-image"
-                              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                             />
                           ) : (
                             <div className="profile-avatar-placeholder">🐺</div>
@@ -4295,9 +4325,9 @@ export default function App() {
                         <p className="profile-username">
                           @{viewedProfile.username || ""}
                         </p>
-                        <p style={{ margin: "6px 0", color: "#52645a", fontWeight: 600 }}>
-                          👥 {viewedProfileFriendCount} arkadaş
-                        </p>
+                      </div>
+                      <div className="profile-side-panel">
+                        <div className="profile-friend-count"><span>👥</span><span>{viewedProfileFriendCount === null ? "Sayı yüklenemedi" : `${viewedProfileFriendCount} arkadaş`}</span></div>
                         {(() => {
                           const relation = friendships.find(
                             (item) =>
@@ -4305,26 +4335,16 @@ export default function App() {
                               (item.requester_id === viewedProfile.id && item.receiver_id === user.id)
                           );
                           return relation?.status === "accepted" ? (
-                            <button
-                              type="button"
-                              onClick={() => removeFriend(viewedProfile.id)}
-                              disabled={friendActionLoading}
-                              style={{ marginTop: "8px", padding: "9px 16px", borderRadius: "999px", border: "1px solid #e7b8b8", background: "#fff5f5", color: "#b42318", fontWeight: 600, cursor: "pointer" }}
-                            >
-                              {friendActionLoading ? "İşleniyor..." : "🗑️ Arkadaşı Sil"}
+                            <button type="button" className="profile-friend-action remove" onClick={() => removeFriend(viewedProfile.id)} disabled={friendActionLoading}>
+                              {friendActionLoading ? "İşleniyor..." : "Arkadaşı Sil"}
                             </button>
                           ) : relation?.status === "pending" ? (
-                            <p style={{ marginTop: "8px", color: "#68746c", fontWeight: 600 }}>
-                              {relation.requester_id === user.id ? "⌛ Arkadaşlık isteği gönderildi" : "⌛ Arkadaşlık isteği bekliyor"}
-                            </p>
+                            <div className="profile-friend-count" style={{ fontSize: 13 }}>
+                              {relation.requester_id === user.id ? "⌛ İstek gönderildi" : "⌛ Gelen istek"}
+                            </div>
                           ) : (
-                            <button
-                              type="button"
-                              onClick={() => sendFriendRequest(viewedProfile.id)}
-                              disabled={friendActionLoading}
-                              style={{ marginTop: "8px", padding: "9px 16px", borderRadius: "999px", border: "none", background: "#173b2b", color: "white", fontWeight: 600, cursor: "pointer" }}
-                            >
-                              {friendActionLoading ? "Gönderiliyor..." : "➕ Arkadaş Ekle"}
+                            <button type="button" className="profile-friend-action add" onClick={() => sendFriendRequest(viewedProfile.id)} disabled={friendActionLoading}>
+                              {friendActionLoading ? "Gönderiliyor..." : "＋ Arkadaş Ekle"}
                             </button>
                           );
                         })()}
