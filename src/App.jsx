@@ -2218,6 +2218,27 @@ export default function App() {
               : "🌍 Herkese Açık"}
           </span>
         </div>
+      </article>
+    );
+  }
+
+  const isFriendOrSelf = (post) =>
+    post.user_id === user?.id ||
+    friendProfiles.some((friend) => friend.id === post.user_id);
+
+  const visiblePosts = posts.filter((post) => {
+    const isFriendsOnly = post.visibility === "friends";
+    if (feedTab === "community") {
+      return !isFriendsOnly || isFriendOrSelf(post);
+    }
+    return isFriendOrSelf(post);
+  });
+          >
+            {post.visibility === "friends"
+              ? "👥 Sadece Arkadaşlarım"
+              : "🌍 Herkese Açık"}
+          </span>
+        </div>
   const isFriendOrSelf = (post) =>
     post.user_id === user?.id ||
     friendProfiles.some((friend) => friend.id === post.user_id);
