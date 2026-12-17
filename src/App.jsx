@@ -448,6 +448,7 @@ export default function App() {
   const [showCommunityRules, setShowCommunityRules] = useState(false);
   const [settingsDrawerOpen, setSettingsDrawerOpen] = useState(false);
   const [settingsTab, setSettingsTab] = useState("Hesap");
+  const [settingsCurrentPassword, setSettingsCurrentPassword] = useState("");
   const [settingsNewPassword, setSettingsNewPassword] = useState("");
   const [settingsConfirmPassword, setSettingsConfirmPassword] = useState("");
   const [settingsSaving, setSettingsSaving] = useState(false);
@@ -3041,24 +3042,70 @@ export default function App() {
 
   const saveSettingsPassword = async (e) => {
     e.preventDefault();
+    if (!user?.email) {
+      setMessage("Hesap e-posta adresi bulunamadı. Lütfen yeniden giriş yapın.");
+      return;
+    }
+    if (!settingsCurrentPassword) {
+      setMessage("Şifre değiştirmek için mevcut şifreni girmelisin.");
+      return;
+    }
     if (settingsNewPassword.length < 6) {
       setMessage("Yeni şifre en az 6 karakter olmalıdır.");
       return;
     }
     if (settingsNewPassword !== settingsConfirmPassword) {
-      setMessage("Şifreler birbiriyle eşleşmiyor.");
+      setMessage("Yeni şifreler birbiriyle eşleşmiyor.");
+      return;
+    }
+    if (settingsCurrentPassword === settingsNewPassword) {
+      setMessage("Yeni şifren mevcut şifrenle aynı olamaz.");
       return;
     }
     setSettingsSaving(true);
     setMessage("");
     try {
+      // Önce mevcut şifreyi doğrula.
+      const { data: authData, error: verifyError } = await supabase.auth.signInWithPassword({
+        email: user.email,
+        password: settingsCurrentPassword,
+      });
+      if (verifyError) {
+        setMessage("Mevcut şifren hatalı. Şifren değiştirilmedi. Şifreni hatırlamıyorsan ‘Şifremi Unuttum’ seçeneğini kullan.");
+        return;
+      }
+      if (authData?.user?.id !== user.id) {
+        setMessage("Hesap doğrulaması başarısız oldu. Güvenlik nedeniyle şifre değiştirilmedi.");
+        return;
+      }
       const { error } = await supabase.auth.updateUser({ password: settingsNewPassword });
       if (error) throw error;
+      setSettingsCurrentPassword("");
       setSettingsNewPassword("");
       setSettingsConfirmPassword("");
-      setMessage("Şifren başarıyla güncellendi.");
+      setMessage("Mevcut şifren doğrulandı. Yeni şifren başarıyla güncellendi.");
     } catch (error) {
       setMessage("Şifre güncellenemedi: " + error.message);
+    } finally {
+      setSettingsSaving(false);
+    }
+  };
+
+  const handleSettingsPasswordReset = async () => {
+    if (!user?.email) {
+      setMessage("Hesap e-posta adresi bulunamadı. Lütfen destek alın.");
+      return;
+    }
+    setSettingsSaving(true);
+    setMessage("");
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+        redirectTo: window.location.origin,
+      });
+      if (error) throw error;
+      setMessage(`Şifre sıfırlama bağlantısı ${user.email} adresine gönderildi. E-postandaki bağlantıyı açarak yeni şifre belirleyebilirsin.`);
+    } catch (error) {
+      setMessage("Şifre sıfırlama bağlantısı gönderilemedi: " + error.message);
     } finally {
       setSettingsSaving(false);
     }
@@ -3143,10 +3190,15 @@ export default function App() {
             <hr />
             <h3>Şifre Değiştir</h3>
             <form onSubmit={saveSettingsPassword} style={{ display: "grid", gap: 10 }}>
-              <input type="password" value={settingsNewPassword} onChange={(e) => setSettingsNewPassword(e.target.value)} placeholder="Yeni şifre (en az 6 karakter)" minLength={6} required />
-              <input type="password" value={settingsConfirmPassword} onChange={(e) => setSettingsConfirmPassword(e.target.value)} placeholder="Yeni şifreyi tekrar girin" minLength={6} required />
-              <button type="submit" disabled={settingsSaving} className="auth-submit">{settingsSaving ? "Güncelleniyor..." : "Şifreyi Güncelle"}</button>
+              <input type="password" value={settingsCurrentPassword} onChange={(e) => setSettingsCurrentPassword(e.target.value)} placeholder="Mevcut şifren" autoComplete="current-password" required />
+              <input type="password" value={settingsNewPassword} onChange={(e) => setSettingsNewPassword(e.target.value)} placeholder="Yeni şifre (en az 6 karakter)" minLength={6} autoComplete="new-password" required />
+              <input type="password" value={settingsConfirmPassword} onChange={(e) => setSettingsConfirmPassword(e.target.value)} placeholder="Yeni şifreyi tekrar girin" minLength={6} autoComplete="new-password" required />
+              <button type="submit" disabled={settingsSaving} className="auth-submit">{settingsSaving ? "Doğrulanıyor ve güncelleniyor..." : "Şifreyi Güncelle"}</button>
             </form>
+            <button type="button" onClick={handleSettingsPasswordReset} disabled={settingsSaving} style={{ marginTop: 10, border: 0, background: "transparent", color: "#176b45", textDecoration: "underline", cursor: "pointer", padding: 0, fontWeight: 600 }}>
+              Şifremi Unuttum
+            </button>
+            <p style={{ fontSize: 12, color: "#66736b", marginTop: 6 }}>Mevcut şifreni hatırlamıyorsan kayıtlı e-posta adresine şifre sıfırlama bağlantısı gönderebilirsin.</p>
             <hr />
             <h3>Tarayıcı Bildirimleri</h3>
             <p>İzin durumu: <strong>{notificationPermission === "granted" ? "İzin verildi" : notificationPermission === "denied" ? "Engellendi" : notificationPermission === "default" ? "Henüz karar verilmedi" : "Bu tarayıcı desteklemiyor"}</strong></p>
