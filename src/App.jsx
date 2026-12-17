@@ -2429,20 +2429,58 @@ export default function App() {
                   ←
                 </button>
               )}
-              <span
-                style={{
-                  fontWeight: 700,
-                  fontSize: "0.9rem",
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                }}
-              >
-                {selectedFriend
-                  ? `${selectedFriend.first_name || ""} ${selectedFriend.last_name || ""}`.trim() ||
-                    `@${selectedFriend.username}`
-                  : "🐺 Mesajlar"}
-              </span>
+              <div style={{ minWidth: 0 }}>
+                <div
+                  style={{
+                    fontWeight: 700,
+                    fontSize: "0.9rem",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  {selectedFriend
+                    ? `${selectedFriend.first_name || ""} ${selectedFriend.last_name || ""}`.trim() ||
+                      `@${selectedFriend.username}`
+                    : "🐺 Mesajlar"}
+                </div>
+                {selectedFriend && (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "5px",
+                      fontSize: "0.7rem",
+                      color: isOnline(selectedFriend.last_seen_at)
+                        ? "#86efac"
+                        : "rgba(255,255,255,0.78)",
+                      marginTop: "1px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: "7px",
+                        height: "7px",
+                        borderRadius: "50%",
+                        background: isOnline(selectedFriend.last_seen_at)
+                          ? "#22c55e"
+                          : "#9ca3af",
+                        display: "inline-block",
+                        flexShrink: 0,
+                      }}
+                    />
+                    <span
+                      style={{
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      {formatLastSeen(selectedFriend.last_seen_at)}
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
 
             <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
@@ -2530,6 +2568,7 @@ export default function App() {
               ) : (
                 friendProfiles.map((friend) => {
                   const badge = unreadBySender[friend.id] || 0;
+                  const online = isOnline(friend.last_seen_at);
                   return (
                     <button
                       key={friend.id}
@@ -2570,6 +2609,28 @@ export default function App() {
                         </div>
                         <div style={{ fontSize: "0.75rem", color: "#68746c" }}>
                           @{friend.username}
+                        </div>
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "5px",
+                            marginTop: "3px",
+                            fontSize: "0.7rem",
+                            color: online ? "#16a34a" : "#7b8780",
+                          }}
+                        >
+                          <span
+                            style={{
+                              width: "7px",
+                              height: "7px",
+                              borderRadius: "50%",
+                              background: online ? "#22c55e" : "#9ca3af",
+                              display: "inline-block",
+                              flexShrink: 0,
+                            }}
+                          />
+                          <span>{formatLastSeen(friend.last_seen_at)}</span>
                         </div>
                       </div>
                       {badge > 0 && (
