@@ -5566,7 +5566,7 @@ export default function App() {
                       }}
                     >
                       <span>👥</span>
-                      <span>{friendProfiles.length} arkadaş →</span>
+                      <span>{friendProfiles.length} Arkadaş →</span>
                     </button>
 
                     <input
