@@ -5,6 +5,8 @@ import "./style.css";
 const HERO_BANNER = "/hero-kafkasya.jpg";
 const SITE_ORIGIN = "https://cecen-daskup.bayammelik.workers.dev";
 const E2EE_STORAGE_PREFIX = "daskup_e2ee_priv_";
+const ADMIN_EMAILS = ["melik_bozkurt_58@hotmail.com"];
+const ADMIN_USERNAMES = ["melikbayam"];
 
 const VILLAGES_DATA = [
   {
@@ -439,6 +441,21 @@ async function decryptWithAes(aesKey, envelope) {
   return decoder.decode(plainBuffer);
 }
 
+function extractReportedUsername(targetText = "") {
+  const match = String(targetText).match(/@([a-zA-Z0-9_]+)/);
+  return match ? match[1].toLowerCase() : "";
+}
+
+function extractReportedPostId(targetText = "") {
+  const match = String(targetText).match(/#gonderi-([^?\s#&]+)/);
+  if (!match) return "";
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return match[1];
+  }
+}
+
 export default function App() {
   const [mode, setMode] = useState("login");
   const [showAbout, setShowAbout] = useState(false);
@@ -461,6 +478,17 @@ export default function App() {
   const [myReports, setMyReports] = useState([]);
   const [myReportsLoading, setMyReportsLoading] = useState(false);
   const [myReportsError, setMyReportsError] = useState("");
+
+  // Admin panel state
+  const [adminReports, setAdminReports] = useState([]);
+  const [adminReportsLoading, setAdminReportsLoading] = useState(false);
+  const [adminReportsError, setAdminReportsError] = useState("");
+  const [adminStatusFilter, setAdminStatusFilter] = useState("all");
+  const [selectedAdminReport, setSelectedAdminReport] = useState(null);
+  const [adminActionBusyId, setAdminActionBusyId] = useState(null);
+  const [adminFeedback, setAdminFeedback] = useState("");
+  const [targetHistorySearch, setTargetHistorySearch] = useState("");
+
   const [deleteMode, setDeleteMode] = useState(false);
   const [dockOpen, setDockOpen] = useState(false);
   const [dockDeleteMode, setDockDeleteMode] = useState(false);
@@ -531,6 +559,17 @@ export default function App() {
   const [editingPost, setEditingPost] = useState(null);
   const [editingText, setEditingText] = useState("");
   const [savingEdit, setSavingEdit] = useState(false);
+
+  const isAdmin = useMemo(() => {
+    const emailLower = String(user?.email || "").trim().toLowerCase();
+    const profileUsername = String(profile?.username || "").trim().toLowerCase();
+    const metaUsername = String(user?.user_metadata?.username || "").trim().toLowerCase();
+    return (
+      ADMIN_EMAILS.includes(emailLower) ||
+      ADMIN_USERNAMES.includes(profileUsername) ||
+      ADMIN_USERNAMES.includes(metaUsername)
+    );
+  }, [user, profile]);
 
   const villageBySlug = useMemo(() => {
     const map = new Map();
@@ -860,6 +899,149 @@ export default function App() {
       setMessage("Profil açılırken bir hata oluştu.");
     } finally {
       setViewedProfileLoading(false);
+    }
+  };
+
+  const handleGoToReportedMemberProfile = async (reportItem) => {
+    if (!reportItem) return;
+    setAdminFeedback("");
+    try {
+      const handle = extractReportedUsername(reportItem.target);
+      if (handle) {
+        const { data: memberProfile, error } = await supabase
+          .from("profiles")
+          .select("id, username")
+          .ilike("username", handle)
+          .maybeSingle();
+        if (error) throw error;
+        if (memberProfile?.id) {
+          await openUserProfile(memberProfile.id);
+          return;
+        }
+      }
+
+      const postId = extractReportedPostId(reportItem.target);
+      if (postId) {
+        const localPost = posts.find((p) => String(p.id) === String(postId));
+        if (localPost?.user_id) {
+          await openUserProfile(localPost.user_id);
+          return;
+        }
+        const { data: dbPost, error: postError } = await supabase
+          .from("posts")
+          .select("user_id")
+          .eq("id", postId)
+          .maybeSingle();
+        if (postError) throw postError;
+        if (dbPost?.user_id) {
+          await openUserProfile(dbPost.user_id);
+          return;
+        }
+      }
+
+      setAdminFeedback(
+        "Hedef alandan doğrudan bir üye profili eşleştirilemedi. @kullaniciadı veya gönderi bağlantısını kontrol edin."
+      );
+    } catch (err) {
+      console.error("Şikâyet edilen üye profili açılamadı:", err);
+      setAdminFeedback("Üye profili açılırken hata oluştu: " + err.message);
+    }
+  };
+
+  const loadAdminReports = async () => {
+    if (!user || !isAdmin) return;
+    setAdminReportsLoading(true);
+    setAdminReportsError("");
+    try {
+      const { data, error } = await supabase
+        .from("reports")
+        .select("id, reporter_id, target, reason, description, status, created_at, updated_at")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+
+      const rows = data || [];
+      const reporterIds = [...new Set(rows.map((r) => r.reporter_id).filter(Boolean))];
+      let reporterMap = new Map();
+
+      if (reporterIds.length > 0) {
+        const { data: reporterProfiles, error: profErr } = await supabase
+          .from("profiles")
+          .select("id, username, first_name, last_name")
+          .in("id", reporterIds);
+        if (!profErr && reporterProfiles) {
+          reporterMap = new Map(reporterProfiles.map((p) => [p.id, p]));
+        }
+      }
+
+      const enriched = rows.map((row) => ({
+        ...row,
+        status: row.status || "received",
+        reporter_profile: reporterMap.get(row.reporter_id) || null,
+      }));
+
+      setAdminReports(enriched);
+      if (selectedAdminReport) {
+        const updatedSel = enriched.find((item) => item.id === selectedAdminReport.id) || null;
+        setSelectedAdminReport(updatedSel);
+      }
+    } catch (err) {
+      console.error("Yönetici şikâyet listesi yüklenemedi:", err);
+      setAdminReportsError(
+        "Şikâyetler yüklenemedi. Supabase'de reports tablosu için yönetici SELECT RLS iznini kontrol edin: " +
+          err.message
+      );
+    } finally {
+      setAdminReportsLoading(false);
+    }
+  };
+
+  const updateAdminReportStatus = async (reportId, nextStatus) => {
+    if (!user || !isAdmin || !reportId || adminActionBusyId) return;
+    setAdminActionBusyId(reportId);
+    setAdminFeedback("");
+    try {
+      const nowIso = new Date().toISOString();
+      const { data, error } = await supabase
+        .from("reports")
+        .update({ status: nextStatus, updated_at: nowIso })
+        .eq("id", reportId)
+        .select("id, reporter_id, target, reason, description, status, created_at, updated_at")
+        .single();
+      if (error) throw error;
+
+      setAdminReports((prev) =>
+        prev.map((item) =>
+          item.id === reportId
+            ? {
+                ...item,
+                status: data?.status || nextStatus,
+                updated_at: data?.updated_at || nowIso,
+              }
+            : item
+        )
+      );
+
+      if (selectedAdminReport?.id === reportId) {
+        setSelectedAdminReport((prev) =>
+          prev
+            ? {
+                ...prev,
+                status: data?.status || nextStatus,
+                updated_at: data?.updated_at || nowIso,
+              }
+            : null
+        );
+      }
+
+      setAdminFeedback(`Şikâyet durumu "${nextStatus}" olarak güncellendi.`);
+    } catch (err) {
+      console.error("Şikâyet durumu güncellenemedi:", err);
+      setAdminFeedback(
+        "Durum güncellenemedi. Supabase'de reports tablosu için UPDATE RLS iznini kontrol edin: " +
+          err.message
+      );
+    } finally {
+      setAdminActionBusyId(null);
     }
   };
 
@@ -1723,6 +1905,12 @@ export default function App() {
   }, [user]);
 
   useEffect(() => {
+    if (user && isAdmin && activePage === "Yönetici Paneli") {
+      loadAdminReports();
+    }
+  }, [user, isAdmin, activePage]);
+
+  useEffect(() => {
     let active = true;
     async function loadPosts() {
       if (!user) {
@@ -1967,6 +2155,8 @@ export default function App() {
     } else {
       setPosts([]);
       setProfile(null);
+      setAdminReports([]);
+      setSelectedAdminReport(null);
       setFriendships([]);
       setFriendProfiles([]);
       setIncomingProfiles([]);
@@ -2599,6 +2789,34 @@ export default function App() {
     return isFriendOrSelf(post);
   });
 
+  const filteredAdminReports = useMemo(() => {
+    return adminReports.filter((item) => {
+      if (adminStatusFilter === "all") return true;
+      return item.status === adminStatusFilter;
+    });
+  }, [adminReports, adminStatusFilter]);
+
+  const reportHistoryForCurrentContext = useMemo(() => {
+    const queryText = (
+      targetHistorySearch.trim() ||
+      selectedAdminReport?.target ||
+      ""
+    )
+      .trim()
+      .toLowerCase();
+    if (!queryText) return adminReports;
+    const cleanHandle = extractReportedUsername(queryText);
+    return adminReports.filter((item) => {
+      const targetLower = String(item.target || "").toLowerCase();
+      const descLower = String(item.description || "").toLowerCase();
+      return (
+        targetLower.includes(queryText) ||
+        descLower.includes(queryText) ||
+        (cleanHandle && targetLower.includes(cleanHandle))
+      );
+    });
+  }, [adminReports, targetHistorySearch, selectedAdminReport]);
+
   const renderBottomChatDock = () => (
     <div
       style={{
@@ -3133,7 +3351,6 @@ export default function App() {
     setSettingsSaving(true);
     setMessage("");
     try {
-      // Önce mevcut şifreyi doğrula.
       const { data: authData, error: verifyError } = await supabase.auth.signInWithPassword({
         email: user.email,
         password: settingsCurrentPassword,
@@ -3198,7 +3415,6 @@ export default function App() {
       await navigator.clipboard.writeText(link);
       setMessage("Gönderi bağlantısı kopyalandı.");
     } catch (error) {
-      // Clipboard API bazı tarayıcılarda izin gerektirebilir.
       window.prompt("Gönderi bağlantısını kopyalayın:", link);
     }
     setOpenMenu(null);
@@ -3214,12 +3430,26 @@ export default function App() {
     setOpenMenu(null);
   };
 
-  const getReportStatusLabel = (status) => ({
-    received: "Alındı",
-    reviewing: "İnceleniyor",
-    resolved: "İşlem yapıldı",
-    rejected: "İşlem yapılmadı",
-  }[status] || status || "Alındı");
+  const getReportStatusLabel = (status) =>
+    ({
+      received: "Yeni şikâyet",
+      reviewing: "İnceleniyor",
+      accepted: "Kabul edildi",
+      rejected: "Reddedildi",
+    }[status] || status || "Yeni şikâyet");
+
+  const getReportStatusBadgeStyle = (status) => {
+    if (status === "accepted") {
+      return { background: "#e6f4ea", color: "#137333", border: "1px solid #b7e1cd" };
+    }
+    if (status === "rejected") {
+      return { background: "#fcebea", color: "#b42318", border: "1px solid #f5c2c0" };
+    }
+    if (status === "reviewing") {
+      return { background: "#fff8e6", color: "#9a6700", border: "1px solid #f3d68a" };
+    }
+    return { background: "#eef3f0", color: "#173b2b", border: "1px solid #cddbd3" };
+  };
 
   const loadMyReports = async () => {
     if (!user) return;
@@ -3256,6 +3486,7 @@ export default function App() {
         target: reportTarget.trim(),
         reason: reportReason,
         description: reportDescription.trim(),
+        status: "received",
       });
       if (error) throw error;
       setReportFeedback("Şikâyetiniz alındı. Şikâyetlerim bölümünden durumunu takip edebilirsiniz.");
@@ -3388,7 +3619,7 @@ export default function App() {
                   <article key={report.id} style={{ border: "1px solid #dce5de", borderRadius: 12, padding: 12, background: "#fbfdfb" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                       <strong>{report.reason}</strong>
-                      <span style={{ borderRadius: 999, padding: "5px 9px", background: report.status === "resolved" ? "#e6f4ea" : report.status === "rejected" ? "#fcebea" : "#eef2f5", color: "#294536", fontSize: 12, fontWeight: 700 }}>{getReportStatusLabel(report.status)}</span>
+                      <span style={{ borderRadius: 999, padding: "5px 9px", ...getReportStatusBadgeStyle(report.status), fontSize: 12, fontWeight: 700 }}>{getReportStatusLabel(report.status)}</span>
                     </div>
                     <p style={{ margin: "8px 0", fontSize: 13, overflowWrap: "anywhere" }}><strong>Hesap / içerik:</strong> {report.target}</p>
                     <p style={{ margin: "8px 0", fontSize: 13 }}>{report.description}</p>
@@ -3704,6 +3935,586 @@ export default function App() {
     </>
   );
 
+  const renderAdminPanel = () => {
+    if (!isAdmin) {
+      return (
+        <div className="coming-soon">
+          <div>🛡️</div>
+          <h2>Yetkisiz Erişim</h2>
+          <p>ÇEÇEN DASKÜP Yönetici Paneli yalnızca yetkili yöneticilere açıktır.</p>
+          <button type="button" onClick={() => setActivePage("Akış")}>
+            Ana Akışa Dön
+          </button>
+        </div>
+      );
+    }
+
+    return (
+      <div
+        className="feed"
+        style={{ display: "flex", flexDirection: "column", gap: "16px" }}
+      >
+        <div
+          className="composer-card"
+          style={{
+            marginBottom: 0,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "12px",
+            flexWrap: "wrap",
+          }}
+        >
+          <div>
+            <h2 style={{ margin: 0, color: "#173b2b" }}>
+              🛡️ ÇEÇEN DASKÜP Yönetici Paneli
+            </h2>
+            <p style={{ margin: "4px 0 0", color: "#54655c", fontSize: "0.9rem" }}>
+              Gelen şikâyetleri inceleyin, durumlarını güncelleyin ve üye profillerine geçin.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={loadAdminReports}
+            disabled={adminReportsLoading}
+            style={{
+              padding: "9px 16px",
+              borderRadius: "999px",
+              border: "1.5px solid #173b2b",
+              background: "#f4f9f6",
+              color: "#173b2b",
+              fontWeight: 700,
+              cursor: "pointer",
+            }}
+          >
+            {adminReportsLoading ? "Yenileniyor..." : "🔄 Listeyi Yenile"}
+          </button>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            gap: "8px",
+            flexWrap: "wrap",
+          }}
+        >
+          {[
+            { key: "all", label: `Tümü (${adminReports.length})` },
+            {
+              key: "received",
+              label: `Yeni şikâyet (${adminReports.filter((r) => r.status === "received").length})`,
+            },
+            {
+              key: "reviewing",
+              label: `İnceleniyor (${adminReports.filter((r) => r.status === "reviewing").length})`,
+            },
+            {
+              key: "accepted",
+              label: `Kabul edildi (${adminReports.filter((r) => r.status === "accepted").length})`,
+            },
+            {
+              key: "rejected",
+              label: `Reddedildi (${adminReports.filter((r) => r.status === "rejected").length})`,
+            },
+          ].map((tab) => {
+            const active = adminStatusFilter === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setAdminStatusFilter(tab.key)}
+                style={{
+                  padding: "8px 14px",
+                  borderRadius: "999px",
+                  border: active ? "1.5px solid #173b2b" : "1px solid #dce5de",
+                  background: active ? "#173b2b" : "#ffffff",
+                  color: active ? "#ffffff" : "#294536",
+                  fontWeight: 700,
+                  fontSize: "0.84rem",
+                  cursor: "pointer",
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {adminReportsError && (
+          <p role="alert" className="auth-message">
+            {adminReportsError}
+          </p>
+        )}
+
+        {adminFeedback && (
+          <div
+            role="status"
+            style={{
+              background: "#eef7f1",
+              border: "1px solid #c3dfd0",
+              color: "#173b2b",
+              padding: "10px 14px",
+              borderRadius: "10px",
+              fontWeight: 600,
+              fontSize: "0.88rem",
+            }}
+          >
+            {adminFeedback}
+          </div>
+        )}
+
+        {selectedAdminReport && (
+          <section
+            className="post-card"
+            style={{
+              border: "2px solid #173b2b",
+              background: "#fafdfb",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "10px",
+                flexWrap: "wrap",
+                marginBottom: "10px",
+              }}
+            >
+              <h3 style={{ margin: 0, color: "#173b2b" }}>
+                📄 Şikâyet Detayı
+              </h3>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <span
+                  style={{
+                    borderRadius: "999px",
+                    padding: "4px 10px",
+                    fontSize: "0.8rem",
+                    fontWeight: 700,
+                    ...getReportStatusBadgeStyle(selectedAdminReport.status),
+                  }}
+                >
+                  {getReportStatusLabel(selectedAdminReport.status)} ({selectedAdminReport.status})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedAdminReport(null)}
+                  style={{
+                    border: "1px solid #d5dfd9",
+                    background: "#fff",
+                    borderRadius: "8px",
+                    padding: "4px 10px",
+                    cursor: "pointer",
+                    fontWeight: 600,
+                  }}
+                >
+                  ✕ Kapat
+                </button>
+              </div>
+            </div>
+
+            <div style={{ display: "grid", gap: "6px", fontSize: "0.9rem" }}>
+              <div>
+                <strong>Hedef:</strong>{" "}
+                <span style={{ overflowWrap: "anywhere" }}>
+                  {selectedAdminReport.target}
+                </span>
+              </div>
+              <div>
+                <strong>Neden:</strong> {selectedAdminReport.reason}
+              </div>
+              <div>
+                <strong>Şikâyet Eden:</strong>{" "}
+                {selectedAdminReport.reporter_profile?.username
+                  ? `@${selectedAdminReport.reporter_profile.username}`
+                  : selectedAdminReport.reporter_id || "—"}
+              </div>
+              <div>
+                <strong>Oluşturulma:</strong>{" "}
+                {selectedAdminReport.created_at
+                  ? new Date(selectedAdminReport.created_at).toLocaleString("tr-TR")
+                  : "—"}
+              </div>
+              {selectedAdminReport.updated_at && (
+                <div>
+                  <strong>Son Güncelleme:</strong>{" "}
+                  {new Date(selectedAdminReport.updated_at).toLocaleString("tr-TR")}
+                </div>
+              )}
+              <div style={{ marginTop: "6px" }}>
+                <strong>Açıklama:</strong>
+                <p
+                  style={{
+                    margin: "6px 0 0",
+                    padding: "10px 12px",
+                    background: "#ffffff",
+                    borderRadius: "10px",
+                    border: "1px solid #e1e8e4",
+                    whiteSpace: "pre-line",
+                  }}
+                >
+                  {selectedAdminReport.description}
+                </p>
+              </div>
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                gap: "8px",
+                flexWrap: "wrap",
+                marginTop: "14px",
+              }}
+            >
+              <button
+                type="button"
+                disabled={adminActionBusyId === selectedAdminReport.id}
+                onClick={() =>
+                  updateAdminReportStatus(selectedAdminReport.id, "reviewing")
+                }
+                style={{
+                  padding: "8px 14px",
+                  borderRadius: "999px",
+                  border: "1px solid #e0b84c",
+                  background: "#fff8e6",
+                  color: "#8a5a00",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                🔍 İncelemeye Al
+              </button>
+              <button
+                type="button"
+                disabled={adminActionBusyId === selectedAdminReport.id}
+                onClick={() =>
+                  updateAdminReportStatus(selectedAdminReport.id, "accepted")
+                }
+                style={ACCEPT_BTN_STYLE}
+              >
+                ✅ Kabul Et
+              </button>
+              <button
+                type="button"
+                disabled={adminActionBusyId === selectedAdminReport.id}
+                onClick={() =>
+                  updateAdminReportStatus(selectedAdminReport.id, "rejected")
+                }
+                style={REJECT_BTN_STYLE}
+              >
+                ❌ Reddet
+              </button>
+              <button
+                type="button"
+                onClick={() => handleGoToReportedMemberProfile(selectedAdminReport)}
+                style={{
+                  padding: "9px 16px",
+                  borderRadius: "999px",
+                  border: "1.5px solid #173b2b",
+                  background: "#ffffff",
+                  color: "#173b2b",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                👤 Şikâyet Edilen Üyenin Profiline Git
+              </button>
+            </div>
+          </section>
+        )}
+
+        <div className="post-card">
+          <h3 style={{ marginTop: 0, color: "#173b2b" }}>
+            📋 Gelen Şikâyetler ({filteredAdminReports.length})
+          </h3>
+
+          {adminReportsLoading ? (
+            <p>Şikâyetler yükleniyor...</p>
+          ) : filteredAdminReports.length === 0 ? (
+            <p style={{ color: "#68746c" }}>
+              Seçili filtrede şikâyet bulunmuyor.
+            </p>
+          ) : (
+            <div style={{ display: "grid", gap: "10px" }}>
+              {filteredAdminReports.map((report) => {
+                const isBusy = adminActionBusyId === report.id;
+                return (
+                  <article
+                    key={report.id}
+                    style={{
+                      border:
+                        selectedAdminReport?.id === report.id
+                          ? "1.5px solid #173b2b"
+                          : "1px solid #dce5de",
+                      borderRadius: "12px",
+                      padding: "12px 14px",
+                      background: "#ffffff",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: "8px",
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <div>
+                        <strong>{report.reason}</strong>
+                        <div
+                          style={{
+                            fontSize: "0.84rem",
+                            color: "#45584e",
+                            marginTop: "2px",
+                            overflowWrap: "anywhere",
+                          }}
+                        >
+                          Hedef: <strong>{report.target}</strong>
+                        </div>
+                      </div>
+                      <span
+                        style={{
+                          borderRadius: "999px",
+                          padding: "4px 10px",
+                          fontSize: "0.78rem",
+                          fontWeight: 700,
+                          ...getReportStatusBadgeStyle(report.status),
+                        }}
+                      >
+                        {getReportStatusLabel(report.status)}
+                      </span>
+                    </div>
+
+                    <p
+                      style={{
+                        margin: "8px 0",
+                        fontSize: "0.86rem",
+                        color: "#293830",
+                      }}
+                    >
+                      {report.description}
+                    </p>
+
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: "8px",
+                        flexWrap: "wrap",
+                        marginTop: "10px",
+                      }}
+                    >
+                      <small style={{ color: "#68746c" }}>
+                        {report.created_at
+                          ? new Date(report.created_at).toLocaleString("tr-TR")
+                          : "—"}
+                      </small>
+
+                      <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedAdminReport(report);
+                            setTargetHistorySearch(report.target || "");
+                          }}
+                          style={{
+                            padding: "6px 12px",
+                            borderRadius: "999px",
+                            border: "1px solid #c5d4cb",
+                            background: "#f5f9f6",
+                            color: "#173b2b",
+                            fontWeight: 700,
+                            fontSize: "0.8rem",
+                            cursor: "pointer",
+                          }}
+                        >
+                          🔍 Detay
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() =>
+                            updateAdminReportStatus(report.id, "reviewing")
+                          }
+                          style={{
+                            padding: "6px 12px",
+                            borderRadius: "999px",
+                            border: "1px solid #e0b84c",
+                            background: "#fff8e6",
+                            color: "#8a5a00",
+                            fontWeight: 700,
+                            fontSize: "0.8rem",
+                            cursor: "pointer",
+                          }}
+                        >
+                          İncelemeye Al
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() =>
+                            updateAdminReportStatus(report.id, "accepted")
+                          }
+                          style={{
+                            padding: "6px 12px",
+                            borderRadius: "999px",
+                            border: "none",
+                            background: "#173b2b",
+                            color: "#ffffff",
+                            fontWeight: 700,
+                            fontSize: "0.8rem",
+                            cursor: "pointer",
+                          }}
+                        >
+                          Kabul Et
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() =>
+                            updateAdminReportStatus(report.id, "rejected")
+                          }
+                          style={{
+                            padding: "6px 12px",
+                            borderRadius: "999px",
+                            border: "1px solid #f0c2c2",
+                            background: "#fff5f5",
+                            color: "#b42318",
+                            fontWeight: 700,
+                            fontSize: "0.8rem",
+                            cursor: "pointer",
+                          }}
+                        >
+                          Reddet
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleGoToReportedMemberProfile(report)}
+                          style={{
+                            padding: "6px 12px",
+                            borderRadius: "999px",
+                            border: "1px solid #173b2b",
+                            background: "#ffffff",
+                            color: "#173b2b",
+                            fontWeight: 700,
+                            fontSize: "0.8rem",
+                            cursor: "pointer",
+                          }}
+                        >
+                          👤 Profil
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className="post-card">
+          <h3 style={{ marginTop: 0, color: "#173b2b" }}>
+            🕒 Şikâyet Geçmişi
+          </h3>
+          <div
+            style={{
+              display: "flex",
+              gap: "8px",
+              marginBottom: "12px",
+              flexWrap: "wrap",
+            }}
+          >
+            <input
+              type="text"
+              value={targetHistorySearch}
+              onChange={(e) => setTargetHistorySearch(e.target.value)}
+              placeholder="@kullanıcı veya hedef bağlantısına göre geçmiş ara..."
+              style={{
+                flex: 1,
+                minWidth: "220px",
+                padding: "8px 12px",
+                borderRadius: "10px",
+                border: "1px solid #d5dfd9",
+              }}
+            />
+            {targetHistorySearch && (
+              <button
+                type="button"
+                onClick={() => setTargetHistorySearch("")}
+                style={{
+                  padding: "8px 12px",
+                  borderRadius: "10px",
+                  border: "1px solid #d5dfd9",
+                  background: "#f5f7f6",
+                  cursor: "pointer",
+                  fontWeight: 600,
+                }}
+              >
+                Temizle
+              </button>
+            )}
+          </div>
+
+          {reportHistoryForCurrentContext.length === 0 ? (
+            <p style={{ color: "#68746c" }}>
+              Bu kriterle eşleşen geçmiş şikâyet kaydı bulunamadı.
+            </p>
+          ) : (
+            <div style={{ display: "grid", gap: "8px" }}>
+              {reportHistoryForCurrentContext.map((item) => (
+                <div
+                  key={`hist-${item.id}`}
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: "10px",
+                    flexWrap: "wrap",
+                    padding: "10px 12px",
+                    borderRadius: "10px",
+                    border: "1px solid #e3ebe6",
+                    background: "#fbfdfb",
+                  }}
+                >
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div
+                      style={{
+                        fontSize: "0.86rem",
+                        fontWeight: 700,
+                        color: "#173b2b",
+                        overflowWrap: "anywhere",
+                      }}
+                    >
+                      {item.target} — {item.reason}
+                    </div>
+                    <small style={{ color: "#68746c" }}>
+                      {item.created_at
+                        ? new Date(item.created_at).toLocaleString("tr-TR")
+                        : "—"}
+                    </small>
+                  </div>
+                  <span
+                    style={{
+                      borderRadius: "999px",
+                      padding: "4px 10px",
+                      fontSize: "0.76rem",
+                      fontWeight: 700,
+                      ...getReportStatusBadgeStyle(item.status),
+                    }}
+                  >
+                    {getReportStatusLabel(item.status)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
   if (!authReady) {
     return (
       <div className="auth-card">
@@ -3933,6 +4744,24 @@ export default function App() {
                 </button>
               </React.Fragment>
             ))}
+            {isAdmin && (
+              <button
+                type="button"
+                className={
+                  activePage === "Yönetici Paneli"
+                    ? "side-link active"
+                    : "side-link"
+                }
+                onClick={() => {
+                  setActivePage("Yönetici Paneli");
+                  setAdminFeedback("");
+                  loadAdminReports();
+                }}
+              >
+                <span>🛡️</span>
+                <span>Yönetici Paneli</span>
+              </button>
+            )}
             <button
               type="button"
               className="side-link"
@@ -4078,49 +4907,49 @@ export default function App() {
                     style={{ display: "none" }}
                   />
                   {postImagePreview && (
-  <div
-    style={{
-      position: "relative",
-      marginTop: "10px",
-      borderRadius: "12px",
-      overflow: "hidden",
-      border: "1px solid #dce5de",
-      background: "#ffffff",
-    }}
-  >
-    <img
-      src={postImagePreview}
-      alt="Seçilen fotoğraf önizlemesi"
-      style={{
-        display: "block",
-        width: "100%",
-        maxHeight: "360px",
-        objectFit: "contain",
-        background: "#ffffff",
-      }}
-    />
-    <button
-      type="button"
-      onClick={clearSelectedPostImage}
-      style={{
-        position: "absolute",
-        top: "8px",
-        right: "8px",
-        padding: "5px 10px",
-        borderRadius: "999px",
-        border: "none",
-        background: "rgba(0, 0, 0, 0.72)",
-        color: "#fff",
-        fontSize: "0.8rem",
-        fontWeight: 600,
-        cursor: "pointer",
-      }}
-    >
-      ✕ Kaldır
-    </button>
-  </div>
-)}
-                  
+                    <div
+                      style={{
+                        position: "relative",
+                        marginTop: "10px",
+                        borderRadius: "12px",
+                        overflow: "hidden",
+                        border: "1px solid #dce5de",
+                        background: "#ffffff",
+                      }}
+                    >
+                      <img
+                        src={postImagePreview}
+                        alt="Seçilen fotoğraf önizlemesi"
+                        style={{
+                          display: "block",
+                          width: "100%",
+                          maxHeight: "360px",
+                          objectFit: "contain",
+                          background: "#ffffff",
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={clearSelectedPostImage}
+                        style={{
+                          position: "absolute",
+                          top: "8px",
+                          right: "8px",
+                          padding: "5px 10px",
+                          borderRadius: "999px",
+                          border: "none",
+                          background: "rgba(0, 0, 0, 0.72)",
+                          color: "#fff",
+                          fontSize: "0.8rem",
+                          fontWeight: 600,
+                          cursor: "pointer",
+                        }}
+                      >
+                        ✕ Kaldır
+                      </button>
+                    </div>
+                  )}
+
                   <div
                     className="composer-footer"
                     style={{
@@ -4211,6 +5040,8 @@ export default function App() {
                 </div>
               </div>
             )}
+
+            {activePage === "Yönetici Paneli" && renderAdminPanel()}
 
             {activePage === "Profilim" && (
               <div className="profile-page">
@@ -4877,6 +5708,7 @@ export default function App() {
             )}
 
             {activePage !== "Akış" &&
+              activePage !== "Yönetici Paneli" &&
               activePage !== "Profilim" &&
               activePage !== "Arkadaşlar" &&
               activePage !== "Mesajlar" &&
