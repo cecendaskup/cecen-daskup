@@ -5653,6 +5653,20 @@ export default function App() {
                     setViewedProfile(null);
                     setActivePage("Akış");
                   }}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    padding: "9px 18px",
+                    marginBottom: "14px",
+                    borderRadius: 999,
+                    border: "1.5px solid #d5e4da",
+                    background: "#ffffff",
+                    color: "#173b2b",
+                    fontWeight: 700,
+                    fontSize: "0.9rem",
+                    cursor: "pointer",
+                  }}
                 >
                   ← Akışa Dön
                 </button>
@@ -5660,7 +5674,16 @@ export default function App() {
                   <p>Profil yükleniyor...</p>
                 ) : viewedProfile ? (
                   <>
-                    <div className="profile-card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}>
+                    <div
+                      className="profile-card"
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 24,
+                        flexWrap: "wrap",
+                      }}
+                    >
                       <div className="profile-left">
                         <div className="profile-avatar-wrapper">
                           {viewedProfile.avatar_url ? (
@@ -5681,27 +5704,128 @@ export default function App() {
                           @{viewedProfile.username || ""}
                         </p>
                       </div>
-                      <div className="profile-side-panel" style={{ display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "center", gap: 10, width: 220, minWidth: 220, marginLeft: "auto" }}>
-                        <button type="button" className="profile-friend-count profile-friend-count-button" onClick={() => openFriendList(viewedProfile)} disabled={viewedProfileFriendCount === null} aria-label="Bu üyenin arkadaş listesini görüntüle" style={{ cursor: "pointer", fontSize: "1.08rem", padding: "15px 19px", minHeight: 58, width: "100%", minWidth: 220, boxSizing: "border-box", border: "2px solid #b9d0c0", justifyContent: "center" }}>
-                          <span style={{ fontSize: 22 }}>👥</span><span>{viewedProfileFriendCount === null ? "Sayı yüklenemedi" : `${viewedProfileFriendCount} arkadaş`}</span><span aria-hidden="true">→</span>
+
+                      <div
+                        className="profile-actions-column"
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "stretch",
+                          gap: 12,
+                          width: 240,
+                          minWidth: 220,
+                          marginLeft: "auto",
+                        }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => openFriendList(viewedProfile)}
+                          disabled={viewedProfileFriendCount === null}
+                          aria-label="Bu üyenin arkadaş listesini görüntüle"
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            gap: 8,
+                            width: "100%",
+                            minHeight: 50,
+                            padding: "12px 20px",
+                            borderRadius: 999,
+                            border: "1.5px solid #d5e4da",
+                            background: "#f2f7f4",
+                            color: "#173b2b",
+                            fontWeight: 700,
+                            fontSize: "1rem",
+                            cursor: "pointer",
+                          }}
+                        >
+                          <span>👥</span>
+                          <span>
+                            {viewedProfileFriendCount === null
+                              ? "Sayı yüklenemedi"
+                              : `${viewedProfileFriendCount} arkadaş →`}
+                          </span>
                         </button>
+
                         {(() => {
                           const relation = friendships.find(
                             (item) =>
-                              (item.requester_id === user.id && item.receiver_id === viewedProfile.id) ||
-                              (item.requester_id === viewedProfile.id && item.receiver_id === user.id)
+                              (item.requester_id === user.id &&
+                                item.receiver_id === viewedProfile.id) ||
+                              (item.requester_id === viewedProfile.id &&
+                                item.receiver_id === user.id)
                           );
                           return relation?.status === "accepted" ? (
-                            <button type="button" className="profile-friend-action remove" onClick={() => removeFriend(viewedProfile.id)} disabled={friendActionLoading} style={{ width: "100%", minWidth: 220, minHeight: 58, boxSizing: "border-box" }}>
-                              {friendActionLoading ? "İşleniyor..." : "Arkadaşı Sil"}
+                            <button
+                              type="button"
+                              onClick={() => removeFriend(viewedProfile.id)}
+                              disabled={friendActionLoading}
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                gap: 8,
+                                width: "100%",
+                                minHeight: 50,
+                                padding: "12px 20px",
+                                borderRadius: 999,
+                                border: "1.5px solid #f2c8c8",
+                                background: "#fff6f6",
+                                color: "#b42318",
+                                fontWeight: 700,
+                                fontSize: "0.98rem",
+                                cursor: "pointer",
+                              }}
+                            >
+                              {friendActionLoading ? "İşleniyor..." : "🗑️ Arkadaşı Sil"}
                             </button>
                           ) : relation?.status === "pending" ? (
-                            <div className="profile-friend-count" style={{ fontSize: 13 }}>
-                              {relation.requester_id === user.id ? "⌛ İstek gönderildi" : "⌛ Gelen istek"}
+                            <div
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                width: "100%",
+                                minHeight: 50,
+                                padding: "12px 20px",
+                                borderRadius: 999,
+                                border: "1.5px solid #dce5de",
+                                background: "#f7faf8",
+                                color: "#54655c",
+                                fontWeight: 700,
+                                fontSize: "0.94rem",
+                              }}
+                            >
+                              {relation.requester_id === user.id
+                                ? "⌛ İstek gönderildi"
+                                : "⌛ Gelen istek"}
                             </div>
                           ) : (
-                            <button type="button" className="profile-friend-action add" onClick={() => sendFriendRequest(viewedProfile.id)} disabled={friendActionLoading} style={{ width: "100%", minWidth: 220, minHeight: 58, boxSizing: "border-box" }}>
-                              {friendActionLoading ? "Gönderiliyor..." : "＋ Arkadaş Ekle"}
+                            <button
+                              type="button"
+                              onClick={() => sendFriendRequest(viewedProfile.id)}
+                              disabled={friendActionLoading}
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                gap: 8,
+                                width: "100%",
+                                minHeight: 50,
+                                padding: "12px 20px",
+                                borderRadius: 999,
+                                border: "none",
+                                background:
+                                  "linear-gradient(135deg, #173b2b 0%, #205638 100%)",
+                                color: "#ffffff",
+                                fontWeight: 700,
+                                fontSize: "0.98rem",
+                                cursor: "pointer",
+                              }}
+                            >
+                              {friendActionLoading
+                                ? "Gönderiliyor..."
+                                : "＋ Arkadaş Ekle"}
                             </button>
                           );
                         })()}
