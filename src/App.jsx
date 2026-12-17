@@ -3659,49 +3659,46 @@ export default function App() {
                   />
 
                   {postImagePreview && (
-                    <div
-                      style={{
-                        position: "relative",
-                        marginTop: "10px",
-                        borderRadius: "12px",
-                        overflow: "hidden",
-                        border: "1px solid #dce5de",
-                        background: "#f7faf8",
-                      }}
-                    >
-                      <img
-                        src={postImagePreview}
-                        alt="Seçilen fotoğraf önizlemesi"
-                        style={{
-                          display: "block",
-                          width: "100%",
-                          maxHeight: "360px",
-                          objectFit: "contain",
-                          background: "#0f1c15",
-                        }}
-                      />
-                      <button
-                        type="button"
-                        onClick={clearSelectedPostImage}
-                        style={{
-                          position: "absolute",
-                          top: "8px",
-                          right: "8px",
-                          padding: "5px 10px",
-                          borderRadius: "999px",
-                          border: "none",
-                          background: "rgba(0, 0, 0, 0.72)",
-                          color: "#fff",
-                          fontSize: "0.8rem",
-                          fontWeight: 600,
-                          cursor: "pointer",
-                        }}
-                      >
-                        ✕ Kaldır
-                      </button>
-                    </div>
-                  )}
-
+  <div
+    style={{
+      position: "relative",
+      marginTop: "10px",
+      borderRadius: "12px",
+      overflow: "hidden",
+      border: "1px solid #dce5de",
+      background: "transparent",
+    }}
+  >
+    <img
+      src={postImagePreview}
+      alt="Seçilen fotoğraf önizlemesi"
+      style={{
+        display: "block",
+        width: "100%",
+        height: "auto",
+      }}
+    />
+    <button
+      type="button"
+      onClick={clearSelectedPostImage}
+      style={{
+        position: "absolute",
+        top: "8px",
+        right: "8px",
+        padding: "5px 10px",
+        borderRadius: "999px",
+        border: "none",
+        background: "rgba(0, 0, 0, 0.72)",
+        color: "#fff",
+        fontSize: "0.8rem",
+        fontWeight: 600,
+        cursor: "pointer",
+      }}
+    >
+      ✕ Kaldır
+    </button>
+  </div>
+)}
                   <div
                     className="composer-footer"
                     style={{
