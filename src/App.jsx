@@ -2782,143 +2782,141 @@ export default function App() {
               </div>
             )}
 
-            {activePage === "Akış" && (
-              <div className="feed">
-                <div className="feed-tabs-bar">
-                  <button
-                    type="button"
-                    onClick={() => setFeedTab("community")}
-                    className={`feed-tab-btn ${
-                      feedTab === "community" ? "active" : ""
-                    }`}
-                  >
-                    <span>🌍 Topluluk</span>
-                    <small>Herkesin paylaşımları</small>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFeedTab("friends")}
-                    className={`feed-tab-btn ${
-                      feedTab === "friends" ? "active" : ""
-                    }`}
-                  >
-                    <span>👥 Arkadaşlarım</span>
-                    <small>Sadece arkadaşların</small>
-                  </button>
-                </div>
+           activePage === "Akış" && (
+  <div
+    className="feed"
+    style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+  >
+    <form
+      onSubmit={createPost}
+      className="composer-card"
+      style={{ marginBottom: 0 }}
+    >
+      <div
+        style={{
+          display: "inline-flex",
+          borderRadius: "999px",
+          border: "1.5px solid #dce5de",
+          overflow: "hidden",
+          background: "#f1f5f2",
+          padding: "3px",
+          marginBottom: "12px",
+          gap: "4px",
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => setPostVisibility("public")}
+          style={{
+            padding: "8px 16px",
+            borderRadius: "999px",
+            border:
+              postVisibility === "public"
+                ? "1.5px solid #173b2b"
+                : "1.5px solid transparent",
+            background:
+              postVisibility === "public" ? "#ffffff" : "transparent",
+            color: postVisibility === "public" ? "#173b2b" : "#6b7b72",
+            fontWeight: postVisibility === "public" ? 700 : 500,
+            fontSize: "0.86rem",
+            cursor: "pointer",
+            boxShadow:
+              postVisibility === "public"
+                ? "0 1px 4px rgba(0,0,0,0.08)"
+                : "none",
+            transition: "all 0.2s ease",
+          }}
+        >
+          🌍 Herkese Açık
+        </button>
 
-                <form onSubmit={createPost} className="composer-card">
-                  <div
-                    style={{
-                      display: "inline-flex",
-                      borderRadius: "999px",
-                      border: "1.5px solid #dce5de",
-                      overflow: "hidden",
-                      background: "#f1f5f2",
-                      padding: "3px",
-                      marginBottom: "12px",
-                      gap: "4px",
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setPostVisibility("public")}
-                      style={{
-                        padding: "8px 16px",
-                        borderRadius: "999px",
-                        border:
-                          postVisibility === "public"
-                            ? "1.5px solid #173b2b"
-                            : "1.5px solid transparent",
-                        background:
-                          postVisibility === "public"
-                            ? "#ffffff"
-                            : "transparent",
-                        color:
-                          postVisibility === "public" ? "#173b2b" : "#6b7b72",
-                        fontWeight: postVisibility === "public" ? 700 : 500,
-                        fontSize: "0.86rem",
-                        cursor: "pointer",
-                        boxShadow:
-                          postVisibility === "public"
-                            ? "0 1px 4px rgba(0,0,0,0.08)"
-                            : "none",
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      🌍 Herkese Açık
-                    </button>
+        <button
+          type="button"
+          onClick={() => setPostVisibility("friends")}
+          style={{
+            padding: "8px 16px",
+            borderRadius: "999px",
+            border: "1.5px solid transparent",
+            background:
+              postVisibility === "friends" ? "#173b2b" : "transparent",
+            color: postVisibility === "friends" ? "#ffffff" : "#6b7b72",
+            fontWeight: postVisibility === "friends" ? 700 : 500,
+            fontSize: "0.86rem",
+            cursor: "pointer",
+            boxShadow:
+              postVisibility === "friends"
+                ? "0 1px 4px rgba(23, 59, 43, 0.25)"
+                : "none",
+            transition: "all 0.2s ease",
+          }}
+        >
+          👥 Sadece Arkadaşlarım
+        </button>
+      </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setPostVisibility("friends")}
-                      style={{
-                        padding: "8px 16px",
-                        borderRadius: "999px",
-                        border: "1.5px solid transparent",
-                        background:
-                          postVisibility === "friends"
-                            ? "#173b2b"
-                            : "transparent",
-                        color:
-                          postVisibility === "friends" ? "#ffffff" : "#6b7b72",
-                        fontWeight: postVisibility === "friends" ? 700 : 500,
-                        fontSize: "0.86rem",
-                        cursor: "pointer",
-                        boxShadow:
-                          postVisibility === "friends"
-                            ? "0 1px 4px rgba(23, 59, 43, 0.25)"
-                            : "none",
-                        transition: "all 0.2s ease",
-                      }}
-                    >
-                      👥 Sadece Arkadaşlarım
-                    </button>
-                  </div>
+      <h3>🐺 Aklından neler geçiyor?</h3>
+      <textarea
+        value={postText}
+        onChange={(e) => setPostText(e.target.value)}
+        placeholder="Bir şeyler paylaş..."
+        rows={4}
+        required
+      />
+      <div className="composer-footer">
+        <button
+          type="submit"
+          disabled={loading || !postText.trim()}
+          className="composer-submit"
+        >
+          {loading ? "Paylaşılıyor..." : "📢 Paylaş"}
+        </button>
+      </div>
+    </form>
 
-                  <h3>🐺 Aklından neler geçiyor?</h3>
-                  <textarea
-                    value={postText}
-                    onChange={(e) => setPostText(e.target.value)}
-                    placeholder="Bir şeyler paylaş..."
-                    rows={4}
-                    required
-                  />
-                  <div className="composer-footer">
-                    <button
-                      type="submit"
-                      disabled={loading || !postText.trim()}
-                      className="composer-submit"
-                    >
-                      {loading ? "Paylaşılıyor..." : "📢 Paylaş"}
-                    </button>
-                  </div>
-                </form>
+    <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div className="feed-tabs-bar" style={{ marginBottom: 0 }}>
+        <button
+          type="button"
+          onClick={() => setFeedTab("community")}
+          className={`feed-tab-btn ${
+            feedTab === "community" ? "active" : ""
+          }`}
+        >
+          <span>🌍 Topluluk</span>
+          <small>Herkesin paylaşımları</small>
+        </button>
+        <button
+          type="button"
+          onClick={() => setFeedTab("friends")}
+          className={`feed-tab-btn ${
+            feedTab === "friends" ? "active" : ""
+          }`}
+        >
+          <span>👥 Arkadaşlarım</span>
+          <small>Sadece arkadaşların</small>
+        </button>
+      </div>
 
-                <h3>
-                  {feedTab === "community"
-                    ? "🌍 Topluluk Paylaşımları"
-                    : "👥 Arkadaşlarımın Paylaşımları"}
-                </h3>
-                {postsLoading && <p>Gönderiler yükleniyor...</p>}
-                {!postsLoading && visiblePosts.length === 0 && (
-                  <div className="empty-feed">
-                    <span>🐺</span>
-                    <h3>
-                      {feedTab === "community"
-                        ? "Henüz paylaşım yok."
-                        : "Arkadaşlarının henüz paylaşımı yok."}
-                    </h3>
-                    <p>
-                      {feedTab === "community"
-                        ? "İlk paylaşımı sen yap!"
-                        : "Arkadaşların paylaşım yaptığında burada görebileceksin."}
-                    </p>
-                  </div>
-                )}
-                {visiblePosts.map(renderPost)}
-              </div>
-            )}
+      {postsLoading && <p>Gönderiler yükleniyor...</p>}
+      {!postsLoading && visiblePosts.length === 0 && (
+        <div className="empty-feed">
+          <span>🐺</span>
+          <h3>
+            {feedTab === "community"
+              ? "Henüz paylaşım yok."
+              : "Arkadaşlarının henüz paylaşımı yok."}
+          </h3>
+          <p>
+            {feedTab === "community"
+              ? "İlk paylaşımı sen yap!"
+              : "Arkadaşların paylaşım yaptığında burada görebileceksin."}
+          </p>
+        </div>
+      )}
+      {visiblePosts.map(renderPost)}
+    </div>
+  </div>
+)}
 
             {activePage === "Profilim" && (
               <div className="profile-page">
