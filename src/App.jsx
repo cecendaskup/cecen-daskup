@@ -1,4 +1,3 @@
- 
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { supabase } from "./supabase";
 import "./style.css";
@@ -484,7 +483,9 @@ export default function App() {
   const [adminReports, setAdminReports] = useState([]);
   const [adminReportsLoading, setAdminReportsLoading] = useState(false);
   const [adminReportsError, setAdminReportsError] = useState("");
-  const [adminStatusFilter, setAdminStatusFilter] = useState("all");
+  const [adminStatusFilter, setAdminStatusFilter] = useState("active");
+  const [adminReportPage, setAdminReportPage] = useState(0);
+  const ADMIN_REPORTS_PER_PAGE = 20;
   const [selectedAdminReport, setSelectedAdminReport] = useState(null);
   const [adminActionBusyId, setAdminActionBusyId] = useState(null);
   const [adminFeedback, setAdminFeedback] = useState("");
@@ -1009,6 +1010,17 @@ export default function App() {
  
   const updateAdminReportStatus = async (reportId, nextStatus) => {
     if (!user || !isAdmin || !reportId || adminActionBusyId) return;
+
+    const currentReport = adminReports.find((item) => item.id === reportId);
+    if (currentReport && ["accepted", "rejected"].includes(currentReport.status)) {
+      setAdminFeedback("Bu şikâyet sonuçlandırılmış. Verilen karar sonradan değiştirilemez.");
+      return;
+    }
+    if (!["reviewing", "rejected"].includes(nextStatus)) {
+      setAdminFeedback("Geçersiz şikâyet durumu.");
+      return;
+    }
+
     setAdminActionBusyId(reportId);
     setAdminFeedback("");
     try {
@@ -1059,8 +1071,8 @@ export default function App() {
  
   const openSanctionDialog = (reportItem) => {
     if (!reportItem || !isAdmin) return;
-    if (reportItem.status === "accepted") {
-      setAdminFeedback("Bu şikâyet daha önce kabul edilmiş. Aynı şikâyet üzerinden tekrar ceza verilemez.");
+    if (["accepted", "rejected"].includes(reportItem.status)) {
+      setAdminFeedback("Bu şikâyet sonuçlandırılmış. Aynı şikâyet üzerinde yeniden işlem yapılamaz.");
       return;
     }
     setSanctionModalReport(reportItem);
@@ -1157,15 +1169,15 @@ export default function App() {
       let sanctionTypeValue = sanctionType;
  
       const durationDays = {
-        restriction_1_day: 1,
-        restriction_7_days: 7,
-        restriction_30_days: 30,
-        restriction_1_year: 365,
+        "1_day": 1,
+        "7_days": 7,
+        "30_days": 30,
+        "1_year": 365,
       };
  
       if (sanctionType === "warning") {
         warningCount += 1;
-      } else if (sanctionType === "permanent_ban") {
+      } else if (sanctionType === "permanent") {
         accountStatus = "banned";
       } else {
         const days = durationDays[sanctionType];
@@ -1220,11 +1232,11 @@ export default function App() {
  
       const sanctionLabels = {
         warning: "Uyarı",
-        restriction_1_day: "1 günlük kısıtlama",
-        restriction_7_days: "7 günlük kısıtlama",
-        restriction_30_days: "30 günlük kısıtlama",
-        restriction_1_year: "1 yıllık kısıtlama",
-        permanent_ban: "Kalıcı engelleme",
+        "1_day": "1 günlük kısıtlama",
+        "7_days": "7 günlük kısıtlama",
+        "30_days": "30 günlük kısıtlama",
+        "1_year": "1 yıllık kısıtlama",
+        permanent: "Kalıcı engelleme",
       };
       const sanctionLabel = sanctionLabels[sanctionTypeValue] || "Topluluk yaptırımı";
       const nowIso = new Date().toISOString();
@@ -3124,10 +3136,27 @@ export default function App() {
  
   const filteredAdminReports = useMemo(() => {
     return adminReports.filter((item) => {
-      if (adminStatusFilter === "all") return true;
-      return item.status === adminStatusFilter;
+      if (adminStatusFilter === "resolved") {
+        return ["accepted", "rejected"].includes(item.status);
+      }
+      return ["received", "reviewing"].includes(item.status);
     });
   }, [adminReports, adminStatusFilter]);
+
+  const adminReportPageCount = Math.max(
+    1,
+    Math.ceil(filteredAdminReports.length / ADMIN_REPORTS_PER_PAGE)
+  );
+  const paginatedAdminReports = useMemo(() => {
+    const start = adminReportPage * ADMIN_REPORTS_PER_PAGE;
+    return filteredAdminReports.slice(start, start + ADMIN_REPORTS_PER_PAGE);
+  }, [filteredAdminReports, adminReportPage]);
+
+  useEffect(() => {
+    if (adminReportPage >= adminReportPageCount) {
+      setAdminReportPage(Math.max(0, adminReportPageCount - 1));
+    }
+  }, [adminReportPage, adminReportPageCount]);
  
   const reportHistoryForCurrentContext = useMemo(() => {
     const queryText = (
@@ -4356,22 +4385,13 @@ export default function App() {
           }}
         >
           {[
-            { key: "all", label: `Tümü (${adminReports.length})` },
             {
-              key: "received",
-              label: `Yeni şikâyet (${adminReports.filter((r) => r.status === "received").length})`,
+              key: "active",
+              label: `Aktif şikâyetler (${adminReports.filter((r) => ["received", "reviewing"].includes(r.status)).length})`,
             },
             {
-              key: "reviewing",
-              label: `İnceleniyor (${adminReports.filter((r) => r.status === "reviewing").length})`,
-            },
-            {
-              key: "accepted",
-              label: `Kabul edildi (${adminReports.filter((r) => r.status === "accepted").length})`,
-            },
-            {
-              key: "rejected",
-              label: `Reddedildi (${adminReports.filter((r) => r.status === "rejected").length})`,
+              key: "resolved",
+              label: `Sonuçlandırılanlar (${adminReports.filter((r) => ["accepted", "rejected"].includes(r.status)).length})`,
             },
           ].map((tab) => {
             const active = adminStatusFilter === tab.key;
@@ -4379,7 +4399,11 @@ export default function App() {
               <button
                 key={tab.key}
                 type="button"
-                onClick={() => setAdminStatusFilter(tab.key)}
+                onClick={() => {
+                  setAdminStatusFilter(tab.key);
+                  setAdminReportPage(0);
+                  setSelectedAdminReport(null);
+                }}
                 style={{
                   padding: "8px 14px",
                   borderRadius: "999px",
@@ -4523,42 +4547,35 @@ export default function App() {
                 marginTop: "14px",
               }}
             >
-              <button
-                type="button"
-                disabled={adminActionBusyId === selectedAdminReport.id}
-                onClick={() =>
-                  updateAdminReportStatus(selectedAdminReport.id, "reviewing")
-                }
-                style={{
-                  padding: "8px 14px",
-                  borderRadius: "999px",
-                  border: "1px solid #e0b84c",
-                  background: "#fff8e6",
-                  color: "#8a5a00",
-                  fontWeight: 700,
-                  cursor: "pointer",
-                }}
-              >
-                🔍 İncelemeye Al
-              </button>
-              <button
-                type="button"
-                disabled={adminActionBusyId === selectedAdminReport.id}
-                onClick={() => openSanctionDialog(selectedAdminReport)}
-                style={ACCEPT_BTN_STYLE}
-              >
-                ⚖️ Ceza Ver ve Kabul Et
-              </button>
-              <button
-                type="button"
-                disabled={adminActionBusyId === selectedAdminReport.id}
-                onClick={() =>
-                  updateAdminReportStatus(selectedAdminReport.id, "rejected")
-                }
-                style={REJECT_BTN_STYLE}
-              >
-                ❌ Reddet
-              </button>
+              {! ["accepted", "rejected"].includes(selectedAdminReport.status) && <>
+                <button
+                  type="button"
+                  disabled={adminActionBusyId === selectedAdminReport.id}
+                  onClick={() => updateAdminReportStatus(selectedAdminReport.id, "reviewing")}
+                  style={{ padding: "8px 14px", borderRadius: "999px", border: "1px solid #e0b84c", background: "#fff8e6", color: "#8a5a00", fontWeight: 700, cursor: "pointer" }}
+                >
+                  🔍 İncelemeye Al
+                </button>
+                <button
+                  type="button"
+                  disabled={adminActionBusyId === selectedAdminReport.id}
+                  onClick={() => openSanctionDialog(selectedAdminReport)}
+                  style={ACCEPT_BTN_STYLE}
+                >
+                  ⚖️ Ceza Ver ve Kabul Et
+                </button>
+                <button
+                  type="button"
+                  disabled={adminActionBusyId === selectedAdminReport.id}
+                  onClick={() => updateAdminReportStatus(selectedAdminReport.id, "rejected")}
+                  style={REJECT_BTN_STYLE}
+                >
+                  ❌ Reddet
+                </button>
+              </>}
+              { ["accepted", "rejected"].includes(selectedAdminReport.status) && (
+                <p style={{ margin: 0, color: "#52645a", fontWeight: 600 }}>Bu şikâyet sonuçlandırıldı; karar kilitlendi.</p>
+              )}
               <button
                 type="button"
                 onClick={() => handleGoToReportedMemberProfile(selectedAdminReport)}
@@ -4591,7 +4608,7 @@ export default function App() {
             </p>
           ) : (
             <div style={{ display: "grid", gap: "10px" }}>
-              {filteredAdminReports.map((report) => {
+              {paginatedAdminReports.map((report) => {
                 const isBusy = adminActionBusyId === report.id;
                 return (
                   <article
@@ -4687,6 +4704,7 @@ export default function App() {
                         >
                           🔍 Detay
                         </button>
+                        {! ["accepted", "rejected"].includes(report.status) && <>
                         <button
                           type="button"
                           disabled={isBusy}
@@ -4745,6 +4763,7 @@ export default function App() {
                         >
                           Reddet
                         </button>
+                        </>}
                         <button
                           type="button"
                           onClick={() => handleGoToReportedMemberProfile(report)}
@@ -4766,6 +4785,13 @@ export default function App() {
                   </article>
                 );
               })}
+            </div>
+          )}
+          {!adminReportsLoading && filteredAdminReports.length > ADMIN_REPORTS_PER_PAGE && (
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 12, marginTop: 16 }}>
+              <button type="button" disabled={adminReportPage === 0} onClick={() => setAdminReportPage((p) => Math.max(0, p - 1))}>← Önceki</button>
+              <span>{adminReportPage + 1} / {adminReportPageCount}</span>
+              <button type="button" disabled={adminReportPage + 1 >= adminReportPageCount} onClick={() => setAdminReportPage((p) => Math.min(adminReportPageCount - 1, p + 1))}>Sonraki →</button>
             </div>
           )}
         </div>
@@ -4882,11 +4908,11 @@ export default function App() {
               <label htmlFor="sanction-type">Uygulanacak işlem</label>
               <select id="sanction-type" value={sanctionType} onChange={(e) => setSanctionType(e.target.value)} disabled={sanctionSubmitting}>
                 <option value="warning">Uyarı</option>
-                <option value="restriction_1_day">1 gün kısıtlama</option>
-                <option value="restriction_7_days">7 gün kısıtlama</option>
-                <option value="restriction_30_days">30 gün kısıtlama</option>
-                <option value="restriction_1_year">1 yıl kısıtlama</option>
-                <option value="permanent_ban">Kalıcı engelleme</option>
+                <option value="1_day">1 gün kısıtlama</option>
+                <option value="7_days">7 gün kısıtlama</option>
+                <option value="30_days">30 gün kısıtlama</option>
+                <option value="1_year">1 yıl kısıtlama</option>
+                <option value="permanent">Kalıcı engelleme</option>
               </select>
  
               <label htmlFor="sanction-reason">Ceza gerekçesi</label>
@@ -4894,11 +4920,11 @@ export default function App() {
  
               <p className="sanction-modal-note">
                 {sanctionType === "warning" && "Uyarı kaydedilecek ve üyenin uyarı sayısı bir artırılacak."}
-                {sanctionType === "restriction_1_day" && "Üyenin etkileşimleri 1 gün boyunca kısıtlanacak."}
-                {sanctionType === "restriction_7_days" && "Üyenin etkileşimleri 7 gün boyunca kısıtlanacak."}
-                {sanctionType === "restriction_30_days" && "Üyenin etkileşimleri 30 gün boyunca kısıtlanacak."}
-                {sanctionType === "restriction_1_year" && "Üyenin etkileşimleri 365 gün boyunca kısıtlanacak."}
-                {sanctionType === "permanent_ban" && "Üyenin hesabı kalıcı olarak engellenecek."}
+                {sanctionType === "1_day" && "Üyenin etkileşimleri 1 gün boyunca kısıtlanacak."}
+                {sanctionType === "7_days" && "Üyenin etkileşimleri 7 gün boyunca kısıtlanacak."}
+                {sanctionType === "30_days" && "Üyenin etkileşimleri 30 gün boyunca kısıtlanacak."}
+                {sanctionType === "1_year" && "Üyenin etkileşimleri 365 gün boyunca kısıtlanacak."}
+                {sanctionType === "permanent" && "Üyenin hesabı kalıcı olarak engellenecek."}
               </p>
  
               <div className="sanction-modal-actions">
@@ -5495,8 +5521,8 @@ export default function App() {
                       {user.email}
                     </p>
                   </div>
-                  <div className="profile-side-panel">
-                    <button type="button" className="profile-friend-count profile-friend-count-button" onClick={() => openFriendList(null, true)} aria-label="Arkadaş listemi görüntüle" style={{ cursor: "pointer", fontSize: "1.08rem", padding: "15px 19px", minHeight: 58, border: "2px solid #b9d0c0" }}>
+                  <div className="profile-side-panel" style={{ display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "center", gap: 10, width: 220, minWidth: 220, marginLeft: "auto" }}>
+                    <button type="button" className="profile-friend-count profile-friend-count-button" onClick={() => openFriendList(null, true)} aria-label="Arkadaş listemi görüntüle" style={{ cursor: "pointer", fontSize: "1.08rem", padding: "15px 19px", minHeight: 58, width: "100%", minWidth: 220, boxSizing: "border-box", border: "2px solid #b9d0c0", justifyContent: "center" }}>
                       <span style={{ fontSize: 22 }}>👥</span><span>{friendProfiles.length} arkadaş</span><span aria-hidden="true">→</span>
                     </button>
                   </div>
@@ -5579,8 +5605,8 @@ export default function App() {
                           @{viewedProfile.username || ""}
                         </p>
                       </div>
-                      <div className="profile-side-panel">
-                        <button type="button" className="profile-friend-count profile-friend-count-button" onClick={() => openFriendList(viewedProfile)} disabled={viewedProfileFriendCount === null} aria-label="Bu üyenin arkadaş listesini görüntüle" style={{ cursor: "pointer", fontSize: "1.08rem", padding: "15px 19px", minHeight: 58, border: "2px solid #b9d0c0" }}>
+                      <div className="profile-side-panel" style={{ display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "center", gap: 10, width: 220, minWidth: 220, marginLeft: "auto" }}>
+                        <button type="button" className="profile-friend-count profile-friend-count-button" onClick={() => openFriendList(viewedProfile)} disabled={viewedProfileFriendCount === null} aria-label="Bu üyenin arkadaş listesini görüntüle" style={{ cursor: "pointer", fontSize: "1.08rem", padding: "15px 19px", minHeight: 58, width: "100%", minWidth: 220, boxSizing: "border-box", border: "2px solid #b9d0c0", justifyContent: "center" }}>
                           <span style={{ fontSize: 22 }}>👥</span><span>{viewedProfileFriendCount === null ? "Sayı yüklenemedi" : `${viewedProfileFriendCount} arkadaş`}</span><span aria-hidden="true">→</span>
                         </button>
                         {(() => {
@@ -5590,7 +5616,7 @@ export default function App() {
                               (item.requester_id === viewedProfile.id && item.receiver_id === user.id)
                           );
                           return relation?.status === "accepted" ? (
-                            <button type="button" className="profile-friend-action remove" onClick={() => removeFriend(viewedProfile.id)} disabled={friendActionLoading}>
+                            <button type="button" className="profile-friend-action remove" onClick={() => removeFriend(viewedProfile.id)} disabled={friendActionLoading} style={{ width: "100%", minWidth: 220, minHeight: 58, boxSizing: "border-box" }}>
                               {friendActionLoading ? "İşleniyor..." : "Arkadaşı Sil"}
                             </button>
                           ) : relation?.status === "pending" ? (
@@ -5598,7 +5624,7 @@ export default function App() {
                               {relation.requester_id === user.id ? "⌛ İstek gönderildi" : "⌛ Gelen istek"}
                             </div>
                           ) : (
-                            <button type="button" className="profile-friend-action add" onClick={() => sendFriendRequest(viewedProfile.id)} disabled={friendActionLoading}>
+                            <button type="button" className="profile-friend-action add" onClick={() => sendFriendRequest(viewedProfile.id)} disabled={friendActionLoading} style={{ width: "100%", minWidth: 220, minHeight: 58, boxSizing: "border-box" }}>
                               {friendActionLoading ? "Gönderiliyor..." : "＋ Arkadaş Ekle"}
                             </button>
                           );
