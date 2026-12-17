@@ -2352,31 +2352,30 @@ export default function App() {
         ) : (
           <p>{post.text}</p>
         )}
-        {post.image_url && (
-          <div
-            style={{
-              marginTop: "10px",
-              marginBottom: "8px",
-              borderRadius: "12px",
-              overflow: "hidden",
-              border: "1px solid #e2e8e4",
-              background: "#0f1c15",
-            }}
-          >
-            <img
-              src={post.image_url}
-              alt={`${post.author} paylaşım görseli`}
-              loading="lazy"
-              style={{
-                display: "block",
-                width: "100%",
-                maxHeight: "480px",
-                objectFit: "contain",
-                margin: "0 auto",
-              }}
-            />
-          </div>
-        )}
+       {post.image_url && (
+  <div
+    style={{
+      marginTop: "10px",
+      marginBottom: "8px",
+      borderRadius: "12px",
+      overflow: "hidden",
+      border: "1px solid #e2e8e4",
+      background: "transparent",
+    }}
+  >
+    <img
+      src={post.image_url}
+      alt={`${post.author} paylaşım görseli`}
+      loading="lazy"
+      style={{
+        display: "block",
+        width: "100%",
+        height: "auto",
+        margin: "0 auto",
+      }}
+    />
+  </div>
+)}
         <div
           className="post-actions"
           style={{
