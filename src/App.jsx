@@ -734,8 +734,7 @@ export default function App() {
   const hakkimizdaIcerigi = (
   <div className="about-content">
     <h1>ÇEÇEN DASKÜP</h1>
-    <h3>Köklerimiz Bir, Geleceğimiz Bir.</h3>
-
+    
     <h2>Biz kimiz?</h2>
     <p>
       ÇEÇEN DASKÜP, merkezine Çeçen halkının tarihini, kültürünü,
@@ -799,7 +798,7 @@ export default function App() {
       geleceğe taşıyabilmesidir.
     </p>
 
-    <h3>ÇEÇEN DASKÜP – Köklerimiz Bir, Geleceğimiz Bir.</h3>
+    <h3>ÇEÇEN DASKÜP</h3>
   </div>
 );
  
