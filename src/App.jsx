@@ -2293,14 +2293,19 @@ export default function App() {
     );
   }
 
-  const visiblePosts =
-    feedTab === "community"
-      ? posts
-      : posts.filter(
-          (post) =>
-            post.user_id === user.id ||
-            friendProfiles.some((friend) => friend.id === post.user_id)
-        );
+  const isFriendOrSelf = (post) =>
+    post.user_id === user?.id ||
+    friendProfiles.some((friend) => friend.id === post.user_id);
+
+  const visiblePosts = posts.filter((post) => {
+    const isFriendsOnly = post.visibility === "friends";
+
+    if (feedTab === "community") {
+      return !isFriendsOnly || isFriendOrSelf(post);
+    }
+
+    return isFriendOrSelf(post);
+  });
 
   const renderVillageModal = () =>
     activeVillageModal && (
