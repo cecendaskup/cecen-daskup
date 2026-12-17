@@ -2360,7 +2360,7 @@ export default function App() {
       borderRadius: "12px",
       overflow: "hidden",
       border: "1px solid #e2e8e4",
-      background: "transparent",
+      background: "#ffffff",
     }}
   >
     <img
@@ -2370,7 +2370,8 @@ export default function App() {
       style={{
         display: "block",
         width: "100%",
-        height: "auto",
+        maxHeight: "480px",
+        objectFit: "contain",
         margin: "0 auto",
       }}
     />
