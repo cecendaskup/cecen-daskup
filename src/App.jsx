@@ -2164,92 +2164,60 @@ export default function App() {
         ) : (
           <p>{post.text}</p>
         )}
-        <div className="post-actions">
-          <button
-            type="button"
-            onClick={() => likePost(post.id)}
-            disabled={!!busyLikes[post.id]}
-          >
-            {post.liked ? "❤️ Beğenildi" : "🤍 Beğen"} ({post.likes})
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              setOpenComments((prev) => ({
-                ...prev,
-                [post.id]: !prev[post.id],
-              }))
-            }
-          >
-            💬 Yorum ({post.comments.length})
-          </button>
-        </div>
-        {openComments[post.id] && (
-          <div className="comments-section">
-            <div className="comments-list">
-              {post.comments.map((comment) => (
-                <div
-                  key={comment.id}
-                  className="comment-item"
-                  style={{ position: "relative" }}
-                >
-                  <strong>{comment.author}</strong>
-                  <p>{comment.content}</p>
-                  {comment.user_id === user.id && (
-                    <button
-                      type="button"
-                      onClick={() => deleteComment(post.id, comment.id)}
-                      title="Yorumu sil"
-                      style={{
-                        position: "absolute",
-                        right: 0,
-                        top: 0,
-                        border: "none",
-                        background: "transparent",
-                        cursor: "pointer",
-                        color: "#c62828",
-                      }}
-                    >
-                      🗑️
-                    </button>
-                  )}
-                </div>
-              ))}
-              {post.comments.length === 0 && <p>Henüz yorum yapılmamış.</p>}
-            </div>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                addComment(post.id);
-              }}
+        <div
+          className="post-actions"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "10px",
+            flexWrap: "wrap",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+            <button
+              type="button"
+              onClick={() => likePost(post.id)}
+              disabled={!!busyLikes[post.id]}
             >
-              <input
-                type="text"
-                placeholder="Yorumunu yaz..."
-                value={commentTexts[post.id] || ""}
-                onChange={(e) =>
-                  setCommentTexts((prev) => ({
-                    ...prev,
-                    [post.id]: e.target.value,
-                  }))
-                }
-                required
-              />
-              <button
-                type="submit"
-                disabled={
-                  !commentTexts[post.id]?.trim() || !!busyComments[post.id]
-                }
-              >
-                {busyComments[post.id] ? "Gönderiliyor..." : "Gönder"}
-              </button>
-            </form>
+              {post.liked ? "❤️ Beğenildi" : "🤍 Beğen"} ({post.likes})
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setOpenComments((prev) => ({
+                  ...prev,
+                  [post.id]: !prev[post.id],
+                }))
+              }
+            >
+              💬 Yorum ({post.comments.length})
+            </button>
           </div>
-        )}
-      </article>
-    );
-  }
 
+          <span
+            style={{
+              marginLeft: "auto",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "5px",
+              padding: "4px 11px",
+              borderRadius: "999px",
+              fontSize: "0.78rem",
+              fontWeight: 600,
+              background: post.visibility === "friends" ? "#eef6f1" : "#f5f7f6",
+              color: post.visibility === "friends" ? "#173b2b" : "#54655c",
+              border:
+                post.visibility === "friends"
+                  ? "1px solid #cce0d4"
+                  : "1px solid #dfe6e2",
+            }}
+          >
+            {post.visibility === "friends"
+              ? "👥 Sadece Arkadaşlarım"
+              : "🌍 Herkese Açık"}
+          </span>
+        </div>
   const isFriendOrSelf = (post) =>
     post.user_id === user?.id ||
     friendProfiles.some((friend) => friend.id === post.user_id);
