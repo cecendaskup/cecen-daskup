@@ -3311,16 +3311,30 @@ export default function App() {
 
         <div className="social-layout">
           <aside className="social-sidebar">
-            <div className="member-info">
+            <div
+              className="member-info"
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                padding: "16px 12px 10px",
+              }}
+            >
               <div
                 className={`member-avatar ${
                   profile?.avatar_url ? "has-photo" : "is-emoji"
                 }`}
                 style={{
+                  width: "128px",
+                  height: "128px",
+                  borderRadius: "50%",
                   overflow: "hidden",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
+                  border: "3px solid #173b2b",
+                  boxShadow: "0 6px 16px rgba(23, 59, 43, 0.16)",
+                  fontSize: "3.2rem",
+                  background: "#eef5f0",
                 }}
               >
                 {profile?.avatar_url ? (
