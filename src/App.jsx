@@ -1823,6 +1823,42 @@ export default function App() {
     }
     setLoading(false);
   }
+  const clearSelectedPostImage = () => {
+    if (postImagePreview) {
+      URL.revokeObjectURL(postImagePreview);
+    }
+    setPostImageFile(null);
+    setPostImagePreview("");
+    if (postImageInputRef.current) {
+      postImageInputRef.current.value = "";
+    }
+  };
+
+  const handlePostImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      setMessage("Lütfen geçerli bir fotoğraf dosyası seçin.");
+      e.target.value = "";
+      return;
+    }
+
+    const maxBytes = 6 * 1024 * 1024;
+    if (file.size > maxBytes) {
+      setMessage("Fotoğraf boyutu en fazla 6 MB olabilir.");
+      e.target.value = "";
+      return;
+    }
+
+    if (postImagePreview) {
+      URL.revokeObjectURL(postImagePreview);
+    }
+
+    setMessage("");
+    setPostImageFile(file);
+    setPostImagePreview(URL.createObjectURL(file));
+  };
 
   async function createPost(e) {
     e.preventDefault();
