@@ -1982,6 +1982,36 @@ export default function App() {
     }
   }
 
+  async function savePostEdit(postId) {
+    if (!user || !editingText.trim() || savingEdit) return;
+    setSavingEdit(true);
+    setMessage("");
+    try {
+      const { data, error } = await supabase
+        .from("posts")
+        .update({ content: editingText.trim() })
+        .eq("id", postId)
+        .eq("user_id", user.id)
+        .select()
+        .single();
+      if (error) throw error;
+      setPosts((prev) =>
+        prev.map((p) =>
+          p.id === postId
+            ? { ...p, text: data?.content ?? editingText.trim() }
+            : p
+        )
+      );
+      setEditingPost(null);
+      setEditingText("");
+      setMessage("Gönderi güncellendi.");
+    } catch (error) {
+      setMessage("Gönderi güncellenemedi: " + error.message);
+    } finally {
+      setSavingEdit(false);
+    }
+  }
+
   async function deletePost(postId) {
     if (!user) return;
     setMessage("");
@@ -2021,7 +2051,7 @@ export default function App() {
     setPosts((prev) => prev.filter((p) => p.id !== postId));
     setMessage("Gönderi silindi.");
   }
-
+  
   async function deleteComment(postId, commentId) {
     if (!window.confirm("Bu yorumu silmek istiyor musun?")) return;
     try {
