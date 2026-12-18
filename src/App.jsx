@@ -5415,7 +5415,7 @@ useEffect(() => {
                 {user
                   ? (profile?.first_name || user.user_metadata?.first_name || "ÇEÇEN DASKÜP üyesi")
                   : "Ziyaretçi"}
-                ! 🐺
+                ! 
               </h2>
               <p>
                 {user ? "ÇEÇEN DASKÜP ailesine hoş geldin. Birlikte daha güçlüyüz!" : "Topluluğun herkese açık paylaşımlarını keşfet."}
