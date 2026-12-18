@@ -504,7 +504,7 @@ export default function App() {
   const [mobileQuickPanel, setMobileQuickPanel] = useState(null);
   useEffect(() => {
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    if (!isMobile || !dockOpen) return;
+    if (!isMobile || (!dockOpen && mobileQuickPanel !== "friends")) return;
     const previousBodyOverflow = document.body.style.overflow;
     const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
@@ -513,7 +513,7 @@ export default function App() {
       document.body.style.overflow = previousBodyOverflow;
       document.documentElement.style.overflow = previousHtmlOverflow;
     };
-  }, [dockOpen]);
+  }, [dockOpen, mobileQuickPanel]);
 
   const [dockDeleteMode, setDockDeleteMode] = useState(false);
   const [dockMessageText, setDockMessageText] = useState("");
