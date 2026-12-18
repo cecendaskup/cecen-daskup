@@ -2607,6 +2607,15 @@ nav a:hover {
   }
   .mobile-search-member > button:disabled { opacity: .65; }
 
+  /* Mobilde eski yeşil Mesajlar şeridi kaldırılır; sohbet yalnızca alt menüden açılır. */
+  .social-app > div[style*="position: fixed"][style*="right: 20px"] > button {
+    display: none !important;
+  }
+
+  .social-app > div[style*="position: fixed"][style*="right: 20px"] {
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
   /* Mevcut sohbet dock'u alt gezinme çubuğunun üstünde tam genişlikte açılır. */
   .social-app > div[style*="position: fixed"][style*="right: 20px"] {
     right: 8px !important;
