@@ -645,23 +645,23 @@ export default function App() {
   setShowCommunityRules(true);
   return "/topluluk-kurallari";
 }
-
+ 
 if (normalized.startsWith("/sosyalmedia/")) {
   setShowSocialMedia(true);
-
+ 
   const usernameFromPath = normalized.slice(
     "/sosyalmedia/".length
   );
-
+ 
   setProfileUsernameFromUrl(decodeURIComponent(usernameFromPath));
   return normalized;
 }
-
+ 
 if (normalized === "/sosyalmedia") {
   setShowSocialMedia(true);
   return normalized;
 }
-
+ 
 return "/";
 }
   function navigateToPath(path) {
@@ -693,32 +693,32 @@ return "/";
  
 useEffect(() => {
   if (!authReady || !profileUsernameFromUrl || !user?.id) return;
-
+ 
   let cancelled = false;
-
+ 
   const loadProfileFromUrl = async () => {
     const { data, error } = await supabase
       .from("profiles")
       .select("id")
       .ilike("username", profileUsernameFromUrl)
       .maybeSingle();
-
+ 
     if (cancelled) return;
-
+ 
     if (error) {
       console.error("URL profil yükleme hatası:", error);
       return;
     }
-
+ 
     if (data?.id) {
       await openUserProfile(data.id);
     } else {
       setMessage("Bu kullanıcı profili bulunamadı.");
     }
   };
-
+ 
   loadProfileFromUrl();
-
+ 
   return () => {
     cancelled = true;
   };
@@ -806,7 +806,7 @@ useEffect(() => {
       dilimiz, geleneklerimiz, aile bağlarımız, komşuluk kültürümüz ve gelecek
       nesillere bırakmak istediğimiz ortak mirastır.
     </p>
-
+ 
     <h2>Tarihimiz, köklerimiz ve ortak coğrafyamız</h2>
     <p>
       Kökenleri Kuzey Kafkasya'ya dayanan Çeçen halkı, tarih boyunca zorlu
@@ -825,7 +825,7 @@ useEffect(() => {
       onlarla aynı yaşam alanlarını, hatıraları ve kültürel değerleri paylaşan
       diğer topluluklar, bu ortak yaşam kültürünün bir parçasıdır.
     </p>
-
+ 
     <h2>Amacımız</h2>
     <p>
       ÇEÇEN DASKÜP olarak amacımız, geçmişimizle geleceğimiz arasında güçlü
@@ -842,7 +842,7 @@ useEffect(() => {
       <li>Genç nesillerin hem kendi köklerini tanımasına hem de farklı kültürleri anlamasına katkı sağlamak.</li>
       <li>Toplumsal dayanışmayı, kardeşliği, karşılıklı saygıyı ve birlik ruhunu geliştirmek.</li>
     </ul>
-
+ 
     <h2>Geleceğe bakışımız</h2>
     <p>
       Geçmişimizi unutmadan, kimliğimizi koruyarak ve dostluklarımızı büyüterek
@@ -860,7 +860,7 @@ useEffect(() => {
       köklerinden aldığı değerleri saygı, dayanışma ve ortak gelecekle
       geleceğe taşıyabilmesidir.
     </p>
-
+ 
     <h3>ÇEÇEN DASKÜP</h3>
   </div>
 );
@@ -937,7 +937,7 @@ useEffect(() => {
     setShowSocialMedia(true);
     setShowAuthModal(true);
   };
-
+ 
   const getUsername = () => {
     const name =
       profile?.username ||
@@ -948,67 +948,67 @@ useEffect(() => {
  
  const openUserProfile = async (profileId) => {
   if (!profileId) return;
-
+ 
   setShowSocialMedia(true);
-
+ 
   // Kendi profilini açıyorsa
   if (profileId === user?.id) {
     setViewedProfile(null);
     setViewedProfileFriendCount(null);
     setProfileUsernameFromUrl("");
-
+ 
     const ownProfilePath = `/sosyalmedia/${encodeURIComponent(getUsername())}`;
-
+ 
     if (getUsername() && window.location.pathname !== ownProfilePath) {
       window.history.pushState({}, "", ownProfilePath);
     }
-
+ 
     setActivePage("Profilim");
     return;
   }
-
+ 
   // Başka bir üyenin profilini açıyorsa
   setViewedProfileLoading(true);
   setViewedProfileFriendCount(null);
-
+ 
   try {
     const { data, error } = await supabase
       .from("profiles")
       .select("id, first_name, last_name, username, avatar_url")
       .eq("id", profileId)
       .maybeSingle();
-
+ 
     if (error) throw error;
-
+ 
     if (!data) {
       setMessage("Kullanıcı profili bulunamadı.");
       return;
     }
-
+ 
     setViewedProfile(data);
-
+ 
     if (data.username) {
       const profilePath = `/sosyalmedia/${encodeURIComponent(data.username)}`;
-
+ 
       if (window.location.pathname !== profilePath) {
         window.history.pushState({}, "", profilePath);
       }
-
+ 
       setProfileUsernameFromUrl(data.username);
     }
-
+ 
     const { data: friendCount, error: countError } = await supabase.rpc(
       "get_public_friend_count",
       { profile_uuid: profileId }
     );
-
+ 
     if (countError) {
       console.error("Profil arkadaş sayısı alınamadı:", countError);
       setViewedProfileFriendCount(null);
     } else {
       setViewedProfileFriendCount(Number(friendCount) || 0);
     }
-
+ 
     setActivePage("ÜyeProfili");
   } catch (error) {
     console.error("Profil açılamadı:", error);
@@ -1113,7 +1113,7 @@ useEffect(() => {
  
   const updateAdminReportStatus = async (reportId, nextStatus) => {
     if (!user || !isAdmin || !reportId || adminActionBusyId) return;
-
+ 
     const currentReport = adminReports.find((item) => item.id === reportId);
     if (currentReport && ["accepted", "rejected"].includes(currentReport.status)) {
       setAdminFeedback("Bu şikâyet sonuçlandırılmış. Verilen karar sonradan değiştirilemez.");
@@ -1123,7 +1123,7 @@ useEffect(() => {
       setAdminFeedback("Geçersiz şikâyet durumu.");
       return;
     }
-
+ 
     setAdminActionBusyId(reportId);
     setAdminFeedback("");
     try {
@@ -3253,7 +3253,7 @@ useEffect(() => {
       return ["received", "reviewing"].includes(item.status);
     });
   }, [adminReports, adminStatusFilter]);
-
+ 
   const adminReportPageCount = Math.max(
     1,
     Math.ceil(filteredAdminReports.length / ADMIN_REPORTS_PER_PAGE)
@@ -3262,7 +3262,7 @@ useEffect(() => {
     const start = adminReportPage * ADMIN_REPORTS_PER_PAGE;
     return filteredAdminReports.slice(start, start + ADMIN_REPORTS_PER_PAGE);
   }, [filteredAdminReports, adminReportPage]);
-
+ 
   useEffect(() => {
     if (adminReportPage >= adminReportPageCount) {
       setAdminReportPage(Math.max(0, adminReportPageCount - 1));
@@ -5665,7 +5665,7 @@ useEffect(() => {
                       {user.email}
                     </p>
                   </div>
-
+ 
                   <div
                     className="profile-actions-column"
                     style={{
@@ -5702,7 +5702,7 @@ useEffect(() => {
                       <span>👥</span>
                       <span>{friendProfiles.length} Arkadaş →</span>
                     </button>
-
+ 
                     <input
                       ref={avatarInputRef}
                       type="file"
@@ -5710,7 +5710,7 @@ useEffect(() => {
                       onChange={uploadAvatar}
                       style={{ display: "none" }}
                     />
-
+ 
                     <button
                       type="button"
                       onClick={() => avatarInputRef.current?.click()}
@@ -5738,7 +5738,7 @@ useEffect(() => {
                           ? "📷 Fotoğrafı Değiştir"
                           : "📷 Fotoğraf Ekle"}
                     </button>
-
+ 
                     {profile?.avatar_url && (
                       <button
                         type="button"
@@ -5787,11 +5787,11 @@ useEffect(() => {
   setViewedProfile(null);
   setViewedProfileFriendCount(null);
   setProfileUsernameFromUrl("");
-
+ 
   if (window.location.pathname !== "/") {
     window.history.pushState({}, "", "/");
   }
-
+ 
   setActivePage("Akış");
 }}
                   style={{
@@ -5845,7 +5845,7 @@ useEffect(() => {
                           @{viewedProfile.username || ""}
                         </p>
                       </div>
-
+ 
                       <div
                         className="profile-actions-column"
                         style={{
@@ -5887,7 +5887,7 @@ useEffect(() => {
                               : `${viewedProfileFriendCount} Arkadaş →`}
                           </span>
                         </button>
-
+ 
                         {(() => {
                           const relation = friendships.find(
                             (item) =>
@@ -6735,7 +6735,7 @@ useEffect(() => {
               <small>Paylaşım yapmak ve mesajlaşmak için üyelik girişi gerekir.</small>
             </div>
           </div>
-
+ 
           <div className="daskup-photo-cards daskup-photo-cards--three">
             <div
               className="daskup-photo-card"
