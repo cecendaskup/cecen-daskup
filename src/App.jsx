@@ -6460,8 +6460,8 @@ export default function App() {
           />
           <div className="daskup-brand-text">
             <p className="daskup-brand-subtitle">
-              <span>Çeçen Dayanışma,</span>
-              <span>Sosyal ve Kültürel Platform</span>
+              <span>Çeçen Kültürünü Merkezine Alan,</span>
+              <span>Herkese Açık Topluluk Platformu</span>
             </p>
           </div>
         </a>
