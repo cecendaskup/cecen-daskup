@@ -1876,3 +1876,269 @@ nav a:hover {
     width: 100%;
   }
 }
+
+
+/* === MİSAFİR SOSYAL MEDYA GÖRÜNÜMÜ === */
+.guest-social-app {
+  min-height: 100vh;
+  background: #f0f3ef;
+}
+.guest-social-header {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.guest-social-header .social-brand--left {
+  margin-right: auto;
+}
+.guest-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.guest-header-actions button {
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 999px;
+  padding: 10px 17px;
+  color: #fff;
+  background: rgba(255,255,255,.1);
+  font-weight: 700;
+}
+.guest-header-actions .guest-login-button {
+  background: #fff;
+  color: #173b2b;
+}
+.guest-header-actions .guest-register-button {
+  background: #d8c48c;
+  color: #173b2b;
+}
+.guest-social-content {
+  width: min(1180px, calc(100% - 40px));
+  margin: 28px auto;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.guest-info-card, .guest-feed-intro, .guest-post-card, .guest-profile-card {
+  background: #fff;
+  border: 1px solid #e1e9e3;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(16,45,32,.05);
+}
+.guest-info-card {
+  padding: 24px 20px;
+  position: sticky;
+  top: 20px;
+}
+.guest-info-icon {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+.guest-info-card h2, .guest-feed-intro h2, .guest-profile-card h2 {
+  color: #173b2b;
+  margin-bottom: 8px;
+}
+.guest-info-card p, .guest-feed-intro p {
+  color: #68746c;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.guest-info-card button {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 10px;
+  background: linear-gradient(135deg,#173b2b,#205638);
+  color: #fff;
+  font-weight: 700;
+}
+.guest-feed-column { min-width: 0; display: grid; gap: 14px; }
+.guest-feed-intro {
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.guest-feed-intro > span {
+  color: #205638;
+  background: #edf4ee;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.guest-post-card { padding: 20px; }
+.guest-post-author, .guest-profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.guest-author-profile, .guest-profile-placeholder {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #d7e5da;
+  background: #edf4ee;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 25px;
+  flex: 0 0 auto;
+}
+.guest-author-profile img, .guest-profile-heading img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.guest-author-name {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #173b2b;
+  font-weight: 800;
+  cursor: pointer;
+}
+.guest-post-author small, .guest-post-date {
+  display: block;
+  margin-top: 4px;
+  color: #7c877f;
+  font-size: .82rem;
+}
+.guest-post-text {
+  color: #24352b;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+}
+.guest-post-image {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: #f7faf8;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+.guest-post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid #edf1ee;
+  padding-top: 12px;
+  margin-top: 14px;
+}
+.guest-post-actions button, .guest-action-link {
+  border: 1px solid #dce7df;
+  background: #f4f8f5;
+  color: #205638;
+  border-radius: 999px;
+  padding: 8px 13px;
+  font-weight: 700;
+}
+.guest-empty {
+  text-align: center;
+  padding: 34px 18px;
+  color: #68746c;
+  background: #fff;
+  border-radius: 16px;
+}
+.guest-empty div { font-size: 38px; margin-bottom: 8px; }
+.guest-profile-card { padding: 22px; }
+.guest-profile-heading img {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 3px solid #d7e5da;
+}
+.guest-profile-heading h2 { margin: 0; }
+.guest-profile-heading p { color: #68746c; margin-top: 4px; }
+.guest-profile-card h3 { color: #173b2b; margin: 18px 0 12px; }
+.guest-back-button {
+  border: 0;
+  background: transparent;
+  color: #205638;
+  font-weight: 700;
+  padding: 0 0 16px;
+}
+.guest-loading-overlay { text-align: center; color: #68746c; padding: 10px; }
+.guest-auth-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 15000;
+  background: rgba(5,18,11,.72);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+.guest-auth-modal {
+  position: relative;
+  width: min(480px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+}
+.guest-auth-card {
+  max-width: 100%;
+  box-shadow: 0 24px 70px rgba(0,0,0,.35);
+}
+.guest-auth-close {
+  position: sticky;
+  top: 8px;
+  float: right;
+  z-index: 2;
+  margin: 8px 8px -46px 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #edf3ee;
+  color: #173b2b;
+  font-size: 18px;
+}
+.daskup-landing-cta {
+  width: min(430px, 100%);
+  align-self: center;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 20px 48px rgba(0,0,0,.32);
+  text-align: center;
+}
+.daskup-landing-cta h3 { color: #173b2b; font-size: 1.45rem; margin-bottom: 10px; }
+.daskup-landing-cta p { color: #68746c; line-height: 1.6; margin-bottom: 18px; }
+.daskup-landing-cta button {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg,#173b2b,#205638);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+}
+.daskup-landing-cta button span { margin-left: 8px; }
+.daskup-landing-cta small { display: block; color: #758078; margin-top: 12px; line-height: 1.5; }
+@media (max-width: 850px) {
+  .guest-social-content { grid-template-columns: 1fr; }
+  .guest-info-card { position: static; }
+  .guest-social-header { padding: 16px; }
+  .guest-social-header .social-brand--left { width: 100%; }
+}
+@media (max-width: 560px) {
+  .guest-social-content { width: calc(100% - 24px); margin: 14px auto; }
+  .guest-header-actions { width: 100%; }
+  .guest-header-actions button { flex: 1; }
+  .guest-social-header .social-logo-large { width: 74px; height: 74px; }
+  .guest-social-header .social-header-title h1 { font-size: 1.05rem; }
+  .guest-social-header .social-header-title p { font-size: .82rem; }
+  .guest-feed-intro { align-items: flex-start; flex-direction: column; }
+  .guest-post-card { padding: 15px; }
+  .daskup-landing-cta { padding: 24px 18px; }
+}
