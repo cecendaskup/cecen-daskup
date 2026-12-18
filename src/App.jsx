@@ -5405,7 +5405,6 @@ useEffect(() => {
               <div className="guest-sidebar-auth">
                 <button type="button" className="guest-sidebar-login" onClick={() => { setMode("login"); setMessage(""); setShowSocialMedia(true); setShowAuthModal(true); navigateToPath("/giris-yap"); }}>Giriş Yap</button>
                 <button type="button" className="guest-sidebar-register" onClick={() => { setMode("register"); setMessage(""); setShowSocialMedia(true); setShowAuthModal(true); navigateToPath("/uye-ol"); }}>Üye Ol</button>
-                <p className="guest-sidebar-note">Paylaşım yapmak, beğenmek ve mesajlaşmak için giriş yapın.</p>
               </div>
             )}
           </aside>
