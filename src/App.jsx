@@ -734,63 +734,74 @@ export default function App() {
   const hakkimizdaIcerigi = (
   <div className="about-content">
     <h1>ÇEÇEN DASKÜP</h1>
+    <p>Çeçen kültürünü merkezine alan, herkese açık topluluk platformu.</p>
     
     <h2>Biz kimiz?</h2>
     <p>
-      ÇEÇEN DASKÜP, merkezine Çeçen halkının tarihini, kültürünü,
-      geleneklerini ve toplumsal hafızasını alan; aynı coğrafyayı
-      paylaştığımız Türk halkını ve kültürel mirasa ilgi duyan herkesi
-      ortak bir buluşma ve dayanışma zemininde bir araya getiren
-      dijital bir topluluk platformudur.
+      ÇEÇEN DASKÜP, Çeçen halkının tarihini, kültürünü, geleneklerini ve
+      toplumsal hafızasını merkezine alan, herkese açık kültürel bir topluluk
+      platformudur.
     </p>
     <p>
-      Bizi bir araya getiren yalnızca ortak bir geçmiş değil; aynı
-      zamanda dilimiz, geleneklerimiz, aile bağlarımız, komşuluk
-      kültürümüz ve gelecek nesillere bırakmak istediğimiz ortak mirastır.
+      Platformumuz, Çeçen kültürünü yaşatmak, ortak geçmişimizi korumak ve
+      gelecek nesillere aktarmak amacıyla oluşturulmuştur. Bununla birlikte
+      aynı coğrafyayı paylaşan farklı halklardan, kültürlerden ve topluluklardan
+      insanları ortak bir buluşma, tanışma ve dayanışma zemininde bir araya
+      getirmeyi amaçlamaktadır.
+    </p>
+    <p>
+      Bizi bir araya getiren yalnızca ortak bir geçmiş değil; aynı zamanda
+      dilimiz, geleneklerimiz, aile bağlarımız, komşuluk kültürümüz ve gelecek
+      nesillere bırakmak istediğimiz ortak mirastır.
     </p>
 
     <h2>Tarihimiz, köklerimiz ve ortak coğrafyamız</h2>
     <p>
-      Kökenleri Kuzey Kafkasya'ya dayanan Çeçen halkı, tarih boyunca
-      zorlu mücadelelerden ve büyük göçlerden geçmiştir. Özellikle
-      19. yüzyılda yaşanan savaşlar ve siyasi gelişmeler sonucunda
-      çok sayıda Çeçen, yurdunu terk ederek Osmanlı topraklarına
-      göç etmek zorunda kalmıştır.
+      Kökenleri Kuzey Kafkasya'ya dayanan Çeçen halkı, tarih boyunca zorlu
+      mücadelelerden ve büyük göçlerden geçmiştir. Özellikle 19. yüzyılda
+      yaşanan savaşlar ve siyasi gelişmeler sonucunda çok sayıda Çeçen,
+      yurdunu terk ederek Osmanlı topraklarına göç etmek zorunda kalmıştır.
     </p>
     <p>
-      Anadolu'nun farklı bölgelerine yerleşen Çeçen aileler, yeni
-      yaşam alanlarında zamanla köyler kurmuş; Türk halkıyla omuz
-      omuza yaşayarak komşuluk, hısımlık ve dayanışma bağları
-      geliştirmiş, kültürel değerlerini kuşaktan kuşağa aktarmıştır.
+      Anadolu'nun farklı bölgelerine yerleşen Çeçen aileler, yeni yaşam
+      alanlarında zamanla köyler kurmuş; Türkler ve aynı coğrafyada yaşayan
+      diğer halklarla komşuluk, hısımlık ve dayanışma bağları geliştirmiş,
+      kültürel değerlerini kuşaktan kuşağa aktarmıştır.
     </p>
     <p>
-      Bugün Türkiye'nin farklı şehirlerinde yaşayan Çeçen toplulukları
-      ve onlarla aynı hafızayı paylaşan komşuları, bu ortak yaşam
-      kültürünün ayrılmaz bir parçasıdır.
+      Bugün Türkiye'nin farklı şehirlerinde yaşayan Çeçen toplulukları ve
+      onlarla aynı yaşam alanlarını, hatıraları ve kültürel değerleri paylaşan
+      diğer topluluklar, bu ortak yaşam kültürünün bir parçasıdır.
     </p>
 
     <h2>Amacımız</h2>
     <p>
-      ÇEÇEN DASKÜP olarak amacımız, geçmişimizle geleceğimiz arasında
-      güçlü bir bağ kurarken kapsayıcı ve yapıcı bir buluşma alanı
-      oluşturmaktır:
+      ÇEÇEN DASKÜP olarak amacımız, geçmişimizle geleceğimiz arasında güçlü
+      bir bağ kurarken kültürel paylaşımı, toplumsal dayanışmayı ve karşılıklı
+      anlayışı geliştiren kapsayıcı bir buluşma alanı oluşturmaktır:
     </p>
     <ul>
       <li>Çeçen tarihini, kültürünü ve ortak coğrafyamızdaki komşuluk mirasını tanıtmak.</li>
       <li>Türkiye'deki Çeçen köylerini tanımak ve tanıtmak.</li>
       <li>Köylerimizin tarihlerini, fotoğraflarını ve hatıralarını gelecek nesillere aktarmak.</li>
-      <li>Farklı şehirlerde yaşayan Çeçenler ile Türk halkı ve platform dostları arasındaki iletişimi güçlendirmek.</li>
+      <li>Farklı şehirlerde yaşayan Çeçenler arasındaki iletişimi güçlendirmek.</li>
+      <li>Diğer halklardan ve kültürlerden insanlarla tanışma, iletişim ve kültürel paylaşım ortamı oluşturmak.</li>
       <li>Kültürel değerlerimizi, geleneklerimizi ve dilimizi saygı çerçevesinde yaşatmak.</li>
       <li>Genç nesillerin hem kendi köklerini tanımasına hem de farklı kültürleri anlamasına katkı sağlamak.</li>
-      <li>Toplumsal dayanışmayı, kardeşliği ve birlik ruhunu geliştirmek.</li>
+      <li>Toplumsal dayanışmayı, kardeşliği, karşılıklı saygıyı ve birlik ruhunu geliştirmek.</li>
     </ul>
 
     <h2>Geleceğe bakışımız</h2>
     <p>
-      Geçmişimizi unutmadan, kimliğimizi koruyarak ve dostluklarımızı
-      büyüterek geleceğe yürümek istiyoruz. Büyüklerimizin hatıralarını,
-      köylerimizin hikâyelerini ve ortak kültürel mirasımızı yalnızca
-      bugün için değil, bizden sonraki nesiller için de korumayı önemsiyoruz.
+      Geçmişimizi unutmadan, kimliğimizi koruyarak ve dostluklarımızı büyüterek
+      geleceğe yürümek istiyoruz. Büyüklerimizin hatıralarını, köylerimizin
+      hikâyelerini ve ortak kültürel mirasımızı yalnızca bugün için değil,
+      bizden sonraki nesiller için de korumayı önemsiyoruz.
+    </p>
+    <p>
+      ÇEÇEN DASKÜP olarak Çeçen kültürünü yaşatırken farklı kültürlerin de
+      birbirini tanıdığı, insanların ortak değerler etrafında buluştuğu ve
+      dostluk bağlarının güçlendiği bir topluluk oluşturmayı hedefliyoruz.
     </p>
     <p>
       Çünkü biliyoruz ki bir toplumu yaşatan yalnızca geçmişi değil;
@@ -845,7 +856,7 @@ export default function App() {
   const iletisimIcerigi = (
     <div className="about-content">
       <h1>BİZİMLE İLETİŞİME GEÇİN</h1>
-      <h3>ÇEÇEN DASKÜP – Köklerimiz Bir, Geleceğimiz Bir.</h3>
+      <h3>ÇEÇEN DASKÜP.</h3>
       <p>
         ÇEÇEN DASKÜP ile ilgili görüş, öneri, soru ve taleplerinizi
         bize iletebilirsiniz.
