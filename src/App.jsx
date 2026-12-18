@@ -6548,11 +6548,11 @@ export default function App() {
                 ÇEÇEN DASKÜP'E HOŞGELDİNİZ
               </h2>
               <p className="daskup-hero-desc">
-                Kültürümüzü yaşatmak ve dayanışmamızı güçlendirmek için buradayız.
-                Paylaşımlarda bulunun, arkadaşlarınızı ekleyin ve köylerimizden
-                haberdar olun.
+                Farklı kültürlerden insanlarla tanışın, paylaşımlarda bulunun,
+                yeni dostluklar kurun ve arkadaşlarınızı ekleyin. Uçtan uca şifrelenmiş 
+                özel mesajlaşma ile gizliliğinizi koruyarak güvenle iletişim kurun.
               </p>
-              <strong>Birlikte Daha Güçlüyüz</strong>
+              <strong>Farklı Kökler, Ortak Bir Gelecek!</strong>
               <p style={{ marginTop: "12px" }}>
                 <a href="/topluluk-kurallari" onClick={(e) => { e.preventDefault(); navigateToPath("/topluluk-kurallari"); }} style={{ color: "#fff", textDecoration: "underline", fontWeight: 700 }}>📜 Topluluk Kuralları</a>
               </p>
