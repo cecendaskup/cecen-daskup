@@ -5168,18 +5168,11 @@ useEffect(() => {
               flex: "1 1 360px",
             }}
           >
-            <svg
+            <img
               className="social-wolf-silhouette"
-              viewBox="0 0 120 120"
-              role="img"
-              aria-label="Kurt silüeti"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path fill="currentColor" d="M13 20 39 31 53 16 66 31 91 19 105 8 101 42 111 58 99 91 79 108 60 99 41 108 21 88 9 57 19 43Z"/>
-              <path fill="#173b2b" d="m28 43 17 8 15-10 15 10 17-8-8 22-10 7-14-5-14 5-10-7Z"/>
-              <path fill="#fff" d="m39 54 11 4-7 7Zm42 0-11 4 7 7Z"/>
-              <path fill="#173b2b" d="m51 76 9-5 9 5-9 9Z"/>
-            </svg>
+              src="/wolf-silhouette.png"
+              alt="Kurt silüeti"
+            />
             <div className="social-header-title">
             </div>
           </div>
