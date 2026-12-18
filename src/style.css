@@ -2142,3 +2142,80 @@ nav a:hover {
   .guest-post-card { padding: 15px; }
   .daskup-landing-cta { padding: 24px 18px; }
 }
+
+/* Misafir görünümünde de mevcut sosyal medya sol menüsünü kullan. */
+.guest-social-layout {
+  align-items: start;
+}
+.guest-social-layout .social-sidebar {
+  position: sticky;
+  top: 18px;
+}
+.guest-social-layout .member-info {
+  margin-bottom: 18px;
+}
+.guest-social-layout .guest-menu-lock {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  font-size: 11px;
+  opacity: .7;
+}
+.guest-sidebar-auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid #e5ece7;
+}
+.guest-sidebar-auth button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 8px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .16s ease, filter .16s ease;
+}
+.guest-sidebar-auth button:hover {
+  transform: translateY(-1px);
+  filter: brightness(.97);
+}
+.guest-sidebar-login {
+  background: #eaf1ec;
+  color: #173b2b;
+}
+.guest-sidebar-register {
+  background: #173b2b;
+  color: #fff;
+}
+.guest-sidebar-note {
+  margin: 10px 2px 0;
+  color: #78837b;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+.guest-social-main {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.guest-feed-notice {
+  padding: 13px 16px;
+  border: 1px solid #dce8df;
+  border-radius: 12px;
+  background: #f7faf7;
+  color: #526358;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.guest-social-main .guest-post-card,
+.guest-social-main .guest-profile-card,
+.guest-social-main .guest-feed-intro {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .guest-social-layout .social-sidebar {
+    position: static;
+  }
+}
