@@ -5157,9 +5157,6 @@ useEffect(() => {
             flexWrap: "wrap",
           }}
         >
-          <button type="button" onClick={() => navigateToPath("/")} style={{ border: "2px solid #a52a3a", background: "#7f1d2d", color: "#fff", borderRadius: 11, padding: "11px 17px", fontWeight: 800, cursor: "pointer", whiteSpace: "nowrap", boxShadow: "0 4px 12px rgba(0,0,0,.22)" }}>
-            ← İlk Karşılama Sayfası
-          </button>
           <div
             className="social-brand social-brand--left"
             style={{
@@ -5171,11 +5168,18 @@ useEffect(() => {
               flex: "1 1 360px",
             }}
           >
-            <img
-              src="/cecen-logo.png.png"
-              alt="ÇEÇEN DASKÜP"
-              className="social-logo-large"
-            />
+            <svg
+              className="social-wolf-silhouette"
+              viewBox="0 0 120 120"
+              role="img"
+              aria-label="Kurt silüeti"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path fill="currentColor" d="M13 20 39 31 53 16 66 31 91 19 105 8 101 42 111 58 99 91 79 108 60 99 41 108 21 88 9 57 19 43Z"/>
+              <path fill="#173b2b" d="m28 43 17 8 15-10 15 10 17-8-8 22-10 7-14-5-14 5-10-7Z"/>
+              <path fill="#fff" d="m39 54 11 4-7 7Zm42 0-11 4 7 7Z"/>
+              <path fill="#173b2b" d="m51 76 9-5 9 5-9 9Z"/>
+            </svg>
             <div className="social-header-title">
             </div>
           </div>
@@ -5396,6 +5400,18 @@ useEffect(() => {
                 </button>
               </React.Fragment>
             ))}
+            <button
+              type="button"
+              className="side-link side-home-link"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setMobileQuickPanel(null);
+                navigateToPath("/");
+              }}
+            >
+              <span>🏡</span>
+              <span>İlk Karşılama Sayfası</span>
+            </button>
             {user ? (
               <>
                 <button type="button" className="side-logout" onClick={handleLogout} disabled={loading}>
@@ -5415,7 +5431,7 @@ useEffect(() => {
                 {user
                   ? (profile?.first_name || user.user_metadata?.first_name || "ÇEÇEN DASKÜP üyesi")
                   : "Ziyaretçi"}
-                ! 
+                ! 🐺
               </h2>
               <p>
                 {user ? "ÇEÇEN DASKÜP ailesine hoş geldin. Birlikte daha güçlüyüz!" : "Topluluğun herkese açık paylaşımlarını keşfet."}
