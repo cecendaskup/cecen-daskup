@@ -2618,6 +2618,28 @@ nav a:hover {
   }
 
 
+
+  /* Arkadaş arama açıkken sayfanın/akışın arkada kaymasını engelle. */
+  .mobile-quick-backdrop {
+    touch-action: none !important;
+    overscroll-behavior: none !important;
+  }
+
+  .mobile-friend-search-sheet {
+    touch-action: pan-y !important;
+    overscroll-behavior-y: contain !important;
+    overflow: hidden !important;
+  }
+
+  .mobile-friend-search-results {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y !important;
+  }
+
   /* Mesaj paneli açıkken arka plandaki akış kaymasın; sohbet kendi içinde kaydırılsın. */
   .social-app > div[style*="position: fixed"][style*="right: 20px"] {
     overscroll-behavior: contain !important;
