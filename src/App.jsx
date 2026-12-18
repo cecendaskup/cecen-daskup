@@ -603,8 +603,24 @@ export default function App() {
     return map;
   }, []);
  
+  const pageRoutes = {
+    "/akis": "Akış",
+    "/arkadaslar": "Arkadaşlar",
+    "/mesajlar": "Mesajlar",
+    "/bildirimler": "Bildirimler",
+    "/yonetici-paneli": "Yönetici Paneli",
+  };
+ 
+  const routeForPage = (page) => ({
+    "Akış": "/akis",
+    "Arkadaşlar": "/arkadaslar",
+    "Mesajlar": "/mesajlar",
+    "Bildirimler": "/bildirimler",
+    "Yönetici Paneli": "/yonetici-paneli",
+  }[page] || "/akis");
+ 
   const syncRouteState = (rawPath = window.location.pathname) => {
-    const normalized = rawPath.replace(/\/+$/, "") || "/";
+    const normalized = decodeURI(rawPath).replace(/\/+$/, "") || "/";
     setShowVillages(false);
     setShowCulture(false);
     setShowAbout(false);
@@ -613,63 +629,86 @@ export default function App() {
     setActiveVillageModal(null);
     setActiveCultureModal(null);
  
-    if (normalized === "/koylerimiz") {
-      setShowVillages(true);
-      return "/koylerimiz";
+    if (normalized === "/giris-yap" || normalized === "/uye-ol") {
+      setShowSocialMedia(true);
+      setMode(normalized === "/uye-ol" ? "register" : "login");
+      setShowAuthModal(true);
+      return normalized;
     }
+    if (normalized === "/ayarlar") {
+      setShowSocialMedia(true);
+      setSettingsTab("Hesap");
+      setSettingsDrawerOpen(true);
+      return normalized;
+    }
+    if (normalized === "/profilim") {
+      setShowSocialMedia(true);
+      setActivePage("Profilim");
+      setViewedProfile(null);
+      setProfileUsernameFromUrl("");
+      return normalized;
+    }
+    if (pageRoutes[normalized]) {
+      setShowSocialMedia(true);
+      setActivePage(pageRoutes[normalized]);
+      setShowAuthModal(false);
+      setSettingsDrawerOpen(false);
+      return normalized;
+    }
+    if (normalized.startsWith("/sosyalmedia/")) {
+      setShowSocialMedia(true);
+      const usernameFromPath = normalized.slice("/sosyalmedia/".length);
+      setProfileUsernameFromUrl(decodeURIComponent(usernameFromPath));
+      return normalized;
+    }
+    if (normalized === "/sosyalmedia") {
+      setShowSocialMedia(true);
+      setActivePage("Akış");
+      return "/akis";
+    }
+    if (normalized !== "/" && !["/koylerimiz", "/kulturumuz", "/hakkimizda", "/iletisim", "/topluluk-kurallari"].includes(normalized) && !normalized.startsWith("/koylerimiz/") && !normalized.startsWith("/kulturumuz/")) {
+      // Tek segmentli kullanıcı adı profilleri: /kullaniciadi
+      setShowSocialMedia(true);
+      setProfileUsernameFromUrl(normalized.slice(1));
+      setViewedProfile(null);
+      return normalized;
+    }
+    if (normalized === "/koylerimiz") { setShowVillages(true); return normalized; }
     if (normalized.startsWith("/koylerimiz/")) {
       const slug = normalized.slice("/koylerimiz/".length);
       const found = villageBySlug.get(slug) || null;
       setActiveVillageModal(found);
-      return found ? `/koylerimiz/${slug}` : "/";
+      return found ? normalized : "/";
     }
-    if (normalized === "/kulturumuz") {
-      setShowCulture(true);
-      return "/kulturumuz";
-    }
+    if (normalized === "/kulturumuz") { setShowCulture(true); return normalized; }
     if (normalized.startsWith("/kulturumuz/")) {
       const slug = normalized.slice("/kulturumuz/".length);
       const found = cultureBySlug.get(slug) || null;
       setActiveCultureModal(found);
-      return found ? `/kulturumuz/${slug}` : "/";
+      return found ? normalized : "/";
     }
-    if (normalized === "/hakkimizda") {
-      setShowAbout(true);
-      return "/hakkimizda";
-    }
-    if (normalized === "/iletisim") {
-      setShowContact(true);
-      return "/iletisim";
-    }
-    if (normalized === "/topluluk-kurallari") {
-  setShowCommunityRules(true);
-  return "/topluluk-kurallari";
-}
+    if (normalized === "/hakkimizda") { setShowAbout(true); return normalized; }
+    if (normalized === "/iletisim") { setShowContact(true); return normalized; }
+    if (normalized === "/topluluk-kurallari") { setShowCommunityRules(true); return normalized; }
+    setShowSocialMedia(false);
+    return "/";
+  };
  
-if (normalized.startsWith("/sosyalmedia/")) {
-  setShowSocialMedia(true);
- 
-  const usernameFromPath = normalized.slice(
-    "/sosyalmedia/".length
-  );
- 
-  setProfileUsernameFromUrl(decodeURIComponent(usernameFromPath));
-  return normalized;
-}
- 
-if (normalized === "/sosyalmedia") {
-  setShowSocialMedia(true);
-  return normalized;
-}
- 
-return "/";
-}
-  function navigateToPath(path) {
+  function navigateToPath(path, options = {}) {
     const normalized = path.replace(/\/+$/, "") || "/";
     if (window.location.pathname !== normalized) {
-      window.history.pushState({}, "", normalized);
+      window.history[options.replace ? "replaceState" : "pushState"]({}, "", normalized);
     }
     syncRouteState(normalized);
+  }
+ 
+  function navigateToPage(page) {
+    setActivePage(page);
+    setMessage("");
+    navigateToPath(routeForPage(page));
+    if (page === "Arkadaşlar") loadFriendships();
+    if (page === "Mesajlar") { setIncomingNotice(""); fetchUnreadCount(); }
+    if (page === "Yönetici Paneli") { setAdminFeedback(""); loadAdminReports(); }
   }
  
   function openVillageDetail(village) {
@@ -936,6 +975,7 @@ useEffect(() => {
     setMessage("");
     setShowSocialMedia(true);
     setShowAuthModal(true);
+    navigateToPath(nextMode === "register" ? "/uye-ol" : "/giris-yap");
   };
  
   const getUsername = () => {
@@ -945,6 +985,12 @@ useEffect(() => {
       "";
     return typeof name === "string" ? name.trim() : "";
   };
+ 
+  useEffect(() => {
+    if (!authReady || !user?.id || window.location.pathname !== "/profilim") return;
+    setShowSocialMedia(true);
+    setActivePage("Profilim");
+  }, [authReady, user?.id]);
  
  const openUserProfile = async (profileId) => {
   if (!profileId) return;
@@ -957,9 +1003,9 @@ useEffect(() => {
     setViewedProfileFriendCount(null);
     setProfileUsernameFromUrl("");
  
-    const ownProfilePath = `/sosyalmedia/${encodeURIComponent(getUsername())}`;
+    const ownProfilePath = getUsername() ? `/${encodeURIComponent(getUsername())}` : "/profilim";
  
-    if (getUsername() && window.location.pathname !== ownProfilePath) {
+    if (window.location.pathname !== ownProfilePath) {
       window.history.pushState({}, "", ownProfilePath);
     }
  
@@ -988,7 +1034,7 @@ useEffect(() => {
     setViewedProfile(data);
  
     if (data.username) {
-      const profilePath = `/sosyalmedia/${encodeURIComponent(data.username)}`;
+      const profilePath = `/${encodeURIComponent(data.username)}`;
  
       if (window.location.pathname !== profilePath) {
         window.history.pushState({}, "", profilePath);
@@ -2551,6 +2597,15 @@ useEffect(() => {
     }
   }
  
+  useEffect(() => {
+    if (!authReady || !user?.id) return;
+    if (window.location.pathname === "/giris-yap" || window.location.pathname === "/uye-ol") {
+      setShowAuthModal(false);
+      setActivePage("Akış");
+      navigateToPath("/akis", { replace: true });
+    }
+  }, [authReady, user?.id]);
+ 
   const handlePasswordReset = async () => {
     if (!email.trim()) {
       setMessage("Önce e-posta adresinizi yazın.");
@@ -2629,6 +2684,7 @@ useEffect(() => {
       setFriendRequestNotice("");
       setSearchResults([]);
       setActivePage("Akış");
+      navigateToPath("/akis", { replace: true });
       setMessage("");
     }
     setLoading(false);
@@ -4040,7 +4096,7 @@ useEffect(() => {
         `}</style>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid #e4ebe6", paddingBottom: 14, marginBottom: 14 }}>
           <h2 style={{ margin: 0, color: "#173b2b" }}>⚙️ Ayarlar</h2>
-          <button type="button" onClick={() => setSettingsDrawerOpen(false)} aria-label="Ayarları kapat" style={{ border: 0, background: "#f2f5f3", borderRadius: 8, padding: "8px 12px", cursor: "pointer", fontSize: 18 }}>✕</button>
+          <button type="button" onClick={() => { setSettingsDrawerOpen(false); navigateToPath("/akis"); }} aria-label="Ayarları kapat" style={{ border: 0, background: "#f2f5f3", borderRadius: 8, padding: "8px 12px", cursor: "pointer", fontSize: 18 }}>✕</button>
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 18 }}>
           {["Hesap", "Gizlilik", "Şikâyet Et", "Şikâyetlerim", "Kurallar"].map((tab) => (
@@ -5238,10 +5294,15 @@ useEffect(() => {
                       navigateToPath("/topluluk-kurallari");
                       return;
                     }
-                    setActivePage(item.name);
-                    setMessage("");
-                    if (item.name === "Arkadaşlar") {
-                      loadFriendships();
+                    if (["Akış", "Profilim", "Arkadaşlar", "Mesajlar", "Bildirimler"].includes(item.name)) {
+                      if (item.name === "Profilim") {
+                        const ownPath = getUsername() ? `/${encodeURIComponent(getUsername())}` : "/profilim";
+                        setActivePage("Profilim"); setMessage(""); navigateToPath(ownPath); return;
+                      }
+                      navigateToPage(item.name);
+                    } else {
+                      setActivePage(item.name);
+                      setMessage("");
                     }
                     if (item.name === "Mesajlar") {
                       setIncomingNotice("");
@@ -5320,9 +5381,7 @@ useEffect(() => {
                     : "side-link"
                 }
                 onClick={() => {
-                  setActivePage("Yönetici Paneli");
-                  setAdminFeedback("");
-                  loadAdminReports();
+                  navigateToPage("Yönetici Paneli");
                 }}
               >
                 <span>🛡️</span>
@@ -5334,7 +5393,7 @@ useEffect(() => {
                 <button
                   type="button"
                   className="side-link"
-                  onClick={() => { setSettingsTab("Hesap"); setSettingsDrawerOpen(true); }}
+                  onClick={() => { setSettingsTab("Hesap"); setSettingsDrawerOpen(true); navigateToPath("/ayarlar"); }}
                 >
                   <span>⚙️</span><span>Ayarlar</span>
                 </button>
@@ -5344,8 +5403,8 @@ useEffect(() => {
               </>
             ) : (
               <div className="guest-sidebar-auth">
-                <button type="button" className="guest-sidebar-login" onClick={() => { setMode("login"); setMessage(""); setShowAuthModal(true); }}>Giriş Yap</button>
-                <button type="button" className="guest-sidebar-register" onClick={() => { setMode("register"); setMessage(""); setShowAuthModal(true); }}>Üye Ol</button>
+                <button type="button" className="guest-sidebar-login" onClick={() => { setMode("login"); setMessage(""); setShowSocialMedia(true); setShowAuthModal(true); navigateToPath("/giris-yap"); }}>Giriş Yap</button>
+                <button type="button" className="guest-sidebar-register" onClick={() => { setMode("register"); setMessage(""); setShowSocialMedia(true); setShowAuthModal(true); navigateToPath("/uye-ol"); }}>Üye Ol</button>
                 <p className="guest-sidebar-note">Paylaşım yapmak, beğenmek ve mesajlaşmak için giriş yapın.</p>
               </div>
             )}
@@ -5571,8 +5630,8 @@ useEffect(() => {
                     <h3>🐺 Topluluğa katılın</h3>
                     <p>Paylaşım yapmak, fotoğraf eklemek ve diğer üyelerle etkileşim kurmak için giriş yapın veya ücretsiz üye olun.</p>
                     <div className="guest-sidebar-auth">
-                      <button type="button" className="guest-sidebar-login" onClick={() => { setMode("login"); setMessage(""); setShowAuthModal(true); }}>Giriş Yap</button>
-                      <button type="button" className="guest-sidebar-register" onClick={() => { setMode("register"); setMessage(""); setShowAuthModal(true); }}>Üye Ol</button>
+                      <button type="button" className="guest-sidebar-login" onClick={() => { setMode("login"); setMessage(""); setShowSocialMedia(true); setShowAuthModal(true); navigateToPath("/giris-yap"); }}>Giriş Yap</button>
+                      <button type="button" className="guest-sidebar-register" onClick={() => { setMode("register"); setMessage(""); setShowSocialMedia(true); setShowAuthModal(true); navigateToPath("/uye-ol"); }}>Üye Ol</button>
                     </div>
                   </div>
                 )}
@@ -6551,7 +6610,7 @@ useEffect(() => {
         {!user && showAuthModal && (
           <div className="guest-auth-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setShowAuthModal(false); }}>
             <section className="guest-auth-modal" role="dialog" aria-modal="true" aria-label="Giriş yap veya üye ol">
-              <button type="button" className="guest-auth-close" onClick={() => setShowAuthModal(false)} aria-label="Pencereyi kapat">✕</button>
+              <button type="button" className="guest-auth-close" onClick={() => { setShowAuthModal(false); navigateToPath("/akis"); }} aria-label="Pencereyi kapat">✕</button>
               <div className="auth-card guest-auth-card">
                 <div className="auth-icon">🐺</div>
                 <h2>{mode === "login" ? "Hoş Geldiniz" : "Aramıza Katıl"}</h2>
