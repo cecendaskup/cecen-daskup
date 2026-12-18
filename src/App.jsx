@@ -646,9 +646,19 @@ export default function App() {
   return "/topluluk-kurallari";
 }
 
-if (normalized.startsWith("/profil/")) {
-  const usernameFromPath = normalized.slice("/profil/".length);
+if (normalized.startsWith("/sosyalmedia/profil/")) {
+  setShowSocialMedia(true);
+
+  const usernameFromPath = normalized.slice(
+    "/sosyalmedia/profil/".length
+  );
+
   setProfileUsernameFromUrl(decodeURIComponent(usernameFromPath));
+  return normalized;
+}
+
+if (normalized === "/sosyalmedia") {
+  setShowSocialMedia(true);
   return normalized;
 }
 
