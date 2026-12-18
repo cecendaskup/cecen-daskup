@@ -685,6 +685,29 @@ export default function App() {
 
   return () => window.removeEventListener("popstate", readProfileUrl);
 }, []);
+
+ useEffect(() => {
+  if (!profileUsernameFromUrl || !user?.id) return;
+
+  const loadProfileFromUrl = async () => {
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("id")
+      .ilike("username", profileUsernameFromUrl)
+      .maybeSingle();
+
+    if (error) {
+      console.error("URL profil yükleme hatası:", error);
+      return;
+    }
+
+    if (data?.id) {
+      await openUserProfile(data.id);
+    }
+  };
+
+  loadProfileFromUrl();
+}, [profileUsernameFromUrl, user?.id]);
  
   useEffect(() => {
     const normalized = window.location.pathname.replace(/\/+$/, "") || "/";
