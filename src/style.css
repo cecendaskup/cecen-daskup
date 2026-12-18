@@ -2630,6 +2630,27 @@ nav a:hover {
     border-radius: 16px 16px 0 0 !important;
   }
 
+  /* Mobil profil kartında fotoğraf ve kimlik bilgileri ortalanır; masaüstü düzeni korunur. */
+  .profile-page > .profile-card {
+    justify-content: center !important;
+  }
+
+  .profile-page > .profile-card > .profile-left {
+    width: 100%;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .profile-page > .profile-card > .profile-left h2,
+  .profile-page > .profile-card > .profile-left p {
+    width: 100%;
+    text-align: center !important;
+  }
+
+  .profile-page > .profile-card > .profile-actions-column {
+    margin: 0 auto !important;
+  }
+
   .social-main { min-width: 0; }
   .social-welcome { padding: 17px 18px; }
   .feed, .composer-card { padding: 15px; }
