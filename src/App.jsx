@@ -976,7 +976,7 @@ useEffect(() => {
        setViewedProfile(data);
 
       if (data.username) {
-        const profilePath = `/profil/${encodeURIComponent(data.username)}`;
+        const profilePath = `/sosyalmedia/profil/${encodeURIComponent(data.username)}`;
 
         if (window.location.pathname !== profilePath) {
           window.history.pushState({}, "", profilePath);
