@@ -1,10 +1,14 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Ana Sayfalar (6) -->
   <url>
     <loc>https://cecen-daskup.bayammelik.workers.dev/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cecen-daskup.bayammelik.workers.dev/akis</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://cecen-daskup.bayammelik.workers.dev/koylerimiz</loc>
@@ -31,8 +35,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-
-  <!-- Kültür Sayfaları (4) -->
   <url>
     <loc>https://cecen-daskup.bayammelik.workers.dev/kulturumuz/geleneksel-kiyafetler</loc>
     <changefreq>monthly</changefreq>
@@ -53,8 +55,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Köy Sayfaları (19) -->
   <url>
     <loc>https://cecen-daskup.bayammelik.workers.dev/koylerimiz/agacli</loc>
     <changefreq>monthly</changefreq>
