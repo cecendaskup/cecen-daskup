@@ -5764,9 +5764,16 @@ useEffect(() => {
                 <button
                   type="button"
                   onClick={() => {
-                    setViewedProfile(null);
-                    setActivePage("Akış");
-                  }}
+  setViewedProfile(null);
+  setViewedProfileFriendCount(null);
+  setProfileUsernameFromUrl("");
+
+  if (window.location.pathname !== "/") {
+    window.history.pushState({}, "", "/");
+  }
+
+  setActivePage("Akış");
+}}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
