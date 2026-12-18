@@ -3888,7 +3888,7 @@ export default function App() {
   const communityRulesContent = (
     <div className="about-content">
       <h1>Topluluk Kuralları ve Yaptırımlar</h1>
-      <p>ÇEÇEN DASKÜP; Çeçen kültürünü, dayanışmayı ve saygılı iletişimi destekleyen bir topluluk alanıdır. Üyelerimizden aşağıdaki kurallara uymalarını bekleriz. Kurallar üyelik öncesinde de herkesin incelemesine açıktır.</p>
+      <p>ÇEÇEN DASKÜP; Çeçen kültürünü merkeze alan, farklı kültürleri dostluk ve dayanışma etrafında buluşturan bir topluluk platformudur. Tüm üyelerimizden ve ziyaretçilerimizden topluluk kurallarına uygun, saygılı bir iletişim ortamının oluşmasına katkı sağlamalarını bekleriz. Kurallarımız üyelik öncesinde de herkesin incelemesine açıktır.</p>
       <h2>1. Davranış kuralları</h2>
       <ol>
         <li><strong>Saygılı iletişim:</strong> Hakaret, aşağılama, tehdit, taciz, zorbalık ve hedef gösterme yasaktır.</li>
