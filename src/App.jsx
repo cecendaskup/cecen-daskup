@@ -951,17 +951,28 @@ export default function App() {
         setMessage("Kullanıcı profili bulunamadı.");
         return;
       }
-      setViewedProfile(data);
+       setViewedProfile(data);
+
+      if (data.username) {
+        const profilePath = `/profil/${encodeURIComponent(data.username)}`;
+
+        if (window.location.pathname !== profilePath) {
+          window.history.pushState({}, "", profilePath);
+        }
+      }
+
       const { data: friendCount, error: countError } = await supabase.rpc(
         "get_public_friend_count",
         { profile_uuid: profileId }
       );
+
       if (countError) {
         console.error("Profil arkadaş sayısı alınamadı:", countError);
         setViewedProfileFriendCount(null);
       } else {
         setViewedProfileFriendCount(Number(friendCount) || 0);
       }
+
       setActivePage("ÜyeProfili");
     } catch (error) {
       console.error("Profil açılamadı:", error);
