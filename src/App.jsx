@@ -690,18 +690,7 @@ return "/";
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, [villageBySlug, cultureBySlug]);
- useEffect(() => {
-  const readProfileUrl = () => {
-   const match = window.location.pathname.match(/^\/sosyalmedia\/profil\/([^/]+)\/?$/);
-    setProfileUsernameFromUrl(match ? decodeURIComponent(match[1]) : "");
-  };
-
-  readProfileUrl();
-  window.addEventListener("popstate", readProfileUrl);
-
-  return () => window.removeEventListener("popstate", readProfileUrl);
-}, []);
-
+ 
 useEffect(() => {
   if (!authReady || !profileUsernameFromUrl || !user?.id) return;
 
