@@ -519,6 +519,7 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [viewedProfile, setViewedProfile] = useState(null);
+  const [profileUsernameFromUrl, setProfileUsernameFromUrl] = useState("");
   const [viewedProfileLoading, setViewedProfileLoading] = useState(false);
   const [viewedProfileFriendCount, setViewedProfileFriendCount] = useState(null);
   const [friendListModalUser, setFriendListModalUser] = useState(null);
