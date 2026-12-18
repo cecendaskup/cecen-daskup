@@ -682,7 +682,7 @@ return "/";
   }, [villageBySlug, cultureBySlug]);
  useEffect(() => {
   const readProfileUrl = () => {
-    const match = window.location.pathname.match(/^\/profil\/([^/]+)\/?$/);
+   const match = window.location.pathname.match(/^\/sosyalmedia\/profil\/([^/]+)\/?$/);
     setProfileUsernameFromUrl(match ? decodeURIComponent(match[1]) : "");
   };
 
