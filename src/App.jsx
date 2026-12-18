@@ -500,6 +500,8 @@ export default function App() {
  
   const [deleteMode, setDeleteMode] = useState(false);
   const [dockOpen, setDockOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileQuickPanel, setMobileQuickPanel] = useState(null);
   const [dockDeleteMode, setDockDeleteMode] = useState(false);
   const [dockMessageText, setDockMessageText] = useState("");
   const [dockSending, setDockSending] = useState(false);
@@ -5177,6 +5179,15 @@ useEffect(() => {
             <div className="social-header-title">
             </div>
           </div>
+          <button
+            type="button"
+            className="mobile-menu-trigger"
+            aria-label="Menüyü aç"
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((open) => !open)}
+          >
+            <span>☰</span>
+          </button>
           {!user && <div style={{ display: "flex", alignItems: "center", gap: "10px", marginLeft: "auto" }}>
             <button type="button" onClick={() => { setMode("login"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 11, padding: "11px 18px", fontWeight: 800, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,.2)" }}>Giriş Yap</button>
             <button type="button" onClick={() => { setMode("register"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 11, padding: "11px 18px", fontWeight: 900, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,.2)" }}>Üye Ol</button>
@@ -5208,7 +5219,7 @@ useEffect(() => {
         )}
  
         <div className="social-layout">
-          <aside className="social-sidebar">
+          <aside className={`social-sidebar ${mobileMenuOpen ? "mobile-menu-open" : ""}`}>
             <div
               className="member-info"
               style={{
@@ -5263,6 +5274,8 @@ useEffect(() => {
                     activePage === item.name ? "side-link active" : "side-link"
                   }
                   onClick={async () => {
+                    setMobileMenuOpen(false);
+                    setMobileQuickPanel(null);
                     const guestPublicPages = ["Akış", "Köylerimiz", "Kültürümüz", "Hakkımızda", "Kurallar"];
                     if (!user && !guestPublicPages.includes(item.name)) {
                       setMode("login");
@@ -6587,6 +6600,119 @@ useEffect(() => {
           </main>
         </div>
  
+        {mobileMenuOpen && (
+          <button
+            type="button"
+            className="mobile-menu-backdrop"
+            aria-label="Menüyü kapat"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+        )}
+
+        <nav className="mobile-bottom-nav" aria-label="Hızlı gezinme">
+          <button
+            type="button"
+            className={activePage === "Akış" && !mobileQuickPanel ? "active" : ""}
+            onClick={() => {
+              setMobileQuickPanel(null);
+              setMobileMenuOpen(false);
+              setActivePage("Akış");
+              navigateToPath("/akis");
+            }}
+          >
+            <span>🏠</span><small>Akış</small>
+          </button>
+          <button
+            type="button"
+            className={mobileQuickPanel === "friends" ? "active" : ""}
+            onClick={() => {
+              if (!user) {
+                setMode("login");
+                setMessage("Üye aramak için giriş yapın veya üye olun.");
+                setShowAuthModal(true);
+                return;
+              }
+              setMobileMenuOpen(false);
+              setMobileQuickPanel((panel) => panel === "friends" ? null : "friends");
+              setSearchResults([]);
+              setMemberSearch("");
+            }}
+          >
+            <span>🔍</span><small>Arkadaş Ara</small>
+          </button>
+          <button
+            type="button"
+            className={dockOpen ? "active" : ""}
+            onClick={() => {
+              if (!user) {
+                setMode("login");
+                setMessage("Mesajları kullanmak için giriş yapın veya üye olun.");
+                setShowAuthModal(true);
+                return;
+              }
+              setMobileQuickPanel(null);
+              setIncomingNotice("");
+              setDockOpen(true);
+              fetchUnreadCount();
+            }}
+          >
+            <span>💬</span><small>Mesajlar{unreadCount > 0 ? ` · ${unreadCount > 99 ? "99+" : unreadCount}` : ""}</small>
+          </button>
+        </nav>
+
+        {mobileQuickPanel === "friends" && user && (
+          <>
+            <button
+              type="button"
+              className="mobile-quick-backdrop"
+              aria-label="Arkadaş aramayı kapat"
+              onClick={() => setMobileQuickPanel(null)}
+            />
+            <section className="mobile-friend-search-sheet" aria-label="Üye ara">
+              <div className="mobile-sheet-handle" />
+              <div className="mobile-sheet-heading">
+                <div><strong>🔍 Arkadaş Ara</strong><small>Topluluk üyelerini bul</small></div>
+                <button type="button" onClick={() => setMobileQuickPanel(null)} aria-label="Kapat">✕</button>
+              </div>
+              <form className="mobile-friend-search-form" onSubmit={(e) => { e.preventDefault(); searchMembers(); }}>
+                <input
+                  type="search"
+                  placeholder="Kullanıcı adı yaz..."
+                  value={memberSearch}
+                  onChange={(e) => setMemberSearch(e.target.value)}
+                />
+                <button type="submit" disabled={searchLoading || !memberSearch.trim()}>{searchLoading ? "..." : "Ara"}</button>
+              </form>
+              <div className="mobile-friend-search-results">
+                {searchLoading && <p className="mobile-search-hint">Üyeler aranıyor...</p>}
+                {!searchLoading && searchResults.length === 0 && <p className="mobile-search-hint">Aramak istediğin üyenin kullanıcı adını yaz.</p>}
+                {searchResults.map((member) => {
+                  const existing = friendships.find((item) =>
+                    (item.requester_id === user.id && item.receiver_id === member.id) ||
+                    (item.requester_id === member.id && item.receiver_id === user.id)
+                  );
+                  return (
+                    <div className="mobile-search-member" key={member.id}>
+                      {renderPersonAvatar(member, 42)}
+                      <div className="mobile-search-member-meta">
+                        <strong>{member.first_name} {member.last_name}</strong>
+                        <small>@{member.username}</small>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => sendFriendRequest(member.id)}
+                        disabled={friendActionLoading || !!existing}
+                      >
+                        {existing ? (existing.status === "accepted" ? "Arkadaş" : "İstek gönderildi") : "➕ Ekle"}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          </>
+        )}
+
         {user && renderBottomChatDock()}
         {!user && showAuthModal && (
           <div className="guest-auth-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setShowAuthModal(false); }}>
