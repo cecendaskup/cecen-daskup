@@ -2326,3 +2326,310 @@ nav a:hover {
 .daskup-landing {
   padding-left: 0 !important;
 }
+
+
+/* === MOBİL SOSYAL ALAN: YANDAN AÇILAN MENÜ + ALT GEZİNME === */
+.mobile-menu-trigger,
+.mobile-menu-backdrop,
+.mobile-bottom-nav,
+.mobile-quick-backdrop,
+.mobile-friend-search-sheet {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .social-app {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .social-header {
+    position: relative;
+    min-height: 94px;
+    padding: 10px 58px 10px 12px !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+
+  .social-header > button:first-child {
+    display: none;
+  }
+
+  .social-header .social-brand--left {
+    flex: 1 1 100% !important;
+    width: 100%;
+    justify-content: center !important;
+  }
+
+  .social-header .social-logo-large {
+    width: 68px !important;
+    height: 68px !important;
+  }
+
+  .mobile-menu-trigger {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 12px;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-size: 25px;
+    line-height: 1;
+    z-index: 30;
+  }
+
+  .social-layout,
+  .social-app.guest-view .social-layout {
+    display: block;
+    width: 100%;
+    margin: 12px auto;
+    padding: 0 12px 16px !important;
+  }
+
+  .social-sidebar {
+    display: block !important;
+    position: fixed !important;
+    z-index: 11002 !important;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(86vw, 350px) !important;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 18px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 18px 0 0 18px !important;
+    background: #fff !important;
+    box-shadow: -12px 0 34px rgba(9, 35, 21, .2) !important;
+    transform: translateX(110%);
+    visibility: hidden;
+    transition: transform .25s ease, visibility .25s ease;
+  }
+
+  .social-sidebar.mobile-menu-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .social-sidebar .member-info {
+    margin-bottom: 18px;
+  }
+
+  .social-sidebar .member-avatar {
+    width: 92px !important;
+    height: 92px !important;
+    font-size: 2.5rem !important;
+  }
+
+  .mobile-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 11001;
+    border: 0;
+    background: rgba(7, 20, 12, .48);
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px));
+    min-height: 66px;
+    background: rgba(255,255,255,.97);
+    border-top: 1px solid #dce6df;
+    box-shadow: 0 -5px 20px rgba(16,45,32,.09);
+    backdrop-filter: blur(12px);
+  }
+
+  .mobile-bottom-nav button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #637168;
+    font-weight: 600;
+  }
+
+  .mobile-bottom-nav button span {
+    font-size: 21px;
+    line-height: 1.15;
+  }
+
+  .mobile-bottom-nav button small {
+    font-size: 11px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .mobile-bottom-nav button.active {
+    color: #174c2d;
+    background: #eaf2ec;
+  }
+
+  .mobile-quick-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10010;
+    border: 0;
+    background: rgba(7, 20, 12, .42);
+  }
+
+  .mobile-friend-search-sheet {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    left: 0;
+    right: 0;
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    z-index: 10011;
+    max-height: min(72dvh, 620px);
+    padding: 8px 16px 14px;
+    border-radius: 22px 22px 0 0;
+    background: #fff;
+    box-shadow: 0 -12px 36px rgba(7, 20, 12, .2);
+  }
+
+  .mobile-sheet-handle {
+    width: 42px;
+    height: 4px;
+    margin: 0 auto 12px;
+    border-radius: 99px;
+    background: #cbd5ce;
+  }
+
+  .mobile-sheet-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+    color: #173b2b;
+  }
+
+  .mobile-sheet-heading strong,
+  .mobile-sheet-heading small {
+    display: block;
+  }
+
+  .mobile-sheet-heading strong { font-size: 17px; }
+  .mobile-sheet-heading small { margin-top: 3px; color: #748078; font-size: 12px; }
+  .mobile-sheet-heading > button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #eef3ef;
+    color: #365344;
+    font-size: 17px;
+  }
+
+  .mobile-friend-search-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .mobile-friend-search-form input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid #d7e1da;
+    border-radius: 12px;
+    background: #f8faf8;
+    outline: none;
+  }
+
+  .mobile-friend-search-form input:focus { border-color: #205638; }
+  .mobile-friend-search-form button {
+    min-width: 70px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 12px;
+    background: #173b2b;
+    color: #fff;
+    font-weight: 700;
+  }
+  .mobile-friend-search-form button:disabled { opacity: .55; }
+
+  .mobile-friend-search-results {
+    overflow-y: auto;
+    min-height: 90px;
+    padding-bottom: 5px;
+  }
+
+  .mobile-search-hint {
+    padding: 20px 8px;
+    color: #7b867e;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .mobile-search-member {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 2px;
+    border-bottom: 1px solid #edf1ee;
+  }
+
+  .mobile-search-member-meta { flex: 1; min-width: 0; }
+  .mobile-search-member-meta strong,
+  .mobile-search-member-meta small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mobile-search-member-meta strong { color: #173b2b; font-size: 13px; }
+  .mobile-search-member-meta small { margin-top: 3px; color: #7b867e; font-size: 11px; }
+  .mobile-search-member > button {
+    flex: 0 0 auto;
+    max-width: 116px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: #eaf2ec;
+    color: #205638;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .mobile-search-member > button:disabled { opacity: .65; }
+
+  /* Mevcut sohbet dock'u alt gezinme çubuğunun üstünde tam genişlikte açılır. */
+  .social-app > div[style*="position: fixed"][style*="right: 20px"] {
+    right: 8px !important;
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+    width: min(390px, calc(100vw - 16px)) !important;
+    max-width: calc(100vw - 16px) !important;
+    z-index: 10005 !important;
+  }
+
+  .social-app > div[style*="position: fixed"][style*="right: 20px"] > div:first-child {
+    height: min(62dvh, 470px) !important;
+    border-radius: 16px 16px 0 0 !important;
+  }
+
+  .social-main { min-width: 0; }
+  .social-welcome { padding: 17px 18px; }
+  .feed, .composer-card { padding: 15px; }
+}
+
+@media (min-width: 769px) {
+  .mobile-menu-trigger,
+  .mobile-menu-backdrop,
+  .mobile-bottom-nav,
+  .mobile-quick-backdrop,
+  .mobile-friend-search-sheet { display: none !important; }
+}
