@@ -2638,6 +2638,8 @@ useEffect(() => {
       setSearchResults([]);
       setActivePage("Akış");
       setMessage("");
+      // Oturum kapatıldığında kullanıcıyı ilk karşılama sayfasına döndür.
+      navigateToPath("/");
     }
     setLoading(false);
   }
@@ -5125,7 +5127,7 @@ useEffect(() => {
             flexWrap: "wrap",
           }}
         >
-          <button type="button" onClick={() => navigateToPath("/")} style={{ border: "1px solid rgba(255,255,255,.35)", background: "rgba(255,255,255,.12)", color: "#fff", borderRadius: 10, padding: "9px 13px", fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>
+          <button type="button" onClick={() => navigateToPath("/")} style={{ border: "2px solid #a52a3a", background: "#7f1d2d", color: "#fff", borderRadius: 11, padding: "11px 17px", fontWeight: 800, cursor: "pointer", whiteSpace: "nowrap", boxShadow: "0 4px 12px rgba(0,0,0,.22)" }}>
             ← İlk Karşılama Sayfası
           </button>
           <div
@@ -5148,9 +5150,9 @@ useEffect(() => {
               <h1>Çeçen Kültürünü Merkezine Alan, Herkese Açık Topluluk Platformu</h1>
             </div>
           </div>
-          {!user && <div style={{ display: "flex", alignItems: "center", gap: "9px", marginLeft: "auto" }}>
-            <button type="button" onClick={() => { setMode("login"); setMessage(""); setShowAuthModal(true); }} style={{ border: "1px solid #fff", background: "transparent", color: "#fff", borderRadius: 10, padding: "10px 15px", fontWeight: 700, cursor: "pointer" }}>Giriş Yap</button>
-            <button type="button" onClick={() => { setMode("register"); setMessage(""); setShowAuthModal(true); }} style={{ border: 0, background: "#f0c75e", color: "#173b2b", borderRadius: 10, padding: "10px 15px", fontWeight: 800, cursor: "pointer" }}>Üye Ol</button>
+          {!user && <div style={{ display: "flex", alignItems: "center", gap: "10px", marginLeft: "auto" }}>
+            <button type="button" onClick={() => { setMode("login"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #f3c969", background: "#7f1d2d", color: "#fff", borderRadius: 11, padding: "11px 18px", fontWeight: 800, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,.2)" }}>Giriş Yap</button>
+            <button type="button" onClick={() => { setMode("register"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#f3c969", color: "#4b1420", borderRadius: 11, padding: "11px 18px", fontWeight: 900, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,.2)" }}>Üye Ol</button>
           </div>}
         </header>
  
@@ -6704,11 +6706,11 @@ useEffect(() => {
             <span className="daskup-nav-icon">🌐</span>
             <span>Sosyal Medya</span>
           </a>
-          <div className="daskup-landing-auth" style={{ display: "flex", alignItems: "center", gap: "8px", marginLeft: "auto" }}>
-            <button type="button" onClick={() => { navigateToPath("/akis"); setMode("login"); setMessage(""); setShowAuthModal(true); }} style={{ border: "1px solid #173b2b", background: "transparent", color: "#173b2b", borderRadius: 9, padding: "9px 13px", fontWeight: 700, cursor: "pointer" }}>Giriş Yap</button>
-            <button type="button" onClick={() => { navigateToPath("/akis"); setMode("register"); setMessage(""); setShowAuthModal(true); }} style={{ border: 0, background: "#173b2b", color: "#fff", borderRadius: 9, padding: "9px 13px", fontWeight: 700, cursor: "pointer" }}>Üye Ol</button>
-          </div>
         </nav>
+        <div className="daskup-landing-auth" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "16px", width: "100%", padding: "14px 20px 18px", boxSizing: "border-box", flexWrap: "wrap" }}>
+          <button type="button" onClick={() => { navigateToPath("/akis"); setMode("login"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 12, padding: "14px 34px", minWidth: 170, fontSize: "1.05rem", fontWeight: 800, cursor: "pointer", boxShadow: "0 5px 14px rgba(85,20,32,.22)" }}>Giriş Yap</button>
+          <button type="button" onClick={() => { navigateToPath("/akis"); setMode("register"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#f3c969", color: "#4b1420", borderRadius: 12, padding: "14px 34px", minWidth: 170, fontSize: "1.05rem", fontWeight: 900, cursor: "pointer", boxShadow: "0 5px 14px rgba(85,20,32,.18)" }}>Üye Ol</button>
+        </div>
       </header>
  
       {renderPublicModals()}
