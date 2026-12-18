@@ -934,10 +934,16 @@ export default function App() {
   const openUserProfile = async (profileId) => {
     if (!profileId) return;
     if (profileId === user?.id) {
-      setViewedProfile(null);
-      setActivePage("Profilim");
-      return;
-    }
+  setViewedProfile(null);
+  setViewedProfileFriendCount(null);
+
+  if (window.location.pathname !== "/") {
+    window.history.pushState({}, "", "/");
+  }
+
+  setActivePage("Profilim");
+  return;
+}
     setViewedProfileLoading(true);
     setViewedProfileFriendCount(null);
     try {
