@@ -5151,6 +5151,8 @@ useEffect(() => {
             </div>
           </div>
           {!user && <div style={{ display: "flex", alignItems: "center", gap: "10px", marginLeft: "auto" }}>
+            <button type="button" onClick={() => { setMode("login"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 11, padding: "11px 18px", fontWeight: 800, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,.2)" }}>Giriş Yap</button>
+            <button type="button" onClick={() => { setMode("register"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 11, padding: "11px 18px", fontWeight: 900, cursor: "pointer", boxShadow: "0 4px 12px rgba(0,0,0,.2)" }}>Üye Ol</button>
           </div>}
         </header>
  
@@ -6698,13 +6700,17 @@ useEffect(() => {
             className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", minHeight: "58px", padding: "12px 10px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.98rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
             onClick={(e) => {
               e.preventDefault();
-              navigateToPath("/sosyal-medya");
+              navigateToPath("/akis");
                       }}
           >
             <span className="daskup-nav-icon">🌐</span>
             <span>Sosyal Medya</span>
           </a>
         </nav>
+        <div className="daskup-landing-auth" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "16px", width: "100%", padding: "14px 20px 18px", boxSizing: "border-box", flexWrap: "wrap" }}>
+          <button type="button" onClick={() => { navigateToPath("/akis"); setMode("login"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 12, padding: "14px 34px", minWidth: 170, fontSize: "1.05rem", fontWeight: 800, cursor: "pointer", boxShadow: "0 5px 14px rgba(85,20,32,.22)" }}>Giriş Yap</button>
+          <button type="button" onClick={() => { navigateToPath("/akis"); setMode("register"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 12, padding: "14px 34px", minWidth: 170, fontSize: "1.05rem", fontWeight: 900, cursor: "pointer", boxShadow: "0 5px 14px rgba(85,20,32,.18)" }}>Üye Ol</button>
+        </div>
       </header>
  
       {renderPublicModals()}
@@ -6733,10 +6739,6 @@ useEffect(() => {
             </div>
  
             <div className="daskup-landing-cta">
-              <div className="daskup-landing-auth" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "14px", width: "100%", marginBottom: "18px", flexWrap: "wrap" }}>
-                <button type="button" onClick={() => { navigateToPath("/akis"); setMode("login"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 12, padding: "14px 28px", minWidth: 150, fontSize: "1rem", fontWeight: 800, cursor: "pointer" }}>Giriş Yap</button>
-                <button type="button" onClick={() => { navigateToPath("/akis"); setMode("register"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 12, padding: "14px 28px", minWidth: 150, fontSize: "1rem", fontWeight: 800, cursor: "pointer" }}>Üye Ol</button>
-              </div>
               <h3>ÇEÇEN DASKÜP'Ü KEŞFET</h3>
               <p>Paylaşımları görüntüle, herkese açık profilleri keşfet ve topluluğumuzla tanış.</p>
               <button type="button" onClick={() => navigateToPath("/akis")}>
