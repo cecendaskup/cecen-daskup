@@ -646,11 +646,11 @@ export default function App() {
   return "/topluluk-kurallari";
 }
 
-if (normalized.startsWith("/sosyalmedia/profil/")) {
+if (normalized.startsWith("/sosyalmedia/")) {
   setShowSocialMedia(true);
 
   const usernameFromPath = normalized.slice(
-    "/sosyalmedia/profil/".length
+    "/sosyalmedia/".length
   );
 
   setProfileUsernameFromUrl(decodeURIComponent(usernameFromPath));
