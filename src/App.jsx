@@ -5392,7 +5392,6 @@ useEffect(() => {
               </>
             ) : (
               <div className="guest-sidebar-auth">
-                <p className="guest-sidebar-note">Paylaşım yapmak, beğenmek ve mesajlaşmak için giriş yapın.</p>
               </div>
             )}
           </aside>
