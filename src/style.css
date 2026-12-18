@@ -2642,3 +2642,49 @@ nav a:hover {
   .mobile-quick-backdrop,
   .mobile-friend-search-sheet { display: none !important; }
 }
+
+
+/* Sosyal medya üst panelinde solda sade kurt silüeti */
+.social-header .social-wolf-silhouette {
+  display: block;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+  color: #f4f7f2;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.28));
+}
+
+.social-header .social-brand--left {
+  justify-content: flex-start !important;
+  flex: 1 1 auto !important;
+  width: auto;
+  margin-right: auto;
+}
+
+.side-home-link {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  color: #344a3b;
+  background: transparent;
+  font-weight: 500;
+}
+
+.side-home-link:hover {
+  background: #e8f0e9;
+  color: #174c2d;
+}
+
+@media (max-width: 768px) {
+  .social-header .social-wolf-silhouette {
+    width: 64px;
+    height: 64px;
+    flex-basis: 64px;
+  }
+
+  .social-header .social-brand--left {
+    justify-content: flex-start !important;
+    width: auto;
+    flex: 1 1 auto !important;
+  }
+}
