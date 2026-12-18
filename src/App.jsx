@@ -10,273 +10,296 @@ const ADMIN_USERNAMES = ["melikbayam"];
  
 const VILLAGES_DATA = [
   {
-    name: "Ağaçlı",
+    name: "AÄŸaÃ§lÄ±",
     province: "Adana",
     district: "Ceyhan",
     status: "confirmed",
     summary:
-      "Adana'nın Ceyhan ilçesine bağlı Ağaçlı, il merkezine 80 km ve Ceyhan ilçe merkezine 35 km mesafede, Anavarza antik kenti ve kayalıklarının çevresindeki bereketli Çukurova düzlüğünde yer alır. Eski adı Anavarza veya Çeçen Anavarza olarak bilinen yerleşimin Çeçen muhacirler tarafından kurulduğu ve Cumhuriyet'in ilk yıllarından itibaren Ağaçlı adını almadan önce bölgede 'Çeçen Köyü' olarak tanındığı aktarılmaktadır.\n\n19. yüzyılın ikinci yarısında Kuzey Kafkasya'dan Osmanlı topraklarına yönelen büyük göç dalgaları sırasında Çukurova'ya iskân edilen Çeçen aileler, burada tarım ve hayvancılığa dayalı kalıcı bir köy düzeni oluşturmuştur. Zaman içinde büyükşehirlere verilen göçlere rağmen yerleşim, Çeçen göç tarihinin Çukurova'daki en bilinen ve hafızalarda yer etmiş duraklarından biri olma özelliğini korumaktadır.",
+      "Adana'nÄ±n Ceyhan ilÃ§esine baÄŸlÄ± AÄŸaÃ§lÄ±, il merkezine 80 km ve Ceyhan ilÃ§e merkezine 35 km mesafede, Anavarza antik kenti ve kayalÄ±klarÄ±nÄ±n Ã§evresindeki bereketli Ã‡ukurova dÃ¼zlÃ¼ÄŸÃ¼nde yer alÄ±r. Eski adÄ± Anavarza veya Ã‡eÃ§en Anavarza olarak bilinen yerleÅŸimin Ã‡eÃ§en muhacirler tarafÄ±ndan kurulduÄŸu ve Cumhuriyet'in ilk yÄ±llarÄ±ndan itibaren AÄŸaÃ§lÄ± adÄ±nÄ± almadan Ã¶nce bÃ¶lgede 'Ã‡eÃ§en KÃ¶yÃ¼' olarak tanÄ±ndÄ±ÄŸÄ± aktarÄ±lmaktadÄ±r.\n\n19. yÃ¼zyÄ±lÄ±n ikinci yarÄ±sÄ±nda Kuzey Kafkasya'dan OsmanlÄ± topraklarÄ±na yÃ¶nelen bÃ¼yÃ¼k gÃ¶Ã§ dalgalarÄ± sÄ±rasÄ±nda Ã‡ukurova'ya iskÃ¢n edilen Ã‡eÃ§en aileler, burada tarÄ±m ve hayvancÄ±lÄ±ÄŸa dayalÄ± kalÄ±cÄ± bir kÃ¶y dÃ¼zeni oluÅŸturmuÅŸtur. Zaman iÃ§inde bÃ¼yÃ¼kÅŸehirlere verilen gÃ¶Ã§lere raÄŸmen yerleÅŸim, Ã‡eÃ§en gÃ¶Ã§ tarihinin Ã‡ukurova'daki en bilinen ve hafÄ±zalarda yer etmiÅŸ duraklarÄ±ndan biri olma Ã¶zelliÄŸini korumaktadÄ±r.",
     source:
-      "T.C. Ceyhan Kaymakamlığı; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim ve göç kayıtları.",
+      "T.C. Ceyhan KaymakamlÄ±ÄŸÄ±; Jineps Gazetesi ('VaynakhlarÄ±n OsmanlÄ±'ya sÃ¼rgÃ¼nÃ¼', 1 Haziran 2021); ilgili yerleÅŸim ve gÃ¶Ã§ kayÄ±tlarÄ±.",
   },
   {
-    name: "Çardak",
-    province: "Kahramanmaraş",
-    district: "Göksun",
+    name: "Ã‡ardak",
+    province: "KahramanmaraÅŸ",
+    district: "GÃ¶ksun",
     status: "confirmed",
     summary:
-      "Kahramanmaraş'ın Göksun ilçesine bağlı Çardak, il merkezine 110 km ve Göksun ilçe merkezine 30 km uzaklıkta, Binboğa ve Berit dağlarının eteklerindeki yayla kuşağında konumlanır. 1864 Büyük Kafkas Sürgünü sonrasında Osmanlı Devleti tarafından Göksun ovası ve çevresine yerleştirilen Kuzey Kafkasya muhacirlerinin kurduğu en önemli merkezlerden biridir.\n\nÇeçen ve Çerkes ailelerin bir arada iskân edildiği yerleşim, tarih boyunca Göksun çevresindeki Kafkas diasporasının sosyal, kültürel ve ticari buluşma noktası işlevi görmüştür. Geleneksel mimarisi, mutfak kültürü ve kuşaktan kuşağa aktarılan sözlü tarih anlatılarıyla Çardak, bölge tarihindeki yerini günümüzde de sürdürmektedir.",
+      "KahramanmaraÅŸ'Ä±n GÃ¶ksun ilÃ§esine baÄŸlÄ± Ã‡ardak, il merkezine 110 km ve GÃ¶ksun ilÃ§e merkezine 30 km uzaklÄ±kta, BinboÄŸa ve Berit daÄŸlarÄ±nÄ±n eteklerindeki yayla kuÅŸaÄŸÄ±nda konumlanÄ±r. 1864 BÃ¼yÃ¼k Kafkas SÃ¼rgÃ¼nÃ¼ sonrasÄ±nda OsmanlÄ± Devleti tarafÄ±ndan GÃ¶ksun ovasÄ± ve Ã§evresine yerleÅŸtirilen Kuzey Kafkasya muhacirlerinin kurduÄŸu en Ã¶nemli merkezlerden biridir.\n\nÃ‡eÃ§en ve Ã‡erkes ailelerin bir arada iskÃ¢n edildiÄŸi yerleÅŸim, tarih boyunca GÃ¶ksun Ã§evresindeki Kafkas diasporasÄ±nÄ±n sosyal, kÃ¼ltÃ¼rel ve ticari buluÅŸma noktasÄ± iÅŸlevi gÃ¶rmÃ¼ÅŸtÃ¼r. Geleneksel mimarisi, mutfak kÃ¼ltÃ¼rÃ¼ ve kuÅŸaktan kuÅŸaÄŸa aktarÄ±lan sÃ¶zlÃ¼ tarih anlatÄ±larÄ±yla Ã‡ardak, bÃ¶lge tarihindeki yerini gÃ¼nÃ¼mÃ¼zde de sÃ¼rdÃ¼rmektedir.",
     source:
-      "Kafkas-Çeçen Kültür Derneği ('Çardak Yerleşkesi' kayıtları); T.C. Göksun Kaymakamlığı; ilgili yerel ve göç kaynakları.",
+      "Kafkas-Ã‡eÃ§en KÃ¼ltÃ¼r DerneÄŸi ('Ã‡ardak YerleÅŸkesi' kayÄ±tlarÄ±); T.C. GÃ¶ksun KaymakamlÄ±ÄŸÄ±; ilgili yerel ve gÃ¶Ã§ kaynaklarÄ±.",
   },
   {
-    name: "Gücüksu",
-    province: "Kahramanmaraş",
-    district: "Göksun",
+    name: "GÃ¼cÃ¼ksu",
+    province: "KahramanmaraÅŸ",
+    district: "GÃ¶ksun",
     status: "confirmed",
     summary:
-      "Kahramanmaraş'ın Göksun ilçesine bağlı Gücüksu, eski kayıtlarda Küçüksu veya Gücük adlarıyla da anılan, Göksun ovasının tarıma elverişli kesimlerinde yer alan bir Kafkas muhacir yerleşimidir. 19. yüzyılın ikinci yarısında Kuzey Kafkasya'daki savaşlar ve sürgünlerin ardından Anadolu'ya gelen Çeçen ailelerin iskân edildiği köyler arasında yer alır.\n\nYerleşimin kuruluşundan itibaren tarım ve hayvancılık temel geçim kaynaklarını oluşturmuş; köy halkı Göksun çevresindeki diğer Çeçen ve Çerkes köyleriyle güçlü akrabalık ve dayanışma bağları kurmuştur. Günümüzde yerleşik nüfusun bir kısmı ilçe ve büyükşehirlere göç etmiş olsa da köy, köklü göç hafızasını yaşatmaya devam etmektedir.",
+      "KahramanmaraÅŸ'Ä±n GÃ¶ksun ilÃ§esine baÄŸlÄ± GÃ¼cÃ¼ksu, eski kayÄ±tlarda KÃ¼Ã§Ã¼ksu veya GÃ¼cÃ¼k adlarÄ±yla da anÄ±lan, GÃ¶ksun ovasÄ±nÄ±n tarÄ±ma elveriÅŸli kesimlerinde yer alan bir Kafkas muhacir yerleÅŸimidir. 19. yÃ¼zyÄ±lÄ±n ikinci yarÄ±sÄ±nda Kuzey Kafkasya'daki savaÅŸlar ve sÃ¼rgÃ¼nlerin ardÄ±ndan Anadolu'ya gelen Ã‡eÃ§en ailelerin iskÃ¢n edildiÄŸi kÃ¶yler arasÄ±nda yer alÄ±r.\n\nYerleÅŸimin kuruluÅŸundan itibaren tarÄ±m ve hayvancÄ±lÄ±k temel geÃ§im kaynaklarÄ±nÄ± oluÅŸturmuÅŸ; kÃ¶y halkÄ± GÃ¶ksun Ã§evresindeki diÄŸer Ã‡eÃ§en ve Ã‡erkes kÃ¶yleriyle gÃ¼Ã§lÃ¼ akrabalÄ±k ve dayanÄ±ÅŸma baÄŸlarÄ± kurmuÅŸtur. GÃ¼nÃ¼mÃ¼zde yerleÅŸik nÃ¼fusun bir kÄ±smÄ± ilÃ§e ve bÃ¼yÃ¼kÅŸehirlere gÃ¶Ã§ etmiÅŸ olsa da kÃ¶y, kÃ¶klÃ¼ gÃ¶Ã§ hafÄ±zasÄ±nÄ± yaÅŸatmaya devam etmektedir.",
     source:
-      "T.C. Göksun Kaymakamlığı; Kafkas-Çeçen Kültür Derneği; ilgili yerleşim kayıtları.",
+      "T.C. GÃ¶ksun KaymakamlÄ±ÄŸÄ±; Kafkas-Ã‡eÃ§en KÃ¼ltÃ¼r DerneÄŸi; ilgili yerleÅŸim kayÄ±tlarÄ±.",
   },
   {
-    name: "Altınyayla",
-    province: "Kahramanmaraş",
-    district: "Andırın",
+    name: "AltÄ±nyayla",
+    province: "KahramanmaraÅŸ",
+    district: "AndÄ±rÄ±n",
     status: "confirmed",
     summary:
-      "Kahramanmaraş'ın Andırın ilçesine bağlı Altınyayla, Andırın ilçe merkezine yaklaşık 28 km uzaklıkta, dağlar ve yaylalar arasında yer alan köklü bir yerleşimdir. Sabahları görülen sisten dolayı yörede 'Sisne' adıyla bilinen yerleşim, 1960 sonrasında bir dönem Kocaçukur olarak anılmış ve daha sonra Altınyayla adını almıştır; ilçe merkeziyle Kahramanmaraş il merkezi arasında ise yaklaşık 80 km'lik bir hat bulunur.\n\n19. yüzyılın ikinci yarısındaki Kafkas göçleri sürecinde Çeçen ailelerin yerleştiği bu hat, engebeli ve merkezlere uzak coğrafyası nedeniyle zaman içinde dışarıya göç vermiştir. Bugün de Andırın'ın yayla ve orman dokusu içindeki yerleşim hafızasını ve göç geçmişinin izlerini taşımaktadır.",
+      "KahramanmaraÅŸ'Ä±n AndÄ±rÄ±n ilÃ§esine baÄŸlÄ± AltÄ±nyayla, AndÄ±rÄ±n ilÃ§e merkezine yaklaÅŸÄ±k 28 km uzaklÄ±kta, daÄŸlar ve yaylalar arasÄ±nda yer alan kÃ¶klÃ¼ bir yerleÅŸimdir. SabahlarÄ± gÃ¶rÃ¼len sisten dolayÄ± yÃ¶rede 'Sisne' adÄ±yla bilinen yerleÅŸim, 1960 sonrasÄ±nda bir dÃ¶nem KocaÃ§ukur olarak anÄ±lmÄ±ÅŸ ve daha sonra AltÄ±nyayla adÄ±nÄ± almÄ±ÅŸtÄ±r; ilÃ§e merkeziyle KahramanmaraÅŸ il merkezi arasÄ±nda ise yaklaÅŸÄ±k 80 km'lik bir hat bulunur.\n\n19. yÃ¼zyÄ±lÄ±n ikinci yarÄ±sÄ±ndaki Kafkas gÃ¶Ã§leri sÃ¼recinde Ã‡eÃ§en ailelerin yerleÅŸtiÄŸi bu hat, engebeli ve merkezlere uzak coÄŸrafyasÄ± nedeniyle zaman iÃ§inde dÄ±ÅŸarÄ±ya gÃ¶Ã§ vermiÅŸtir. BugÃ¼n de AndÄ±rÄ±n'Ä±n yayla ve orman dokusu iÃ§indeki yerleÅŸim hafÄ±zasÄ±nÄ± ve gÃ¶Ã§ geÃ§miÅŸinin izlerini taÅŸÄ±maktadÄ±r.",
     source:
-      "Jineps Gazetesi ('Kahramanmaraş - Türkiye Çerkesleri 29. Bölüm'); T.C. Andırın Kaymakamlığı; yerel Altınyayla (Sisne) ve göç kayıtları.",
+      "Jineps Gazetesi ('KahramanmaraÅŸ - TÃ¼rkiye Ã‡erkesleri 29. BÃ¶lÃ¼m'); T.C. AndÄ±rÄ±n KaymakamlÄ±ÄŸÄ±; yerel AltÄ±nyayla (Sisne) ve gÃ¶Ã§ kayÄ±tlarÄ±.",
   },
   {
-    name: "Aşağıborandere",
+    name: "AÅŸaÄŸÄ±borandere",
     province: "Kayseri",
-    district: "Pınarbaşı",
+    district: "PÄ±narbaÅŸÄ±",
     status: "confirmed",
     summary:
-      "Kayseri'nin Pınarbaşı ilçesine bağlı Aşağıborandere, Kayseri il merkezine 105 km ve Pınarbaşı ilçe merkezine 14 km mesafede, Uzunyayla platosunun batı uzantısında yer alır. 1864 sonrasında Kuzey Kafkasya'dan göç eden toplulukların Uzunyayla ve Pınarbaşı çevresine iskân edilmesi sürecinde şekillenen yerleşimlerdendir.\n\nUzunyayla'nın sert karasal iklimine ve bozkır coğrafyasına uyum sağlayan muhacir aileler, bölgede tahıl tarımı ve özellikle at ve büyükbaş hayvancılığıyla öne çıkan bir kırsal kültür geliştirmiştir. Aşağıborandere, Pınarbaşı çevresindeki Kafkas yerleşim dokusunun tarihî izlerini taşıyan köyler arasında yer almaktadır.",
+      "Kayseri'nin PÄ±narbaÅŸÄ± ilÃ§esine baÄŸlÄ± AÅŸaÄŸÄ±borandere, Kayseri il merkezine 105 km ve PÄ±narbaÅŸÄ± ilÃ§e merkezine 14 km mesafede, Uzunyayla platosunun batÄ± uzantÄ±sÄ±nda yer alÄ±r. 1864 sonrasÄ±nda Kuzey Kafkasya'dan gÃ¶Ã§ eden topluluklarÄ±n Uzunyayla ve PÄ±narbaÅŸÄ± Ã§evresine iskÃ¢n edilmesi sÃ¼recinde ÅŸekillenen yerleÅŸimlerdendir.\n\nUzunyayla'nÄ±n sert karasal iklimine ve bozkÄ±r coÄŸrafyasÄ±na uyum saÄŸlayan muhacir aileler, bÃ¶lgede tahÄ±l tarÄ±mÄ± ve Ã¶zellikle at ve bÃ¼yÃ¼kbaÅŸ hayvancÄ±lÄ±ÄŸÄ±yla Ã¶ne Ã§Ä±kan bir kÄ±rsal kÃ¼ltÃ¼r geliÅŸtirmiÅŸtir. AÅŸaÄŸÄ±borandere, PÄ±narbaÅŸÄ± Ã§evresindeki Kafkas yerleÅŸim dokusunun tarihÃ® izlerini taÅŸÄ±yan kÃ¶yler arasÄ±nda yer almaktadÄ±r.",
     source:
-      "T.C. Pınarbaşı Kaymakamlığı; Kayseri İl Kültür ve Turizm Müdürlüğü; Kafkas göçü ve yerleşim kayıtları.",
+      "T.C. PÄ±narbaÅŸÄ± KaymakamlÄ±ÄŸÄ±; Kayseri Ä°l KÃ¼ltÃ¼r ve Turizm MÃ¼dÃ¼rlÃ¼ÄŸÃ¼; Kafkas gÃ¶Ã§Ã¼ ve yerleÅŸim kayÄ±tlarÄ±.",
   },
   {
-    name: "Çöğürlü (Arınç)",
-    province: "Muş",
+    name: "Ã‡Ã¶ÄŸÃ¼rlÃ¼ (ArÄ±nÃ§)",
+    province: "MuÅŸ",
     district: "Merkez",
     status: "confirmed",
     summary:
-      "Muş Merkez'e bağlı Çöğürlü, eski ve yerel adıyla Arınç olarak bilinen, Muş ovasının verimli tarım alanları üzerinde kurulu tarihî bir yerleşimdir. 1859'da Şeyh Şamil'in esaretinin ardından ve 1864 Büyük Sürgünü sonrasında Kuzey Kafkasya'dan Osmanlı topraklarına göç eden Çeçen-İnguş muhacirlerinin Muş yöresine iskân edilen kollarından biri buraya yerleştirilmiştir.\n\nMuş ovasındaki diğer Kafkas muhacir köyleriyle birlikte bölgenin demografik ve kültürel çeşitliliğine katkı sunan yerleşimde, uzun yıllar boyunca anadil, geleneksel misafirperverlik ve toplumsal dayanışma kuralları yaşatılmıştır. Yerleşim, Doğu Anadolu'daki Çeçen-İnguş iskân tarihinin en belirgin örneklerinden biri olarak kayıtlarda yer alır.",
+      "MuÅŸ Merkez'e baÄŸlÄ± Ã‡Ã¶ÄŸÃ¼rlÃ¼, eski ve yerel adÄ±yla ArÄ±nÃ§ olarak bilinen, MuÅŸ ovasÄ±nÄ±n verimli tarÄ±m alanlarÄ± Ã¼zerinde kurulu tarihÃ® bir yerleÅŸimdir. 1859'da Åeyh Åamil'in esaretinin ardÄ±ndan ve 1864 BÃ¼yÃ¼k SÃ¼rgÃ¼nÃ¼ sonrasÄ±nda Kuzey Kafkasya'dan OsmanlÄ± topraklarÄ±na gÃ¶Ã§ eden Ã‡eÃ§en-Ä°nguÅŸ muhacirlerinin MuÅŸ yÃ¶resine iskÃ¢n edilen kollarÄ±ndan biri buraya yerleÅŸtirilmiÅŸtir.\n\nMuÅŸ ovasÄ±ndaki diÄŸer Kafkas muhacir kÃ¶yleriyle birlikte bÃ¶lgenin demografik ve kÃ¼ltÃ¼rel Ã§eÅŸitliliÄŸine katkÄ± sunan yerleÅŸimde, uzun yÄ±llar boyunca anadil, geleneksel misafirperverlik ve toplumsal dayanÄ±ÅŸma kurallarÄ± yaÅŸatÄ±lmÄ±ÅŸtÄ±r. YerleÅŸim, DoÄŸu Anadolu'daki Ã‡eÃ§en-Ä°nguÅŸ iskÃ¢n tarihinin en belirgin Ã¶rneklerinden biri olarak kayÄ±tlarda yer alÄ±r.",
     source:
-      "DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili göç kayıtları.",
+      "DergiPark ('Kafkasya'dan MuÅŸ YÃ¶resine GÃ¶Ã§ler ve GÃ¶Ã§menlerin Ä°skÃ¢nÄ±'); T.C. MuÅŸ ValiliÄŸi; ilgili gÃ¶Ã§ kayÄ±tlarÄ±.",
   },
   {
-    name: "Eski Şaskan (Aydıngün)",
-    province: "Muş",
+    name: "Eski Åaskan (AydÄ±ngÃ¼n)",
+    province: "MuÅŸ",
     district: "Merkez",
     status: "confirmed",
     summary:
-      "Muş Merkez'e bağlı Eski Şaskan, resmî kayıtlarda Aydıngün adıyla da geçen ve Muş ovasında yer alan köklü bir Kafkas muhacir köyüdür. 1864 sonrası büyük göç dalgasında Kuzey Kafkasya'dan ayrılan Çeçen-İnguş toplulukları ile özellikle İnguşların Galgay koluna mensup ailelerin iskân edildiği yerleşimlerden biridir.\n\nGöç sonrası ilk yıllarda zorlu iklim ve salgın hastalık koşullarına rağmen ayakta kalmayı başaran köy halkı, ovadaki tarım ve hayvancılık faaliyetleriyle yerleşik düzeni pekiştirmiştir. Bölgedeki diğer Vaynakh yerleşimleriyle sıkı akrabalık bağlarına sahip olan köy, tarihsel kimliğini koruyan önemli yerleşimlerdendir.",
+      "MuÅŸ Merkez'e baÄŸlÄ± Eski Åaskan, resmÃ® kayÄ±tlarda AydÄ±ngÃ¼n adÄ±yla da geÃ§en ve MuÅŸ ovasÄ±nda yer alan kÃ¶klÃ¼ bir Kafkas muhacir kÃ¶yÃ¼dÃ¼r. 1864 sonrasÄ± bÃ¼yÃ¼k gÃ¶Ã§ dalgasÄ±nda Kuzey Kafkasya'dan ayrÄ±lan Ã‡eÃ§en-Ä°nguÅŸ topluluklarÄ± ile Ã¶zellikle Ä°nguÅŸlarÄ±n Galgay koluna mensup ailelerin iskÃ¢n edildiÄŸi yerleÅŸimlerden biridir.\n\nGÃ¶Ã§ sonrasÄ± ilk yÄ±llarda zorlu iklim ve salgÄ±n hastalÄ±k koÅŸullarÄ±na raÄŸmen ayakta kalmayÄ± baÅŸaran kÃ¶y halkÄ±, ovadaki tarÄ±m ve hayvancÄ±lÄ±k faaliyetleriyle yerleÅŸik dÃ¼zeni pekiÅŸtirmiÅŸtir. BÃ¶lgedeki diÄŸer Vaynakh yerleÅŸimleriyle sÄ±kÄ± akrabalÄ±k baÄŸlarÄ±na sahip olan kÃ¶y, tarihsel kimliÄŸini koruyan Ã¶nemli yerleÅŸimlerdendir.",
     source:
-      "DergiPark ('Kafkasya'dan Muş Yöresine Göçler ve Göçmenlerin İskânı'); T.C. Muş Valiliği; ilgili göç kayıtları.",
+      "DergiPark ('Kafkasya'dan MuÅŸ YÃ¶resine GÃ¶Ã§ler ve GÃ¶Ã§menlerin Ä°skÃ¢nÄ±'); T.C. MuÅŸ ValiliÄŸi; ilgili gÃ¶Ã§ kayÄ±tlarÄ±.",
   },
   {
-    name: "Kıyıbaşı",
-    province: "Muş",
+    name: "KÄ±yÄ±baÅŸÄ±",
+    province: "MuÅŸ",
     district: "Merkez",
     status: "confirmed",
     summary:
-      "Muş Merkez'e bağlı Kıyıbaşı, il merkezine yaklaşık 40 km mesafede, Karasu ve Murat nehri havzasına yakın bir konumda yer alır. 19. yüzyılın ikinci yarısında ve 20. yüzyıl başındaki göç hareketleri kapsamında Kuzey Kafkasya'dan gelen göçmenlerin Muş yöresine iskân edilmesiyle oluşmuş yerleşimler arasında anılır.\n\nNehir boyu ve ova ekosisteminin sunduğu tarım ve otlak imkânları, yerleşimin ekonomik yapısını belirleyen temel unsurlar olmuştur. Kıyıbaşı, Muş çevresindeki Kafkas göçmenlerinin tarihî yerleşim hattının bir parçası olarak kaynaklarda yer almaktadır.",
+      "MuÅŸ Merkez'e baÄŸlÄ± KÄ±yÄ±baÅŸÄ±, il merkezine yaklaÅŸÄ±k 40 km mesafede, Karasu ve Murat nehri havzasÄ±na yakÄ±n bir konumda yer alÄ±r. 19. yÃ¼zyÄ±lÄ±n ikinci yarÄ±sÄ±nda ve 20. yÃ¼zyÄ±l baÅŸÄ±ndaki gÃ¶Ã§ hareketleri kapsamÄ±nda Kuzey Kafkasya'dan gelen gÃ¶Ã§menlerin MuÅŸ yÃ¶resine iskÃ¢n edilmesiyle oluÅŸmuÅŸ yerleÅŸimler arasÄ±nda anÄ±lÄ±r.\n\nNehir boyu ve ova ekosisteminin sunduÄŸu tarÄ±m ve otlak imkÃ¢nlarÄ±, yerleÅŸimin ekonomik yapÄ±sÄ±nÄ± belirleyen temel unsurlar olmuÅŸtur. KÄ±yÄ±baÅŸÄ±, MuÅŸ Ã§evresindeki Kafkas gÃ¶Ã§menlerinin tarihÃ® yerleÅŸim hattÄ±nÄ±n bir parÃ§asÄ± olarak kaynaklarda yer almaktadÄ±r.",
     source:
-      "T.C. Muş Valiliği; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
+      "T.C. MuÅŸ ValiliÄŸi; Jineps Gazetesi ('VaynakhlarÄ±n OsmanlÄ±'ya sÃ¼rgÃ¼nÃ¼', 1 Haziran 2021); ilgili yerleÅŸim kayÄ±tlarÄ±.",
   },
   {
-    name: "Tepeköy",
-    province: "Muş",
+    name: "TepekÃ¶y",
+    province: "MuÅŸ",
     district: "Merkez",
     status: "confirmed",
     summary:
-      "Muş Merkez'e bağlı Tepeköy, Muş il merkezine 45 km ve Varto ilçe merkezine 22 km mesafede, tarihî Muş-Erzurum ulaşım güzergâhı üzerinde konumlanır. 1860'lı yıllar ile 1877–1878 Osmanlı-Rus Savaşı (93 Harbi) sonrasında Kuzey Kafkasya'dan Anadolu'ya sığınan muhacirlerin iskân edildiği stratejik noktalardan biridir.\n\nYol güzergâhı üzerindeki konumu sayesinde hem Varto hem de Muş merkezindeki yerleşimlerle sürekli etkileşim içinde kalan köy, Kafkas göçmenlerinin bölgedeki yerleşme ve tutunma mücadelesinin önemli tanıklarındandır. Günümüzde de bölgenin bilinen yerleşimleri arasında varlığını sürdürmektedir.",
+      "MuÅŸ Merkez'e baÄŸlÄ± TepekÃ¶y, MuÅŸ il merkezine 45 km ve Varto ilÃ§e merkezine 22 km mesafede, tarihÃ® MuÅŸ-Erzurum ulaÅŸÄ±m gÃ¼zergÃ¢hÄ± Ã¼zerinde konumlanÄ±r. 1860'lÄ± yÄ±llar ile 1877â€“1878 OsmanlÄ±-Rus SavaÅŸÄ± (93 Harbi) sonrasÄ±nda Kuzey Kafkasya'dan Anadolu'ya sÄ±ÄŸÄ±nan muhacirlerin iskÃ¢n edildiÄŸi stratejik noktalardan biridir.\n\nYol gÃ¼zergÃ¢hÄ± Ã¼zerindeki konumu sayesinde hem Varto hem de MuÅŸ merkezindeki yerleÅŸimlerle sÃ¼rekli etkileÅŸim iÃ§inde kalan kÃ¶y, Kafkas gÃ¶Ã§menlerinin bÃ¶lgedeki yerleÅŸme ve tutunma mÃ¼cadelesinin Ã¶nemli tanÄ±klarÄ±ndandÄ±r. GÃ¼nÃ¼mÃ¼zde de bÃ¶lgenin bilinen yerleÅŸimleri arasÄ±nda varlÄ±ÄŸÄ±nÄ± sÃ¼rdÃ¼rmektedir.",
     source:
-      "T.C. Muş Valiliği; Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); ilgili yerleşim kayıtları.",
+      "T.C. MuÅŸ ValiliÄŸi; Jineps Gazetesi ('VaynakhlarÄ±n OsmanlÄ±'ya sÃ¼rgÃ¼nÃ¼', 1 Haziran 2021); ilgili yerleÅŸim kayÄ±tlarÄ±.",
   },
   {
-    name: "Ulusırt",
-    province: "Muş",
+    name: "UlusÄ±rt",
+    province: "MuÅŸ",
     district: "Varto",
     status: "confirmed",
     summary:
-      "Muş'un Varto ilçesine bağlı Ulusırt, il merkezine yaklaşık 60 km uzaklıktaki Varto kazasının dağlık ve yaylalık kırsal kuşağında yer alır. 1864 Kafkas Sürgünü ve 1877–1878 Osmanlı-Rus Savaşı sonrasında Osmanlı Devleti tarafından Varto çevresine iskân edilen Kafkas muhacirlerinin yerleşim alanı içinde kaydedilir.\n\nYüksek rakımlı coğrafyası nedeniyle hayvancılık ve yaylacılık kültürünün ön planda olduğu yerleşimde, göçmen aileler zamanla bölge şartlarına uygun bir yaşam biçimi inşa etmiştir. Ulusırt, Varto havzasındaki Çeçen ve Kafkas iskân kayıtlarında adı geçen yerleşimlerden biridir.",
+      "MuÅŸ'un Varto ilÃ§esine baÄŸlÄ± UlusÄ±rt, il merkezine yaklaÅŸÄ±k 60 km uzaklÄ±ktaki Varto kazasÄ±nÄ±n daÄŸlÄ±k ve yaylalÄ±k kÄ±rsal kuÅŸaÄŸÄ±nda yer alÄ±r. 1864 Kafkas SÃ¼rgÃ¼nÃ¼ ve 1877â€“1878 OsmanlÄ±-Rus SavaÅŸÄ± sonrasÄ±nda OsmanlÄ± Devleti tarafÄ±ndan Varto Ã§evresine iskÃ¢n edilen Kafkas muhacirlerinin yerleÅŸim alanÄ± iÃ§inde kaydedilir.\n\nYÃ¼ksek rakÄ±mlÄ± coÄŸrafyasÄ± nedeniyle hayvancÄ±lÄ±k ve yaylacÄ±lÄ±k kÃ¼ltÃ¼rÃ¼nÃ¼n Ã¶n planda olduÄŸu yerleÅŸimde, gÃ¶Ã§men aileler zamanla bÃ¶lge ÅŸartlarÄ±na uygun bir yaÅŸam biÃ§imi inÅŸa etmiÅŸtir. UlusÄ±rt, Varto havzasÄ±ndaki Ã‡eÃ§en ve Kafkas iskÃ¢n kayÄ±tlarÄ±nda adÄ± geÃ§en yerleÅŸimlerden biridir.",
     source:
-      "T.C. Varto Kaymakamlığı; T.C. Muş Valiliği; ilgili yerleşim kayıtları.",
+      "T.C. Varto KaymakamlÄ±ÄŸÄ±; T.C. MuÅŸ ValiliÄŸi; ilgili yerleÅŸim kayÄ±tlarÄ±.",
   },
   {
-    name: "Yukarıhöyük",
+    name: "YukarÄ±hÃ¶yÃ¼k",
     province: "Sivas",
     district: "Kangal",
     status: "confirmed",
     summary:
-      "Sivas'ın Kangal ilçesine bağlı Yukarıhöyük, Osmanlı arşiv ve iskân kayıtlarında 'Çeçen Sıçanhöyük' adıyla da anılan tarihî bir yerleşimdir. 1856 Kırım Savaşı sonrasında başlayan ve 1860'lı yıllarda yoğunlaşan göç dalgaları sırasında Sivas vilayetine iskân edilen ilk Çeçen topluluklarının yerleştiği köyler arasında bulunur.\n\nKangal platosunun geniş bozkır arazileri üzerinde kurulan köyde, muhacir aileler tarım ve küçükbaş-büyükbaş hayvancılıkla geçimlerini sağlamıştır. Arşiv belgelerinde doğrudan Çeçen iskânıyla kaydedilmiş olması, Yukarıhöyük'ü Sivas vilayeti göç araştırmaları açısından önemli bir örnek haline getirmektedir.",
+      "Sivas'Ä±n Kangal ilÃ§esine baÄŸlÄ± YukarÄ±hÃ¶yÃ¼k, OsmanlÄ± arÅŸiv ve iskÃ¢n kayÄ±tlarÄ±nda 'Ã‡eÃ§en SÄ±Ã§anhÃ¶yÃ¼k' adÄ±yla da anÄ±lan tarihÃ® bir yerleÅŸimdir. 1856 KÄ±rÄ±m SavaÅŸÄ± sonrasÄ±nda baÅŸlayan ve 1860'lÄ± yÄ±llarda yoÄŸunlaÅŸan gÃ¶Ã§ dalgalarÄ± sÄ±rasÄ±nda Sivas vilayetine iskÃ¢n edilen ilk Ã‡eÃ§en topluluklarÄ±nÄ±n yerleÅŸtiÄŸi kÃ¶yler arasÄ±nda bulunur.\n\nKangal platosunun geniÅŸ bozkÄ±r arazileri Ã¼zerinde kurulan kÃ¶yde, muhacir aileler tarÄ±m ve kÃ¼Ã§Ã¼kbaÅŸ-bÃ¼yÃ¼kbaÅŸ hayvancÄ±lÄ±kla geÃ§imlerini saÄŸlamÄ±ÅŸtÄ±r. ArÅŸiv belgelerinde doÄŸrudan Ã‡eÃ§en iskÃ¢nÄ±yla kaydedilmiÅŸ olmasÄ±, YukarÄ±hÃ¶yÃ¼k'Ã¼ Sivas vilayeti gÃ¶Ã§ araÅŸtÄ±rmalarÄ± aÃ§Ä±sÄ±ndan Ã¶nemli bir Ã¶rnek haline getirmektedir.",
     source:
-      "T.C. Kangal Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları').",
+      "T.C. Kangal KaymakamlÄ±ÄŸÄ±; Sivas Ä°l KÃ¼ltÃ¼r ve Turizm MÃ¼dÃ¼rlÃ¼ÄŸÃ¼; JOMISS ('Ã‡eÃ§enlerin KÄ±rÄ±m SavaÅŸÄ± SonrasÄ± Sivas Vilayetine GÃ¶Ã§ ve Ä°skÃ¢nlarÄ±').",
   },
   {
-    name: "Alaçayır",
+    name: "AlaÃ§ayÄ±r",
     province: "Sivas",
-    district: "Şarkışla",
+    district: "ÅarkÄ±ÅŸla",
     status: "confirmed",
     summary:
-      "Sivas'ın Şarkışla ilçesine bağlı Alaçayır, Sivas il merkezine 123 km ve Şarkışla ilçe merkezine 28 km mesafede yer alır. 1856 Kırım Savaşı sonrası ve 1860'lı yıllardaki Kafkas göçleri sürecinde Sivas sancağına bağlı Şarkışla kazasına iskân edilen Çeçen köyleri arasında geçmektedir.\n\nŞarkışla çevresindeki diğer Çeçen yerleşimleriyle yakın coğrafi ve sosyal bağlar içinde gelişen Alaçayır, 19. yüzyıl ortalarından itibaren bölgeye yerleşen muhacirlerin oluşturduğu kırsal dokunun bir parçası olmuştur. Günümüzde de Şarkışla'nın tarihî Çeçen iskân köyleri arasında anılmaktadır.",
+      "Sivas'Ä±n ÅarkÄ±ÅŸla ilÃ§esine baÄŸlÄ± AlaÃ§ayÄ±r, Sivas il merkezine 123 km ve ÅarkÄ±ÅŸla ilÃ§e merkezine 28 km mesafede yer alÄ±r. 1856 KÄ±rÄ±m SavaÅŸÄ± sonrasÄ± ve 1860'lÄ± yÄ±llardaki Kafkas gÃ¶Ã§leri sÃ¼recinde Sivas sancaÄŸÄ±na baÄŸlÄ± ÅarkÄ±ÅŸla kazasÄ±na iskÃ¢n edilen Ã‡eÃ§en kÃ¶yleri arasÄ±nda geÃ§mektedir.\n\nÅarkÄ±ÅŸla Ã§evresindeki diÄŸer Ã‡eÃ§en yerleÅŸimleriyle yakÄ±n coÄŸrafi ve sosyal baÄŸlar iÃ§inde geliÅŸen AlaÃ§ayÄ±r, 19. yÃ¼zyÄ±l ortalarÄ±ndan itibaren bÃ¶lgeye yerleÅŸen muhacirlerin oluÅŸturduÄŸu kÄ±rsal dokunun bir parÃ§asÄ± olmuÅŸtur. GÃ¼nÃ¼mÃ¼zde de ÅarkÄ±ÅŸla'nÄ±n tarihÃ® Ã‡eÃ§en iskÃ¢n kÃ¶yleri arasÄ±nda anÄ±lmaktadÄ±r.",
     source:
-      "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+      "T.C. ÅarkÄ±ÅŸla KaymakamlÄ±ÄŸÄ±; JOMISS ('Ã‡eÃ§enlerin KÄ±rÄ±m SavaÅŸÄ± SonrasÄ± Sivas Vilayetine GÃ¶Ã§ ve Ä°skÃ¢nlarÄ±'); Sivas Ä°l KÃ¼ltÃ¼r ve Turizm MÃ¼dÃ¼rlÃ¼ÄŸÃ¼.",
   },
   {
     name: "Baltalar",
     province: "Sivas",
-    district: "Şarkışla",
+    district: "ÅarkÄ±ÅŸla",
     status: "confirmed",
     summary:
-      "Sivas'ın Şarkışla ilçesine bağlı Baltalar, Sivas il merkezine 110 km ve Şarkışla ilçe merkezine 20 km uzaklıkta konumlanır. 19. yüzyılın ikinci yarısında Kuzey Kafkasya'dan Osmanlı topraklarına göç eden Çeçen ailelerin Şarkışla çevresine yerleştirilmesiyle oluşan iskân kuşağı içinde yer alır.\n\nTarım ve hayvancılığa dayalı köy ekonomisi etrafında şekillenen Baltalar, civardaki komşu Çeçen köyleriyle birlikte ortak dil, düğün ve dayanışma geleneklerini uzun yıllar boyunca sürdürmüştür. Yerleşim, Sivas vilayeti Çeçen iskân listelerinde yer alan köklü köylerden biridir.",
+      "Sivas'Ä±n ÅarkÄ±ÅŸla ilÃ§esine baÄŸlÄ± Baltalar, Sivas il merkezine 110 km ve ÅarkÄ±ÅŸla ilÃ§e merkezine 20 km uzaklÄ±kta konumlanÄ±r. 19. yÃ¼zyÄ±lÄ±n ikinci yarÄ±sÄ±nda Kuzey Kafkasya'dan OsmanlÄ± topraklarÄ±na gÃ¶Ã§ eden Ã‡eÃ§en ailelerin ÅarkÄ±ÅŸla Ã§evresine yerleÅŸtirilmesiyle oluÅŸan iskÃ¢n kuÅŸaÄŸÄ± iÃ§inde yer alÄ±r.\n\nTarÄ±m ve hayvancÄ±lÄ±ÄŸa dayalÄ± kÃ¶y ekonomisi etrafÄ±nda ÅŸekillenen Baltalar, civardaki komÅŸu Ã‡eÃ§en kÃ¶yleriyle birlikte ortak dil, dÃ¼ÄŸÃ¼n ve dayanÄ±ÅŸma geleneklerini uzun yÄ±llar boyunca sÃ¼rdÃ¼rmÃ¼ÅŸtÃ¼r. YerleÅŸim, Sivas vilayeti Ã‡eÃ§en iskÃ¢n listelerinde yer alan kÃ¶klÃ¼ kÃ¶ylerden biridir.",
     source:
-      "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+      "T.C. ÅarkÄ±ÅŸla KaymakamlÄ±ÄŸÄ±; JOMISS ('Ã‡eÃ§enlerin KÄ±rÄ±m SavaÅŸÄ± SonrasÄ± Sivas Vilayetine GÃ¶Ã§ ve Ä°skÃ¢nlarÄ±'); Sivas Ä°l KÃ¼ltÃ¼r ve Turizm MÃ¼dÃ¼rlÃ¼ÄŸÃ¼.",
   },
   {
     name: "Bozkurt",
     province: "Sivas",
-    district: "Şarkışla",
+    district: "ÅarkÄ±ÅŸla",
     status: "confirmed",
     summary:
-      "Sivas'ın Şarkışla ilçesine bağlı Bozkurt köyü, Kızılırmak kenarında, yaklaşık 1.276 metre rakımda ve ilçe merkezine yaklaşık 18 km, il merkezine ise 109 km mesafede yer alan bir Çeçen yerleşimidir. Kırım Savaşı sonrasında ve 1860'lı yıllardaki Kafkas göçleri sürecinde Sivas vilayeti ve çevresine iskân edilen Çeçen topluluklarının yerleşim hafızasını taşır; köy mezarlığındaki 1872 tarihli en eski taşlar bu döneme yakın bir yerleşime işaret ederken köyün 1907'den beri Bozkurt adıyla anıldığı aktarılır. Yerel anlatılarda yerleşimin önceden 'Kaldırak' adıyla bilindiği, zamanla arazi ve otlakların Çeçen ailelerin eline geçmesiyle köyün bugünkü adını aldığı ifade edilir. Geçmişte Akçakışla bucağıyla da ilişkilendirilen yerleşimde, 1965'te 517 olan nüfus büyükşehirlere verilen göçlerle 2000'de 211'e, 2021'de ise 79'a gerilemiş; yerleşik nüfus azalmakla birlikte yaz aylarında hareketlilik sürmektedir.\n\nKaynakça: T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); Deniz Karakurt ('Bozkurt Köyünün Kuruluşu' yerel derlemesi).",
+      "Sivas'Ä±n ÅarkÄ±ÅŸla ilÃ§esine baÄŸlÄ± Bozkurt kÃ¶yÃ¼, KÄ±zÄ±lÄ±rmak kenarÄ±nda, yaklaÅŸÄ±k 1.276 metre rakÄ±mda ve ilÃ§e merkezine yaklaÅŸÄ±k 18 km, il merkezine ise 109 km mesafede yer alan bir Ã‡eÃ§en yerleÅŸimidir. KÄ±rÄ±m SavaÅŸÄ± sonrasÄ±nda ve 1860'lÄ± yÄ±llardaki Kafkas gÃ¶Ã§leri sÃ¼recinde Sivas vilayeti ve Ã§evresine iskÃ¢n edilen Ã‡eÃ§en topluluklarÄ±nÄ±n yerleÅŸim hafÄ±zasÄ±nÄ± taÅŸÄ±r; kÃ¶y mezarlÄ±ÄŸÄ±ndaki 1872 tarihli en eski taÅŸlar bu dÃ¶neme yakÄ±n bir yerleÅŸime iÅŸaret ederken kÃ¶yÃ¼n 1907'den beri Bozkurt adÄ±yla anÄ±ldÄ±ÄŸÄ± aktarÄ±lÄ±r. Yerel anlatÄ±larda yerleÅŸimin Ã¶nceden 'KaldÄ±rak' adÄ±yla bilindiÄŸi, zamanla arazi ve otlaklarÄ±n Ã‡eÃ§en ailelerin eline geÃ§mesiyle kÃ¶yÃ¼n bugÃ¼nkÃ¼ adÄ±nÄ± aldÄ±ÄŸÄ± ifade edilir. GeÃ§miÅŸte AkÃ§akÄ±ÅŸla bucaÄŸÄ±yla da iliÅŸkilendirilen yerleÅŸimde, 1965'te 517 olan nÃ¼fus bÃ¼yÃ¼kÅŸehirlere verilen gÃ¶Ã§lerle 2000'de 211'e, 2021'de ise 79'a gerilemiÅŸ; yerleÅŸik nÃ¼fus azalmakla birlikte yaz aylarÄ±nda hareketlilik sÃ¼rmektedir.\n\nKaynakÃ§a: T.C. ÅarkÄ±ÅŸla KaymakamlÄ±ÄŸÄ±; Sivas Ä°l KÃ¼ltÃ¼r ve Turizm MÃ¼dÃ¼rlÃ¼ÄŸÃ¼; JOMISS ('Ã‡eÃ§enlerin KÄ±rÄ±m SavaÅŸÄ± SonrasÄ± Sivas Vilayetine GÃ¶Ã§ ve Ä°skÃ¢nlarÄ±'); Jineps Gazetesi ('VaynakhlarÄ±n OsmanlÄ±'ya sÃ¼rgÃ¼nÃ¼', 1 Haziran 2021); Deniz Karakurt ('Bozkurt KÃ¶yÃ¼nÃ¼n KuruluÅŸu' yerel derlemesi).",
     source:
-      "T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Jineps Gazetesi ('Vaynakhların Osmanlı'ya sürgünü', 1 Haziran 2021); Deniz Karakurt ('Bozkurt Köyünün Kuruluşu' yerel derlemesi).",
+      "T.C. ÅarkÄ±ÅŸla KaymakamlÄ±ÄŸÄ±; Sivas Ä°l KÃ¼ltÃ¼r ve Turizm MÃ¼dÃ¼rlÃ¼ÄŸÃ¼; JOMISS ('Ã‡eÃ§enlerin KÄ±rÄ±m SavaÅŸÄ± SonrasÄ± Sivas Vilayetine GÃ¶Ã§ ve Ä°skÃ¢nlarÄ±'); Jineps Gazetesi ('VaynakhlarÄ±n OsmanlÄ±'ya sÃ¼rgÃ¼nÃ¼', 1 Haziran 2021); Deniz Karakurt ('Bozkurt KÃ¶yÃ¼nÃ¼n KuruluÅŸu' yerel derlemesi).",
   },
   {
     name: "Canabdal",
     province: "Sivas",
-    district: "Şarkışla",
+    district: "ÅarkÄ±ÅŸla",
     status: "confirmed",
     summary:
-      "Sivas'ın Şarkışla ilçesine bağlı Canabdal, Sivas il merkezine yaklaşık 125–133 km ve Şarkışla ilçe merkezine 42 km mesafede, ilçenin kırsal kesiminde yer alır. 1856 sonrası ve 1860'lı yıllardaki Kafkas göçleri sırasında Sivas vilayetine iskân edilen Çeçen yerleşimleri arasında kaydedilmiştir.\n\nYerleşim, Şarkışla yöresinin tarihî ve kültürel coğrafyasında hem göçmen iskânı hem de çevresindeki yerel ziyaret yerleri ve sözlü tarih anlatılarıyla dikkat çeker. Uzak mesafesine rağmen bölgedeki diğer Çeçen köyleriyle tarihsel bağını koruyan yerleşimlerden biridir.",
+      "Sivas'Ä±n ÅarkÄ±ÅŸla ilÃ§esine baÄŸlÄ± Canabdal, Sivas il merkezine yaklaÅŸÄ±k 125â€“133 km ve ÅarkÄ±ÅŸla ilÃ§e merkezine 42 km mesafede, ilÃ§enin kÄ±rsal kesiminde yer alÄ±r. 1856 sonrasÄ± ve 1860'lÄ± yÄ±llardaki Kafkas gÃ¶Ã§leri sÄ±rasÄ±nda Sivas vilayetine iskÃ¢n edilen Ã‡eÃ§en yerleÅŸimleri arasÄ±nda kaydedilmiÅŸtir.\n\nYerleÅŸim, ÅarkÄ±ÅŸla yÃ¶resinin tarihÃ® ve kÃ¼ltÃ¼rel coÄŸrafyasÄ±nda hem gÃ¶Ã§men iskÃ¢nÄ± hem de Ã§evresindeki yerel ziyaret yerleri ve sÃ¶zlÃ¼ tarih anlatÄ±larÄ±yla dikkat Ã§eker. Uzak mesafesine raÄŸmen bÃ¶lgedeki diÄŸer Ã‡eÃ§en kÃ¶yleriyle tarihsel baÄŸÄ±nÄ± koruyan yerleÅŸimlerden biridir.",
     source:
-      "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); DergiPark ('Şarkışla Yöresinde Ziyaret Yerleri').",
+      "T.C. ÅarkÄ±ÅŸla KaymakamlÄ±ÄŸÄ±; JOMISS ('Ã‡eÃ§enlerin KÄ±rÄ±m SavaÅŸÄ± SonrasÄ± Sivas Vilayetine GÃ¶Ã§ ve Ä°skÃ¢nlarÄ±'); DergiPark ('ÅarkÄ±ÅŸla YÃ¶resinde Ziyaret Yerleri').",
   },
   {
-    name: "İlyashacı",
+    name: "Ä°lyashacÄ±",
     province: "Sivas",
-    district: "Şarkışla",
+    district: "ÅarkÄ±ÅŸla",
     status: "confirmed",
     summary:
-      "Sivas'ın Şarkışla ilçesine bağlı İlyashacı, Sivas il merkezine 118 km ve Şarkışla ilçe merkezine 24 km uzaklıkta bulunur. 19. yüzyılın ikinci yarısında Kuzey Kafkasya'dan Osmanlı Devleti'ne sığınan Çeçen muhacirlerin Şarkışla kazasına bağlı köylere yerleştirilmesi sürecinde iskân alanlarından biri olmuştur.\n\nKızılırmak havzasının kırsal dokusu içinde yer alan köyde, göç sonrası dönemde tarım ve hayvancılığa dayalı yerleşik hayat kurulmuştur. İlyashacı, Sivas ve Şarkışla yöresindeki Çeçen göç tarihini belgeleyen akademik çalışmalarda yer alan yerleşimler arasındadır.",
+      "Sivas'Ä±n ÅarkÄ±ÅŸla ilÃ§esine baÄŸlÄ± Ä°lyashacÄ±, Sivas il merkezine 118 km ve ÅarkÄ±ÅŸla ilÃ§e merkezine 24 km uzaklÄ±kta bulunur. 19. yÃ¼zyÄ±lÄ±n ikinci yarÄ±sÄ±nda Kuzey Kafkasya'dan OsmanlÄ± Devleti'ne sÄ±ÄŸÄ±nan Ã‡eÃ§en muhacirlerin ÅarkÄ±ÅŸla kazasÄ±na baÄŸlÄ± kÃ¶ylere yerleÅŸtirilmesi sÃ¼recinde iskÃ¢n alanlarÄ±ndan biri olmuÅŸtur.\n\nKÄ±zÄ±lÄ±rmak havzasÄ±nÄ±n kÄ±rsal dokusu iÃ§inde yer alan kÃ¶yde, gÃ¶Ã§ sonrasÄ± dÃ¶nemde tarÄ±m ve hayvancÄ±lÄ±ÄŸa dayalÄ± yerleÅŸik hayat kurulmuÅŸtur. Ä°lyashacÄ±, Sivas ve ÅarkÄ±ÅŸla yÃ¶resindeki Ã‡eÃ§en gÃ¶Ã§ tarihini belgeleyen akademik Ã§alÄ±ÅŸmalarda yer alan yerleÅŸimler arasÄ±ndadÄ±r.",
     source:
-      "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+      "T.C. ÅarkÄ±ÅŸla KaymakamlÄ±ÄŸÄ±; JOMISS ('Ã‡eÃ§enlerin KÄ±rÄ±m SavaÅŸÄ± SonrasÄ± Sivas Vilayetine GÃ¶Ã§ ve Ä°skÃ¢nlarÄ±'); Sivas Ä°l KÃ¼ltÃ¼r ve Turizm MÃ¼dÃ¼rlÃ¼ÄŸÃ¼.",
   },
   {
-    name: "Kazancık",
+    name: "KazancÄ±k",
     province: "Sivas",
-    district: "Şarkışla",
+    district: "ÅarkÄ±ÅŸla",
     status: "confirmed",
     summary:
-      "Sivas'ın Şarkışla ilçesine bağlı Kazancık, Şarkışla ilçe merkezine yaklaşık 18 km, Sivas il merkezine ise yaklaşık 109–110 km mesafede yer alır. Kırım Savaşı sonrasında ve 1860'lı yıllarda Sivas vilayetine yapılan Çeçen iskânı kayıtlarında adı geçen yerleşimlerden biridir.\n\nŞarkışla'daki diğer Çeçen köylerine yakın konumu sayesinde sosyal ve kültürel etkileşimini canlı tutan Kazancık, hem göç tarihi hem de yöresel kültür hafızası bakımından bölge araştırmalarında yer bulmaktadır. Zaman içinde büyükşehirlere verilen göçlere rağmen köyün tarihsel kimliği korunmaktadır.",
+      "Sivas'Ä±n ÅarkÄ±ÅŸla ilÃ§esine baÄŸlÄ± KazancÄ±k, ÅarkÄ±ÅŸla ilÃ§e merkezine yaklaÅŸÄ±k 18 km, Sivas il merkezine ise yaklaÅŸÄ±k 109â€“110 km mesafede yer alÄ±r. KÄ±rÄ±m SavaÅŸÄ± sonrasÄ±nda ve 1860'lÄ± yÄ±llarda Sivas vilayetine yapÄ±lan Ã‡eÃ§en iskÃ¢nÄ± kayÄ±tlarÄ±nda adÄ± geÃ§en yerleÅŸimlerden biridir.\n\nÅarkÄ±ÅŸla'daki diÄŸer Ã‡eÃ§en kÃ¶ylerine yakÄ±n konumu sayesinde sosyal ve kÃ¼ltÃ¼rel etkileÅŸimini canlÄ± tutan KazancÄ±k, hem gÃ¶Ã§ tarihi hem de yÃ¶resel kÃ¼ltÃ¼r hafÄ±zasÄ± bakÄ±mÄ±ndan bÃ¶lge araÅŸtÄ±rmalarÄ±nda yer bulmaktadÄ±r. Zaman iÃ§inde bÃ¼yÃ¼kÅŸehirlere verilen gÃ¶Ã§lere raÄŸmen kÃ¶yÃ¼n tarihsel kimliÄŸi korunmaktadÄ±r.",
     source:
-      "T.C. Şarkışla Kaymakamlığı; Sivas İl Kültür ve Turizm Müdürlüğü; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları').",
+      "T.C. ÅarkÄ±ÅŸla KaymakamlÄ±ÄŸÄ±; Sivas Ä°l KÃ¼ltÃ¼r ve Turizm MÃ¼dÃ¼rlÃ¼ÄŸÃ¼; JOMISS ('Ã‡eÃ§enlerin KÄ±rÄ±m SavaÅŸÄ± SonrasÄ± Sivas Vilayetine GÃ¶Ã§ ve Ä°skÃ¢nlarÄ±').",
   },
   {
-    name: "Demirköprü (Kızıldon)",
+    name: "DemirkÃ¶prÃ¼ (KÄ±zÄ±ldon)",
     province: "Sivas",
-    district: "Şarkışla",
+    district: "ÅarkÄ±ÅŸla",
     status: "confirmed",
     summary:
-      "Sivas'ın Şarkışla ilçesine bağlı Demirköprü, eski ve tarihî kaynaklarda geçen adıyla Kızıldon olarak bilinen yerleşimdir. 19. yüzyılın ikinci yarısındaki Kafkas göçleri kapsamında Sivas vilayeti ve Şarkışla çevresine iskân edilen Çeçen topluluklarının yerleşim noktaları arasında yer alır.\n\nKızılırmak havzasının su ve mera imkânlarından yararlanan köy, Şarkışla'daki diğer Çeçen yerleşimleriyle aynı göç dalgasının ve iskân politikasının ürünü olarak şekillenmiştir. Eski adı Kızıldon ile arşiv ve göç literatüründe sıkça anılan köklü yerleşimlerdendir.",
+      "Sivas'Ä±n ÅarkÄ±ÅŸla ilÃ§esine baÄŸlÄ± DemirkÃ¶prÃ¼, eski ve tarihÃ® kaynaklarda geÃ§en adÄ±yla KÄ±zÄ±ldon olarak bilinen yerleÅŸimdir. 19. yÃ¼zyÄ±lÄ±n ikinci yarÄ±sÄ±ndaki Kafkas gÃ¶Ã§leri kapsamÄ±nda Sivas vilayeti ve ÅarkÄ±ÅŸla Ã§evresine iskÃ¢n edilen Ã‡eÃ§en topluluklarÄ±nÄ±n yerleÅŸim noktalarÄ± arasÄ±nda yer alÄ±r.\n\nKÄ±zÄ±lÄ±rmak havzasÄ±nÄ±n su ve mera imkÃ¢nlarÄ±ndan yararlanan kÃ¶y, ÅarkÄ±ÅŸla'daki diÄŸer Ã‡eÃ§en yerleÅŸimleriyle aynÄ± gÃ¶Ã§ dalgasÄ±nÄ±n ve iskÃ¢n politikasÄ±nÄ±n Ã¼rÃ¼nÃ¼ olarak ÅŸekillenmiÅŸtir. Eski adÄ± KÄ±zÄ±ldon ile arÅŸiv ve gÃ¶Ã§ literatÃ¼rÃ¼nde sÄ±kÃ§a anÄ±lan kÃ¶klÃ¼ yerleÅŸimlerdendir.",
     source:
-      "T.C. Şarkışla Kaymakamlığı; JOMISS ('Çeçenlerin Kırım Savaşı Sonrası Sivas Vilayetine Göç ve İskânları'); Sivas İl Kültür ve Turizm Müdürlüğü.",
+      "T.C. ÅarkÄ±ÅŸla KaymakamlÄ±ÄŸÄ±; JOMISS ('Ã‡eÃ§enlerin KÄ±rÄ±m SavaÅŸÄ± SonrasÄ± Sivas Vilayetine GÃ¶Ã§ ve Ä°skÃ¢nlarÄ±'); Sivas Ä°l KÃ¼ltÃ¼r ve Turizm MÃ¼dÃ¼rlÃ¼ÄŸÃ¼.",
   },
   {
-    name: "Çınardere",
-    province: "Çanakkale",
+    name: "Ã‡Ä±nardere",
+    province: "Ã‡anakkale",
     district: "Biga",
     status: "confirmed",
     summary:
-      "Çanakkale'nin Biga ilçesine bağlı Çınardere, Çanakkale il merkezine 74 km ve Biga ilçe merkezine 19 km mesafede, Biga'nın ormanlık ve engebeli iç kesimlerinde yer alır. 1864 Büyük Kafkas Sürgünü ve 1877–1878 Osmanlı-Rus Savaşı sonrasında Güney Marmara'ya yönlendirilen Kuzey Kafkasya muhacirlerinin Biga çevresinde kurduğu ve iskân edildiği köyler arasındadır.\n\nKafkasya'nın ormanlık ve dağlık coğrafyasını andıran doğasıyla muhacir ailelerin benimsediği yerleşimde, Çeçen ve diğer Kafkas muhacir aileler tarım, hayvancılık ve ormancılıkla geçimlerini sağlamıştır. Çınardere, Marmara bölgesindeki Çeçen iskân izlerini taşıyan en önemli yerleşimlerden biridir.",
+      "Ã‡anakkale'nin Biga ilÃ§esine baÄŸlÄ± Ã‡Ä±nardere, Ã‡anakkale il merkezine 74 km ve Biga ilÃ§e merkezine 19 km mesafede, Biga'nÄ±n ormanlÄ±k ve engebeli iÃ§ kesimlerinde yer alÄ±r. 1864 BÃ¼yÃ¼k Kafkas SÃ¼rgÃ¼nÃ¼ ve 1877â€“1878 OsmanlÄ±-Rus SavaÅŸÄ± sonrasÄ±nda GÃ¼ney Marmara'ya yÃ¶nlendirilen Kuzey Kafkasya muhacirlerinin Biga Ã§evresinde kurduÄŸu ve iskÃ¢n edildiÄŸi kÃ¶yler arasÄ±ndadÄ±r.\n\nKafkasya'nÄ±n ormanlÄ±k ve daÄŸlÄ±k coÄŸrafyasÄ±nÄ± andÄ±ran doÄŸasÄ±yla muhacir ailelerin benimsediÄŸi yerleÅŸimde, Ã‡eÃ§en ve diÄŸer Kafkas muhacir aileler tarÄ±m, hayvancÄ±lÄ±k ve ormancÄ±lÄ±kla geÃ§imlerini saÄŸlamÄ±ÅŸtÄ±r. Ã‡Ä±nardere, Marmara bÃ¶lgesindeki Ã‡eÃ§en iskÃ¢n izlerini taÅŸÄ±yan en Ã¶nemli yerleÅŸimlerden biridir.",
     source:
-      "T.C. Biga Kaymakamlığı; Çınardere Köyü kuruluş kayıtları; yerel tarih yayınları.",
+      "T.C. Biga KaymakamlÄ±ÄŸÄ±; Ã‡Ä±nardere KÃ¶yÃ¼ kuruluÅŸ kayÄ±tlarÄ±; yerel tarih yayÄ±nlarÄ±.",
   },
 ];
  
 const CULTURE_ITEMS = [
   {
-    name: "Geleneksel Kıyafetler",
-    description: "Çeçen kültürünün geleneksel giyim mirası.",
-    image: "/gelenekselkıyafet.png",
+    name: "Geleneksel KÄ±yafetler",
+    description: "Ã‡eÃ§en kÃ¼ltÃ¼rÃ¼nÃ¼n geleneksel giyim mirasÄ±.",
+    image: "/gelenekselkÄ±yafet.png",
     summary:
-      "Çeçenlerin geleneksel kıyafetleri, tarih boyunca şekillenen maddi kültürün önemli parçalarından biridir. Günlük yaşamda, özel günlerde ve törenlerde kullanılan kıyafetler; yaşanılan coğrafyanın şartlarını, toplumsal yaşamı ve estetik anlayışı yansıtır.\n\nErkek kıyafetlerinde çerkeska, beşmet, papakha, gazırlar ve burka öne çıkan unsurlar arasındadır. Kadın kıyafetlerinde ise uzun elbiseler, zarif işlemeler, kemerler ve baş örtüleri dikkat çeker.\n\nGeleneksel kıyafetler yalnızca giyim ihtiyacını karşılamamış, aynı zamanda geçmişin yaşam biçimini ve el sanatlarını günümüze taşıyan kültürel değerler olmuştur. Günümüzde bu kıyafetler özellikle kültürel etkinliklerde, düğünlerde ve geleneksel gösterilerde yaşatılmaktadır.",
+      "Ã‡eÃ§enlerin geleneksel kÄ±yafetleri, tarih boyunca ÅŸekillenen maddi kÃ¼ltÃ¼rÃ¼n Ã¶nemli parÃ§alarÄ±ndan biridir. GÃ¼nlÃ¼k yaÅŸamda, Ã¶zel gÃ¼nlerde ve tÃ¶renlerde kullanÄ±lan kÄ±yafetler; yaÅŸanÄ±lan coÄŸrafyanÄ±n ÅŸartlarÄ±nÄ±, toplumsal yaÅŸamÄ± ve estetik anlayÄ±ÅŸÄ± yansÄ±tÄ±r.\n\nErkek kÄ±yafetlerinde Ã§erkeska, beÅŸmet, papakha, gazÄ±rlar ve burka Ã¶ne Ã§Ä±kan unsurlar arasÄ±ndadÄ±r. KadÄ±n kÄ±yafetlerinde ise uzun elbiseler, zarif iÅŸlemeler, kemerler ve baÅŸ Ã¶rtÃ¼leri dikkat Ã§eker.\n\nGeleneksel kÄ±yafetler yalnÄ±zca giyim ihtiyacÄ±nÄ± karÅŸÄ±lamamÄ±ÅŸ, aynÄ± zamanda geÃ§miÅŸin yaÅŸam biÃ§imini ve el sanatlarÄ±nÄ± gÃ¼nÃ¼mÃ¼ze taÅŸÄ±yan kÃ¼ltÃ¼rel deÄŸerler olmuÅŸtur. GÃ¼nÃ¼mÃ¼zde bu kÄ±yafetler Ã¶zellikle kÃ¼ltÃ¼rel etkinliklerde, dÃ¼ÄŸÃ¼nlerde ve geleneksel gÃ¶sterilerde yaÅŸatÄ±lmaktadÄ±r.",
     source:
-      "Cecenistan.com ('Çeçen geleneksel kıyafetleri ve papakha'); Kuzey Kafkasya giyim kültürü ve maddi kültür kayıtları; ilgili kültürel kaynaklar.",
+      "Cecenistan.com ('Ã‡eÃ§en geleneksel kÄ±yafetleri ve papakha'); Kuzey Kafkasya giyim kÃ¼ltÃ¼rÃ¼ ve maddi kÃ¼ltÃ¼r kayÄ±tlarÄ±; ilgili kÃ¼ltÃ¼rel kaynaklar.",
   },
   {
-    name: "Düğünler ve Danslar",
-    description: "Geleneksel düğünlerimiz ve danslarımız.",
-    image: "/düğünvedans.jpeg",
+    name: "DÃ¼ÄŸÃ¼nler ve Danslar",
+    description: "Geleneksel dÃ¼ÄŸÃ¼nlerimiz ve danslarÄ±mÄ±z.",
+    image: "/dÃ¼ÄŸÃ¼nvedans.jpeg",
     summary:
-      "Çeçen kültüründe düğünler, ailelerin ve toplumun bir araya geldiği önemli sosyal buluşmalardır. Geleneksel Çeçen düğünü ve şenlik geleneği lovzar (ve ceug ile birlikte) olarak anılır; düğünler ve şenlikler müzik, dans ve topluluk buluşmalarıyla şekillenir.\n\nÇeçen halk dansları, kültürel mirasımızın önemli unsurlarından biridir. Kadın ve erkek dansçıların kendilerine özgü hareketleri, duruşları ve dans adabı bulunur. Geleneksel danslarda zarafet, ölçülülük ve karşılıklı saygı ön plandadır.\n\nMüzik ve dans, geçmişten günümüze Çeçen toplumunun ortak hafızasını ve kültürel kimliğini yansıtmaya devam etmektedir. Düğünlerde ve kültürel etkinliklerde yaşatılan bu gelenekler, kuşaklar arasındaki kültürel bağın korunmasına katkı sağlamaktadır.",
+      "Ã‡eÃ§en kÃ¼ltÃ¼rÃ¼nde dÃ¼ÄŸÃ¼nler, ailelerin ve toplumun bir araya geldiÄŸi Ã¶nemli sosyal buluÅŸmalardÄ±r. Geleneksel Ã‡eÃ§en dÃ¼ÄŸÃ¼nÃ¼ ve ÅŸenlik geleneÄŸi lovzar (ve ceug ile birlikte) olarak anÄ±lÄ±r; dÃ¼ÄŸÃ¼nler ve ÅŸenlikler mÃ¼zik, dans ve topluluk buluÅŸmalarÄ±yla ÅŸekillenir.\n\nÃ‡eÃ§en halk danslarÄ±, kÃ¼ltÃ¼rel mirasÄ±mÄ±zÄ±n Ã¶nemli unsurlarÄ±ndan biridir. KadÄ±n ve erkek dansÃ§Ä±larÄ±n kendilerine Ã¶zgÃ¼ hareketleri, duruÅŸlarÄ± ve dans adabÄ± bulunur. Geleneksel danslarda zarafet, Ã¶lÃ§Ã¼lÃ¼lÃ¼k ve karÅŸÄ±lÄ±klÄ± saygÄ± Ã¶n plandadÄ±r.\n\nMÃ¼zik ve dans, geÃ§miÅŸten gÃ¼nÃ¼mÃ¼ze Ã‡eÃ§en toplumunun ortak hafÄ±zasÄ±nÄ± ve kÃ¼ltÃ¼rel kimliÄŸini yansÄ±tmaya devam etmektedir. DÃ¼ÄŸÃ¼nlerde ve kÃ¼ltÃ¼rel etkinliklerde yaÅŸatÄ±lan bu gelenekler, kuÅŸaklar arasÄ±ndaki kÃ¼ltÃ¼rel baÄŸÄ±n korunmasÄ±na katkÄ± saÄŸlamaktadÄ±r.",
     source:
-      "Kafkas-Çeçen Kültür Derneği etkinlik ve kültür kayıtları; GZT ('Çeçenlerin Tarihi, Kültürü ve Gelenekleri'); ilgili kültürel ve folklor kayıtları.",
+      "Kafkas-Ã‡eÃ§en KÃ¼ltÃ¼r DerneÄŸi etkinlik ve kÃ¼ltÃ¼r kayÄ±tlarÄ±; GZT ('Ã‡eÃ§enlerin Tarihi, KÃ¼ltÃ¼rÃ¼ ve Gelenekleri'); ilgili kÃ¼ltÃ¼rel ve folklor kayÄ±tlarÄ±.",
   },
   {
     name: "Tarihimiz",
-    description: "Geçmişimizden günümüze uzanan ortak hafızamız.",
+    description: "GeÃ§miÅŸimizden gÃ¼nÃ¼mÃ¼ze uzanan ortak hafÄ±zamÄ±z.",
     image: "/grozny.jpg",
     summary:
-      "Çeçenlerin tarihi, Kuzey Kafkasya'nın tarihî coğrafyası ve burada yüzyıllar boyunca şekillenen toplumsal yaşamla iç içedir. Kendilerini Nohçi olarak adlandıran Çeçenler, dilleri, gelenekleri ve kültürel değerleriyle Kafkasya'nın köklü halklarından biridir.\n\n18 ve 19. yüzyıllarda Rus İmparatorluğu'nun Kafkasya'daki genişlemesi, bölgede uzun süre devam eden savaşlara ve büyük toplumsal değişimlere neden olmuştur. Bu süreçte çok sayıda Çeçen, yurtlarını terk etmek zorunda kalmış; 1860'lı yıllardan itibaren Osmanlı topraklarına göç eden Çeçen toplulukları Anadolu'nun farklı bölgelerine yerleştirilmiştir.\n\nÇeçen tarihinin en acı olaylarından biri, 23 Şubat 1944 tarihinde Stalin yönetimi tarafından gerçekleştirilen sürgündür. Çeçen ve İnguş halkları toplu olarak Orta Asya ve Sibirya'ya gönderilmiş, çok sayıda insan sürgün koşullarında hayatını kaybetmiştir. 1956 yılında geri dönüşe izin verilmiş, 1957 yılında Çeçen-İnguş Özerk Cumhuriyeti yeniden kurulmuştur.\n\nYaşanan göçler, sürgünler ve savaşlar Çeçen toplumunun tarihini derinden etkilemiştir. Buna rağmen dil, aile bağları, gelenekler ve kültürel değerler kuşaktan kuşağa aktarılmaya devam etmiştir. ÇEÇEN DASKÜP olarak amacımız, bu ortak tarihi unutmamak, geçmişimizi doğru kaynaklarla belgelemek ve gelecek nesillere aktarmaktır.",
+      "Ã‡eÃ§enlerin tarihi, Kuzey Kafkasya'nÄ±n tarihÃ® coÄŸrafyasÄ± ve burada yÃ¼zyÄ±llar boyunca ÅŸekillenen toplumsal yaÅŸamla iÃ§ iÃ§edir. Kendilerini NohÃ§i olarak adlandÄ±ran Ã‡eÃ§enler, dilleri, gelenekleri ve kÃ¼ltÃ¼rel deÄŸerleriyle Kafkasya'nÄ±n kÃ¶klÃ¼ halklarÄ±ndan biridir.\n\n18 ve 19. yÃ¼zyÄ±llarda Rus Ä°mparatorluÄŸu'nun Kafkasya'daki geniÅŸlemesi, bÃ¶lgede uzun sÃ¼re devam eden savaÅŸlara ve bÃ¼yÃ¼k toplumsal deÄŸiÅŸimlere neden olmuÅŸtur. Bu sÃ¼reÃ§te Ã§ok sayÄ±da Ã‡eÃ§en, yurtlarÄ±nÄ± terk etmek zorunda kalmÄ±ÅŸ; 1860'lÄ± yÄ±llardan itibaren OsmanlÄ± topraklarÄ±na gÃ¶Ã§ eden Ã‡eÃ§en topluluklarÄ± Anadolu'nun farklÄ± bÃ¶lgelerine yerleÅŸtirilmiÅŸtir.\n\nÃ‡eÃ§en tarihinin en acÄ± olaylarÄ±ndan biri, 23 Åubat 1944 tarihinde Stalin yÃ¶netimi tarafÄ±ndan gerÃ§ekleÅŸtirilen sÃ¼rgÃ¼ndÃ¼r. Ã‡eÃ§en ve Ä°nguÅŸ halklarÄ± toplu olarak Orta Asya ve Sibirya'ya gÃ¶nderilmiÅŸ, Ã§ok sayÄ±da insan sÃ¼rgÃ¼n koÅŸullarÄ±nda hayatÄ±nÄ± kaybetmiÅŸtir. 1956 yÄ±lÄ±nda geri dÃ¶nÃ¼ÅŸe izin verilmiÅŸ, 1957 yÄ±lÄ±nda Ã‡eÃ§en-Ä°nguÅŸ Ã–zerk Cumhuriyeti yeniden kurulmuÅŸtur.\n\nYaÅŸanan gÃ¶Ã§ler, sÃ¼rgÃ¼nler ve savaÅŸlar Ã‡eÃ§en toplumunun tarihini derinden etkilemiÅŸtir. Buna raÄŸmen dil, aile baÄŸlarÄ±, gelenekler ve kÃ¼ltÃ¼rel deÄŸerler kuÅŸaktan kuÅŸaÄŸa aktarÄ±lmaya devam etmiÅŸtir. Ã‡EÃ‡EN DASKÃœP olarak amacÄ±mÄ±z, bu ortak tarihi unutmamak, geÃ§miÅŸimizi doÄŸru kaynaklarla belgelemek ve gelecek nesillere aktarmaktÄ±r.",
     source:
-      "Kuzey Kafkasya göç ve sürgün tarihi kayıtları; Çeçen-İnguş Özerk Cumhuriyeti tarih kayıtları; ilgili tarih ve araştırma kaynakları.",
+      "Kuzey Kafkasya gÃ¶Ã§ ve sÃ¼rgÃ¼n tarihi kayÄ±tlarÄ±; Ã‡eÃ§en-Ä°nguÅŸ Ã–zerk Cumhuriyeti tarih kayÄ±tlarÄ±; ilgili tarih ve araÅŸtÄ±rma kaynaklarÄ±.",
   },
   {
-    name: "Yemek Kültürümüz",
-    description: "Geleneksel mutfağımız ve yöresel lezzetlerimiz.",
-    image: "/gılnıs.jpg",
+    name: "Yemek KÃ¼ltÃ¼rÃ¼mÃ¼z",
+    description: "Geleneksel mutfaÄŸÄ±mÄ±z ve yÃ¶resel lezzetlerimiz.",
+    image: "/gÄ±lnÄ±s.jpg",
     summary:
-      "Çeçen mutfağı, Kuzey Kafkasya'nın coğrafi koşulları ve tarihî yaşam biçimi içinde şekillenmiş köklü bir yemek kültürüne sahiptir. Et, buğday ve mısır unu, süt ürünleri, sebzeler ve çeşitli doğal ürünler geleneksel mutfağın temel bileşenlerini oluşturur.\n\nJijig galnış (yörelere ve kaynaklara göre galnış, gılnış veya gırnış gibi biçimlerle de anılır), Çeçen mutfağının en bilinen yemeklerinden biridir. Et, hamur ve sarımsaklı sosla hazırlanan bu yemek, geleneksel sofraların önemli lezzetleri arasında yer alır. Mısır unundan yapılan siskal (sıskıl) ile çepalgaş gibi geleneksel hamur ve ekmek çeşitleri de mutfak kültürünün öne çıkan unsurlarındandır.\n\nÇeçen yemek kültürünün önemli özelliklerinden biri de misafire verilen değerdir. Sofra, yalnızca yemek yenilen bir yer değil; ailelerin, akrabaların ve misafirlerin bir araya geldiği, paylaşımın ve dayanışmanın yaşatıldığı bir buluşma alanıdır.\n\nGeçmişten günümüze aktarılan yemek tarifleri, hazırlanış biçimleri ve sofra gelenekleri Çeçen kültürel mirasının önemli parçalarıdır. Bu değerlerin korunması ve gelecek nesillere aktarılması, kültürel kimliğimizin yaşatılması açısından önem taşımaktadır.",
+      "Ã‡eÃ§en mutfaÄŸÄ±, Kuzey Kafkasya'nÄ±n coÄŸrafi koÅŸullarÄ± ve tarihÃ® yaÅŸam biÃ§imi iÃ§inde ÅŸekillenmiÅŸ kÃ¶klÃ¼ bir yemek kÃ¼ltÃ¼rÃ¼ne sahiptir. Et, buÄŸday ve mÄ±sÄ±r unu, sÃ¼t Ã¼rÃ¼nleri, sebzeler ve Ã§eÅŸitli doÄŸal Ã¼rÃ¼nler geleneksel mutfaÄŸÄ±n temel bileÅŸenlerini oluÅŸturur.\n\nJijig galnÄ±ÅŸ (yÃ¶relere ve kaynaklara gÃ¶re galnÄ±ÅŸ, gÄ±lnÄ±ÅŸ veya gÄ±rnÄ±ÅŸ gibi biÃ§imlerle de anÄ±lÄ±r), Ã‡eÃ§en mutfaÄŸÄ±nÄ±n en bilinen yemeklerinden biridir. Et, hamur ve sarÄ±msaklÄ± sosla hazÄ±rlanan bu yemek, geleneksel sofralarÄ±n Ã¶nemli lezzetleri arasÄ±nda yer alÄ±r. MÄ±sÄ±r unundan yapÄ±lan siskal (sÄ±skÄ±l) ile Ã§epalgaÅŸ gibi geleneksel hamur ve ekmek Ã§eÅŸitleri de mutfak kÃ¼ltÃ¼rÃ¼nÃ¼n Ã¶ne Ã§Ä±kan unsurlarÄ±ndandÄ±r.\n\nÃ‡eÃ§en yemek kÃ¼ltÃ¼rÃ¼nÃ¼n Ã¶nemli Ã¶zelliklerinden biri de misafire verilen deÄŸerdir. Sofra, yalnÄ±zca yemek yenilen bir yer deÄŸil; ailelerin, akrabalarÄ±n ve misafirlerin bir araya geldiÄŸi, paylaÅŸÄ±mÄ±n ve dayanÄ±ÅŸmanÄ±n yaÅŸatÄ±ldÄ±ÄŸÄ± bir buluÅŸma alanÄ±dÄ±r.\n\nGeÃ§miÅŸten gÃ¼nÃ¼mÃ¼ze aktarÄ±lan yemek tarifleri, hazÄ±rlanÄ±ÅŸ biÃ§imleri ve sofra gelenekleri Ã‡eÃ§en kÃ¼ltÃ¼rel mirasÄ±nÄ±n Ã¶nemli parÃ§alarÄ±dÄ±r. Bu deÄŸerlerin korunmasÄ± ve gelecek nesillere aktarÄ±lmasÄ±, kÃ¼ltÃ¼rel kimliÄŸimizin yaÅŸatÄ±lmasÄ± aÃ§Ä±sÄ±ndan Ã¶nem taÅŸÄ±maktadÄ±r.",
     source:
-      "Türkiye Turizm Ansiklopedisi ('Galnış / Gılnış' kayıtları); Çeçenistan ve Kafkas mutfak kültürü kayıtları; ilgili yerel ve kültürel kaynaklar.",
+      "TÃ¼rkiye Turizm Ansiklopedisi ('GalnÄ±ÅŸ / GÄ±lnÄ±ÅŸ' kayÄ±tlarÄ±); Ã‡eÃ§enistan ve Kafkas mutfak kÃ¼ltÃ¼rÃ¼ kayÄ±tlarÄ±; ilgili yerel ve kÃ¼ltÃ¼rel kaynaklar.",
   },
 ];
  
 const MENU_ITEMS = [
-  { icon: "🏠", name: "Akış" },
-  { icon: "👤", name: "Profilim" },
-  { icon: "👥", name: "Arkadaşlar" },
-  { icon: "📷", name: "Fotoğraflar" },
-  { icon: "💬", name: "Mesajlar" },
-  { icon: "🔔", name: "Bildirimler" },
-  { icon: "🏘️", name: "Köylerimiz" },
-  { icon: "ℹ️", name: "Hakkımızda" },
-  { icon: "❤️", name: "Kültürümüz" },
-  { icon: "🖼️", name: "Fotoğraf Galerisi" },
-  { icon: "📢", name: "Duyurular" },
-  { icon: "🤝", name: "Topluluğumuz" },
-  { icon: "📜", name: "Kurallar" },
+  { icon: "ğŸ ", name: "AkÄ±ÅŸ" },
+  { icon: "ğŸ‘¤", name: "Profilim" },
+  { icon: "ğŸ‘¥", name: "ArkadaÅŸlar" },
+  { icon: "ğŸ“·", name: "FotoÄŸraflar" },
+  { icon: "ğŸ’¬", name: "Mesajlar" },
+  { icon: "ğŸ””", name: "Bildirimler" },
+  { icon: "ğŸ˜ï¸", name: "KÃ¶ylerimiz" },
+  { icon: "â„¹ï¸", name: "HakkÄ±mÄ±zda" },
+  { icon: "â¤ï¸", name: "KÃ¼ltÃ¼rÃ¼mÃ¼z" },
+  { icon: "ğŸ–¼ï¸", name: "FotoÄŸraf Galerisi" },
+  { icon: "ğŸ“¢", name: "Duyurular" },
+  { icon: "ğŸ¤", name: "TopluluÄŸumuz" },
+  { icon: "ğŸ“œ", name: "Kurallar" },
 ];
 
 const SOCIAL_ROUTE_PAGES = {
-  akis: "Akış",
-  arkadaslar: "Arkadaşlar",
+  akis: "AkÄ±ÅŸ",
+  arkadaslar: "ArkadaÅŸlar",
   mesajlar: "Mesajlar",
   bildirimler: "Bildirimler",
+  "yonetici-paneli": "YÃ¶netici Paneli",
 };
+
+const RESERVED_ROOT_PATHS = new Set([
+  "akis",
+  "arkadaslar",
+  "mesajlar",
+  "bildirimler",
+  "ayarlar",
+  "yonetici-paneli",
+  "giris-yap",
+  "uye-ol",
+  "profilim",
+  "koylerimiz",
+  "kulturumuz",
+  "hakkimizda",
+  "iletisim",
+  "topluluk-kurallari",
+  "sosyalmedia",
+]);
 
 function getMenuRoutePath(menuName, currentUsername = "") {
   switch (menuName) {
-    case "Akış":
-      return "/sosyalmedia/akis";
+    case "AkÄ±ÅŸ":
+      return "/akis";
     case "Profilim":
       return currentUsername
-        ? `/sosyalmedia/${encodeURIComponent(currentUsername)}`
-        : "/sosyalmedia/profilim";
-    case "Arkadaşlar":
-      return "/sosyalmedia/arkadaslar";
+        ? `/${encodeURIComponent(currentUsername)}`
+        : "/profilim";
+    case "ArkadaÅŸlar":
+      return "/arkadaslar";
     case "Mesajlar":
-      return "/sosyalmedia/mesajlar";
+      return "/mesajlar";
     case "Bildirimler":
-      return "/sosyalmedia/bildirimler";
+      return "/bildirimler";
+    case "Ayarlar":
+      return "/ayarlar";
+    case "YÃ¶netici Paneli":
+      return "/yonetici-paneli";
     default:
       return null;
   }
@@ -338,12 +361,12 @@ const GO_FRIENDS_BTN_STYLE = {
 function toUrlSlug(text = "") {
   return text
     .toLowerCase()
-    .replaceAll("ı", "i")
-    .replaceAll("ğ", "g")
-    .replaceAll("ü", "u")
-    .replaceAll("ş", "s")
-    .replaceAll("ö", "o")
-    .replaceAll("ç", "c")
+    .replaceAll("Ä±", "i")
+    .replaceAll("ÄŸ", "g")
+    .replaceAll("Ã¼", "u")
+    .replaceAll("ÅŸ", "s")
+    .replaceAll("Ã¶", "o")
+    .replaceAll("Ã§", "c")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
@@ -499,7 +522,7 @@ export default function App() {
   const [settingsSaving, setSettingsSaving] = useState(false);
   const [defaultPostVisibility, setDefaultPostVisibility] = useState("public");
   const [reportTarget, setReportTarget] = useState("");
-  const [reportReason, setReportReason] = useState("Terör / Şiddet");
+  const [reportReason, setReportReason] = useState("TerÃ¶r / Åiddet");
   const [reportDescription, setReportDescription] = useState("");
   const [reportSending, setReportSending] = useState(false);
   const [reportFeedback, setReportFeedback] = useState("");
@@ -567,7 +590,7 @@ export default function App() {
   const [openComments, setOpenComments] = useState({});
   const [busyLikes, setBusyLikes] = useState({});
   const [busyComments, setBusyComments] = useState({});
-  const [activePage, setActivePage] = useState("Akış");
+  const [activePage, setActivePage] = useState("AkÄ±ÅŸ");
   const [activeVillageModal, setActiveVillageModal] = useState(null);
   const [activeCultureModal, setActiveCultureModal] = useState(null);
  
@@ -668,69 +691,129 @@ export default function App() {
       return "/iletisim";
     }
     if (normalized === "/topluluk-kurallari") {
-  setShowCommunityRules(true);
-  return "/topluluk-kurallari";
-}
+      setShowCommunityRules(true);
+      return "/topluluk-kurallari";
+    }
 
-if (normalized === "/sosyalmedia" || normalized === "/sosyalmedia/akis") {
-  setShowSocialMedia(true);
-  setProfileUsernameFromUrl("");
-  setViewedProfile(null);
-  setActivePage("Akış");
-  return "/sosyalmedia/akis";
-}
+    if (normalized === "/akis" || normalized === "/sosyalmedia" || normalized === "/sosyalmedia/akis") {
+      setShowSocialMedia(true);
+      setSettingsDrawerOpen(false);
+      setShowAuthModal(false);
+      setProfileUsernameFromUrl("");
+      setViewedProfile(null);
+      setActivePage("AkÄ±ÅŸ");
+      return "/akis";
+    }
 
-if (normalized === "/sosyalmedia/arkadaslar") {
-  setShowSocialMedia(true);
-  setProfileUsernameFromUrl("");
-  setViewedProfile(null);
-  setActivePage("Arkadaşlar");
-  return normalized;
-}
+    if (normalized === "/arkadaslar" || normalized === "/sosyalmedia/arkadaslar") {
+      setShowSocialMedia(true);
+      setSettingsDrawerOpen(false);
+      setShowAuthModal(false);
+      setProfileUsernameFromUrl("");
+      setViewedProfile(null);
+      setActivePage("ArkadaÅŸlar");
+      return "/arkadaslar";
+    }
 
-if (normalized === "/sosyalmedia/mesajlar") {
-  setShowSocialMedia(true);
-  setProfileUsernameFromUrl("");
-  setViewedProfile(null);
-  setActivePage("Mesajlar");
-  return normalized;
-}
+    if (normalized === "/mesajlar" || normalized === "/sosyalmedia/mesajlar") {
+      setShowSocialMedia(true);
+      setSettingsDrawerOpen(false);
+      setShowAuthModal(false);
+      setProfileUsernameFromUrl("");
+      setViewedProfile(null);
+      setActivePage("Mesajlar");
+      return "/mesajlar";
+    }
 
-if (normalized === "/sosyalmedia/bildirimler") {
-  setShowSocialMedia(true);
-  setProfileUsernameFromUrl("");
-  setViewedProfile(null);
-  setActivePage("Bildirimler");
-  return normalized;
-}
+    if (normalized === "/bildirimler" || normalized === "/sosyalmedia/bildirimler") {
+      setShowSocialMedia(true);
+      setSettingsDrawerOpen(false);
+      setShowAuthModal(false);
+      setProfileUsernameFromUrl("");
+      setViewedProfile(null);
+      setActivePage("Bildirimler");
+      return "/bildirimler";
+    }
 
-if (normalized === "/sosyalmedia/profilim") {
-  setShowSocialMedia(true);
-  setProfileUsernameFromUrl("");
-  setViewedProfile(null);
-  setActivePage("Profilim");
-  return normalized;
-}
+    if (normalized === "/ayarlar") {
+      setShowSocialMedia(true);
+      setShowAuthModal(false);
+      setProfileUsernameFromUrl("");
+      setViewedProfile(null);
+      setSettingsTab("Hesap");
+      setSettingsDrawerOpen(true);
+      return "/ayarlar";
+    }
 
-if (normalized.startsWith("/sosyalmedia/")) {
-  setShowSocialMedia(true);
-  const rawSegment = normalized.slice("/sosyalmedia/".length);
-  const decodedSegment = decodeURIComponent(rawSegment);
-  const lowerSegment = decodedSegment.toLowerCase();
+    if (normalized === "/yonetici-paneli") {
+      setShowSocialMedia(true);
+      setSettingsDrawerOpen(false);
+      setShowAuthModal(false);
+      setProfileUsernameFromUrl("");
+      setViewedProfile(null);
+      setActivePage("YÃ¶netici Paneli");
+      return "/yonetici-paneli";
+    }
 
-  if (SOCIAL_ROUTE_PAGES[lowerSegment]) {
-    setProfileUsernameFromUrl("");
-    setViewedProfile(null);
-    setActivePage(SOCIAL_ROUTE_PAGES[lowerSegment]);
-    return `/sosyalmedia/${lowerSegment}`;
+    if (normalized === "/giris-yap") {
+      setShowSocialMedia(true);
+      setSettingsDrawerOpen(false);
+      setMode("login");
+      setMessage("");
+      setShowAuthModal(true);
+      return "/giris-yap";
+    }
+
+    if (normalized === "/uye-ol") {
+      setShowSocialMedia(true);
+      setSettingsDrawerOpen(false);
+      setMode("register");
+      setMessage("");
+      setShowAuthModal(true);
+      return "/uye-ol";
+    }
+
+    if (normalized === "/profilim" || normalized === "/sosyalmedia/profilim") {
+      setShowSocialMedia(true);
+      setSettingsDrawerOpen(false);
+      setShowAuthModal(false);
+      setProfileUsernameFromUrl("");
+      setViewedProfile(null);
+      setActivePage("Profilim");
+      return "/profilim";
+    }
+
+    if (normalized.startsWith("/sosyalmedia/")) {
+      setShowSocialMedia(true);
+      const rawSegment = normalized.slice("/sosyalmedia/".length);
+      const decodedSegment = decodeURIComponent(rawSegment);
+      const lowerSegment = decodedSegment.toLowerCase();
+
+      if (SOCIAL_ROUTE_PAGES[lowerSegment]) {
+        setProfileUsernameFromUrl("");
+        setViewedProfile(null);
+        setActivePage(SOCIAL_ROUTE_PAGES[lowerSegment]);
+        return `/${lowerSegment}`;
+      }
+
+      setProfileUsernameFromUrl(decodedSegment);
+      return `/${encodeURIComponent(decodedSegment)}`;
+    }
+
+    if (normalized !== "/" && !normalized.slice(1).includes("/")) {
+      const decodedSegment = decodeURIComponent(normalized.slice(1));
+      const lowerSegment = decodedSegment.toLowerCase();
+      if (!RESERVED_ROOT_PATHS.has(lowerSegment)) {
+        setShowSocialMedia(true);
+        setSettingsDrawerOpen(false);
+        setShowAuthModal(false);
+        setProfileUsernameFromUrl(decodedSegment);
+        return normalized;
+      }
+    }
+
+    return "/";
   }
-
-  setProfileUsernameFromUrl(decodedSegment);
-  return normalized;
-}
-
-return "/";
-}
   function navigateToPath(path) {
     const normalized = path.replace(/\/+$/, "") || "/";
     if (window.location.pathname !== normalized) {
@@ -764,8 +847,8 @@ useEffect(() => {
   const normalized = window.location.pathname.replace(/\/+$/, "") || "/";
   const currentUsername = getUsername();
 
-  if (normalized === "/sosyalmedia/profilim" && currentUsername) {
-    const ownPath = `/sosyalmedia/${encodeURIComponent(currentUsername)}`;
+  if ((normalized === "/profilim" || normalized === "/sosyalmedia/profilim") && currentUsername) {
+    const ownPath = `/${encodeURIComponent(currentUsername)}`;
     if (window.location.pathname !== ownPath) {
       window.history.replaceState({}, "", ownPath);
     }
@@ -788,14 +871,14 @@ useEffect(() => {
     if (cancelled) return;
 
     if (error) {
-      console.error("URL profil yükleme hatası:", error);
+      console.error("URL profil yÃ¼kleme hatasÄ±:", error);
       return;
     }
 
     if (data?.id) {
       await openUserProfile(data.id);
     } else {
-      setMessage("Bu kullanıcı profili bulunamadı.");
+      setMessage("Bu kullanÄ±cÄ± profili bulunamadÄ±.");
     }
   };
 
@@ -808,21 +891,21 @@ useEffect(() => {
  
   useEffect(() => {
     const normalized = window.location.pathname.replace(/\/+$/, "") || "/";
-    let title = "ÇEÇEN DASKÜP – Çeçen Köyleri, Kültürü ve Dayanışma";
+    let title = "Ã‡EÃ‡EN DASKÃœP â€“ Ã‡eÃ§en KÃ¶yleri, KÃ¼ltÃ¼rÃ¼ ve DayanÄ±ÅŸma";
     if (activeVillageModal) {
-      title = `${activeVillageModal.name} Köyü | Köylerimiz | ÇEÇEN DASKÜP`;
+      title = `${activeVillageModal.name} KÃ¶yÃ¼ | KÃ¶ylerimiz | Ã‡EÃ‡EN DASKÃœP`;
     } else if (activeCultureModal) {
-      title = `${activeCultureModal.name} | Kültürümüz | ÇEÇEN DASKÜP`;
+      title = `${activeCultureModal.name} | KÃ¼ltÃ¼rÃ¼mÃ¼z | Ã‡EÃ‡EN DASKÃœP`;
     } else if (showVillages || normalized === "/koylerimiz") {
-      title = "Köylerimiz | ÇEÇEN DASKÜP";
+      title = "KÃ¶ylerimiz | Ã‡EÃ‡EN DASKÃœP";
     } else if (showCulture || normalized === "/kulturumuz") {
-      title = "Kültürümüz | ÇEÇEN DASKÜP";
+      title = "KÃ¼ltÃ¼rÃ¼mÃ¼z | Ã‡EÃ‡EN DASKÃœP";
     } else if (showAbout || normalized === "/hakkimizda") {
-      title = "Hakkımızda | ÇEÇEN DASKÜP";
+      title = "HakkÄ±mÄ±zda | Ã‡EÃ‡EN DASKÃœP";
     } else if (showContact || normalized === "/iletisim") {
-      title = "İletişim | ÇEÇEN DASKÜP";
+      title = "Ä°letiÅŸim | Ã‡EÃ‡EN DASKÃœP";
     } else if (showCommunityRules || normalized === "/topluluk-kurallari") {
-      title = "Topluluk Kuralları | ÇEÇEN DASKÜP";
+      title = "Topluluk KurallarÄ± | Ã‡EÃ‡EN DASKÃœP";
     }
     document.title = title;
  
@@ -857,103 +940,103 @@ useEffect(() => {
         lineHeight: "1.6",
       }}
     >
-      <strong>Bilgilendirme:</strong> Bu listedeki bazı yerleşimlerde günümüzde
-      de Çeçen ailelerin yaşadığı bildirilirken, bazıları yalnızca geçmişteki
-      iskân ve göç kayıtlarında yer alan tarihî yerleşimlerdir; bazı kayıtlarda
-      ise kaynaklar arası ad veya nüfus farklılıkları not düşülmüştür. Her
-      kayıtta güncel yaşam ve iskân durumuna dair bilgi belirtilmiştir.
+      <strong>Bilgilendirme:</strong> Bu listedeki bazÄ± yerleÅŸimlerde gÃ¼nÃ¼mÃ¼zde
+      de Ã‡eÃ§en ailelerin yaÅŸadÄ±ÄŸÄ± bildirilirken, bazÄ±larÄ± yalnÄ±zca geÃ§miÅŸteki
+      iskÃ¢n ve gÃ¶Ã§ kayÄ±tlarÄ±nda yer alan tarihÃ® yerleÅŸimlerdir; bazÄ± kayÄ±tlarda
+      ise kaynaklar arasÄ± ad veya nÃ¼fus farklÄ±lÄ±klarÄ± not dÃ¼ÅŸÃ¼lmÃ¼ÅŸtÃ¼r. Her
+      kayÄ±tta gÃ¼ncel yaÅŸam ve iskÃ¢n durumuna dair bilgi belirtilmiÅŸtir.
     </div>
   );
  
   const hakkimizdaIcerigi = (
   <div className="about-content">
-    <h1>ÇEÇEN DASKÜP</h1>
-    <p>Çeçen kültürünü merkezine alan, herkese açık topluluk platformu.</p>
+    <h1>Ã‡EÃ‡EN DASKÃœP</h1>
+    <p>Ã‡eÃ§en kÃ¼ltÃ¼rÃ¼nÃ¼ merkezine alan, herkese aÃ§Ä±k topluluk platformu.</p>
     
     <h2>Biz kimiz?</h2>
     <p>
-      ÇEÇEN DASKÜP, Çeçen halkının tarihini, kültürünü, geleneklerini ve
-      toplumsal hafızasını merkezine alan, herkese açık kültürel bir topluluk
+      Ã‡EÃ‡EN DASKÃœP, Ã‡eÃ§en halkÄ±nÄ±n tarihini, kÃ¼ltÃ¼rÃ¼nÃ¼, geleneklerini ve
+      toplumsal hafÄ±zasÄ±nÄ± merkezine alan, herkese aÃ§Ä±k kÃ¼ltÃ¼rel bir topluluk
       platformudur.
     </p>
     <p>
-      Platformumuz, Çeçen kültürünü yaşatmak, ortak geçmişimizi korumak ve
-      gelecek nesillere aktarmak amacıyla oluşturulmuştur. Bununla birlikte
-      aynı coğrafyayı paylaşan farklı halklardan, kültürlerden ve topluluklardan
-      insanları ortak bir buluşma, tanışma ve dayanışma zemininde bir araya
-      getirmeyi amaçlamaktadır.
+      Platformumuz, Ã‡eÃ§en kÃ¼ltÃ¼rÃ¼nÃ¼ yaÅŸatmak, ortak geÃ§miÅŸimizi korumak ve
+      gelecek nesillere aktarmak amacÄ±yla oluÅŸturulmuÅŸtur. Bununla birlikte
+      aynÄ± coÄŸrafyayÄ± paylaÅŸan farklÄ± halklardan, kÃ¼ltÃ¼rlerden ve topluluklardan
+      insanlarÄ± ortak bir buluÅŸma, tanÄ±ÅŸma ve dayanÄ±ÅŸma zemininde bir araya
+      getirmeyi amaÃ§lamaktadÄ±r.
     </p>
     <p>
-      Bizi bir araya getiren yalnızca ortak bir geçmiş değil; aynı zamanda
-      dilimiz, geleneklerimiz, aile bağlarımız, komşuluk kültürümüz ve gelecek
-      nesillere bırakmak istediğimiz ortak mirastır.
-    </p>
-
-    <h2>Tarihimiz, köklerimiz ve ortak coğrafyamız</h2>
-    <p>
-      Kökenleri Kuzey Kafkasya'ya dayanan Çeçen halkı, tarih boyunca zorlu
-      mücadelelerden ve büyük göçlerden geçmiştir. Özellikle 19. yüzyılda
-      yaşanan savaşlar ve siyasi gelişmeler sonucunda çok sayıda Çeçen,
-      yurdunu terk ederek Osmanlı topraklarına göç etmek zorunda kalmıştır.
-    </p>
-    <p>
-      Anadolu'nun farklı bölgelerine yerleşen Çeçen aileler, yeni yaşam
-      alanlarında zamanla köyler kurmuş; Türkler ve aynı coğrafyada yaşayan
-      diğer halklarla komşuluk, hısımlık ve dayanışma bağları geliştirmiş,
-      kültürel değerlerini kuşaktan kuşağa aktarmıştır.
-    </p>
-    <p>
-      Bugün Türkiye'nin farklı şehirlerinde yaşayan Çeçen toplulukları ve
-      onlarla aynı yaşam alanlarını, hatıraları ve kültürel değerleri paylaşan
-      diğer topluluklar, bu ortak yaşam kültürünün bir parçasıdır.
+      Bizi bir araya getiren yalnÄ±zca ortak bir geÃ§miÅŸ deÄŸil; aynÄ± zamanda
+      dilimiz, geleneklerimiz, aile baÄŸlarÄ±mÄ±z, komÅŸuluk kÃ¼ltÃ¼rÃ¼mÃ¼z ve gelecek
+      nesillere bÄ±rakmak istediÄŸimiz ortak mirastÄ±r.
     </p>
 
-    <h2>Amacımız</h2>
+    <h2>Tarihimiz, kÃ¶klerimiz ve ortak coÄŸrafyamÄ±z</h2>
     <p>
-      ÇEÇEN DASKÜP olarak amacımız, geçmişimizle geleceğimiz arasında güçlü
-      bir bağ kurarken kültürel paylaşımı, toplumsal dayanışmayı ve karşılıklı
-      anlayışı geliştiren kapsayıcı bir buluşma alanı oluşturmaktır:
+      KÃ¶kenleri Kuzey Kafkasya'ya dayanan Ã‡eÃ§en halkÄ±, tarih boyunca zorlu
+      mÃ¼cadelelerden ve bÃ¼yÃ¼k gÃ¶Ã§lerden geÃ§miÅŸtir. Ã–zellikle 19. yÃ¼zyÄ±lda
+      yaÅŸanan savaÅŸlar ve siyasi geliÅŸmeler sonucunda Ã§ok sayÄ±da Ã‡eÃ§en,
+      yurdunu terk ederek OsmanlÄ± topraklarÄ±na gÃ¶Ã§ etmek zorunda kalmÄ±ÅŸtÄ±r.
+    </p>
+    <p>
+      Anadolu'nun farklÄ± bÃ¶lgelerine yerleÅŸen Ã‡eÃ§en aileler, yeni yaÅŸam
+      alanlarÄ±nda zamanla kÃ¶yler kurmuÅŸ; TÃ¼rkler ve aynÄ± coÄŸrafyada yaÅŸayan
+      diÄŸer halklarla komÅŸuluk, hÄ±sÄ±mlÄ±k ve dayanÄ±ÅŸma baÄŸlarÄ± geliÅŸtirmiÅŸ,
+      kÃ¼ltÃ¼rel deÄŸerlerini kuÅŸaktan kuÅŸaÄŸa aktarmÄ±ÅŸtÄ±r.
+    </p>
+    <p>
+      BugÃ¼n TÃ¼rkiye'nin farklÄ± ÅŸehirlerinde yaÅŸayan Ã‡eÃ§en topluluklarÄ± ve
+      onlarla aynÄ± yaÅŸam alanlarÄ±nÄ±, hatÄ±ralarÄ± ve kÃ¼ltÃ¼rel deÄŸerleri paylaÅŸan
+      diÄŸer topluluklar, bu ortak yaÅŸam kÃ¼ltÃ¼rÃ¼nÃ¼n bir parÃ§asÄ±dÄ±r.
+    </p>
+
+    <h2>AmacÄ±mÄ±z</h2>
+    <p>
+      Ã‡EÃ‡EN DASKÃœP olarak amacÄ±mÄ±z, geÃ§miÅŸimizle geleceÄŸimiz arasÄ±nda gÃ¼Ã§lÃ¼
+      bir baÄŸ kurarken kÃ¼ltÃ¼rel paylaÅŸÄ±mÄ±, toplumsal dayanÄ±ÅŸmayÄ± ve karÅŸÄ±lÄ±klÄ±
+      anlayÄ±ÅŸÄ± geliÅŸtiren kapsayÄ±cÄ± bir buluÅŸma alanÄ± oluÅŸturmaktÄ±r:
     </p>
     <ul>
-      <li>Çeçen tarihini, kültürünü ve ortak coğrafyamızdaki komşuluk mirasını tanıtmak.</li>
-      <li>Türkiye'deki Çeçen köylerini tanımak ve tanıtmak.</li>
-      <li>Köylerimizin tarihlerini, fotoğraflarını ve hatıralarını gelecek nesillere aktarmak.</li>
-      <li>Farklı şehirlerde yaşayan Çeçenler arasındaki iletişimi güçlendirmek.</li>
-      <li>Diğer halklardan ve kültürlerden insanlarla tanışma, iletişim ve kültürel paylaşım ortamı oluşturmak.</li>
-      <li>Kültürel değerlerimizi, geleneklerimizi ve dilimizi saygı çerçevesinde yaşatmak.</li>
-      <li>Genç nesillerin hem kendi köklerini tanımasına hem de farklı kültürleri anlamasına katkı sağlamak.</li>
-      <li>Toplumsal dayanışmayı, kardeşliği, karşılıklı saygıyı ve birlik ruhunu geliştirmek.</li>
+      <li>Ã‡eÃ§en tarihini, kÃ¼ltÃ¼rÃ¼nÃ¼ ve ortak coÄŸrafyamÄ±zdaki komÅŸuluk mirasÄ±nÄ± tanÄ±tmak.</li>
+      <li>TÃ¼rkiye'deki Ã‡eÃ§en kÃ¶ylerini tanÄ±mak ve tanÄ±tmak.</li>
+      <li>KÃ¶ylerimizin tarihlerini, fotoÄŸraflarÄ±nÄ± ve hatÄ±ralarÄ±nÄ± gelecek nesillere aktarmak.</li>
+      <li>FarklÄ± ÅŸehirlerde yaÅŸayan Ã‡eÃ§enler arasÄ±ndaki iletiÅŸimi gÃ¼Ã§lendirmek.</li>
+      <li>DiÄŸer halklardan ve kÃ¼ltÃ¼rlerden insanlarla tanÄ±ÅŸma, iletiÅŸim ve kÃ¼ltÃ¼rel paylaÅŸÄ±m ortamÄ± oluÅŸturmak.</li>
+      <li>KÃ¼ltÃ¼rel deÄŸerlerimizi, geleneklerimizi ve dilimizi saygÄ± Ã§erÃ§evesinde yaÅŸatmak.</li>
+      <li>GenÃ§ nesillerin hem kendi kÃ¶klerini tanÄ±masÄ±na hem de farklÄ± kÃ¼ltÃ¼rleri anlamasÄ±na katkÄ± saÄŸlamak.</li>
+      <li>Toplumsal dayanÄ±ÅŸmayÄ±, kardeÅŸliÄŸi, karÅŸÄ±lÄ±klÄ± saygÄ±yÄ± ve birlik ruhunu geliÅŸtirmek.</li>
     </ul>
 
-    <h2>Geleceğe bakışımız</h2>
+    <h2>GeleceÄŸe bakÄ±ÅŸÄ±mÄ±z</h2>
     <p>
-      Geçmişimizi unutmadan, kimliğimizi koruyarak ve dostluklarımızı büyüterek
-      geleceğe yürümek istiyoruz. Büyüklerimizin hatıralarını, köylerimizin
-      hikâyelerini ve ortak kültürel mirasımızı yalnızca bugün için değil,
-      bizden sonraki nesiller için de korumayı önemsiyoruz.
+      GeÃ§miÅŸimizi unutmadan, kimliÄŸimizi koruyarak ve dostluklarÄ±mÄ±zÄ± bÃ¼yÃ¼terek
+      geleceÄŸe yÃ¼rÃ¼mek istiyoruz. BÃ¼yÃ¼klerimizin hatÄ±ralarÄ±nÄ±, kÃ¶ylerimizin
+      hikÃ¢yelerini ve ortak kÃ¼ltÃ¼rel mirasÄ±mÄ±zÄ± yalnÄ±zca bugÃ¼n iÃ§in deÄŸil,
+      bizden sonraki nesiller iÃ§in de korumayÄ± Ã¶nemsiyoruz.
     </p>
     <p>
-      ÇEÇEN DASKÜP olarak Çeçen kültürünü yaşatırken farklı kültürlerin de
-      birbirini tanıdığı, insanların ortak değerler etrafında buluştuğu ve
-      dostluk bağlarının güçlendiği bir topluluk oluşturmayı hedefliyoruz.
+      Ã‡EÃ‡EN DASKÃœP olarak Ã‡eÃ§en kÃ¼ltÃ¼rÃ¼nÃ¼ yaÅŸatÄ±rken farklÄ± kÃ¼ltÃ¼rlerin de
+      birbirini tanÄ±dÄ±ÄŸÄ±, insanlarÄ±n ortak deÄŸerler etrafÄ±nda buluÅŸtuÄŸu ve
+      dostluk baÄŸlarÄ±nÄ±n gÃ¼Ã§lendiÄŸi bir topluluk oluÅŸturmayÄ± hedefliyoruz.
     </p>
     <p>
-      Çünkü biliyoruz ki bir toplumu yaşatan yalnızca geçmişi değil;
-      köklerinden aldığı değerleri saygı, dayanışma ve ortak gelecekle
-      geleceğe taşıyabilmesidir.
+      Ã‡Ã¼nkÃ¼ biliyoruz ki bir toplumu yaÅŸatan yalnÄ±zca geÃ§miÅŸi deÄŸil;
+      kÃ¶klerinden aldÄ±ÄŸÄ± deÄŸerleri saygÄ±, dayanÄ±ÅŸma ve ortak gelecekle
+      geleceÄŸe taÅŸÄ±yabilmesidir.
     </p>
 
-    <h3>ÇEÇEN DASKÜP</h3>
+    <h3>Ã‡EÃ‡EN DASKÃœP</h3>
   </div>
 );
  
   const kulturumuzIcerigi = (
     <div className="about-content">
-      <h1>ÇEÇEN KÜLTÜRÜ</h1>
-      <h3>Geçmişten Geleceğe Taşınan Bir Miras</h3>
+      <h1>Ã‡EÃ‡EN KÃœLTÃœRÃœ</h1>
+      <h3>GeÃ§miÅŸten GeleceÄŸe TaÅŸÄ±nan Bir Miras</h3>
       <p>
-        Kültürümüzü tanıyın, geleneklerimizi ve ortak
-        değerlerimizi birlikte yaşatalım.
+        KÃ¼ltÃ¼rÃ¼mÃ¼zÃ¼ tanÄ±yÄ±n, geleneklerimizi ve ortak
+        deÄŸerlerimizi birlikte yaÅŸatalÄ±m.
       </p>
       <div className="koyler-grid">
         {CULTURE_ITEMS.map((culture, index) => (
@@ -975,12 +1058,12 @@ useEffect(() => {
                   }}
                 />
               ) : (
-                "📷"
+                "ğŸ“·"
               )}
             </div>
             <h3>{culture.name}</h3>
             <p>{culture.description}</p>
-            <span>Keşfet →</span>
+            <span>KeÅŸfet â†’</span>
           </div>
         ))}
       </div>
@@ -989,17 +1072,17 @@ useEffect(() => {
  
   const iletisimIcerigi = (
     <div className="about-content">
-      <h1>BİZİMLE İLETİŞİME GEÇİN</h1>
-      <h3>ÇEÇEN DASKÜP.</h3>
+      <h1>BÄ°ZÄ°MLE Ä°LETÄ°ÅÄ°ME GEÃ‡Ä°N</h1>
+      <h3>Ã‡EÃ‡EN DASKÃœP.</h3>
       <p>
-        ÇEÇEN DASKÜP ile ilgili görüş, öneri, soru ve taleplerinizi
+        Ã‡EÃ‡EN DASKÃœP ile ilgili gÃ¶rÃ¼ÅŸ, Ã¶neri, soru ve taleplerinizi
         bize iletebilirsiniz.
       </p>
       <p>
-        Köylerimiz, kültürümüz ve dijital platformumuz hakkındaki
-        düşünceleriniz bizim için değerlidir.
+        KÃ¶ylerimiz, kÃ¼ltÃ¼rÃ¼mÃ¼z ve dijital platformumuz hakkÄ±ndaki
+        dÃ¼ÅŸÃ¼nceleriniz bizim iÃ§in deÄŸerlidir.
       </p>
-      <h2>İletişim Bilgilerimiz</h2>
+      <h2>Ä°letiÅŸim Bilgilerimiz</h2>
       <p>
         <strong>E-posta:</strong>{" "}
         <a href="mailto:cecendaskup@gmail.com">
@@ -1007,8 +1090,8 @@ useEffect(() => {
         </a>
       </p>
       <p>
-        Mesajlarınızı bekliyoruz. İlginiz ve katkılarınız için
-        teşekkür ederiz.
+        MesajlarÄ±nÄ±zÄ± bekliyoruz. Ä°lginiz ve katkÄ±larÄ±nÄ±z iÃ§in
+        teÅŸekkÃ¼r ederiz.
       </p>
     </div>
   );
@@ -1033,13 +1116,13 @@ useEffect(() => {
 
   setShowSocialMedia(true);
 
-  // Kendi profilini açıyorsa
+  // Kendi profilini aÃ§Ä±yorsa
   if (profileId === user?.id) {
     setViewedProfile(null);
     setViewedProfileFriendCount(null);
     setProfileUsernameFromUrl("");
 
-    const ownProfilePath = `/sosyalmedia/${encodeURIComponent(getUsername())}`;
+    const ownProfilePath = `/${encodeURIComponent(getUsername())}`;
 
     if (getUsername() && window.location.pathname !== ownProfilePath) {
       window.history.pushState({}, "", ownProfilePath);
@@ -1049,7 +1132,7 @@ useEffect(() => {
     return;
   }
 
-  // Başka bir üyenin profilini açıyorsa
+  // BaÅŸka bir Ã¼yenin profilini aÃ§Ä±yorsa
   setViewedProfileLoading(true);
   setViewedProfileFriendCount(null);
 
@@ -1063,14 +1146,14 @@ useEffect(() => {
     if (error) throw error;
 
     if (!data) {
-      setMessage("Kullanıcı profili bulunamadı.");
+      setMessage("KullanÄ±cÄ± profili bulunamadÄ±.");
       return;
     }
 
     setViewedProfile(data);
 
     if (data.username) {
-      const profilePath = `/sosyalmedia/${encodeURIComponent(data.username)}`;
+      const profilePath = `/${encodeURIComponent(data.username)}`;
 
       if (window.location.pathname !== profilePath) {
         window.history.pushState({}, "", profilePath);
@@ -1085,16 +1168,16 @@ useEffect(() => {
     );
 
     if (countError) {
-      console.error("Profil arkadaş sayısı alınamadı:", countError);
+      console.error("Profil arkadaÅŸ sayÄ±sÄ± alÄ±namadÄ±:", countError);
       setViewedProfileFriendCount(null);
     } else {
       setViewedProfileFriendCount(Number(friendCount) || 0);
     }
 
-    setActivePage("ÜyeProfili");
+    setActivePage("ÃœyeProfili");
   } catch (error) {
-    console.error("Profil açılamadı:", error);
-    setMessage("Profil açılırken bir hata oluştu.");
+    console.error("Profil aÃ§Ä±lamadÄ±:", error);
+    setMessage("Profil aÃ§Ä±lÄ±rken bir hata oluÅŸtu.");
   } finally {
     setViewedProfileLoading(false);
   }
@@ -1138,11 +1221,11 @@ useEffect(() => {
       }
  
       setAdminFeedback(
-        "Hedef alandan doğrudan bir üye profili eşleştirilemedi. @kullaniciadı veya gönderi bağlantısını kontrol edin."
+        "Hedef alandan doÄŸrudan bir Ã¼ye profili eÅŸleÅŸtirilemedi. @kullaniciadÄ± veya gÃ¶nderi baÄŸlantÄ±sÄ±nÄ± kontrol edin."
       );
     } catch (err) {
-      console.error("Şikâyet edilen üye profili açılamadı:", err);
-      setAdminFeedback("Üye profili açılırken hata oluştu: " + err.message);
+      console.error("ÅikÃ¢yet edilen Ã¼ye profili aÃ§Ä±lamadÄ±:", err);
+      setAdminFeedback("Ãœye profili aÃ§Ä±lÄ±rken hata oluÅŸtu: " + err.message);
     }
   };
  
@@ -1183,9 +1266,9 @@ useEffect(() => {
         setSelectedAdminReport(updatedSel);
       }
     } catch (err) {
-      console.error("Yönetici şikâyet listesi yüklenemedi:", err);
+      console.error("YÃ¶netici ÅŸikÃ¢yet listesi yÃ¼klenemedi:", err);
       setAdminReportsError(
-        "Şikâyetler yüklenemedi. Supabase'de reports tablosu için yönetici SELECT RLS iznini kontrol edin: " +
+        "ÅikÃ¢yetler yÃ¼klenemedi. Supabase'de reports tablosu iÃ§in yÃ¶netici SELECT RLS iznini kontrol edin: " +
           err.message
       );
     } finally {
@@ -1198,11 +1281,11 @@ useEffect(() => {
 
     const currentReport = adminReports.find((item) => item.id === reportId);
     if (currentReport && ["accepted", "rejected"].includes(currentReport.status)) {
-      setAdminFeedback("Bu şikâyet sonuçlandırılmış. Verilen karar sonradan değiştirilemez.");
+      setAdminFeedback("Bu ÅŸikÃ¢yet sonuÃ§landÄ±rÄ±lmÄ±ÅŸ. Verilen karar sonradan deÄŸiÅŸtirilemez.");
       return;
     }
     if (!["reviewing", "rejected"].includes(nextStatus)) {
-      setAdminFeedback("Geçersiz şikâyet durumu.");
+      setAdminFeedback("GeÃ§ersiz ÅŸikÃ¢yet durumu.");
       return;
     }
 
@@ -1242,11 +1325,11 @@ useEffect(() => {
         );
       }
  
-      setAdminFeedback(`Şikâyet durumu "${nextStatus}" olarak güncellendi.`);
+      setAdminFeedback(`ÅikÃ¢yet durumu "${nextStatus}" olarak gÃ¼ncellendi.`);
     } catch (err) {
-      console.error("Şikâyet durumu güncellenemedi:", err);
+      console.error("ÅikÃ¢yet durumu gÃ¼ncellenemedi:", err);
       setAdminFeedback(
-        "Durum güncellenemedi. Supabase'de reports tablosu için UPDATE RLS iznini kontrol edin: " +
+        "Durum gÃ¼ncellenemedi. Supabase'de reports tablosu iÃ§in UPDATE RLS iznini kontrol edin: " +
           err.message
       );
     } finally {
@@ -1257,7 +1340,7 @@ useEffect(() => {
   const openSanctionDialog = (reportItem) => {
     if (!reportItem || !isAdmin) return;
     if (["accepted", "rejected"].includes(reportItem.status)) {
-      setAdminFeedback("Bu şikâyet sonuçlandırılmış. Aynı şikâyet üzerinde yeniden işlem yapılamaz.");
+      setAdminFeedback("Bu ÅŸikÃ¢yet sonuÃ§landÄ±rÄ±lmÄ±ÅŸ. AynÄ± ÅŸikÃ¢yet Ã¼zerinde yeniden iÅŸlem yapÄ±lamaz.");
       return;
     }
     setSanctionModalReport(reportItem);
@@ -1267,7 +1350,7 @@ useEffect(() => {
   };
  
   const resolveReportedMember = async (reportItem) => {
-    if (!reportItem?.target) throw new Error("Şikâyet hedefi boş.");
+    if (!reportItem?.target) throw new Error("ÅikÃ¢yet hedefi boÅŸ.");
     const targetText = String(reportItem.target).trim();
  
     const postId = extractReportedPostId(targetText);
@@ -1324,14 +1407,14 @@ useEffect(() => {
       if (data) return data;
     }
  
-    throw new Error("Şikâyet hedefinden üye otomatik olarak bulunamadı. Hedefin @kullanıcıadı veya #gonderi-ID biçiminde olduğundan emin olun.");
+    throw new Error("ÅikÃ¢yet hedefinden Ã¼ye otomatik olarak bulunamadÄ±. Hedefin @kullanÄ±cÄ±adÄ± veya #gonderi-ID biÃ§iminde olduÄŸundan emin olun.");
   };
  
   const applySanctionToReport = async () => {
     if (!user || !isAdmin || !sanctionModalReport || sanctionSubmitting) return;
     const reason = sanctionReason.trim();
     if (!reason) {
-      setAdminFeedback("Ceza gerekçesini yazmalısınız.");
+      setAdminFeedback("Ceza gerekÃ§esini yazmalÄ±sÄ±nÄ±z.");
       return;
     }
  
@@ -1343,7 +1426,7 @@ useEffect(() => {
     try {
       member = await resolveReportedMember(sanctionModalReport);
       if (member.id === user.id) {
-        throw new Error("Yönetici kendi hesabına bu panel üzerinden ceza veremez.");
+        throw new Error("YÃ¶netici kendi hesabÄ±na bu panel Ã¼zerinden ceza veremez.");
       }
  
       const startsAt = new Date();
@@ -1366,7 +1449,7 @@ useEffect(() => {
         accountStatus = "banned";
       } else {
         const days = durationDays[sanctionType];
-        if (!days) throw new Error("Geçersiz ceza türü seçildi.");
+        if (!days) throw new Error("GeÃ§ersiz ceza tÃ¼rÃ¼ seÃ§ildi.");
         endsAt = new Date(startsAt.getTime() + days * 24 * 60 * 60 * 1000);
         accountStatus = "restricted";
         restrictedUntil = endsAt.toISOString();
@@ -1393,7 +1476,7 @@ useEffect(() => {
         .maybeSingle();
       if (profileError) throw profileError;
       if (!updatedProfile?.id) {
-        throw new Error("Üye profili güncellenemedi. Yönetici kimliği veya profiles UPDATE RLS politikasını kontrol edin.");
+        throw new Error("Ãœye profili gÃ¼ncellenemedi. YÃ¶netici kimliÄŸi veya profiles UPDATE RLS politikasÄ±nÄ± kontrol edin.");
       }
       profileWasUpdated = true;
  
@@ -1409,21 +1492,21 @@ useEffect(() => {
           report_id: sanctionModalReport.id,
         });
       if (sanctionError) {
-        // Ceza kaydı oluşturulamazsa profil değişikliğini geri al.
+        // Ceza kaydÄ± oluÅŸturulamazsa profil deÄŸiÅŸikliÄŸini geri al.
         await supabase.from("profiles").update(previousProfileValues).eq("id", member.id);
         profileWasUpdated = false;
         throw sanctionError;
       }
  
       const sanctionLabels = {
-        warning: "Uyarı",
-        "1_day": "1 günlük kısıtlama",
-        "7_days": "7 günlük kısıtlama",
-        "30_days": "30 günlük kısıtlama",
-        "1_year": "1 yıllık kısıtlama",
-        permanent: "Kalıcı engelleme",
+        warning: "UyarÄ±",
+        "1_day": "1 gÃ¼nlÃ¼k kÄ±sÄ±tlama",
+        "7_days": "7 gÃ¼nlÃ¼k kÄ±sÄ±tlama",
+        "30_days": "30 gÃ¼nlÃ¼k kÄ±sÄ±tlama",
+        "1_year": "1 yÄ±llÄ±k kÄ±sÄ±tlama",
+        permanent: "KalÄ±cÄ± engelleme",
       };
-      const sanctionLabel = sanctionLabels[sanctionTypeValue] || "Topluluk yaptırımı";
+      const sanctionLabel = sanctionLabels[sanctionTypeValue] || "Topluluk yaptÄ±rÄ±mÄ±";
       const nowIso = new Date().toISOString();
       const { data: reportData, error: reportError } = await supabase
         .from("reports")
@@ -1443,13 +1526,13 @@ useEffect(() => {
         }
       }
  
-      // Ceza bildirimi hem yaptırım uygulanan üyeye hem de şikâyeti
-      // oluşturan üyeye gönderilir. Bildirim hatası, uygulanmış cezayı geri almaz.
+      // Ceza bildirimi hem yaptÄ±rÄ±m uygulanan Ã¼yeye hem de ÅŸikÃ¢yeti
+      // oluÅŸturan Ã¼yeye gÃ¶nderilir. Bildirim hatasÄ±, uygulanmÄ±ÅŸ cezayÄ± geri almaz.
       const notificationRows = [
         {
           user_id: member.id,
-          title: "Hesabınıza topluluk yaptırımı uygulandı",
-          message: `${sanctionLabel}. Gerekçe: ${reason}`,
+          title: "HesabÄ±nÄ±za topluluk yaptÄ±rÄ±mÄ± uygulandÄ±",
+          message: `${sanctionLabel}. GerekÃ§e: ${reason}`,
           type: "sanction",
           is_read: false,
           related_report_id: sanctionModalReport.id,
@@ -1459,8 +1542,8 @@ useEffect(() => {
       if (reporterId && reporterId !== member.id && reporterId !== user.id) {
         notificationRows.push({
           user_id: reporterId,
-          title: "Şikâyetiniz sonuçlandırıldı",
-          message: `Şikâyetiniz incelendi ve kabul edildi. İlgili üyeye ${sanctionLabel.toLocaleLowerCase("tr-TR")} uygulandı.`,
+          title: "ÅikÃ¢yetiniz sonuÃ§landÄ±rÄ±ldÄ±",
+          message: `ÅikÃ¢yetiniz incelendi ve kabul edildi. Ä°lgili Ã¼yeye ${sanctionLabel.toLocaleLowerCase("tr-TR")} uygulandÄ±.`,
           type: "report_resolved",
           is_read: false,
           related_report_id: sanctionModalReport.id,
@@ -1472,22 +1555,22 @@ useEffect(() => {
         .from("notifications")
         .insert(notificationRows);
       if (notificationError) {
-        console.error("Ceza/şikâyet bildirimleri oluşturulamadı:", notificationError);
-        notificationErrorMessage = ` Bildirimler gönderilemedi: ${notificationError.message}. notifications INSERT RLS politikasını kontrol edin.`;
+        console.error("Ceza/ÅŸikÃ¢yet bildirimleri oluÅŸturulamadÄ±:", notificationError);
+        notificationErrorMessage = ` Bildirimler gÃ¶nderilemedi: ${notificationError.message}. notifications INSERT RLS politikasÄ±nÄ± kontrol edin.`;
       }
  
       setSanctionModalReport(null);
       if (reportError) {
-        setAdminFeedback(`Ceza @${member.username || "üye"} hesabına uygulandı; ancak şikâyet durumu güncellenemedi: ${reportError.message}.${notificationErrorMessage}`);
+        setAdminFeedback(`Ceza @${member.username || "Ã¼ye"} hesabÄ±na uygulandÄ±; ancak ÅŸikÃ¢yet durumu gÃ¼ncellenemedi: ${reportError.message}.${notificationErrorMessage}`);
       } else {
-        setAdminFeedback(`${sanctionLabel} @${member.username || "üye"} hesabına uygulandı ve şikâyet kabul edildi.${notificationErrorMessage}`);
+        setAdminFeedback(`${sanctionLabel} @${member.username || "Ã¼ye"} hesabÄ±na uygulandÄ± ve ÅŸikÃ¢yet kabul edildi.${notificationErrorMessage}`);
       }
     } catch (err) {
-      console.error("Ceza uygulanamadı:", err);
+      console.error("Ceza uygulanamadÄ±:", err);
       if (profileWasUpdated && member && previousProfileValues) {
         await supabase.from("profiles").update(previousProfileValues).eq("id", member.id);
       }
-      setAdminFeedback("Ceza uygulanamadı: " + (err?.message || "Bilinmeyen hata"));
+      setAdminFeedback("Ceza uygulanamadÄ±: " + (err?.message || "Bilinmeyen hata"));
     } finally {
       setSanctionSubmitting(false);
     }
@@ -1497,12 +1580,12 @@ useEffect(() => {
     const file = e.target.files?.[0];
     if (!file || !user) return;
     if (!file.type.startsWith("image/")) {
-      setMessage("Lütfen bir fotoğraf dosyası seçin.");
+      setMessage("LÃ¼tfen bir fotoÄŸraf dosyasÄ± seÃ§in.");
       e.target.value = "";
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      setMessage("Fotoğraf boyutu en fazla 5 MB olabilir.");
+      setMessage("FotoÄŸraf boyutu en fazla 5 MB olabilir.");
       e.target.value = "";
       return;
     }
@@ -1526,9 +1609,9 @@ useEffect(() => {
         throw updateError;
       }
       setProfile((prev) => ({ ...prev, avatar_url: avatarUrl }));
-      setMessage("Profil fotoğrafın başarıyla güncellendi! 🐺");
+      setMessage("Profil fotoÄŸrafÄ±n baÅŸarÄ±yla gÃ¼ncellendi! ğŸº");
     } catch (error) {
-      setMessage("Fotoğraf yüklenemedi: " + error.message);
+      setMessage("FotoÄŸraf yÃ¼klenemedi: " + error.message);
     } finally {
       setAvatarLoading(false);
       e.target.value = "";
@@ -1537,7 +1620,7 @@ useEffect(() => {
  
   const removeAvatar = async () => {
     if (!user || !profile?.avatar_url || avatarLoading) return;
-    if (!window.confirm("Profil fotoğrafını kaldırmak istiyor musun?")) return;
+    if (!window.confirm("Profil fotoÄŸrafÄ±nÄ± kaldÄ±rmak istiyor musun?")) return;
     setAvatarLoading(true);
     try {
       const oldPath = profile.avatar_url.split("/avatars/")[1];
@@ -1552,9 +1635,9 @@ useEffect(() => {
           decodeURIComponent(oldPath.split("?")[0]),
         ]);
       }
-      setMessage("Profil fotoğrafın kaldırıldı.");
+      setMessage("Profil fotoÄŸrafÄ±n kaldÄ±rÄ±ldÄ±.");
     } catch (error) {
-      setMessage("Fotoğraf kaldırılamadı: " + error.message);
+      setMessage("FotoÄŸraf kaldÄ±rÄ±lamadÄ±: " + error.message);
     } finally {
       setAvatarLoading(false);
     }
@@ -1562,19 +1645,19 @@ useEffect(() => {
  
   const getAuthor = () => {
     const name = getUsername();
-    return name ? "@" + name : "ÇEÇEN DASKÜP Üyesi";
+    return name ? "@" + name : "Ã‡EÃ‡EN DASKÃœP Ãœyesi";
   };
  
   const formatLastSeen = (lastSeenAt) => {
-    if (!lastSeenAt) return "Henüz aktiflik bilgisi yok";
+    if (!lastSeenAt) return "HenÃ¼z aktiflik bilgisi yok";
     const difference = Math.max(0, Date.now() - new Date(lastSeenAt).getTime());
-    if (difference < 2 * 60 * 1000) return "Şu an aktif";
+    if (difference < 2 * 60 * 1000) return "Åu an aktif";
     const minutes = Math.floor(difference / 60000);
-    if (minutes < 60) return `${minutes} dakika önce aktifti`;
+    if (minutes < 60) return `${minutes} dakika Ã¶nce aktifti`;
     const hours = Math.floor(minutes / 60);
-    if (hours < 24) return `${hours} saat önce aktifti`;
+    if (hours < 24) return `${hours} saat Ã¶nce aktifti`;
     const days = Math.floor(hours / 24);
-    return `${days} gün önce aktifti`;
+    return `${days} gÃ¼n Ã¶nce aktifti`;
   };
  
   const isOnline = (lastSeenAt) => {
@@ -1586,7 +1669,7 @@ useEffect(() => {
     const label =
       `${person?.first_name || ""} ${person?.last_name || ""}`.trim() ||
       person?.username ||
-      "Üye";
+      "Ãœye";
  
     return (
       <div
@@ -1614,7 +1697,7 @@ useEffect(() => {
         {person?.avatar_url ? (
           <img
             src={person.avatar_url}
-            alt={`${label} profil fotoğrafı`}
+            alt={`${label} profil fotoÄŸrafÄ±`}
             style={{
               width: "100%",
               height: "100%",
@@ -1623,7 +1706,7 @@ useEffect(() => {
             }}
           />
         ) : (
-          "🐺"
+          "ğŸº"
         )}
       </div>
     );
@@ -1639,11 +1722,11 @@ useEffect(() => {
       setNotificationPermission(permission);
       setMessage(
         permission === "granted"
-          ? "Tarayıcı bildirimleri etkinleştirildi! 🐺"
-          : "Tarayıcı bildirim izni verilmedi."
+          ? "TarayÄ±cÄ± bildirimleri etkinleÅŸtirildi! ğŸº"
+          : "TarayÄ±cÄ± bildirim izni verilmedi."
       );
     } catch (error) {
-      console.error("Bildirim izni hatası:", error);
+      console.error("Bildirim izni hatasÄ±:", error);
     }
   };
  
@@ -1661,7 +1744,7 @@ useEffect(() => {
       .eq("receiver_id", currentUser.id)
       .is("read_at", null);
     if (error) {
-      console.error("Okunmamış mesaj sayısı alınamadı:", error);
+      console.error("OkunmamÄ±ÅŸ mesaj sayÄ±sÄ± alÄ±namadÄ±:", error);
       return;
     }
     setUnreadCount(count || 0);
@@ -1678,7 +1761,7 @@ useEffect(() => {
       .eq("receiver_id", user.id)
       .is("read_at", null);
     if (error) {
-      console.error("Kişi bazlı mesaj sayısı alınamadı:", error);
+      console.error("KiÅŸi bazlÄ± mesaj sayÄ±sÄ± alÄ±namadÄ±:", error);
       return;
     }
     const counts = {};
@@ -1730,13 +1813,13 @@ useEffect(() => {
             (!selectedFriend ||
               selectedFriend.id !== payload.new.sender_id)
           ) {
-            setIncomingNotice("Yeni bir özel mesajın var! 💬");
+            setIncomingNotice("Yeni bir Ã¶zel mesajÄ±n var! ğŸ’¬");
             if (
               "Notification" in window &&
               Notification.permission === "granted"
             ) {
-              new Notification("ÇEÇEN DASKÜP", {
-                body: "Yeni bir özel mesajın var! 💬",
+              new Notification("Ã‡EÃ‡EN DASKÃœP", {
+                body: "Yeni bir Ã¶zel mesajÄ±n var! ğŸ’¬",
                 icon: "/cecen-logo.png.png",
               });
             }
@@ -1766,8 +1849,8 @@ useEffect(() => {
       const aesKey = await deriveAesKey(keys.privateKey, peerPublicKey);
       return await decryptWithAes(aesKey, envelope);
     } catch (err) {
-      console.error("Mesaj çözülemedi:", err);
-      return "🔒 Bu cihazda anahtar bulunamadığı için mesaj çözülemedi.";
+      console.error("Mesaj Ã§Ã¶zÃ¼lemedi:", err);
+      return "ğŸ”’ Bu cihazda anahtar bulunamadÄ±ÄŸÄ± iÃ§in mesaj Ã§Ã¶zÃ¼lemedi.";
     }
   }
  
@@ -1782,8 +1865,8 @@ useEffect(() => {
       )
       .order("created_at", { ascending: true });
     if (error) {
-      console.error("Mesajlar yüklenemedi:", error);
-      setMessage("Mesajlar yüklenemedi: " + error.message);
+      console.error("Mesajlar yÃ¼klenemedi:", error);
+      setMessage("Mesajlar yÃ¼klenemedi: " + error.message);
     } else {
       const visibleMessages = (data || []).filter((msg) => {
         if (msg.sender_id === user.id && msg.deleted_by_sender) return false;
@@ -1812,7 +1895,7 @@ useEffect(() => {
         .eq("receiver_id", user.id)
         .is("read_at", null);
       if (readError) {
-        console.error("Mesajlar okundu olarak işaretlenemedi:", readError);
+        console.error("Mesajlar okundu olarak iÅŸaretlenemedi:", readError);
       }
       await fetchUnreadCount();
       await fetchUnreadBySender();
@@ -1822,7 +1905,7 @@ useEffect(() => {
  
   const deleteConversation = async (friendId) => {
     if (!user || !friendId) return;
-    if (!window.confirm("Bu kişiyle olan mesaj kutunu silmek istiyor musun?")) {
+    if (!window.confirm("Bu kiÅŸiyle olan mesaj kutunu silmek istiyor musun?")) {
       return;
     }
  
@@ -1891,7 +1974,7 @@ useEffect(() => {
     }
  
     if (!data || data.length === 0) {
-      setMessage("Mesaj veritabanından silinemedi.");
+      setMessage("Mesaj veritabanÄ±ndan silinemedi.");
       return;
     }
  
@@ -1919,7 +2002,7 @@ useEffect(() => {
         payloadToInsert = {
           sender_id: user.id,
           receiver_id: selectedFriend.id,
-          content: "[E2EE Şifreli Mesaj]",
+          content: "[E2EE Åifreli Mesaj]",
           e2ee_payload: {
             v: 1,
             for_receiver: encrypted,
@@ -1927,8 +2010,8 @@ useEffect(() => {
           },
         };
       } catch (err) {
-        console.error("Mesaj şifrelenemedi:", err);
-        setMessage("Mesaj şifrelenirken bir hata oluştu.");
+        console.error("Mesaj ÅŸifrelenemedi:", err);
+        setMessage("Mesaj ÅŸifrelenirken bir hata oluÅŸtu.");
         return false;
       }
     }
@@ -1940,7 +2023,7 @@ useEffect(() => {
       .single();
  
     if (error) {
-      setMessage("Mesaj gönderilemedi: " + error.message);
+      setMessage("Mesaj gÃ¶nderilemedi: " + error.message);
       return false;
     }
  
@@ -1988,8 +2071,8 @@ useEffect(() => {
       if (error) throw error;
       setUserNotifications(data || []);
     } catch (error) {
-      console.error("Bildirimler yüklenemedi:", error);
-      setNotificationsError("Bildirimler yüklenemedi: " + error.message);
+      console.error("Bildirimler yÃ¼klenemedi:", error);
+      setNotificationsError("Bildirimler yÃ¼klenemedi: " + error.message);
     } finally {
       setNotificationsLoading(false);
     }
@@ -2003,8 +2086,8 @@ useEffect(() => {
       .eq("id", notificationId)
       .eq("user_id", user.id);
     if (error) {
-      console.error("Bildirim okundu yapılamadı:", error);
-      setNotificationsError("Bildirim güncellenemedi: " + error.message);
+      console.error("Bildirim okundu yapÄ±lamadÄ±:", error);
+      setNotificationsError("Bildirim gÃ¼ncellenemedi: " + error.message);
       return;
     }
     setUserNotifications((prev) => prev.map((item) =>
@@ -2019,7 +2102,7 @@ useEffect(() => {
       id: profileId,
       name: isOwnProfile
         ? `${profile?.first_name || user?.user_metadata?.first_name || ""} ${profile?.last_name || user?.user_metadata?.last_name || ""}`.trim() || "Profilim"
-        : `${person?.first_name || ""} ${person?.last_name || ""}`.trim() || person?.username || "Üye",
+        : `${person?.first_name || ""} ${person?.last_name || ""}`.trim() || person?.username || "Ãœye",
     });
     setFriendListModalProfiles([]);
     setFriendListModalError("");
@@ -2029,8 +2112,8 @@ useEffect(() => {
       if (error) throw error;
       setFriendListModalProfiles(data || []);
     } catch (error) {
-      console.error("Arkadaş listesi yüklenemedi:", error);
-      setFriendListModalError("Arkadaş listesi yüklenemedi: " + error.message);
+      console.error("ArkadaÅŸ listesi yÃ¼klenemedi:", error);
+      setFriendListModalError("ArkadaÅŸ listesi yÃ¼klenemedi: " + error.message);
     } finally {
       setFriendListModalLoading(false);
     }
@@ -2063,8 +2146,8 @@ useEffect(() => {
       .select("*")
       .or(`requester_id.eq.${user.id},receiver_id.eq.${user.id}`);
     if (error) {
-      console.error("Arkadaşlıklar yüklenemedi:", error);
-      setMessage("Arkadaşlıklar yüklenemedi: " + error.message);
+      console.error("ArkadaÅŸlÄ±klar yÃ¼klenemedi:", error);
+      setMessage("ArkadaÅŸlÄ±klar yÃ¼klenemedi: " + error.message);
       return;
     }
     const records = data || [];
@@ -2092,7 +2175,7 @@ useEffect(() => {
       )
       .in("id", allIds);
     if (profileError) {
-      console.error("Üye profilleri yüklenemedi:", profileError);
+      console.error("Ãœye profilleri yÃ¼klenemedi:", profileError);
       return;
     }
     const profileList = profiles || [];
@@ -2121,13 +2204,13 @@ useEffect(() => {
             .eq("id", request.requester_id)
             .maybeSingle();
           if (error) {
-            console.error("Bildirim profili alınamadı:", error);
+            console.error("Bildirim profili alÄ±namadÄ±:", error);
           }
           const senderName = sender
             ? `${sender.first_name || ""} ${sender.last_name || ""}`.trim()
-            : "Bir kullanıcı";
+            : "Bir kullanÄ±cÄ±";
           setFriendRequestNotice(
-            `${senderName} sana arkadaşlık isteği gönderdi! 🐺`
+            `${senderName} sana arkadaÅŸlÄ±k isteÄŸi gÃ¶nderdi! ğŸº`
           );
           if (sender) {
             setIncomingProfiles((prev) =>
@@ -2145,14 +2228,14 @@ useEffect(() => {
             "Notification" in window &&
             Notification.permission === "granted"
           ) {
-            const notification = new Notification("ÇEÇEN DASKÜP 🐺", {
-              body: `${senderName} sana arkadaşlık isteği gönderdi.`,
+            const notification = new Notification("Ã‡EÃ‡EN DASKÃœP ğŸº", {
+              body: `${senderName} sana arkadaÅŸlÄ±k isteÄŸi gÃ¶nderdi.`,
               icon: "/cecen-logo.png.png",
               tag: `friend-request-${request.id}`,
             });
             notification.onclick = () => {
               window.focus();
-              setActivePage("Arkadaşlar");
+              setActivePage("ArkadaÅŸlar");
               notification.close();
             };
           }
@@ -2175,15 +2258,15 @@ useEffect(() => {
         .eq("status", "pending")
         .select("id");
       if (error) {
-        console.error("İstek reddedilemedi:", error);
-        setMessage("İstek reddedilemedi: " + error.message);
+        console.error("Ä°stek reddedilemedi:", error);
+        setMessage("Ä°stek reddedilemedi: " + error.message);
         return;
       }
       if (!data || data.length === 0) {
-        setMessage("İstek silinemedi. Yetki veya RLS ayarlarını kontrol edin.");
+        setMessage("Ä°stek silinemedi. Yetki veya RLS ayarlarÄ±nÄ± kontrol edin.");
         return;
       }
-      setMessage("Arkadaşlık isteği reddedildi.");
+      setMessage("ArkadaÅŸlÄ±k isteÄŸi reddedildi.");
       await loadFriendships();
       return;
     }
@@ -2194,17 +2277,17 @@ useEffect(() => {
       .eq("receiver_id", user.id)
       .eq("status", "pending");
     if (error) {
-      console.error("İşlem başarısız:", error);
-      setMessage("İşlem başarısız: " + error.message);
+      console.error("Ä°ÅŸlem baÅŸarÄ±sÄ±z:", error);
+      setMessage("Ä°ÅŸlem baÅŸarÄ±sÄ±z: " + error.message);
       return;
     }
-    setMessage("Arkadaşlık isteği kabul edildi! 🐺");
+    setMessage("ArkadaÅŸlÄ±k isteÄŸi kabul edildi! ğŸº");
     await loadFriendships();
   };
  
   const removeFriend = async (friendId) => {
     if (!user) return;
-    if (!window.confirm("Bu kişiyi arkadaşlarından silmek istediğine emin misin?")) {
+    if (!window.confirm("Bu kiÅŸiyi arkadaÅŸlarÄ±ndan silmek istediÄŸine emin misin?")) {
       return;
     }
     const { data, error } = await supabase
@@ -2216,15 +2299,15 @@ useEffect(() => {
       )
       .select("id");
     if (error) {
-      console.error("Arkadaş silinemedi:", error);
-      setMessage("Arkadaş silinemedi: " + error.message);
+      console.error("ArkadaÅŸ silinemedi:", error);
+      setMessage("ArkadaÅŸ silinemedi: " + error.message);
       return;
     }
     if (!data || data.length === 0) {
-      setMessage("Arkadaş silinemedi. Yetki veya RLS ayarlarını kontrol edin.");
+      setMessage("ArkadaÅŸ silinemedi. Yetki veya RLS ayarlarÄ±nÄ± kontrol edin.");
       return;
     }
-    setMessage("Arkadaş listenden kaldırıldı. 🐺");
+    setMessage("ArkadaÅŸ listenden kaldÄ±rÄ±ldÄ±. ğŸº");
     await loadFriendships();
     if (viewedProfile?.id === friendId) {
       const { data: updatedCount, error: countError } = await supabase.rpc(
@@ -2232,7 +2315,7 @@ useEffect(() => {
         { profile_uuid: friendId }
       );
       if (countError) {
-        console.error("Profil arkadaş sayısı güncellenemedi:", countError);
+        console.error("Profil arkadaÅŸ sayÄ±sÄ± gÃ¼ncellenemedi:", countError);
         setViewedProfileFriendCount(null);
       } else {
         setViewedProfileFriendCount(Number(updatedCount) || 0);
@@ -2264,8 +2347,8 @@ useEffect(() => {
       .neq("id", user.id)
       .limit(20);
     if (error) {
-      console.error("Üye arama hatası:", error);
-      setMessage("Üyeler aranırken bir hata oluştu: " + error.message);
+      console.error("Ãœye arama hatasÄ±:", error);
+      setMessage("Ãœyeler aranÄ±rken bir hata oluÅŸtu: " + error.message);
       setSearchResults([]);
     } else {
       setSearchResults(data || []);
@@ -2286,8 +2369,8 @@ useEffect(() => {
       if (existing) {
         setMessage(
           existing.status === "accepted"
-            ? "Bu kişi zaten arkadaşınız."
-            : "Bu kişiyle zaten bekleyen bir arkadaşlık isteğiniz var."
+            ? "Bu kiÅŸi zaten arkadaÅŸÄ±nÄ±z."
+            : "Bu kiÅŸiyle zaten bekleyen bir arkadaÅŸlÄ±k isteÄŸiniz var."
         );
         return;
       }
@@ -2297,11 +2380,11 @@ useEffect(() => {
         status: "pending",
       });
       if (error) throw error;
-      setMessage("Arkadaşlık isteği başarıyla gönderildi! 🐺");
+      setMessage("ArkadaÅŸlÄ±k isteÄŸi baÅŸarÄ±yla gÃ¶nderildi! ğŸº");
       await loadFriendships();
     } catch (error) {
-      console.error("Arkadaşlık isteği hatası:", error);
-      setMessage("Arkadaşlık isteği gönderilemedi: " + error.message);
+      console.error("ArkadaÅŸlÄ±k isteÄŸi hatasÄ±:", error);
+      setMessage("ArkadaÅŸlÄ±k isteÄŸi gÃ¶nderilemedi: " + error.message);
     } finally {
       setFriendActionLoading(false);
     }
@@ -2319,10 +2402,10 @@ useEffect(() => {
         .eq("requester_id", user.id)
         .eq("status", "pending");
       if (error) throw error;
-      setMessage("Arkadaşlık isteği iptal edildi.");
+      setMessage("ArkadaÅŸlÄ±k isteÄŸi iptal edildi.");
       await loadFriendships();
     } catch (error) {
-      setMessage("İstek iptal edilemedi: " + error.message);
+      setMessage("Ä°stek iptal edilemedi: " + error.message);
     } finally {
       setFriendActionLoading(false);
     }
@@ -2345,7 +2428,7 @@ useEffect(() => {
       setAuthReady(true);
       if (event === "PASSWORD_RECOVERY") {
         setIsResettingPassword(true);
-        setMessage("Yeni şifrenizi belirleyebilirsiniz.");
+        setMessage("Yeni ÅŸifrenizi belirleyebilirsiniz.");
       }
     });
     return () => {
@@ -2366,7 +2449,7 @@ useEffect(() => {
         .eq("id", user.id);
       if (error) {
         console.error(
-          "Aktiflik güncellenemedi:",
+          "Aktiflik gÃ¼ncellenemedi:",
           JSON.stringify(error, null, 2)
         );
       }
@@ -2392,7 +2475,7 @@ useEffect(() => {
       setDefaultPostVisibility(nextVisibility);
       setPostVisibility(nextVisibility);
     } catch (error) {
-      console.warn("Paylaşım tercihi okunamadı:", error);
+      console.warn("PaylaÅŸÄ±m tercihi okunamadÄ±:", error);
     }
   }, [user?.id]);
  
@@ -2410,7 +2493,7 @@ useEffect(() => {
         .maybeSingle();
       if (!active) return;
       if (error) {
-        setMessage("Profil yüklenemedi: " + error.message);
+        setMessage("Profil yÃ¼klenemedi: " + error.message);
         return;
       }
       setProfile(data);
@@ -2425,7 +2508,7 @@ useEffect(() => {
             .eq("id", user.id);
         }
       } catch (e) {
-        console.error("E2EE anahtarı hazırlanamadı:", e);
+        console.error("E2EE anahtarÄ± hazÄ±rlanamadÄ±:", e);
       }
     }
     loadProfile();
@@ -2435,7 +2518,7 @@ useEffect(() => {
   }, [user]);
  
   useEffect(() => {
-    if (user && isAdmin && activePage === "Yönetici Paneli") {
+    if (user && isAdmin && activePage === "YÃ¶netici Paneli") {
       loadAdminReports();
     }
   }, [user, isAdmin, activePage]);
@@ -2483,15 +2566,15 @@ useEffect(() => {
           ]),
         ].filter(Boolean);
         let profileMap = new Map();
-        // Profil bilgileri yalnızca ek bilgi niteliğindedir. Anonim ziyaretçinin
-        // profiles tablosunu okuyamaması herkese açık gönderilerin yüklenmesini engellemez.
+        // Profil bilgileri yalnÄ±zca ek bilgi niteliÄŸindedir. Anonim ziyaretÃ§inin
+        // profiles tablosunu okuyamamasÄ± herkese aÃ§Ä±k gÃ¶nderilerin yÃ¼klenmesini engellemez.
         if (user && authorIds.length > 0) {
           const { data: authorProfiles, error: profileError } = await supabase
             .from("profiles")
             .select("id,username,avatar_url")
             .in("id", authorIds);
           if (profileError) {
-            console.warn("Yazar profilleri alınamadı; gönderiler author alanıyla gösterilecek:", profileError);
+            console.warn("Yazar profilleri alÄ±namadÄ±; gÃ¶nderiler author alanÄ±yla gÃ¶sterilecek:", profileError);
           } else {
             profileMap = new Map((authorProfiles || []).map((p) => [p.id, p]));
           }
@@ -2511,7 +2594,7 @@ useEffect(() => {
           ) {
             return oldAuthor;
           }
-          return "ÇEÇEN DASKÜP Üyesi";
+          return "Ã‡EÃ‡EN DASKÃœP Ãœyesi";
         };
         const formattedPosts = (postData || []).map((post) => {
           const postLikes = likes.filter((like) => like.post_id === post.id);
@@ -2538,8 +2621,8 @@ useEffect(() => {
         });
         setPosts(formattedPosts);
       } catch (error) {
-        console.error("Gönderiler yüklenemedi:", error);
-        setMessage("Gönderiler yüklenemedi: " + error.message);
+        console.error("GÃ¶nderiler yÃ¼klenemedi:", error);
+        setMessage("GÃ¶nderiler yÃ¼klenemedi: " + error.message);
       } finally {
         if (active) setPostsLoading(false);
       }
@@ -2580,16 +2663,16 @@ useEffect(() => {
       if (mode === "register") {
         const cleanUsername = username.trim().toLowerCase();
         if (!firstName.trim() || !lastName.trim()) {
-          throw new Error("Ad ve soyad alanlarını doldurun.");
+          throw new Error("Ad ve soyad alanlarÄ±nÄ± doldurun.");
         }
         if (password !== confirmPassword) {
-          throw new Error("Şifreler eşleşmiyor!");
+          throw new Error("Åifreler eÅŸleÅŸmiyor!");
         }
         if (password.length < 6) {
-          throw new Error("Şifreniz en az 6 karakter olmalıdır.");
+          throw new Error("Åifreniz en az 6 karakter olmalÄ±dÄ±r.");
         }
         if (!/^[a-z0-9_]{3,20}$/.test(cleanUsername)) {
-          throw new Error("Kullanıcı adı 3-20 karakter olmalıdır.");
+          throw new Error("KullanÄ±cÄ± adÄ± 3-20 karakter olmalÄ±dÄ±r.");
         }
         const { error } = await supabase.auth.signUp({
           email: cleanEmail,
@@ -2606,7 +2689,7 @@ useEffect(() => {
         });
         if (error) throw error;
         setMessage(
-          "Kayıt başarılı! E-posta doğrulama bağlantısını kontrol edin."
+          "KayÄ±t baÅŸarÄ±lÄ±! E-posta doÄŸrulama baÄŸlantÄ±sÄ±nÄ± kontrol edin."
         );
         setPassword("");
         setConfirmPassword("");
@@ -2624,9 +2707,9 @@ useEffect(() => {
         errorText.includes("unique") ||
         errorText.includes("already exists")
       ) {
-        setMessage("Bu kullanıcı adı veya e-posta zaten kullanılıyor.");
+        setMessage("Bu kullanÄ±cÄ± adÄ± veya e-posta zaten kullanÄ±lÄ±yor.");
       } else {
-        setMessage(error.message || "Bir hata oluştu.");
+        setMessage(error.message || "Bir hata oluÅŸtu.");
       }
     } finally {
       setLoading(false);
@@ -2635,7 +2718,7 @@ useEffect(() => {
  
   const handlePasswordReset = async () => {
     if (!email.trim()) {
-      setMessage("Önce e-posta adresinizi yazın.");
+      setMessage("Ã–nce e-posta adresinizi yazÄ±n.");
       return;
     }
     setLoading(true);
@@ -2647,7 +2730,7 @@ useEffect(() => {
       setMessage(
         error
           ? error.message
-          : "Şifre yenileme bağlantısı e-posta adresinize gönderildi."
+          : "Åifre yenileme baÄŸlantÄ±sÄ± e-posta adresinize gÃ¶nderildi."
       );
     } catch (error) {
       setMessage(error.message);
@@ -2660,11 +2743,11 @@ useEffect(() => {
     e.preventDefault();
     setMessage("");
     if (newPassword.length < 6) {
-      setMessage("Şifreniz en az 6 karakter olmalıdır.");
+      setMessage("Åifreniz en az 6 karakter olmalÄ±dÄ±r.");
       return;
     }
     if (newPassword !== confirmNewPassword) {
-      setMessage("Şifreler eşleşmiyor.");
+      setMessage("Åifreler eÅŸleÅŸmiyor.");
       return;
     }
     setLoading(true);
@@ -2677,10 +2760,10 @@ useEffect(() => {
       setConfirmNewPassword("");
       setIsResettingPassword(false);
       setMessage(
-        "Şifreniz başarıyla güncellendi. Yeni şifrenizle giriş yapabilirsiniz."
+        "Åifreniz baÅŸarÄ±yla gÃ¼ncellendi. Yeni ÅŸifrenizle giriÅŸ yapabilirsiniz."
       );
     } catch (error) {
-      setMessage(error.message || "Şifre güncellenemedi.");
+      setMessage(error.message || "Åifre gÃ¼ncellenemedi.");
     } finally {
       setLoading(false);
     }
@@ -2710,7 +2793,7 @@ useEffect(() => {
       setIncomingNotice("");
       setFriendRequestNotice("");
       setSearchResults([]);
-      setActivePage("Akış");
+      setActivePage("AkÄ±ÅŸ");
       setMessage("");
     }
     setLoading(false);
@@ -2732,14 +2815,14 @@ useEffect(() => {
     if (!file) return;
  
     if (!file.type.startsWith("image/")) {
-      setMessage("Lütfen geçerli bir fotoğraf dosyası seçin.");
+      setMessage("LÃ¼tfen geÃ§erli bir fotoÄŸraf dosyasÄ± seÃ§in.");
       e.target.value = "";
       return;
     }
  
     const maxBytes = 6 * 1024 * 1024;
     if (file.size > maxBytes) {
-      setMessage("Fotoğraf boyutu en fazla 6 MB olabilir.");
+      setMessage("FotoÄŸraf boyutu en fazla 6 MB olabilir.");
       e.target.value = "";
       return;
     }
@@ -2835,9 +2918,9 @@ useEffect(() => {
       setPostText("");
       setPostVisibility(defaultPostVisibility);
       clearSelectedPostImage();
-      setMessage("Paylaşımın başarıyla yayınlandı!");
+      setMessage("PaylaÅŸÄ±mÄ±n baÅŸarÄ±yla yayÄ±nlandÄ±!");
     } catch (error) {
-      setMessage("Paylaşım yapılamadı: " + error.message);
+      setMessage("PaylaÅŸÄ±m yapÄ±lamadÄ±: " + error.message);
     } finally {
       setPostImageUploading(false);
       setLoading(false);
@@ -2866,9 +2949,9 @@ useEffect(() => {
       );
       setEditingPost(null);
       setEditingText("");
-      setMessage("Gönderi güncellendi.");
+      setMessage("GÃ¶nderi gÃ¼ncellendi.");
     } catch (error) {
-      setMessage("Gönderi güncellenemedi: " + error.message);
+      setMessage("GÃ¶nderi gÃ¼ncellenemedi: " + error.message);
     } finally {
       setSavingEdit(false);
     }
@@ -2887,7 +2970,7 @@ useEffect(() => {
       .eq("user_id", user.id);
  
     if (error) {
-      setMessage("Gönderi silinemedi: " + error.message);
+      setMessage("GÃ¶nderi silinemedi: " + error.message);
       return;
     }
  
@@ -2906,12 +2989,12 @@ useEffect(() => {
           }
         }
       } catch (storageErr) {
-        console.error("Görsel silinemedi:", storageErr);
+        console.error("GÃ¶rsel silinemedi:", storageErr);
       }
     }
  
     setPosts((prev) => prev.filter((p) => p.id !== postId));
-    setMessage("Gönderi silindi.");
+    setMessage("GÃ¶nderi silindi.");
   }
  
   async function deleteComment(postId, commentId) {
@@ -2926,7 +3009,7 @@ useEffect(() => {
       if (error) throw error;
       if (!data || data.length === 0) {
         throw new Error(
-          "Yorum silinemedi. Yalnızca kendi yorumunuzu silebilirsiniz."
+          "Yorum silinemedi. YalnÄ±zca kendi yorumunuzu silebilirsiniz."
         );
       }
       setPosts((prev) =>
@@ -3019,9 +3102,9 @@ useEffect(() => {
         )
       );
       setCommentTexts((prev) => ({ ...prev, [postId]: "" }));
-      setMessage("Yorumun başarıyla gönderildi.");
+      setMessage("Yorumun baÅŸarÄ±yla gÃ¶nderildi.");
     } catch (error) {
-      setMessage("Yorum gönderilemedi: " + error.message);
+      setMessage("Yorum gÃ¶nderilemedi: " + error.message);
     } finally {
       setBusyComments((prev) => ({ ...prev, [postId]: false }));
     }
@@ -3035,14 +3118,14 @@ useEffect(() => {
           style={ACCEPT_BTN_STYLE}
           onClick={() => respondFriendRequest(personId, "accepted")}
         >
-          ✅ Kabul Et
+          âœ… Kabul Et
         </button>
         <button
           type="button"
           style={REJECT_BTN_STYLE}
           onClick={() => respondFriendRequest(personId, "rejected")}
         >
-          ❌ Reddet
+          âŒ Reddet
         </button>
       </div>
     );
@@ -3058,22 +3141,22 @@ useEffect(() => {
             className={`post-avatar profile-link ${
               post.avatar_url ? "has-photo" : "is-emoji"
             }`}
-            onClick={() => user ? openUserProfile(post.user_id) : (setMode("login"), setMessage("Üye profillerini ayrıntılı görüntülemek için giriş yapın."), setShowAuthModal(true))}
+            onClick={() => user ? openUserProfile(post.user_id) : (setMode("login"), setMessage("Ãœye profillerini ayrÄ±ntÄ±lÄ± gÃ¶rÃ¼ntÃ¼lemek iÃ§in giriÅŸ yapÄ±n."), setShowAuthModal(true))}
           >
             {post.avatar_url ? (
               <img
                 src={post.avatar_url}
-                alt={`${post.author} profil fotoğrafı`}
+                alt={`${post.author} profil fotoÄŸrafÄ±`}
               />
             ) : (
-              "🐺"
+              "ğŸº"
             )}
           </button>
           <div>
             <button
               type="button"
               className="profile-name-link"
-              onClick={() => user ? openUserProfile(post.user_id) : (setMode("login"), setMessage("Üye profillerini ayrıntılı görüntülemek için giriş yapın."), setShowAuthModal(true))}
+              onClick={() => user ? openUserProfile(post.user_id) : (setMode("login"), setMessage("Ãœye profillerini ayrÄ±ntÄ±lÄ± gÃ¶rÃ¼ntÃ¼lemek iÃ§in giriÅŸ yapÄ±n."), setShowAuthModal(true))}
             >
               <strong>{post.author}</strong>
             </button>
@@ -3083,7 +3166,7 @@ useEffect(() => {
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === post.id ? null : post.id)}
-              aria-label="Gönderi seçenekleri"
+              aria-label="GÃ¶nderi seÃ§enekleri"
               aria-expanded={openMenu === post.id}
               style={{
                 background: "transparent",
@@ -3093,7 +3176,7 @@ useEffect(() => {
                 padding: "4px 10px",
               }}
             >
-              ⋮
+              â‹®
             </button>
             {openMenu === post.id && (
               <div
@@ -3115,15 +3198,15 @@ useEffect(() => {
                   style={MENU_BUTTON_STYLE}
                   onClick={() => copyPostLink(post.id)}
                 >
-                  🔗 Bağlantıyı Kopyala
+                  ğŸ”— BaÄŸlantÄ±yÄ± Kopyala
                 </button>
                 {!isOwner && (
                   <button
                     type="button"
                     style={{ ...MENU_BUTTON_STYLE, color: "#c62828" }}
-                    onClick={() => user ? openPostReport(post) : (setMode("login"), setMessage("Gönderiyi şikâyet etmek için giriş yapın."), setShowAuthModal(true))}
+                    onClick={() => user ? openPostReport(post) : (setMode("login"), setMessage("GÃ¶nderiyi ÅŸikÃ¢yet etmek iÃ§in giriÅŸ yapÄ±n."), setShowAuthModal(true))}
                   >
-                    🚩 Şikâyet Et
+                    ğŸš© ÅikÃ¢yet Et
                   </button>
                 )}
                 {isOwner && (
@@ -3137,7 +3220,7 @@ useEffect(() => {
                         setOpenMenu(null);
                       }}
                     >
-                      ✏️ Düzenle
+                      âœï¸ DÃ¼zenle
                     </button>
                     <button
                       type="button"
@@ -3147,7 +3230,7 @@ useEffect(() => {
                         deletePost(post.id);
                       }}
                     >
-                      🗑️ Sil
+                      ğŸ—‘ï¸ Sil
                     </button>
                   </>
                 )}
@@ -3177,7 +3260,7 @@ useEffect(() => {
                 setEditingText("");
               }}
             >
-              Vazgeç
+              VazgeÃ§
             </button>
           </div>
         ) : (
@@ -3196,7 +3279,7 @@ useEffect(() => {
   >
     <img
       src={post.image_url}
-      alt={`${post.author} paylaşım görseli`}
+      alt={`${post.author} paylaÅŸÄ±m gÃ¶rseli`}
       loading="lazy"
       style={{
         display: "block",
@@ -3221,19 +3304,19 @@ useEffect(() => {
           <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
             <button
               type="button"
-              onClick={() => user ? likePost(post.id) : (setMode("login"), setMessage("Gönderileri beğenmek için giriş yapın veya üye olun."), setShowAuthModal(true))}
+              onClick={() => user ? likePost(post.id) : (setMode("login"), setMessage("GÃ¶nderileri beÄŸenmek iÃ§in giriÅŸ yapÄ±n veya Ã¼ye olun."), setShowAuthModal(true))}
               disabled={!!busyLikes[post.id]}
             >
-              {post.liked ? "❤️ Beğenildi" : "🤍 Beğen"} ({post.likes})
+              {post.liked ? "â¤ï¸ BeÄŸenildi" : "ğŸ¤ BeÄŸen"} ({post.likes})
             </button>
             <button
               type="button"
               onClick={() => user
                 ? setOpenComments((prev) => ({ ...prev, [post.id]: !prev[post.id] }))
-                : (setMode("login"), setMessage("Yorumları görüntülemek ve yazmak için giriş yapın."), setShowAuthModal(true))
+                : (setMode("login"), setMessage("YorumlarÄ± gÃ¶rÃ¼ntÃ¼lemek ve yazmak iÃ§in giriÅŸ yapÄ±n."), setShowAuthModal(true))
               }
             >
-              💬 Yorum ({post.comments.length})
+              ğŸ’¬ Yorum ({post.comments.length})
             </button>
           </div>
  
@@ -3256,8 +3339,8 @@ useEffect(() => {
             }}
           >
             {post.visibility === "friends"
-              ? "👥 Sadece Arkadaşlarım"
-              : "🌍 Herkese Açık"}
+              ? "ğŸ‘¥ Sadece ArkadaÅŸlarÄ±m"
+              : "ğŸŒ Herkese AÃ§Ä±k"}
           </span>
         </div>
  
@@ -3282,7 +3365,7 @@ useEffect(() => {
                     type="button"
                     onClick={() => deleteComment(post.id, c.id)}
                   >
-                    🗑️
+                    ğŸ—‘ï¸
                   </button>
                 )}
               </div>
@@ -3305,7 +3388,7 @@ useEffect(() => {
                 disabled={busyComments[post.id]}
                 onClick={() => addComment(post.id)}
               >
-                Gönder
+                GÃ¶nder
               </button>
             </div>}
           </div>
@@ -3420,7 +3503,7 @@ useEffect(() => {
                     setMessages([]);
                     setDockDeleteMode(false);
                   }}
-                  title="Kişilere dön"
+                  title="KiÅŸilere dÃ¶n"
                   style={{
                     background: "rgba(255,255,255,0.14)",
                     color: "#fff",
@@ -3432,7 +3515,7 @@ useEffect(() => {
                     fontWeight: 600,
                   }}
                 >
-                  ←
+                  â†
                 </button>
               )}
               {selectedFriend && renderPersonAvatar(selectedFriend, 34, true)}
@@ -3449,7 +3532,7 @@ useEffect(() => {
                   {selectedFriend
                     ? `${selectedFriend.first_name || ""} ${selectedFriend.last_name || ""}`.trim() ||
                       `@${selectedFriend.username}`
-                    : "🐺 Mesajlar"}
+                    : "ğŸº Mesajlar"}
                 </div>
                 {selectedFriend && (
                   <div
@@ -3496,7 +3579,7 @@ useEffect(() => {
                   <button
                     type="button"
                     onClick={() => setDockDeleteMode((prev) => !prev)}
-                    title="Mesaj silme seçenekleri"
+                    title="Mesaj silme seÃ§enekleri"
                     style={{
                       background: dockDeleteMode
                         ? "#c62828"
@@ -3510,7 +3593,7 @@ useEffect(() => {
                       fontWeight: 600,
                     }}
                   >
-                    {dockDeleteMode ? "✕" : "✂️ Sil"}
+                    {dockDeleteMode ? "âœ•" : "âœ‚ï¸ Sil"}
                   </button>
                   <button
                     type="button"
@@ -3527,14 +3610,14 @@ useEffect(() => {
                       fontWeight: 600,
                     }}
                   >
-                    🗑️
+                    ğŸ—‘ï¸
                   </button>
                 </>
               )}
               <button
                 type="button"
                 onClick={() => setDockOpen(false)}
-                aria-label="Sohbet panelini küçült"
+                aria-label="Sohbet panelini kÃ¼Ã§Ã¼lt"
                 style={{
                   background: "transparent",
                   color: "#fff",
@@ -3545,7 +3628,7 @@ useEffect(() => {
                   lineHeight: 1,
                 }}
               >
-                —
+                â€”
               </button>
             </div>
           </div>
@@ -3570,7 +3653,7 @@ useEffect(() => {
                     marginTop: "24px",
                   }}
                 >
-                  Henüz arkadaşın bulunmuyor.
+                  HenÃ¼z arkadaÅŸÄ±n bulunmuyor.
                 </p>
               ) : (
                 friendProfiles.map((friend) => {
@@ -3685,7 +3768,7 @@ useEffect(() => {
               >
                 {messagesLoading ? (
                   <p style={{ fontSize: "0.82rem", color: "#68746c" }}>
-                    Mesajlar yükleniyor...
+                    Mesajlar yÃ¼kleniyor...
                   </p>
                 ) : messages.length === 0 ? (
                   <p
@@ -3696,7 +3779,7 @@ useEffect(() => {
                       marginTop: "20px",
                     }}
                   >
-                    Henüz mesaj yok.
+                    HenÃ¼z mesaj yok.
                   </p>
                 ) : (
                   messages.map((msg) => {
@@ -3737,7 +3820,7 @@ useEffect(() => {
                               "tr-TR",
                               { hour: "2-digit", minute: "2-digit" }
                             )}
-                            {isMine && msg.read_at ? " ✓✓" : ""}
+                            {isMine && msg.read_at ? " âœ“âœ“" : ""}
                           </div>
                         </div>
  
@@ -3821,7 +3904,7 @@ useEffect(() => {
                     cursor: "pointer",
                   }}
                 >
-                  {dockSending ? "..." : "Gönder"}
+                  {dockSending ? "..." : "GÃ¶nder"}
                 </button>
               </form>
             </>
@@ -3855,7 +3938,7 @@ useEffect(() => {
         }}
       >
         <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <span>💬</span>
+          <span>ğŸ’¬</span>
           <span>Mesajlar</span>
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -3874,7 +3957,7 @@ useEffect(() => {
             </span>
           )}
           <span style={{ fontSize: "0.78rem", opacity: 0.85 }}>
-            {dockOpen ? "▾" : "▴"}
+            {dockOpen ? "â–¾" : "â–´"}
           </span>
         </span>
       </button>
@@ -3884,23 +3967,23 @@ useEffect(() => {
   const saveSettingsPassword = async (e) => {
     e.preventDefault();
     if (!user?.email) {
-      setMessage("Hesap e-posta adresi bulunamadı. Lütfen yeniden giriş yapın.");
+      setMessage("Hesap e-posta adresi bulunamadÄ±. LÃ¼tfen yeniden giriÅŸ yapÄ±n.");
       return;
     }
     if (!settingsCurrentPassword) {
-      setMessage("Şifre değiştirmek için mevcut şifreni girmelisin.");
+      setMessage("Åifre deÄŸiÅŸtirmek iÃ§in mevcut ÅŸifreni girmelisin.");
       return;
     }
     if (settingsNewPassword.length < 6) {
-      setMessage("Yeni şifre en az 6 karakter olmalıdır.");
+      setMessage("Yeni ÅŸifre en az 6 karakter olmalÄ±dÄ±r.");
       return;
     }
     if (settingsNewPassword !== settingsConfirmPassword) {
-      setMessage("Yeni şifreler birbiriyle eşleşmiyor.");
+      setMessage("Yeni ÅŸifreler birbiriyle eÅŸleÅŸmiyor.");
       return;
     }
     if (settingsCurrentPassword === settingsNewPassword) {
-      setMessage("Yeni şifren mevcut şifrenle aynı olamaz.");
+      setMessage("Yeni ÅŸifren mevcut ÅŸifrenle aynÄ± olamaz.");
       return;
     }
     setSettingsSaving(true);
@@ -3911,11 +3994,11 @@ useEffect(() => {
         password: settingsCurrentPassword,
       });
       if (verifyError) {
-        setMessage("Mevcut şifren hatalı. Şifren değiştirilmedi. Şifreni hatırlamıyorsan ‘Şifremi Unuttum’ seçeneğini kullan.");
+        setMessage("Mevcut ÅŸifren hatalÄ±. Åifren deÄŸiÅŸtirilmedi. Åifreni hatÄ±rlamÄ±yorsan â€˜Åifremi Unuttumâ€™ seÃ§eneÄŸini kullan.");
         return;
       }
       if (authData?.user?.id !== user.id) {
-        setMessage("Hesap doğrulaması başarısız oldu. Güvenlik nedeniyle şifre değiştirilmedi.");
+        setMessage("Hesap doÄŸrulamasÄ± baÅŸarÄ±sÄ±z oldu. GÃ¼venlik nedeniyle ÅŸifre deÄŸiÅŸtirilmedi.");
         return;
       }
       const { error } = await supabase.auth.updateUser({ password: settingsNewPassword });
@@ -3923,9 +4006,9 @@ useEffect(() => {
       setSettingsCurrentPassword("");
       setSettingsNewPassword("");
       setSettingsConfirmPassword("");
-      setMessage("Mevcut şifren doğrulandı. Yeni şifren başarıyla güncellendi.");
+      setMessage("Mevcut ÅŸifren doÄŸrulandÄ±. Yeni ÅŸifren baÅŸarÄ±yla gÃ¼ncellendi.");
     } catch (error) {
-      setMessage("Şifre güncellenemedi: " + error.message);
+      setMessage("Åifre gÃ¼ncellenemedi: " + error.message);
     } finally {
       setSettingsSaving(false);
     }
@@ -3933,7 +4016,7 @@ useEffect(() => {
  
   const handleSettingsPasswordReset = async () => {
     if (!user?.email) {
-      setMessage("Hesap e-posta adresi bulunamadı. Lütfen destek alın.");
+      setMessage("Hesap e-posta adresi bulunamadÄ±. LÃ¼tfen destek alÄ±n.");
       return;
     }
     setSettingsSaving(true);
@@ -3943,9 +4026,9 @@ useEffect(() => {
         redirectTo: window.location.origin,
       });
       if (error) throw error;
-      setMessage(`Şifre sıfırlama bağlantısı ${user.email} adresine gönderildi. E-postandaki bağlantıyı açarak yeni şifre belirleyebilirsin.`);
+      setMessage(`Åifre sÄ±fÄ±rlama baÄŸlantÄ±sÄ± ${user.email} adresine gÃ¶nderildi. E-postandaki baÄŸlantÄ±yÄ± aÃ§arak yeni ÅŸifre belirleyebilirsin.`);
     } catch (error) {
-      setMessage("Şifre sıfırlama bağlantısı gönderilemedi: " + error.message);
+      setMessage("Åifre sÄ±fÄ±rlama baÄŸlantÄ±sÄ± gÃ¶nderilemedi: " + error.message);
     } finally {
       setSettingsSaving(false);
     }
@@ -3956,7 +4039,7 @@ useEffect(() => {
     setPostVisibility(visibility);
     try {
       if (user?.id) window.localStorage.setItem(`daskup_post_visibility_${user.id}`, visibility);
-      setMessage("Varsayılan paylaşım görünürlüğün kaydedildi.");
+      setMessage("VarsayÄ±lan paylaÅŸÄ±m gÃ¶rÃ¼nÃ¼rlÃ¼ÄŸÃ¼n kaydedildi.");
     } catch (error) {
       setMessage("Tercih kaydedilemedi: " + error.message);
     }
@@ -3968,30 +4051,30 @@ useEffect(() => {
     const link = getPostLink(postId);
     try {
       await navigator.clipboard.writeText(link);
-      setMessage("Gönderi bağlantısı kopyalandı.");
+      setMessage("GÃ¶nderi baÄŸlantÄ±sÄ± kopyalandÄ±.");
     } catch (error) {
-      window.prompt("Gönderi bağlantısını kopyalayın:", link);
+      window.prompt("GÃ¶nderi baÄŸlantÄ±sÄ±nÄ± kopyalayÄ±n:", link);
     }
     setOpenMenu(null);
   };
  
   const openPostReport = (post) => {
     setReportTarget(getPostLink(post.id));
-    setReportReason("Terör / Şiddet");
+    setReportReason("TerÃ¶r / Åiddet");
     setReportDescription("");
     setReportFeedback("");
-    setSettingsTab("Şikâyet Et");
+    setSettingsTab("ÅikÃ¢yet Et");
     setSettingsDrawerOpen(true);
     setOpenMenu(null);
   };
  
   const getReportStatusLabel = (status) =>
     ({
-      received: "Yeni şikâyet",
-      reviewing: "İnceleniyor",
+      received: "Yeni ÅŸikÃ¢yet",
+      reviewing: "Ä°nceleniyor",
       accepted: "Kabul edildi",
       rejected: "Reddedildi",
-    }[status] || status || "Yeni şikâyet");
+    }[status] || status || "Yeni ÅŸikÃ¢yet");
  
   const getReportStatusBadgeStyle = (status) => {
     if (status === "accepted") {
@@ -4019,8 +4102,8 @@ useEffect(() => {
       if (error) throw error;
       setMyReports(data || []);
     } catch (error) {
-      console.error("Şikâyet geçmişi alınamadı:", error);
-      setMyReportsError("Şikâyet geçmişi yüklenemedi. reports tablosunun SELECT RLS politikasını kontrol edin. " + error.message);
+      console.error("ÅikÃ¢yet geÃ§miÅŸi alÄ±namadÄ±:", error);
+      setMyReportsError("ÅikÃ¢yet geÃ§miÅŸi yÃ¼klenemedi. reports tablosunun SELECT RLS politikasÄ±nÄ± kontrol edin. " + error.message);
     } finally {
       setMyReportsLoading(false);
     }
@@ -4030,7 +4113,7 @@ useEffect(() => {
     e.preventDefault();
     if (!user) return;
     if (!reportTarget.trim() || !reportDescription.trim()) {
-      setReportFeedback("Lütfen ilgili hesap/içerik alanını ve açıklamayı doldurun.");
+      setReportFeedback("LÃ¼tfen ilgili hesap/iÃ§erik alanÄ±nÄ± ve aÃ§Ä±klamayÄ± doldurun.");
       return;
     }
     setReportSending(true);
@@ -4044,13 +4127,13 @@ useEffect(() => {
         status: "received",
       });
       if (error) throw error;
-      setReportFeedback("Şikâyetiniz alındı. Şikâyetlerim bölümünden durumunu takip edebilirsiniz.");
+      setReportFeedback("ÅikÃ¢yetiniz alÄ±ndÄ±. ÅikÃ¢yetlerim bÃ¶lÃ¼mÃ¼nden durumunu takip edebilirsiniz.");
       setReportTarget("");
       setReportDescription("");
       await loadMyReports();
     } catch (error) {
-      console.error("Şikâyet gönderilemedi:", error);
-      setReportFeedback("Şikâyet kaydedilemedi. reports tablosunun alanlarını ve RLS izinlerini kontrol edin. " + error.message);
+      console.error("ÅikÃ¢yet gÃ¶nderilemedi:", error);
+      setReportFeedback("ÅikÃ¢yet kaydedilemedi. reports tablosunun alanlarÄ±nÄ± ve RLS izinlerini kontrol edin. " + error.message);
     } finally {
       setReportSending(false);
     }
@@ -4058,40 +4141,40 @@ useEffect(() => {
  
   const communityRulesContent = (
     <div className="about-content">
-      <h1>Topluluk Kuralları ve Yaptırımlar</h1>
-      <p>ÇEÇEN DASKÜP; Çeçen kültürünü merkeze alan, farklı kültürleri dostluk ve dayanışma etrafında buluşturan bir topluluk platformudur. Tüm üyelerimizden ve ziyaretçilerimizden topluluk kurallarına uygun, saygılı bir iletişim ortamının oluşmasına katkı sağlamalarını bekleriz. Kurallarımız üyelik öncesinde de herkesin incelemesine açıktır.</p>
-      <h2>1. Davranış kuralları</h2>
+      <h1>Topluluk KurallarÄ± ve YaptÄ±rÄ±mlar</h1>
+      <p>Ã‡EÃ‡EN DASKÃœP; Ã‡eÃ§en kÃ¼ltÃ¼rÃ¼nÃ¼ merkeze alan, farklÄ± kÃ¼ltÃ¼rleri dostluk ve dayanÄ±ÅŸma etrafÄ±nda buluÅŸturan bir topluluk platformudur. TÃ¼m Ã¼yelerimizden ve ziyaretÃ§ilerimizden topluluk kurallarÄ±na uygun, saygÄ±lÄ± bir iletiÅŸim ortamÄ±nÄ±n oluÅŸmasÄ±na katkÄ± saÄŸlamalarÄ±nÄ± bekleriz. KurallarÄ±mÄ±z Ã¼yelik Ã¶ncesinde de herkesin incelemesine aÃ§Ä±ktÄ±r.</p>
+      <h2>1. DavranÄ±ÅŸ kurallarÄ±</h2>
       <ol>
-        <li><strong>Saygılı iletişim:</strong> Hakaret, aşağılama, tehdit, taciz, zorbalık ve hedef gösterme yasaktır.</li>
-        <li><strong>Nefret söylemi ve ayrımcılık:</strong> Köken, kimlik veya kişisel özellikler üzerinden nefret ve ayrımcılık içeren içeriklere izin verilmez.</li>
-        <li><strong>Şiddet ve istismar:</strong> Şiddeti teşvik, terör propagandası, tehdit, cinsel istismar veya istismarı normalleştiren içerikler yasaktır.</li>
-        <li><strong>Cinsel içerik:</strong> Pornografik, açık cinsel veya rıza dışı mahrem içerikler paylaşılamaz.</li>
-        <li><strong>Spam, dolandırıcılık ve sahte hesap:</strong> Yanıltıcı kimlik, kimliğe bürünme, tekrarlanan istenmeyen reklam, dolandırıcılık ve kötüye kullanım yasaktır.</li>
-        <li><strong>Gizlilik:</strong> Başka kişilerin adres, telefon, özel fotoğraf veya yazışmaları izinsiz yayımlanamaz.</li>
-        <li><strong>Kültürel mirasa saygı:</strong> Çeçen tarihine, kültürüne ve topluluk üyelerine yönelik paylaşımlarda saygı ve iyi niyet gözetilmelidir.</li>
-        <li><strong>Platform güvenliği:</strong> Güvenlik önlemlerini aşmaya, hesaplara izinsiz erişmeye veya platformun işleyişini bozmaya yönelik davranışlar yasaktır.</li>
+        <li><strong>SaygÄ±lÄ± iletiÅŸim:</strong> Hakaret, aÅŸaÄŸÄ±lama, tehdit, taciz, zorbalÄ±k ve hedef gÃ¶sterme yasaktÄ±r.</li>
+        <li><strong>Nefret sÃ¶ylemi ve ayrÄ±mcÄ±lÄ±k:</strong> KÃ¶ken, kimlik veya kiÅŸisel Ã¶zellikler Ã¼zerinden nefret ve ayrÄ±mcÄ±lÄ±k iÃ§eren iÃ§eriklere izin verilmez.</li>
+        <li><strong>Åiddet ve istismar:</strong> Åiddeti teÅŸvik, terÃ¶r propagandasÄ±, tehdit, cinsel istismar veya istismarÄ± normalleÅŸtiren iÃ§erikler yasaktÄ±r.</li>
+        <li><strong>Cinsel iÃ§erik:</strong> Pornografik, aÃ§Ä±k cinsel veya rÄ±za dÄ±ÅŸÄ± mahrem iÃ§erikler paylaÅŸÄ±lamaz.</li>
+        <li><strong>Spam, dolandÄ±rÄ±cÄ±lÄ±k ve sahte hesap:</strong> YanÄ±ltÄ±cÄ± kimlik, kimliÄŸe bÃ¼rÃ¼nme, tekrarlanan istenmeyen reklam, dolandÄ±rÄ±cÄ±lÄ±k ve kÃ¶tÃ¼ye kullanÄ±m yasaktÄ±r.</li>
+        <li><strong>Gizlilik:</strong> BaÅŸka kiÅŸilerin adres, telefon, Ã¶zel fotoÄŸraf veya yazÄ±ÅŸmalarÄ± izinsiz yayÄ±mlanamaz.</li>
+        <li><strong>KÃ¼ltÃ¼rel mirasa saygÄ±:</strong> Ã‡eÃ§en tarihine, kÃ¼ltÃ¼rÃ¼ne ve topluluk Ã¼yelerine yÃ¶nelik paylaÅŸÄ±mlarda saygÄ± ve iyi niyet gÃ¶zetilmelidir.</li>
+        <li><strong>Platform gÃ¼venliÄŸi:</strong> GÃ¼venlik Ã¶nlemlerini aÅŸmaya, hesaplara izinsiz eriÅŸmeye veya platformun iÅŸleyiÅŸini bozmaya yÃ¶nelik davranÄ±ÅŸlar yasaktÄ±r.</li>
       </ol>
-      <h2>2. Yaptırım türleri</h2>
+      <h2>2. YaptÄ±rÄ±m tÃ¼rleri</h2>
       <ul>
-        <li><strong>Uyarı:</strong> İhlalin niteliği daha hafifse veya ilk kez gerçekleşmişse üyeye kural ihlali bildirilir.</li>
-        <li><strong>1 günlük kısıtlama:</strong> Tekrarlanan düşük düzeyli ihlallerde üyenin platformdaki etkileşimleri 1 gün süreyle kısıtlanabilir.</li>
-        <li><strong>7 günlük kısıtlama:</strong> Uyarıya rağmen devam eden veya daha belirgin zarar oluşturan davranışlarda uygulanabilir.</li>
-        <li><strong>30 günlük kısıtlama:</strong> Ağır nitelikteki ihlallerde veya tekrarlanan ihlallerde uygulanabilir.</li>
-        <li><strong>1 yıllık kısıtlama:</strong> Çok ağır, süreklilik gösteren veya topluluk güvenliğini ciddi biçimde etkileyen ihlallerde uygulanabilir.</li>
-        <li><strong>Kalıcı engelleme:</strong> Şiddet tehdidi, istismar, ciddi taciz, dolandırıcılık, güvenliğe yönelik ağır saldırılar veya ağır ve tekrarlanan ihlallerde hesabın kalıcı olarak kapatılması uygulanabilir.</li>
+        <li><strong>UyarÄ±:</strong> Ä°hlalin niteliÄŸi daha hafifse veya ilk kez gerÃ§ekleÅŸmiÅŸse Ã¼yeye kural ihlali bildirilir.</li>
+        <li><strong>1 gÃ¼nlÃ¼k kÄ±sÄ±tlama:</strong> Tekrarlanan dÃ¼ÅŸÃ¼k dÃ¼zeyli ihlallerde Ã¼yenin platformdaki etkileÅŸimleri 1 gÃ¼n sÃ¼reyle kÄ±sÄ±tlanabilir.</li>
+        <li><strong>7 gÃ¼nlÃ¼k kÄ±sÄ±tlama:</strong> UyarÄ±ya raÄŸmen devam eden veya daha belirgin zarar oluÅŸturan davranÄ±ÅŸlarda uygulanabilir.</li>
+        <li><strong>30 gÃ¼nlÃ¼k kÄ±sÄ±tlama:</strong> AÄŸÄ±r nitelikteki ihlallerde veya tekrarlanan ihlallerde uygulanabilir.</li>
+        <li><strong>1 yÄ±llÄ±k kÄ±sÄ±tlama:</strong> Ã‡ok aÄŸÄ±r, sÃ¼reklilik gÃ¶steren veya topluluk gÃ¼venliÄŸini ciddi biÃ§imde etkileyen ihlallerde uygulanabilir.</li>
+        <li><strong>KalÄ±cÄ± engelleme:</strong> Åiddet tehdidi, istismar, ciddi taciz, dolandÄ±rÄ±cÄ±lÄ±k, gÃ¼venliÄŸe yÃ¶nelik aÄŸÄ±r saldÄ±rÄ±lar veya aÄŸÄ±r ve tekrarlanan ihlallerde hesabÄ±n kalÄ±cÄ± olarak kapatÄ±lmasÄ± uygulanabilir.</li>
       </ul>
-      <h2>3. Hangi durumda hangi ceza uygulanır?</h2>
-      <p>Yaptırım belirlenirken ihlalin ağırlığı, kasıt, tekrar durumu, ortaya çıkan zarar, üyeye daha önce uyarı verilip verilmediği ve topluluk güvenliğine etkisi birlikte değerlendirilir. Örneğin:</p>
+      <h2>3. Hangi durumda hangi ceza uygulanÄ±r?</h2>
+      <p>YaptÄ±rÄ±m belirlenirken ihlalin aÄŸÄ±rlÄ±ÄŸÄ±, kasÄ±t, tekrar durumu, ortaya Ã§Ä±kan zarar, Ã¼yeye daha Ã¶nce uyarÄ± verilip verilmediÄŸi ve topluluk gÃ¼venliÄŸine etkisi birlikte deÄŸerlendirilir. Ã–rneÄŸin:</p>
       <ul>
-        <li>İlk kez gerçekleşen, sınırlı etkili nezaketsiz davranış: genellikle uyarı.</li>
-        <li>Uyarıdan sonra devam eden hakaret, spam veya rahatsız edici davranış: 1 veya 7 günlük kısıtlama.</li>
-        <li>Tekrarlanan taciz, hedef gösterme, dolandırıcılık girişimi veya ciddi gizlilik ihlali: 30 günlük ya da 1 yıllık kısıtlama.</li>
-        <li>Ağır tehdit, istismar, şiddeti teşvik, ciddi güvenlik ihlali veya ağır ve tekrarlanan ihlaller: kalıcı engelleme.</li>
+        <li>Ä°lk kez gerÃ§ekleÅŸen, sÄ±nÄ±rlÄ± etkili nezaketsiz davranÄ±ÅŸ: genellikle uyarÄ±.</li>
+        <li>UyarÄ±dan sonra devam eden hakaret, spam veya rahatsÄ±z edici davranÄ±ÅŸ: 1 veya 7 gÃ¼nlÃ¼k kÄ±sÄ±tlama.</li>
+        <li>Tekrarlanan taciz, hedef gÃ¶sterme, dolandÄ±rÄ±cÄ±lÄ±k giriÅŸimi veya ciddi gizlilik ihlali: 30 gÃ¼nlÃ¼k ya da 1 yÄ±llÄ±k kÄ±sÄ±tlama.</li>
+        <li>AÄŸÄ±r tehdit, istismar, ÅŸiddeti teÅŸvik, ciddi gÃ¼venlik ihlali veya aÄŸÄ±r ve tekrarlanan ihlaller: kalÄ±cÄ± engelleme.</li>
       </ul>
-      <p><strong>Önemli:</strong> Bu örnekler otomatik ve değişmez bir ceza tarifesi değildir. Yönetim, olayın koşullarına göre daha hafif veya daha ağır bir yaptırım seçebilir. Gerekli durumlarda hukuka aykırı içerikler ilgili mercilere bildirilebilir.</p>
-      <h2>4. Şikâyet ve inceleme</h2>
-      <p>Kurallara aykırı olduğunu düşündüğünüz hesap veya içerikleri Ayarlar bölümünden bildirebilirsiniz. Şikâyetler yönetim tarafından incelenir. Şikâyet sahibine inceleme sonucu, hakkında işlem yapılan üyeye ise uygulanan yaptırım ve gerekçesi bildirim yoluyla iletilir. Şikâyet göndermek, bildirimin mutlaka kabul edileceği anlamına gelmez.</p>
-      <p>Platformu kullanmaya devam eden üyeler bu kurallara uymayı kabul eder. Kurallar, topluluğun ihtiyaçlarına göre güncellenebilir.</p>
+      <p><strong>Ã–nemli:</strong> Bu Ã¶rnekler otomatik ve deÄŸiÅŸmez bir ceza tarifesi deÄŸildir. YÃ¶netim, olayÄ±n koÅŸullarÄ±na gÃ¶re daha hafif veya daha aÄŸÄ±r bir yaptÄ±rÄ±m seÃ§ebilir. Gerekli durumlarda hukuka aykÄ±rÄ± iÃ§erikler ilgili mercilere bildirilebilir.</p>
+      <h2>4. ÅikÃ¢yet ve inceleme</h2>
+      <p>Kurallara aykÄ±rÄ± olduÄŸunu dÃ¼ÅŸÃ¼ndÃ¼ÄŸÃ¼nÃ¼z hesap veya iÃ§erikleri Ayarlar bÃ¶lÃ¼mÃ¼nden bildirebilirsiniz. ÅikÃ¢yetler yÃ¶netim tarafÄ±ndan incelenir. ÅikÃ¢yet sahibine inceleme sonucu, hakkÄ±nda iÅŸlem yapÄ±lan Ã¼yeye ise uygulanan yaptÄ±rÄ±m ve gerekÃ§esi bildirim yoluyla iletilir. ÅikÃ¢yet gÃ¶ndermek, bildirimin mutlaka kabul edileceÄŸi anlamÄ±na gelmez.</p>
+      <p>Platformu kullanmaya devam eden Ã¼yeler bu kurallara uymayÄ± kabul eder. Kurallar, topluluÄŸun ihtiyaÃ§larÄ±na gÃ¶re gÃ¼ncellenebilir.</p>
     </div>
   );
  
@@ -4121,78 +4204,78 @@ useEffect(() => {
           @media (max-width:560px) { .profile-side-panel { width:100%; flex-direction:row; align-items:center; justify-content:flex-start; flex-wrap:wrap; margin-left:0; } .profile-friend-count,.profile-friend-action { min-width:0; } }
         `}</style>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid #e4ebe6", paddingBottom: 14, marginBottom: 14 }}>
-          <h2 style={{ margin: 0, color: "#173b2b" }}>⚙️ Ayarlar</h2>
-          <button type="button" onClick={() => setSettingsDrawerOpen(false)} aria-label="Ayarları kapat" style={{ border: 0, background: "#f2f5f3", borderRadius: 8, padding: "8px 12px", cursor: "pointer", fontSize: 18 }}>✕</button>
+          <h2 style={{ margin: 0, color: "#173b2b" }}>âš™ï¸ Ayarlar</h2>
+          <button type="button" onClick={() => setSettingsDrawerOpen(false)} aria-label="AyarlarÄ± kapat" style={{ border: 0, background: "#f2f5f3", borderRadius: 8, padding: "8px 12px", cursor: "pointer", fontSize: 18 }}>âœ•</button>
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 18 }}>
-          {["Hesap", "Gizlilik", "Şikâyet Et", "Şikâyetlerim", "Kurallar"].map((tab) => (
-            <button key={tab} type="button" className={`settings-tab-btn ${settingsTab === tab ? "active" : ""}`} onClick={() => { setSettingsTab(tab); setReportFeedback(""); if (tab === "Şikâyetlerim") loadMyReports(); }}>{tab}</button>
+          {["Hesap", "Gizlilik", "ÅikÃ¢yet Et", "ÅikÃ¢yetlerim", "Kurallar"].map((tab) => (
+            <button key={tab} type="button" className={`settings-tab-btn ${settingsTab === tab ? "active" : ""}`} onClick={() => { setSettingsTab(tab); setReportFeedback(""); if (tab === "ÅikÃ¢yetlerim") loadMyReports(); }}>{tab}</button>
           ))}
         </div>
         {settingsTab === "Hesap" && (
           <div>
             <h3>Hesap Bilgileri</h3>
-            <p><strong>Ad-soyad:</strong> {`${profile?.first_name || user?.user_metadata?.first_name || ""} ${profile?.last_name || user?.user_metadata?.last_name || ""}`.trim() || "Belirtilmemiş"}</p>
-            <p><strong>Kullanıcı adı:</strong> @{profile?.username || user?.user_metadata?.username || "kullanıcı"}</p>
-            <p><strong>E-posta:</strong> {user?.email || "—"}</p>
+            <p><strong>Ad-soyad:</strong> {`${profile?.first_name || user?.user_metadata?.first_name || ""} ${profile?.last_name || user?.user_metadata?.last_name || ""}`.trim() || "BelirtilmemiÅŸ"}</p>
+            <p><strong>KullanÄ±cÄ± adÄ±:</strong> @{profile?.username || user?.user_metadata?.username || "kullanÄ±cÄ±"}</p>
+            <p><strong>E-posta:</strong> {user?.email || "â€”"}</p>
             <hr />
-            <h3>Şifre Değiştir</h3>
+            <h3>Åifre DeÄŸiÅŸtir</h3>
             <form onSubmit={saveSettingsPassword} style={{ display: "grid", gap: 10 }}>
-              <input type="password" value={settingsCurrentPassword} onChange={(e) => setSettingsCurrentPassword(e.target.value)} placeholder="Mevcut şifren" autoComplete="current-password" required />
-              <input type="password" value={settingsNewPassword} onChange={(e) => setSettingsNewPassword(e.target.value)} placeholder="Yeni şifre (en az 6 karakter)" minLength={6} autoComplete="new-password" required />
-              <input type="password" value={settingsConfirmPassword} onChange={(e) => setSettingsConfirmPassword(e.target.value)} placeholder="Yeni şifreyi tekrar girin" minLength={6} autoComplete="new-password" required />
-              <button type="submit" disabled={settingsSaving} className="settings-primary-btn">{settingsSaving ? "Doğrulanıyor ve güncelleniyor..." : "Şifreyi Güncelle"}</button>
+              <input type="password" value={settingsCurrentPassword} onChange={(e) => setSettingsCurrentPassword(e.target.value)} placeholder="Mevcut ÅŸifren" autoComplete="current-password" required />
+              <input type="password" value={settingsNewPassword} onChange={(e) => setSettingsNewPassword(e.target.value)} placeholder="Yeni ÅŸifre (en az 6 karakter)" minLength={6} autoComplete="new-password" required />
+              <input type="password" value={settingsConfirmPassword} onChange={(e) => setSettingsConfirmPassword(e.target.value)} placeholder="Yeni ÅŸifreyi tekrar girin" minLength={6} autoComplete="new-password" required />
+              <button type="submit" disabled={settingsSaving} className="settings-primary-btn">{settingsSaving ? "DoÄŸrulanÄ±yor ve gÃ¼ncelleniyor..." : "Åifreyi GÃ¼ncelle"}</button>
             </form>
             <button type="button" onClick={handleSettingsPasswordReset} disabled={settingsSaving} className="settings-action-btn" style={{ marginTop: 10 }}>
-              Şifremi Unuttum
+              Åifremi Unuttum
             </button>
-            <p style={{ fontSize: 12, color: "#66736b", marginTop: 6 }}>Mevcut şifreni hatırlamıyorsan kayıtlı e-posta adresine şifre sıfırlama bağlantısı gönderebilirsin.</p>
+            <p style={{ fontSize: 12, color: "#66736b", marginTop: 6 }}>Mevcut ÅŸifreni hatÄ±rlamÄ±yorsan kayÄ±tlÄ± e-posta adresine ÅŸifre sÄ±fÄ±rlama baÄŸlantÄ±sÄ± gÃ¶nderebilirsin.</p>
             <hr />
-            <h3>Tarayıcı Bildirimleri</h3>
-            <p>İzin durumu: <strong>{notificationPermission === "granted" ? "İzin verildi" : notificationPermission === "denied" ? "Engellendi" : notificationPermission === "default" ? "Henüz karar verilmedi" : "Bu tarayıcı desteklemiyor"}</strong></p>
-            <button type="button" onClick={requestBrowserNotificationPermission} disabled={notificationPermission === "unsupported" || notificationPermission === "granted"} className="settings-action-btn">Bildirim İznini Kontrol Et / İzin Ver</button>
+            <h3>TarayÄ±cÄ± Bildirimleri</h3>
+            <p>Ä°zin durumu: <strong>{notificationPermission === "granted" ? "Ä°zin verildi" : notificationPermission === "denied" ? "Engellendi" : notificationPermission === "default" ? "HenÃ¼z karar verilmedi" : "Bu tarayÄ±cÄ± desteklemiyor"}</strong></p>
+            <button type="button" onClick={requestBrowserNotificationPermission} disabled={notificationPermission === "unsupported" || notificationPermission === "granted"} className="settings-action-btn">Bildirim Ä°znini Kontrol Et / Ä°zin Ver</button>
           </div>
         )}
         {settingsTab === "Gizlilik" && (
           <div>
-            <h3>Varsayılan Paylaşım Görünürlüğü</h3>
-            <p>Yeni gönderilerinde başlangıçta kullanılacak görünürlüğü seç.</p>
+            <h3>VarsayÄ±lan PaylaÅŸÄ±m GÃ¶rÃ¼nÃ¼rlÃ¼ÄŸÃ¼</h3>
+            <p>Yeni gÃ¶nderilerinde baÅŸlangÄ±Ã§ta kullanÄ±lacak gÃ¶rÃ¼nÃ¼rlÃ¼ÄŸÃ¼ seÃ§.</p>
             <div style={{ display: "grid", gap: 10 }}>
-              <button type="button" onClick={() => saveDefaultPostVisibility("public")} className="settings-action-btn" style={{ padding: 12, textAlign: "left", border: defaultPostVisibility === "public" ? "2px solid #173b2b" : "1px solid #dce5de", background: defaultPostVisibility === "public" ? "#eef5f0" : "#fff" }}>🌍 Herkese Açık {defaultPostVisibility === "public" ? "✓" : ""}</button>
-              <button type="button" onClick={() => saveDefaultPostVisibility("friends")} className="settings-action-btn" style={{ padding: 12, textAlign: "left", border: defaultPostVisibility === "friends" ? "2px solid #173b2b" : "1px solid #dce5de", background: defaultPostVisibility === "friends" ? "#eef5f0" : "#fff" }}>👥 Sadece Arkadaşlarım {defaultPostVisibility === "friends" ? "✓" : ""}</button>
+              <button type="button" onClick={() => saveDefaultPostVisibility("public")} className="settings-action-btn" style={{ padding: 12, textAlign: "left", border: defaultPostVisibility === "public" ? "2px solid #173b2b" : "1px solid #dce5de", background: defaultPostVisibility === "public" ? "#eef5f0" : "#fff" }}>ğŸŒ Herkese AÃ§Ä±k {defaultPostVisibility === "public" ? "âœ“" : ""}</button>
+              <button type="button" onClick={() => saveDefaultPostVisibility("friends")} className="settings-action-btn" style={{ padding: 12, textAlign: "left", border: defaultPostVisibility === "friends" ? "2px solid #173b2b" : "1px solid #dce5de", background: defaultPostVisibility === "friends" ? "#eef5f0" : "#fff" }}>ğŸ‘¥ Sadece ArkadaÅŸlarÄ±m {defaultPostVisibility === "friends" ? "âœ“" : ""}</button>
             </div>
             <hr />
             <h3>Aktiflik Bilgisi</h3>
-            <p>Çevrimiçi ve son görülme bilgileri şu anda platform genelinde standart olarak açık tutulmaktadır. Bu ayar henüz kullanıcı bazında değiştirilememektedir.</p>
+            <p>Ã‡evrimiÃ§i ve son gÃ¶rÃ¼lme bilgileri ÅŸu anda platform genelinde standart olarak aÃ§Ä±k tutulmaktadÄ±r. Bu ayar henÃ¼z kullanÄ±cÄ± bazÄ±nda deÄŸiÅŸtirilememektedir.</p>
           </div>
         )}
-        {settingsTab === "Şikâyet Et" && (
+        {settingsTab === "ÅikÃ¢yet Et" && (
           <div>
-            <h3>Hesap veya İçerik Bildir</h3>
+            <h3>Hesap veya Ä°Ã§erik Bildir</h3>
             <form onSubmit={submitReport} style={{ display: "grid", gap: 10 }}>
-              <label>Şikâyet edilen hesap veya gönderi bağlantısı</label>
-              <input value={reportTarget} onChange={(e) => setReportTarget(e.target.value)} placeholder="@kullanıcı veya gönderi bağlantısı" required />
-              <small style={{ color: "#66736b" }}>Bir gönderinin menüsünden “Şikâyet Et” seçersen bağlantı bu alana otomatik eklenir. Hesap şikâyetlerinde kullanıcı adını yazabilirsin.</small>
-              <label>Şikâyet nedeni</label>
+              <label>ÅikÃ¢yet edilen hesap veya gÃ¶nderi baÄŸlantÄ±sÄ±</label>
+              <input value={reportTarget} onChange={(e) => setReportTarget(e.target.value)} placeholder="@kullanÄ±cÄ± veya gÃ¶nderi baÄŸlantÄ±sÄ±" required />
+              <small style={{ color: "#66736b" }}>Bir gÃ¶nderinin menÃ¼sÃ¼nden â€œÅikÃ¢yet Etâ€ seÃ§ersen baÄŸlantÄ± bu alana otomatik eklenir. Hesap ÅŸikÃ¢yetlerinde kullanÄ±cÄ± adÄ±nÄ± yazabilirsin.</small>
+              <label>ÅikÃ¢yet nedeni</label>
               <select value={reportReason} onChange={(e) => setReportReason(e.target.value)}>
-                {["Terör / Şiddet", "Cinsel İstismar", "Pornografik İçerik", "Taciz / Hakaret / Küfür", "Nefret Söylemi", "Spam / Sahte Hesap"].map((reason) => <option key={reason} value={reason}>{reason}</option>)}
+                {["TerÃ¶r / Åiddet", "Cinsel Ä°stismar", "Pornografik Ä°Ã§erik", "Taciz / Hakaret / KÃ¼fÃ¼r", "Nefret SÃ¶ylemi", "Spam / Sahte Hesap"].map((reason) => <option key={reason} value={reason}>{reason}</option>)}
               </select>
-              <label>Açıklama</label>
-              <textarea value={reportDescription} onChange={(e) => setReportDescription(e.target.value)} rows={5} placeholder="Şikâyetinizin nedenini açıklayın..." required />
-              <button type="submit" disabled={reportSending} className="settings-primary-btn">{reportSending ? "Gönderiliyor..." : "Şikâyeti Gönder"}</button>
+              <label>AÃ§Ä±klama</label>
+              <textarea value={reportDescription} onChange={(e) => setReportDescription(e.target.value)} rows={5} placeholder="ÅikÃ¢yetinizin nedenini aÃ§Ä±klayÄ±n..." required />
+              <button type="submit" disabled={reportSending} className="settings-primary-btn">{reportSending ? "GÃ¶nderiliyor..." : "ÅikÃ¢yeti GÃ¶nder"}</button>
             </form>
             {reportFeedback && <p role="status" className="auth-message">{reportFeedback}</p>}
           </div>
         )}
-        {settingsTab === "Şikâyetlerim" && (
+        {settingsTab === "ÅikÃ¢yetlerim" && (
           <div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-              <h3>Şikâyet Geçmişim</h3>
-              <button type="button" onClick={loadMyReports} disabled={myReportsLoading} className="settings-action-btn" style={{ padding: "7px 10px" }}>{myReportsLoading ? "Yükleniyor..." : "Yenile"}</button>
+              <h3>ÅikÃ¢yet GeÃ§miÅŸim</h3>
+              <button type="button" onClick={loadMyReports} disabled={myReportsLoading} className="settings-action-btn" style={{ padding: "7px 10px" }}>{myReportsLoading ? "YÃ¼kleniyor..." : "Yenile"}</button>
             </div>
-            <p style={{ color: "#66736b", fontSize: 13 }}>Yalnızca kendi gönderdiğin şikâyetleri ve güncel durumlarını görebilirsin.</p>
+            <p style={{ color: "#66736b", fontSize: 13 }}>YalnÄ±zca kendi gÃ¶nderdiÄŸin ÅŸikÃ¢yetleri ve gÃ¼ncel durumlarÄ±nÄ± gÃ¶rebilirsin.</p>
             {myReportsError && <p role="alert" className="auth-message">{myReportsError}</p>}
-            {myReportsLoading ? <p>Şikâyetlerin yükleniyor...</p> : myReports.length === 0 ? <p>Henüz gönderilmiş bir şikâyetin bulunmuyor.</p> : (
+            {myReportsLoading ? <p>ÅikÃ¢yetlerin yÃ¼kleniyor...</p> : myReports.length === 0 ? <p>HenÃ¼z gÃ¶nderilmiÅŸ bir ÅŸikÃ¢yetin bulunmuyor.</p> : (
               <div style={{ display: "grid", gap: 12 }}>
                 {myReports.map((report) => (
                   <article key={report.id} style={{ border: "1px solid #dce5de", borderRadius: 12, padding: 12, background: "#fbfdfb" }}>
@@ -4200,10 +4283,10 @@ useEffect(() => {
                       <strong>{report.reason}</strong>
                       <span style={{ borderRadius: 999, padding: "5px 9px", ...getReportStatusBadgeStyle(report.status), fontSize: 12, fontWeight: 700 }}>{getReportStatusLabel(report.status)}</span>
                     </div>
-                    <p style={{ margin: "8px 0", fontSize: 13, overflowWrap: "anywhere" }}><strong>Hesap / içerik:</strong> {report.target}</p>
+                    <p style={{ margin: "8px 0", fontSize: 13, overflowWrap: "anywhere" }}><strong>Hesap / iÃ§erik:</strong> {report.target}</p>
                     <p style={{ margin: "8px 0", fontSize: 13 }}>{report.description}</p>
-                    <small style={{ color: "#66736b" }}>Gönderilme: {report.created_at ? new Date(report.created_at).toLocaleString("tr-TR") : "—"}</small>
-                    {report.updated_at && report.updated_at !== report.created_at && <small style={{ display: "block", color: "#66736b", marginTop: 3 }}>Son güncelleme: {new Date(report.updated_at).toLocaleString("tr-TR")}</small>}
+                    <small style={{ color: "#66736b" }}>GÃ¶nderilme: {report.created_at ? new Date(report.created_at).toLocaleString("tr-TR") : "â€”"}</small>
+                    {report.updated_at && report.updated_at !== report.created_at && <small style={{ display: "block", color: "#66736b", marginTop: 3 }}>Son gÃ¼ncelleme: {new Date(report.updated_at).toLocaleString("tr-TR")}</small>}
                   </article>
                 ))}
               </div>
@@ -4212,9 +4295,9 @@ useEffect(() => {
         )}
         {settingsTab === "Kurallar" && (
           <div>
-            <h3>Topluluk Kuralları</h3>
-            <ul><li>Saygılı ve ayrımcılıktan uzak iletişim kurun.</li><li>Şiddet, istismar ve pornografik içerik paylaşmayın.</li><li>Spam, sahte hesap ve dolandırıcılıktan kaçının.</li><li>Başkalarının gizliliğine ve kültürel değerlere saygı gösterin.</li></ul>
-            <button type="button" className="settings-primary-btn" onClick={() => { setSettingsDrawerOpen(false); navigateToPath("/topluluk-kurallari"); }}>Tüm Topluluk Kurallarını Görüntüle</button>
+            <h3>Topluluk KurallarÄ±</h3>
+            <ul><li>SaygÄ±lÄ± ve ayrÄ±mcÄ±lÄ±ktan uzak iletiÅŸim kurun.</li><li>Åiddet, istismar ve pornografik iÃ§erik paylaÅŸmayÄ±n.</li><li>Spam, sahte hesap ve dolandÄ±rÄ±cÄ±lÄ±ktan kaÃ§Ä±nÄ±n.</li><li>BaÅŸkalarÄ±nÄ±n gizliliÄŸine ve kÃ¼ltÃ¼rel deÄŸerlere saygÄ± gÃ¶sterin.</li></ul>
+            <button type="button" className="settings-primary-btn" onClick={() => { setSettingsDrawerOpen(false); navigateToPath("/topluluk-kurallari"); }}>TÃ¼m Topluluk KurallarÄ±nÄ± GÃ¶rÃ¼ntÃ¼le</button>
           </div>
         )}
         {message && settingsTab === "Hesap" && <p className="auth-message">{message}</p>}
@@ -4262,7 +4345,7 @@ useEffect(() => {
             }}
           >
             <h2 style={{ color: "#173b2b", margin: 0 }}>
-              🏘️ {activeVillageModal.name} Köyü
+              ğŸ˜ï¸ {activeVillageModal.name} KÃ¶yÃ¼
             </h2>
             <button
               type="button"
@@ -4277,7 +4360,7 @@ useEffect(() => {
                 cursor: "pointer",
               }}
             >
-              ✕ Kapat
+              âœ• Kapat
             </button>
           </div>
           <p
@@ -4309,7 +4392,7 @@ useEffect(() => {
                 lineHeight: "1.6",
               }}
             >
-              <strong>Kaynakça:</strong> {activeVillageModal.source}
+              <strong>KaynakÃ§a:</strong> {activeVillageModal.source}
             </p>
           )}
         </div>
@@ -4356,7 +4439,7 @@ useEffect(() => {
             }}
           >
             <h2 style={{ color: "#173b2b", margin: 0 }}>
-              🏛️ {activeCultureModal.name}
+              ğŸ›ï¸ {activeCultureModal.name}
             </h2>
             <button
               type="button"
@@ -4371,7 +4454,7 @@ useEffect(() => {
                 cursor: "pointer",
               }}
             >
-              ✕ Kapat
+              âœ• Kapat
             </button>
           </div>
           <p
@@ -4416,7 +4499,7 @@ useEffect(() => {
                 lineHeight: "1.6",
               }}
             >
-              <strong>Kaynakça:</strong> {activeCultureModal.source}
+              <strong>KaynakÃ§a:</strong> {activeCultureModal.source}
             </p>
           )}
         </div>
@@ -4470,7 +4553,7 @@ useEffect(() => {
               zIndex: 2,
             }}
           >
-            ✕ Kapat
+            âœ• Kapat
           </button>
           {children}
         </div>
@@ -4487,9 +4570,9 @@ useEffect(() => {
         showVillages,
         "1000px",
         <>
-          <h2>Köylerimiz</h2>
+          <h2>KÃ¶ylerimiz</h2>
           <p>
-            Köylerimizi keşfedin, kültürümüzü ve ortak değerlerimizi yaşatın.
+            KÃ¶ylerimizi keÅŸfedin, kÃ¼ltÃ¼rÃ¼mÃ¼zÃ¼ ve ortak deÄŸerlerimizi yaÅŸatÄ±n.
           </p>
           {villageNoticeBox}
           <div className="koyler-grid">
@@ -4499,12 +4582,12 @@ useEffect(() => {
                 key={index}
                 onClick={() => openVillageDetail(village)}
               >
-                <div className="koy-card-image">📷</div>
+                <div className="koy-card-image">ğŸ“·</div>
                 <h3>{village.name}</h3>
                 <p>
                   {village.district} / {village.province}
                 </p>
-                <span>Köyü İncele →</span>
+                <span>KÃ¶yÃ¼ Ä°ncele â†’</span>
               </div>
             ))}
           </div>
@@ -4519,11 +4602,11 @@ useEffect(() => {
     if (!isAdmin) {
       return (
         <div className="coming-soon">
-          <div>🛡️</div>
-          <h2>Yetkisiz Erişim</h2>
-          <p>ÇEÇEN DASKÜP Yönetici Paneli yalnızca yetkili yöneticilere açıktır.</p>
-          <button type="button" onClick={() => setActivePage("Akış")}>
-            Ana Akışa Dön
+          <div>ğŸ›¡ï¸</div>
+          <h2>Yetkisiz EriÅŸim</h2>
+          <p>Ã‡EÃ‡EN DASKÃœP YÃ¶netici Paneli yalnÄ±zca yetkili yÃ¶neticilere aÃ§Ä±ktÄ±r.</p>
+          <button type="button" onClick={() => setActivePage("AkÄ±ÅŸ")}>
+            Ana AkÄ±ÅŸa DÃ¶n
           </button>
         </div>
       );
@@ -4547,10 +4630,10 @@ useEffect(() => {
         >
           <div>
             <h2 style={{ margin: 0, color: "#173b2b" }}>
-              🛡️ ÇEÇEN DASKÜP Yönetici Paneli
+              ğŸ›¡ï¸ Ã‡EÃ‡EN DASKÃœP YÃ¶netici Paneli
             </h2>
             <p style={{ margin: "4px 0 0", color: "#54655c", fontSize: "0.9rem" }}>
-              Gelen şikâyetleri inceleyin, durumlarını güncelleyin ve üye profillerine geçin.
+              Gelen ÅŸikÃ¢yetleri inceleyin, durumlarÄ±nÄ± gÃ¼ncelleyin ve Ã¼ye profillerine geÃ§in.
             </p>
           </div>
           <button
@@ -4567,7 +4650,7 @@ useEffect(() => {
               cursor: "pointer",
             }}
           >
-            {adminReportsLoading ? "Yenileniyor..." : "🔄 Listeyi Yenile"}
+            {adminReportsLoading ? "Yenileniyor..." : "ğŸ”„ Listeyi Yenile"}
           </button>
         </div>
  
@@ -4581,11 +4664,11 @@ useEffect(() => {
           {[
             {
               key: "active",
-              label: `Aktif şikâyetler (${adminReports.filter((r) => ["received", "reviewing"].includes(r.status)).length})`,
+              label: `Aktif ÅŸikÃ¢yetler (${adminReports.filter((r) => ["received", "reviewing"].includes(r.status)).length})`,
             },
             {
               key: "resolved",
-              label: `Sonuçlandırılanlar (${adminReports.filter((r) => ["accepted", "rejected"].includes(r.status)).length})`,
+              label: `SonuÃ§landÄ±rÄ±lanlar (${adminReports.filter((r) => ["accepted", "rejected"].includes(r.status)).length})`,
             },
           ].map((tab) => {
             const active = adminStatusFilter === tab.key;
@@ -4657,7 +4740,7 @@ useEffect(() => {
               }}
             >
               <h3 style={{ margin: 0, color: "#173b2b" }}>
-                📄 Şikâyet Detayı
+                ğŸ“„ ÅikÃ¢yet DetayÄ±
               </h3>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <span
@@ -4683,7 +4766,7 @@ useEffect(() => {
                     fontWeight: 600,
                   }}
                 >
-                  ✕ Kapat
+                  âœ• Kapat
                 </button>
               </div>
             </div>
@@ -4699,25 +4782,25 @@ useEffect(() => {
                 <strong>Neden:</strong> {selectedAdminReport.reason}
               </div>
               <div>
-                <strong>Şikâyet Eden:</strong>{" "}
+                <strong>ÅikÃ¢yet Eden:</strong>{" "}
                 {selectedAdminReport.reporter_profile?.username
                   ? `@${selectedAdminReport.reporter_profile.username}`
-                  : selectedAdminReport.reporter_id || "—"}
+                  : selectedAdminReport.reporter_id || "â€”"}
               </div>
               <div>
-                <strong>Oluşturulma:</strong>{" "}
+                <strong>OluÅŸturulma:</strong>{" "}
                 {selectedAdminReport.created_at
                   ? new Date(selectedAdminReport.created_at).toLocaleString("tr-TR")
-                  : "—"}
+                  : "â€”"}
               </div>
               {selectedAdminReport.updated_at && (
                 <div>
-                  <strong>Son Güncelleme:</strong>{" "}
+                  <strong>Son GÃ¼ncelleme:</strong>{" "}
                   {new Date(selectedAdminReport.updated_at).toLocaleString("tr-TR")}
                 </div>
               )}
               <div style={{ marginTop: "6px" }}>
-                <strong>Açıklama:</strong>
+                <strong>AÃ§Ä±klama:</strong>
                 <p
                   style={{
                     margin: "6px 0 0",
@@ -4748,7 +4831,7 @@ useEffect(() => {
                   onClick={() => updateAdminReportStatus(selectedAdminReport.id, "reviewing")}
                   style={{ padding: "8px 14px", borderRadius: "999px", border: "1px solid #e0b84c", background: "#fff8e6", color: "#8a5a00", fontWeight: 700, cursor: "pointer" }}
                 >
-                  🔍 İncelemeye Al
+                  ğŸ” Ä°ncelemeye Al
                 </button>
                 <button
                   type="button"
@@ -4756,7 +4839,7 @@ useEffect(() => {
                   onClick={() => openSanctionDialog(selectedAdminReport)}
                   style={ACCEPT_BTN_STYLE}
                 >
-                  ⚖️ Ceza Ver ve Kabul Et
+                  âš–ï¸ Ceza Ver ve Kabul Et
                 </button>
                 <button
                   type="button"
@@ -4764,11 +4847,11 @@ useEffect(() => {
                   onClick={() => updateAdminReportStatus(selectedAdminReport.id, "rejected")}
                   style={REJECT_BTN_STYLE}
                 >
-                  ❌ Reddet
+                  âŒ Reddet
                 </button>
               </>}
               { ["accepted", "rejected"].includes(selectedAdminReport.status) && (
-                <p style={{ margin: 0, color: "#52645a", fontWeight: 600 }}>Bu şikâyet sonuçlandırıldı; karar kilitlendi.</p>
+                <p style={{ margin: 0, color: "#52645a", fontWeight: 600 }}>Bu ÅŸikÃ¢yet sonuÃ§landÄ±rÄ±ldÄ±; karar kilitlendi.</p>
               )}
               <button
                 type="button"
@@ -4783,7 +4866,7 @@ useEffect(() => {
                   cursor: "pointer",
                 }}
               >
-                👤 Şikâyet Edilen Üyenin Profiline Git
+                ğŸ‘¤ ÅikÃ¢yet Edilen Ãœyenin Profiline Git
               </button>
             </div>
           </section>
@@ -4791,14 +4874,14 @@ useEffect(() => {
  
         <div className="post-card">
           <h3 style={{ marginTop: 0, color: "#173b2b" }}>
-            📋 Gelen Şikâyetler ({filteredAdminReports.length})
+            ğŸ“‹ Gelen ÅikÃ¢yetler ({filteredAdminReports.length})
           </h3>
  
           {adminReportsLoading ? (
-            <p>Şikâyetler yükleniyor...</p>
+            <p>ÅikÃ¢yetler yÃ¼kleniyor...</p>
           ) : filteredAdminReports.length === 0 ? (
             <p style={{ color: "#68746c" }}>
-              Seçili filtrede şikâyet bulunmuyor.
+              SeÃ§ili filtrede ÅŸikÃ¢yet bulunmuyor.
             </p>
           ) : (
             <div style={{ display: "grid", gap: "10px" }}>
@@ -4875,7 +4958,7 @@ useEffect(() => {
                       <small style={{ color: "#68746c" }}>
                         {report.created_at
                           ? new Date(report.created_at).toLocaleString("tr-TR")
-                          : "—"}
+                          : "â€”"}
                       </small>
  
                       <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
@@ -4896,7 +4979,7 @@ useEffect(() => {
                             cursor: "pointer",
                           }}
                         >
-                          🔍 Detay
+                          ğŸ” Detay
                         </button>
                         {! ["accepted", "rejected"].includes(report.status) && <>
                         <button
@@ -4916,7 +4999,7 @@ useEffect(() => {
                             cursor: "pointer",
                           }}
                         >
-                          İncelemeye Al
+                          Ä°ncelemeye Al
                         </button>
                         <button
                           type="button"
@@ -4972,7 +5055,7 @@ useEffect(() => {
                             cursor: "pointer",
                           }}
                         >
-                          👤 Profil
+                          ğŸ‘¤ Profil
                         </button>
                       </div>
                     </div>
@@ -4983,16 +5066,16 @@ useEffect(() => {
           )}
           {!adminReportsLoading && filteredAdminReports.length > ADMIN_REPORTS_PER_PAGE && (
             <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 12, marginTop: 16 }}>
-              <button type="button" disabled={adminReportPage === 0} onClick={() => setAdminReportPage((p) => Math.max(0, p - 1))}>← Önceki</button>
+              <button type="button" disabled={adminReportPage === 0} onClick={() => setAdminReportPage((p) => Math.max(0, p - 1))}>â† Ã–nceki</button>
               <span>{adminReportPage + 1} / {adminReportPageCount}</span>
-              <button type="button" disabled={adminReportPage + 1 >= adminReportPageCount} onClick={() => setAdminReportPage((p) => Math.min(adminReportPageCount - 1, p + 1))}>Sonraki →</button>
+              <button type="button" disabled={adminReportPage + 1 >= adminReportPageCount} onClick={() => setAdminReportPage((p) => Math.min(adminReportPageCount - 1, p + 1))}>Sonraki â†’</button>
             </div>
           )}
         </div>
  
         <div className="post-card">
           <h3 style={{ marginTop: 0, color: "#173b2b" }}>
-            🕒 Şikâyet Geçmişi
+            ğŸ•’ ÅikÃ¢yet GeÃ§miÅŸi
           </h3>
           <div
             style={{
@@ -5006,7 +5089,7 @@ useEffect(() => {
               type="text"
               value={targetHistorySearch}
               onChange={(e) => setTargetHistorySearch(e.target.value)}
-              placeholder="@kullanıcı veya hedef bağlantısına göre geçmiş ara..."
+              placeholder="@kullanÄ±cÄ± veya hedef baÄŸlantÄ±sÄ±na gÃ¶re geÃ§miÅŸ ara..."
               style={{
                 flex: 1,
                 minWidth: "220px",
@@ -5035,7 +5118,7 @@ useEffect(() => {
  
           {reportHistoryForCurrentContext.length === 0 ? (
             <p style={{ color: "#68746c" }}>
-              Bu kriterle eşleşen geçmiş şikâyet kaydı bulunamadı.
+              Bu kriterle eÅŸleÅŸen geÃ§miÅŸ ÅŸikÃ¢yet kaydÄ± bulunamadÄ±.
             </p>
           ) : (
             <div style={{ display: "grid", gap: "8px" }}>
@@ -5063,12 +5146,12 @@ useEffect(() => {
                         overflowWrap: "anywhere",
                       }}
                     >
-                      {item.target} — {item.reason}
+                      {item.target} â€” {item.reason}
                     </div>
                     <small style={{ color: "#68746c" }}>
                       {item.created_at
                         ? new Date(item.created_at).toLocaleString("tr-TR")
-                        : "—"}
+                        : "â€”"}
                     </small>
                   </div>
                   <span
@@ -5093,38 +5176,38 @@ useEffect(() => {
             <section className="sanction-modal" role="dialog" aria-modal="true" aria-labelledby="sanction-modal-title">
               <div className="sanction-modal-header">
                 <div>
-                  <h3 id="sanction-modal-title">⚖️ Şikâyeti Kabul Et ve Ceza Uygula</h3>
+                  <h3 id="sanction-modal-title">âš–ï¸ ÅikÃ¢yeti Kabul Et ve Ceza Uygula</h3>
                   <p>Hedef: {sanctionModalReport.target}</p>
                 </div>
-                <button type="button" className="sanction-close-btn" onClick={() => setSanctionModalReport(null)} disabled={sanctionSubmitting}>✕</button>
+                <button type="button" className="sanction-close-btn" onClick={() => setSanctionModalReport(null)} disabled={sanctionSubmitting}>âœ•</button>
               </div>
  
-              <label htmlFor="sanction-type">Uygulanacak işlem</label>
+              <label htmlFor="sanction-type">Uygulanacak iÅŸlem</label>
               <select id="sanction-type" value={sanctionType} onChange={(e) => setSanctionType(e.target.value)} disabled={sanctionSubmitting}>
-                <option value="warning">Uyarı</option>
-                <option value="1_day">1 gün kısıtlama</option>
-                <option value="7_days">7 gün kısıtlama</option>
-                <option value="30_days">30 gün kısıtlama</option>
-                <option value="1_year">1 yıl kısıtlama</option>
-                <option value="permanent">Kalıcı engelleme</option>
+                <option value="warning">UyarÄ±</option>
+                <option value="1_day">1 gÃ¼n kÄ±sÄ±tlama</option>
+                <option value="7_days">7 gÃ¼n kÄ±sÄ±tlama</option>
+                <option value="30_days">30 gÃ¼n kÄ±sÄ±tlama</option>
+                <option value="1_year">1 yÄ±l kÄ±sÄ±tlama</option>
+                <option value="permanent">KalÄ±cÄ± engelleme</option>
               </select>
  
-              <label htmlFor="sanction-reason">Ceza gerekçesi</label>
-              <textarea id="sanction-reason" rows={4} value={sanctionReason} onChange={(e) => setSanctionReason(e.target.value)} placeholder="Ceza gerekçesini açıklayın..." disabled={sanctionSubmitting} />
+              <label htmlFor="sanction-reason">Ceza gerekÃ§esi</label>
+              <textarea id="sanction-reason" rows={4} value={sanctionReason} onChange={(e) => setSanctionReason(e.target.value)} placeholder="Ceza gerekÃ§esini aÃ§Ä±klayÄ±n..." disabled={sanctionSubmitting} />
  
               <p className="sanction-modal-note">
-                {sanctionType === "warning" && "Uyarı kaydedilecek ve üyenin uyarı sayısı bir artırılacak."}
-                {sanctionType === "1_day" && "Üyenin etkileşimleri 1 gün boyunca kısıtlanacak."}
-                {sanctionType === "7_days" && "Üyenin etkileşimleri 7 gün boyunca kısıtlanacak."}
-                {sanctionType === "30_days" && "Üyenin etkileşimleri 30 gün boyunca kısıtlanacak."}
-                {sanctionType === "1_year" && "Üyenin etkileşimleri 365 gün boyunca kısıtlanacak."}
-                {sanctionType === "permanent" && "Üyenin hesabı kalıcı olarak engellenecek."}
+                {sanctionType === "warning" && "UyarÄ± kaydedilecek ve Ã¼yenin uyarÄ± sayÄ±sÄ± bir artÄ±rÄ±lacak."}
+                {sanctionType === "1_day" && "Ãœyenin etkileÅŸimleri 1 gÃ¼n boyunca kÄ±sÄ±tlanacak."}
+                {sanctionType === "7_days" && "Ãœyenin etkileÅŸimleri 7 gÃ¼n boyunca kÄ±sÄ±tlanacak."}
+                {sanctionType === "30_days" && "Ãœyenin etkileÅŸimleri 30 gÃ¼n boyunca kÄ±sÄ±tlanacak."}
+                {sanctionType === "1_year" && "Ãœyenin etkileÅŸimleri 365 gÃ¼n boyunca kÄ±sÄ±tlanacak."}
+                {sanctionType === "permanent" && "Ãœyenin hesabÄ± kalÄ±cÄ± olarak engellenecek."}
               </p>
  
               <div className="sanction-modal-actions">
-                <button type="button" className="sanction-cancel-btn" onClick={() => setSanctionModalReport(null)} disabled={sanctionSubmitting}>Vazgeç</button>
+                <button type="button" className="sanction-cancel-btn" onClick={() => setSanctionModalReport(null)} disabled={sanctionSubmitting}>VazgeÃ§</button>
                 <button type="button" className="sanction-submit-btn" onClick={applySanctionToReport} disabled={sanctionSubmitting || !sanctionReason.trim()}>
-                  {sanctionSubmitting ? "Uygulanıyor..." : "Cezayı Uygula ve Şikâyeti Kabul Et"}
+                  {sanctionSubmitting ? "UygulanÄ±yor..." : "CezayÄ± Uygula ve ÅikÃ¢yeti Kabul Et"}
                 </button>
               </div>
             </section>
@@ -5137,8 +5220,8 @@ useEffect(() => {
   if (!authReady) {
     return (
       <div className="auth-card">
-        <h2>ÇEÇEN DASKÜP</h2>
-        <p>Yükleniyor...</p>
+        <h2>Ã‡EÃ‡EN DASKÃœP</h2>
+        <p>YÃ¼kleniyor...</p>
       </div>
     );
   }
@@ -5150,18 +5233,18 @@ useEffect(() => {
           <div className="auth-icon">
             <img
               src="/cecen-logo.png.png"
-              alt="ÇEÇEN DASKÜP"
+              alt="Ã‡EÃ‡EN DASKÃœP"
               style={{ width: "100px", height: "100px", objectFit: "contain" }}
             />
           </div>
-          <h2>Yeni Şifre Belirle</h2>
+          <h2>Yeni Åifre Belirle</h2>
           <p className="auth-description">
-            Hesabınız için yeni bir şifre oluşturun.
+            HesabÄ±nÄ±z iÃ§in yeni bir ÅŸifre oluÅŸturun.
           </p>
           <form onSubmit={handleUpdatePassword} className="auth-form">
             <input
               type="password"
-              placeholder="Yeni şifreniz"
+              placeholder="Yeni ÅŸifreniz"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               minLength={6}
@@ -5169,14 +5252,14 @@ useEffect(() => {
             />
             <input
               type="password"
-              placeholder="Yeni şifrenizi tekrar yazın"
+              placeholder="Yeni ÅŸifrenizi tekrar yazÄ±n"
               value={confirmNewPassword}
               onChange={(e) => setConfirmNewPassword(e.target.value)}
               minLength={6}
               required
             />
             <button type="submit" disabled={loading} className="auth-submit">
-              {loading ? "Kaydediliyor..." : "YENİ ŞİFREMİ KAYDET"}
+              {loading ? "Kaydediliyor..." : "YENÄ° ÅÄ°FREMÄ° KAYDET"}
             </button>
           </form>
           {message && <p className="auth-message">{message}</p>}
@@ -5208,11 +5291,11 @@ useEffect(() => {
           >
             <img
               src="/cecen-logo.png.png"
-              alt="ÇEÇEN DASKÜP"
+              alt="Ã‡EÃ‡EN DASKÃœP"
               className="social-logo-large"
             />
             <div className="social-header-title">
-              <h1>Çeçen Kültürünü Merkezine Alan, Herkese Açık Topluluk Platformu</h1>
+              <h1>Ã‡eÃ§en KÃ¼ltÃ¼rÃ¼nÃ¼ Merkezine Alan, Herkese AÃ§Ä±k Topluluk Platformu</h1>
             </div>
           </div>
         </header>
@@ -5221,19 +5304,19 @@ useEffect(() => {
         {user && renderSettingsDrawer()}
         {friendListModalUser && (
           <div onClick={() => setFriendListModalUser(null)} style={{ position: "fixed", inset: 0, zIndex: 13000, background: "rgba(0,0,0,.48)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-            <section role="dialog" aria-modal="true" aria-label={`${friendListModalUser.name} arkadaş listesi`} onClick={(e) => e.stopPropagation()} style={{ width: "min(520px, 96vw)", maxHeight: "80vh", overflowY: "auto", background: "#fff", borderRadius: 18, padding: 20, boxShadow: "0 18px 50px rgba(0,0,0,.24)" }}>
+            <section role="dialog" aria-modal="true" aria-label={`${friendListModalUser.name} arkadaÅŸ listesi`} onClick={(e) => e.stopPropagation()} style={{ width: "min(520px, 96vw)", maxHeight: "80vh", overflowY: "auto", background: "#fff", borderRadius: 18, padding: 20, boxShadow: "0 18px 50px rgba(0,0,0,.24)" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 14 }}>
-                <h3 style={{ margin: 0, color: "#173b2b" }}>👥 {friendListModalUser.name} — Arkadaşları</h3>
-                <button type="button" onClick={() => setFriendListModalUser(null)} aria-label="Kapat" style={{ border: 0, background: "#f1f5f2", borderRadius: 9, padding: "8px 12px", cursor: "pointer" }}>✕</button>
+                <h3 style={{ margin: 0, color: "#173b2b" }}>ğŸ‘¥ {friendListModalUser.name} â€” ArkadaÅŸlarÄ±</h3>
+                <button type="button" onClick={() => setFriendListModalUser(null)} aria-label="Kapat" style={{ border: 0, background: "#f1f5f2", borderRadius: 9, padding: "8px 12px", cursor: "pointer" }}>âœ•</button>
               </div>
-              {friendListModalLoading ? <p>Arkadaş listesi yükleniyor...</p> : null}
+              {friendListModalLoading ? <p>ArkadaÅŸ listesi yÃ¼kleniyor...</p> : null}
               {friendListModalError ? <p style={{ color: "#a52b25" }}>{friendListModalError}</p> : null}
-              {!friendListModalLoading && !friendListModalError && friendListModalProfiles.length === 0 ? <p>Henüz kabul edilmiş arkadaşlık bulunmuyor.</p> : null}
+              {!friendListModalLoading && !friendListModalError && friendListModalProfiles.length === 0 ? <p>HenÃ¼z kabul edilmiÅŸ arkadaÅŸlÄ±k bulunmuyor.</p> : null}
               <div style={{ display: "grid", gap: 9 }}>
                 {friendListModalProfiles.map((person) => (
                   <button key={person.id} type="button" onClick={() => { setFriendListModalUser(null); openUserProfile(person.id); }} style={{ display: "flex", alignItems: "center", gap: 12, textAlign: "left", border: "1px solid #e0e9e3", background: "#fbfdfb", borderRadius: 12, padding: 10, cursor: "pointer" }}>
                     {renderPersonAvatar(person, 46)}
-                    <span style={{ minWidth: 0 }}><strong>{`${person.first_name || ""} ${person.last_name || ""}`.trim() || person.username || "Üye"}</strong><small style={{ display: "block", color: "#68746c" }}>@{person.username || "kullanıcı"}</small></span>
+                    <span style={{ minWidth: 0 }}><strong>{`${person.first_name || ""} ${person.last_name || ""}`.trim() || person.username || "Ãœye"}</strong><small style={{ display: "block", color: "#68746c" }}>@{person.username || "kullanÄ±cÄ±"}</small></span>
                   </button>
                 ))}
               </div>
@@ -5272,7 +5355,7 @@ useEffect(() => {
                 {profile?.avatar_url ? (
                   <img
                     src={profile.avatar_url}
-                    alt="Profil fotoğrafı"
+                    alt="Profil fotoÄŸrafÄ±"
                     style={{
                       width: "100%",
                       height: "100%",
@@ -5281,15 +5364,15 @@ useEffect(() => {
                     }}
                   />
                 ) : (
-                  "🐺"
+                  "ğŸº"
                 )}
               </div>
             </div>
-            <h3>MENÜ</h3>
+            <h3>MENÃœ</h3>
             {MENU_ITEMS.map((item, index) => (
               <React.Fragment key={item.name}>
                 {index === 7 && (
-                  <h3 className="menu-section-title">DİĞER BÖLÜMLER</h3>
+                  <h3 className="menu-section-title">DÄ°ÄER BÃ–LÃœMLER</h3>
                 )}
                 <button
                   type="button"
@@ -5297,22 +5380,22 @@ useEffect(() => {
                     activePage === item.name ? "side-link active" : "side-link"
                   }
                   onClick={async () => {
-                    const guestPublicPages = ["Akış", "Köylerimiz", "Kültürümüz", "Hakkımızda", "Kurallar"];
+                    const guestPublicPages = ["AkÄ±ÅŸ", "KÃ¶ylerimiz", "KÃ¼ltÃ¼rÃ¼mÃ¼z", "HakkÄ±mÄ±zda", "Kurallar"];
                     if (!user && !guestPublicPages.includes(item.name)) {
                       setMode("login");
-                      setMessage("Bu bölümü kullanabilmek için giriş yapın veya üye olun.");
+                      setMessage("Bu bÃ¶lÃ¼mÃ¼ kullanabilmek iÃ§in giriÅŸ yapÄ±n veya Ã¼ye olun.");
                       setShowAuthModal(true);
                       return;
                     }
-                    if (item.name === "Kültürümüz") {
+                    if (item.name === "KÃ¼ltÃ¼rÃ¼mÃ¼z") {
                       navigateToPath("/kulturumuz");
                       return;
                     }
-                    if (item.name === "Köylerimiz") {
+                    if (item.name === "KÃ¶ylerimiz") {
                       navigateToPath("/koylerimiz");
                       return;
                     }
-                    if (item.name === "Hakkımızda") {
+                    if (item.name === "HakkÄ±mÄ±zda") {
                       navigateToPath("/hakkimizda");
                       return;
                     }
@@ -5331,7 +5414,7 @@ useEffect(() => {
                     }
                     setActivePage(item.name);
                     setMessage("");
-                    if (item.name === "Arkadaşlar") {
+                    if (item.name === "ArkadaÅŸlar") {
                       loadFriendships();
                     }
                     if (item.name === "Mesajlar") {
@@ -5343,7 +5426,7 @@ useEffect(() => {
                         try {
                           await Notification.requestPermission();
                         } catch (error) {
-                          console.error("Bildirim izni alınamadı:", error);
+                          console.error("Bildirim izni alÄ±namadÄ±:", error);
                         }
                       }
                       fetchUnreadCount();
@@ -5352,8 +5435,8 @@ useEffect(() => {
                 >
                   <span>{item.icon}</span>
                   <span>{item.name}</span>
-                  {!user && !["Akış", "Köylerimiz", "Kültürümüz", "Hakkımızda", "Kurallar"].includes(item.name) && (
-                    <span className="guest-menu-lock" aria-label="Giriş gerekli">🔒</span>
+                  {!user && !["AkÄ±ÅŸ", "KÃ¶ylerimiz", "KÃ¼ltÃ¼rÃ¼mÃ¼z", "HakkÄ±mÄ±zda", "Kurallar"].includes(item.name) && (
+                    <span className="guest-menu-lock" aria-label="GiriÅŸ gerekli">ğŸ”’</span>
                   )}
                   {item.name === "Mesajlar" && unreadCount > 0 && (
                     <span
@@ -5406,18 +5489,21 @@ useEffect(() => {
               <button
                 type="button"
                 className={
-                  activePage === "Yönetici Paneli"
+                  activePage === "YÃ¶netici Paneli"
                     ? "side-link active"
                     : "side-link"
                 }
                 onClick={() => {
-                  setActivePage("Yönetici Paneli");
+                  if (window.location.pathname !== "/yonetici-paneli") {
+                    window.history.pushState({}, "", "/yonetici-paneli");
+                  }
+                  setActivePage("YÃ¶netici Paneli");
                   setAdminFeedback("");
                   loadAdminReports();
                 }}
               >
-                <span>🛡️</span>
-                <span>Yönetici Paneli</span>
+                <span>ğŸ›¡ï¸</span>
+                <span>YÃ¶netici Paneli</span>
               </button>
             )}
             {user ? (
@@ -5425,19 +5511,19 @@ useEffect(() => {
                 <button
                   type="button"
                   className="side-link"
-                  onClick={() => { setSettingsTab("Hesap"); setSettingsDrawerOpen(true); }}
+                  onClick={() => { if (window.location.pathname !== "/ayarlar") { window.history.pushState({}, "", "/ayarlar"); } setSettingsTab("Hesap"); setSettingsDrawerOpen(true); }}
                 >
-                  <span>⚙️</span><span>Ayarlar</span>
+                  <span>âš™ï¸</span><span>Ayarlar</span>
                 </button>
                 <button type="button" className="side-logout" onClick={handleLogout} disabled={loading}>
-                  🚪 Çıkış Yap
+                  ğŸšª Ã‡Ä±kÄ±ÅŸ Yap
                 </button>
               </>
             ) : (
               <div className="guest-sidebar-auth">
-                <button type="button" className="guest-sidebar-login" onClick={() => { setMode("login"); setMessage(""); setShowAuthModal(true); }}>Giriş Yap</button>
-                <button type="button" className="guest-sidebar-register" onClick={() => { setMode("register"); setMessage(""); setShowAuthModal(true); }}>Üye Ol</button>
-                <p className="guest-sidebar-note">Paylaşım yapmak, beğenmek ve mesajlaşmak için giriş yapın.</p>
+                <button type="button" className="guest-sidebar-login" onClick={() => { if (window.location.pathname !== "/giris-yap") { window.history.pushState({}, "", "/giris-yap"); } setMode("login"); setMessage(""); setShowAuthModal(true); }}>GiriÅŸ Yap</button>
+                <button type="button" className="guest-sidebar-register" onClick={() => { if (window.location.pathname !== "/uye-ol") { window.history.pushState({}, "", "/uye-ol"); } setMode("register"); setMessage(""); setShowAuthModal(true); }}>Ãœye Ol</button>
+                <p className="guest-sidebar-note">PaylaÅŸÄ±m yapmak, beÄŸenmek ve mesajlaÅŸmak iÃ§in giriÅŸ yapÄ±n.</p>
               </div>
             )}
           </aside>
@@ -5445,14 +5531,14 @@ useEffect(() => {
           <main className="social-main">
             <div className="social-welcome">
               <h2>
-                Hoş geldin,{" "}
+                HoÅŸ geldin,{" "}
                 {user
-                  ? (profile?.first_name || user.user_metadata?.first_name || "ÇEÇEN DASKÜP üyesi")
-                  : "Ziyaretçi"}
-                ! 🐺
+                  ? (profile?.first_name || user.user_metadata?.first_name || "Ã‡EÃ‡EN DASKÃœP Ã¼yesi")
+                  : "ZiyaretÃ§i"}
+                ! ğŸº
               </h2>
               <p>
-                {user ? "ÇEÇEN DASKÜP ailesine hoş geldin. Birlikte daha güçlüyüz!" : "Topluluğun herkese açık paylaşımlarını keşfet."}
+                {user ? "Ã‡EÃ‡EN DASKÃœP ailesine hoÅŸ geldin. Birlikte daha gÃ¼Ã§lÃ¼yÃ¼z!" : "TopluluÄŸun herkese aÃ§Ä±k paylaÅŸÄ±mlarÄ±nÄ± keÅŸfet."}
               </p>
             </div>
  
@@ -5470,20 +5556,20 @@ useEffect(() => {
                   gap: "10px",
                 }}
               >
-                <strong>🔔 {friendRequestNotice}</strong>
+                <strong>ğŸ”” {friendRequestNotice}</strong>
                 <button
                   type="button"
                   onClick={() => {
                     setFriendRequestNotice("");
-                    setActivePage("Arkadaşlar");
+                    setActivePage("ArkadaÅŸlar");
                   }}
                 >
-                  Görüntüle
+                  GÃ¶rÃ¼ntÃ¼le
                 </button>
               </div>
             )}
  
-            {activePage === "Akış" && (
+            {activePage === "AkÄ±ÅŸ" && (
               <div
                 className="feed"
                 style={{ display: "flex", flexDirection: "column", gap: "12px" }}
@@ -5528,7 +5614,7 @@ useEffect(() => {
                         transition: "all 0.2s ease",
                       }}
                     >
-                      🌍 Herkese Açık
+                      ğŸŒ Herkese AÃ§Ä±k
                     </button>
  
                     <button
@@ -5551,15 +5637,15 @@ useEffect(() => {
                         transition: "all 0.2s ease",
                       }}
                     >
-                      👥 Sadece Arkadaşlarım
+                      ğŸ‘¥ Sadece ArkadaÅŸlarÄ±m
                     </button>
                   </div>
  
-                  <h3>🐺 Aklından neler geçiyor?</h3>
+                  <h3>ğŸº AklÄ±ndan neler geÃ§iyor?</h3>
                   <textarea
                     value={postText}
                     onChange={(e) => setPostText(e.target.value)}
-                    placeholder="Bir şeyler paylaş..."
+                    placeholder="Bir ÅŸeyler paylaÅŸ..."
                     rows={4}
                   />
                   <input
@@ -5582,7 +5668,7 @@ useEffect(() => {
                     >
                       <img
                         src={postImagePreview}
-                        alt="Seçilen fotoğraf önizlemesi"
+                        alt="SeÃ§ilen fotoÄŸraf Ã¶nizlemesi"
                         style={{
                           display: "block",
                           width: "100%",
@@ -5608,7 +5694,7 @@ useEffect(() => {
                           cursor: "pointer",
                         }}
                       >
-                        ✕ Kaldır
+                        âœ• KaldÄ±r
                       </button>
                     </div>
                   )}
@@ -5638,7 +5724,7 @@ useEffect(() => {
                         cursor: "pointer",
                       }}
                     >
-                      {postImageFile ? "📷 Fotoğrafı Değiştir" : "📷 Fotoğraf Ekle"}
+                      {postImageFile ? "ğŸ“· FotoÄŸrafÄ± DeÄŸiÅŸtir" : "ğŸ“· FotoÄŸraf Ekle"}
                     </button>
  
                     <button
@@ -5651,19 +5737,19 @@ useEffect(() => {
                       className="composer-submit"
                     >
                       {postImageUploading
-                        ? "Fotoğraf Yükleniyor..."
+                        ? "FotoÄŸraf YÃ¼kleniyor..."
                         : loading
-                          ? "Paylaşılıyor..."
-                          : "📢 Paylaş"}
+                          ? "PaylaÅŸÄ±lÄ±yor..."
+                          : "ğŸ“¢ PaylaÅŸ"}
                     </button>
                   </div>
                 </form> : (
                   <div className="composer-card guest-composer-prompt">
-                    <h3>🐺 Topluluğa katılın</h3>
-                    <p>Paylaşım yapmak, fotoğraf eklemek ve diğer üyelerle etkileşim kurmak için giriş yapın veya ücretsiz üye olun.</p>
+                    <h3>ğŸº TopluluÄŸa katÄ±lÄ±n</h3>
+                    <p>PaylaÅŸÄ±m yapmak, fotoÄŸraf eklemek ve diÄŸer Ã¼yelerle etkileÅŸim kurmak iÃ§in giriÅŸ yapÄ±n veya Ã¼cretsiz Ã¼ye olun.</p>
                     <div className="guest-sidebar-auth">
-                      <button type="button" className="guest-sidebar-login" onClick={() => { setMode("login"); setMessage(""); setShowAuthModal(true); }}>Giriş Yap</button>
-                      <button type="button" className="guest-sidebar-register" onClick={() => { setMode("register"); setMessage(""); setShowAuthModal(true); }}>Üye Ol</button>
+                      <button type="button" className="guest-sidebar-login" onClick={() => { if (window.location.pathname !== "/giris-yap") { window.history.pushState({}, "", "/giris-yap"); } setMode("login"); setMessage(""); setShowAuthModal(true); }}>GiriÅŸ Yap</button>
+                      <button type="button" className="guest-sidebar-register" onClick={() => { if (window.location.pathname !== "/uye-ol") { window.history.pushState({}, "", "/uye-ol"); } setMode("register"); setMessage(""); setShowAuthModal(true); }}>Ãœye Ol</button>
                     </div>
                   </div>
                 )}
@@ -5677,8 +5763,8 @@ useEffect(() => {
                         feedTab === "community" ? "active" : ""
                       }`}
                     >
-                      <span>🌍 Topluluk</span>
-                      <small>Herkesin Paylaşımlarını Gör</small>
+                      <span>ğŸŒ Topluluk</span>
+                      <small>Herkesin PaylaÅŸÄ±mlarÄ±nÄ± GÃ¶r</small>
                     </button>
                     <button
                       type="button"
@@ -5687,24 +5773,24 @@ useEffect(() => {
                         feedTab === "friends" ? "active" : ""
                       }`}
                     >
-                      <span>👥 Arkadaşlarım</span>
-                      <small>Sadece Arkadaş Paylaşımlarını Gör</small>
+                      <span>ğŸ‘¥ ArkadaÅŸlarÄ±m</span>
+                      <small>Sadece ArkadaÅŸ PaylaÅŸÄ±mlarÄ±nÄ± GÃ¶r</small>
                     </button>
                   </div>}
  
-                  {postsLoading && <p>Gönderiler yükleniyor...</p>}
+                  {postsLoading && <p>GÃ¶nderiler yÃ¼kleniyor...</p>}
                   {!postsLoading && visiblePosts.length === 0 && (
                     <div className="empty-feed">
-                      <span>🐺</span>
+                      <span>ğŸº</span>
                       <h3>
                         {feedTab === "community"
-                          ? "Henüz paylaşım yok."
-                          : "Arkadaşlarının henüz paylaşımı yok."}
+                          ? "HenÃ¼z paylaÅŸÄ±m yok."
+                          : "ArkadaÅŸlarÄ±nÄ±n henÃ¼z paylaÅŸÄ±mÄ± yok."}
                       </h3>
                       <p>
                         {feedTab === "community"
-                          ? "İlk paylaşımı sen yap!"
-                          : "Arkadaşların paylaşım yaptığında burada görebileceksin."}
+                          ? "Ä°lk paylaÅŸÄ±mÄ± sen yap!"
+                          : "ArkadaÅŸlarÄ±n paylaÅŸÄ±m yaptÄ±ÄŸÄ±nda burada gÃ¶rebileceksin."}
                       </p>
                     </div>
                   )}
@@ -5713,7 +5799,7 @@ useEffect(() => {
               </div>
             )}
  
-            {activePage === "Yönetici Paneli" && renderAdminPanel()}
+            {activePage === "YÃ¶netici Paneli" && renderAdminPanel()}
  
             {activePage === "Profilim" && (
               <div className="profile-page">
@@ -5732,11 +5818,11 @@ useEffect(() => {
                       {profile?.avatar_url ? (
                         <img
                           src={profile.avatar_url}
-                          alt="Profil fotoğrafı"
+                          alt="Profil fotoÄŸrafÄ±"
                           className="profile-avatar-image"
                         />
                       ) : (
-                        <div className="profile-avatar-placeholder">🐺</div>
+                        <div className="profile-avatar-placeholder">ğŸº</div>
                       )}
                     </div>
                     <h2>
@@ -5772,7 +5858,7 @@ useEffect(() => {
                     <button
                       type="button"
                       onClick={() => openFriendList(null, true)}
-                      aria-label="Arkadaş listemi görüntüle"
+                      aria-label="ArkadaÅŸ listemi gÃ¶rÃ¼ntÃ¼le"
                       style={{
                         display: "flex",
                         alignItems: "center",
@@ -5790,8 +5876,8 @@ useEffect(() => {
                         cursor: "pointer",
                       }}
                     >
-                      <span>👥</span>
-                      <span>{friendProfiles.length} Arkadaş →</span>
+                      <span>ğŸ‘¥</span>
+                      <span>{friendProfiles.length} ArkadaÅŸ â†’</span>
                     </button>
 
                     <input
@@ -5824,10 +5910,10 @@ useEffect(() => {
                       }}
                     >
                       {avatarLoading
-                        ? "İşleniyor..."
+                        ? "Ä°ÅŸleniyor..."
                         : profile?.avatar_url
-                          ? "📷 Fotoğrafı Değiştir"
-                          : "📷 Fotoğraf Ekle"}
+                          ? "ğŸ“· FotoÄŸrafÄ± DeÄŸiÅŸtir"
+                          : "ğŸ“· FotoÄŸraf Ekle"}
                     </button>
 
                     {profile?.avatar_url && (
@@ -5852,15 +5938,15 @@ useEffect(() => {
                           cursor: "pointer",
                         }}
                       >
-                        🗑️ Fotoğrafı Kaldır
+                        ğŸ—‘ï¸ FotoÄŸrafÄ± KaldÄ±r
                       </button>
                     )}
                   </div>
                 </div>
                 <div className="feed">
-                  <h3>📢 Paylaşımlarım</h3>
+                  <h3>ğŸ“¢ PaylaÅŸÄ±mlarÄ±m</h3>
                   {posts.filter((p) => p.user_id === user.id).length === 0 ? (
-                    <p>Henüz bir paylaşım yapmadınız.</p>
+                    <p>HenÃ¼z bir paylaÅŸÄ±m yapmadÄ±nÄ±z.</p>
                   ) : (
                     posts
                       .filter((p) => p.user_id === user.id)
@@ -5870,7 +5956,7 @@ useEffect(() => {
               </div>
             )}
  
-            {activePage === "ÜyeProfili" && (
+            {activePage === "ÃœyeProfili" && (
               <div className="profile-page">
                 <button
                   type="button"
@@ -5879,11 +5965,11 @@ useEffect(() => {
   setViewedProfileFriendCount(null);
   setProfileUsernameFromUrl("");
 
-  if (window.location.pathname !== "/sosyalmedia/akis") {
-    window.history.pushState({}, "", "/sosyalmedia/akis");
+  if (window.location.pathname !== "/akis") {
+    window.history.pushState({}, "", "/akis");
   }
 
-  setActivePage("Akış");
+  setActivePage("AkÄ±ÅŸ");
 }}
                   style={{
                     display: "inline-flex",
@@ -5900,10 +5986,10 @@ useEffect(() => {
                     cursor: "pointer",
                   }}
                 >
-                  ← Akışa Dön
+                  â† AkÄ±ÅŸa DÃ¶n
                 </button>
                 {viewedProfileLoading ? (
-                  <p>Profil yükleniyor...</p>
+                  <p>Profil yÃ¼kleniyor...</p>
                 ) : viewedProfile ? (
                   <>
                     <div
@@ -5921,11 +6007,11 @@ useEffect(() => {
                           {viewedProfile.avatar_url ? (
                             <img
                               src={viewedProfile.avatar_url}
-                              alt="Profil fotoğrafı"
+                              alt="Profil fotoÄŸrafÄ±"
                               className="profile-avatar-image"
                             />
                           ) : (
-                            <div className="profile-avatar-placeholder">🐺</div>
+                            <div className="profile-avatar-placeholder">ğŸº</div>
                           )}
                         </div>
                         <h2>
@@ -5953,7 +6039,7 @@ useEffect(() => {
                           type="button"
                           onClick={() => openFriendList(viewedProfile)}
                           disabled={viewedProfileFriendCount === null}
-                          aria-label="Bu üyenin arkadaş listesini görüntüle"
+                          aria-label="Bu Ã¼yenin arkadaÅŸ listesini gÃ¶rÃ¼ntÃ¼le"
                           style={{
                             display: "flex",
                             alignItems: "center",
@@ -5971,11 +6057,11 @@ useEffect(() => {
                             cursor: "pointer",
                           }}
                         >
-                          <span>👥</span>
+                          <span>ğŸ‘¥</span>
                           <span>
                             {viewedProfileFriendCount === null
-                              ? "Sayı yüklenemedi"
-                              : `${viewedProfileFriendCount} Arkadaş →`}
+                              ? "SayÄ± yÃ¼klenemedi"
+                              : `${viewedProfileFriendCount} ArkadaÅŸ â†’`}
                           </span>
                         </button>
 
@@ -6009,7 +6095,7 @@ useEffect(() => {
                                 cursor: "pointer",
                               }}
                             >
-                              {friendActionLoading ? "İşleniyor..." : "🗑️ Arkadaşı Sil"}
+                              {friendActionLoading ? "Ä°ÅŸleniyor..." : "ğŸ—‘ï¸ ArkadaÅŸÄ± Sil"}
                             </button>
                           ) : relation?.status === "pending" ? (
                             <div
@@ -6029,8 +6115,8 @@ useEffect(() => {
                               }}
                             >
                               {relation.requester_id === user.id
-                                ? "⌛ İstek gönderildi"
-                                : "⌛ Gelen istek"}
+                                ? "âŒ› Ä°stek gÃ¶nderildi"
+                                : "âŒ› Gelen istek"}
                             </div>
                           ) : (
                             <button
@@ -6056,18 +6142,18 @@ useEffect(() => {
                               }}
                             >
                               {friendActionLoading
-                                ? "Gönderiliyor..."
-                                : "＋ Arkadaş Ekle"}
+                                ? "GÃ¶nderiliyor..."
+                                : "ï¼‹ ArkadaÅŸ Ekle"}
                             </button>
                           );
                         })()}
                       </div>
                     </div>
                     <div className="feed">
-                      <h3>📢 Gönderileri</h3>
+                      <h3>ğŸ“¢ GÃ¶nderileri</h3>
                       {posts.filter((post) => post.user_id === viewedProfile.id)
                         .length === 0 ? (
-                        <p>Bu kullanıcının henüz gönderisi bulunmuyor.</p>
+                        <p>Bu kullanÄ±cÄ±nÄ±n henÃ¼z gÃ¶nderisi bulunmuyor.</p>
                       ) : (
                         posts
                           .filter((post) => post.user_id === viewedProfile.id)
@@ -6076,7 +6162,7 @@ useEffect(() => {
                     </div>
                   </>
                 ) : (
-                  <p>Profil bilgileri bulunamadı.</p>
+                  <p>Profil bilgileri bulunamadÄ±.</p>
                 )}
               </div>
             )}
@@ -6084,7 +6170,7 @@ useEffect(() => {
             {activePage === "Mesajlar" && (
               <div className="dm-shell">
                 <div className="dm-card">
-                  <h3>💬 Özel Mesajlar</h3>
+                  <h3>ğŸ’¬ Ã–zel Mesajlar</h3>
                   {incomingNotice && (
                     <div
                       style={{
@@ -6100,10 +6186,10 @@ useEffect(() => {
                     </div>
                   )}
                   <p style={{ marginBottom: "14px", color: "#68746c" }}>
-                    Arkadaşlarından biriyle sohbet etmeye başla.
+                    ArkadaÅŸlarÄ±ndan biriyle sohbet etmeye baÅŸla.
                   </p>
                   {friendProfiles.length === 0 ? (
-                    <p>Henüz arkadaşın bulunmuyor.</p>
+                    <p>HenÃ¼z arkadaÅŸÄ±n bulunmuyor.</p>
                   ) : (
                     friendProfiles.map((friend) => (
                       <div
@@ -6142,7 +6228,7 @@ useEffect(() => {
                             loadMessages(friend.id);
                           }}
                         >
-                          💬 Mesaj Gönder
+                          ğŸ’¬ Mesaj GÃ¶nder
                         </button>
                       </div>
                     ))
@@ -6162,7 +6248,7 @@ useEffect(() => {
                         {renderPersonAvatar(selectedFriend, 46)}
                         <div>
                           <h3 style={{ margin: 0 }}>
-                            💬 {selectedFriend.first_name} {selectedFriend.last_name}
+                            ğŸ’¬ {selectedFriend.first_name} {selectedFriend.last_name}
                           </h3>
                           <small style={{ color: "#68746c" }}>
                             @{selectedFriend.username}
@@ -6177,7 +6263,7 @@ useEffect(() => {
                           className="dm-delete-box-btn"
                           onClick={() => deleteConversation(selectedFriend.id)}
                         >
-                          🗑️ Kutuyu Sil
+                          ğŸ—‘ï¸ Kutuyu Sil
                         </button>
                         <button
                           type="button"
@@ -6186,7 +6272,7 @@ useEffect(() => {
                           }`}
                           onClick={() => setDeleteMode((prev) => !prev)}
                         >
-                          {deleteMode ? "✕ İptal" : "✂️ Mesajı Sil"}
+                          {deleteMode ? "âœ• Ä°ptal" : "âœ‚ï¸ MesajÄ± Sil"}
                         </button>
                         <button
                           type="button"
@@ -6197,16 +6283,16 @@ useEffect(() => {
                             setDeleteMode(false);
                           }}
                         >
-                          ← Sohbeti Kapat
+                          â† Sohbeti Kapat
                         </button>
                       </div>
                     </div>
  
                     <div className="dm-messages-box">
                       {messagesLoading ? (
-                        <p>Mesajlar yükleniyor...</p>
+                        <p>Mesajlar yÃ¼kleniyor...</p>
                       ) : messages.length === 0 ? (
-                        <p>Henüz mesaj yok. İlk mesajı sen gönder!</p>
+                        <p>HenÃ¼z mesaj yok. Ä°lk mesajÄ± sen gÃ¶nder!</p>
                       ) : (
                         messages.map((msg) => {
                           const isMine = msg.sender_id === user.id;
@@ -6229,7 +6315,7 @@ useEffect(() => {
                                       "tr-TR",
                                       { hour: "2-digit", minute: "2-digit" }
                                     )}
-                                    {isMine && msg.read_at ? " ✓✓" : ""}
+                                    {isMine && msg.read_at ? " âœ“âœ“" : ""}
                                   </small>
                                 </div>
                               </div>
@@ -6264,7 +6350,7 @@ useEffect(() => {
                     <form onSubmit={sendMessage} className="dm-input-bar">
                       <input
                         type="text"
-                        placeholder="Mesajını yaz..."
+                        placeholder="MesajÄ±nÄ± yaz..."
                         value={messageText}
                         onChange={(e) => setMessageText(e.target.value)}
                       />
@@ -6272,7 +6358,7 @@ useEffect(() => {
                         type="submit"
                         disabled={sendingMessage || !messageText.trim()}
                       >
-                        {sendingMessage ? "..." : "📩 Gönder"}
+                        {sendingMessage ? "..." : "ğŸ“© GÃ¶nder"}
                       </button>
                     </form>
                   </div>
@@ -6280,14 +6366,14 @@ useEffect(() => {
               </div>
             )}
  
-            {activePage === "Arkadaşlar" && (
+            {activePage === "ArkadaÅŸlar" && (
               <div className="friends-page">
                 <div className="feed">
-                  <h3>👥 Üye Ara</h3>
+                  <h3>ğŸ‘¥ Ãœye Ara</h3>
                   <div className="member-search-box">
                     <input
                       type="text"
-                      placeholder="Kullanıcı adı yaz..."
+                      placeholder="KullanÄ±cÄ± adÄ± yaz..."
                       value={memberSearch}
                       onChange={(e) => setMemberSearch(e.target.value)}
                       onKeyDown={(e) => {
@@ -6303,10 +6389,10 @@ useEffect(() => {
                       onClick={searchMembers}
                       disabled={searchLoading}
                     >
-                      {searchLoading ? "Aranıyor..." : "🔍 Ara"}
+                      {searchLoading ? "AranÄ±yor..." : "ğŸ” Ara"}
                     </button>
                   </div>
-                  {searchLoading && <p>Üyeler aranıyor...</p>}
+                  {searchLoading && <p>Ãœyeler aranÄ±yor...</p>}
                   {!searchLoading &&
                     searchResults.map((member) => {
                       const existing = friendships.find(
@@ -6344,11 +6430,11 @@ useEffect(() => {
                           >
                             {existing
                               ? existing.status === "accepted"
-                                ? "✓ Arkadaşınız"
+                                ? "âœ“ ArkadaÅŸÄ±nÄ±z"
                                 : existing.requester_id === user.id
-                                  ? "⌛ İstek Gönderildi"
-                                  : "⌛ Gelen İstek"
-                              : "➕ Arkadaş Ekle"}
+                                  ? "âŒ› Ä°stek GÃ¶nderildi"
+                                  : "âŒ› Gelen Ä°stek"
+                              : "â• ArkadaÅŸ Ekle"}
                           </button>
                         </div>
                       );
@@ -6356,14 +6442,14 @@ useEffect(() => {
                   {!searchLoading &&
                     memberSearch.trim() &&
                     searchResults.length === 0 && (
-                      <p style={{ color: "#68746c" }}>Üye bulunamadı.</p>
+                      <p style={{ color: "#68746c" }}>Ãœye bulunamadÄ±.</p>
                     )}
                 </div>
  
                 <div className="feed">
-                  <h3>👥 Arkadaşlarım</h3>
+                  <h3>ğŸ‘¥ ArkadaÅŸlarÄ±m</h3>
                   {friendProfiles.length === 0 ? (
-                    <p>Henüz arkadaşınız bulunmuyor.</p>
+                    <p>HenÃ¼z arkadaÅŸÄ±nÄ±z bulunmuyor.</p>
                   ) : (
                     friendProfiles.map((friend) => (
                       <div
@@ -6441,7 +6527,7 @@ useEffect(() => {
                             transition: "all 0.2s ease",
                           }}
                         >
-                          🗑️ Arkadaşı Sil
+                          ğŸ—‘ï¸ ArkadaÅŸÄ± Sil
                         </button>
                       </div>
                     ))
@@ -6449,9 +6535,9 @@ useEffect(() => {
                 </div>
  
                 <div className="feed">
-                  <h3>📩 Gelen Arkadaşlık İstekleri</h3>
+                  <h3>ğŸ“© Gelen ArkadaÅŸlÄ±k Ä°stekleri</h3>
                   {incomingProfiles.length === 0 ? (
-                    <p>Bekleyen arkadaşlık isteğiniz yok.</p>
+                    <p>Bekleyen arkadaÅŸlÄ±k isteÄŸiniz yok.</p>
                   ) : (
                     incomingProfiles.map((person) => (
                       <div className="comment-item" key={person.id}>
@@ -6477,12 +6563,12 @@ useEffect(() => {
                 </div>
  
                 <div className="feed">
-                  <h3>📨 Gönderdiğim İstekler</h3>
+                  <h3>ğŸ“¨ GÃ¶nderdiÄŸim Ä°stekler</h3>
                   {friendships.filter(
                     (item) =>
                       item.requester_id === user.id && item.status === "pending"
                   ).length === 0 ? (
-                    <p>Bekleyen gönderilmiş isteğiniz yok.</p>
+                    <p>Bekleyen gÃ¶nderilmiÅŸ isteÄŸiniz yok.</p>
                   ) : (
                     friendships
                       .filter(
@@ -6499,14 +6585,14 @@ useEffect(() => {
                             <p>
                               {target
                                 ? `@${target.username}`
-                                : "Bekleyen arkadaşlık isteği"}
+                                : "Bekleyen arkadaÅŸlÄ±k isteÄŸi"}
                             </p>
                             <button
                               type="button"
                               onClick={() => cancelFriendRequest(item.id)}
                               disabled={friendActionLoading}
                             >
-                              İsteği İptal Et
+                              Ä°steÄŸi Ä°ptal Et
                             </button>
                           </div>
                         );
@@ -6519,17 +6605,17 @@ useEffect(() => {
             {activePage === "Bildirimler" && (
               <div className="friends-page">
                 <div className="feed">
-                  <h3>🔔 Bildirimler</h3>
+                  <h3>ğŸ”” Bildirimler</h3>
                   <section style={{ marginBottom: 20 }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                      <h4 style={{ margin: 0 }}>📣 Hesap ve şikâyet bildirimleri</h4>
+                      <h4 style={{ margin: 0 }}>ğŸ“£ Hesap ve ÅŸikÃ¢yet bildirimleri</h4>
                       <button type="button" onClick={loadUserNotifications} disabled={notificationsLoading}>
-                        {notificationsLoading ? "Yükleniyor..." : "Yenile"}
+                        {notificationsLoading ? "YÃ¼kleniyor..." : "Yenile"}
                       </button>
                     </div>
                     {notificationsError && <p style={{ color: "#a52b25" }}>{notificationsError}</p>}
-                    {notificationsLoading && userNotifications.length === 0 ? <p>Bildirimler yükleniyor...</p> : null}
-                    {!notificationsLoading && userNotifications.length === 0 && !notificationsError ? <p>Henüz hesabına ait bir bildirim yok.</p> : null}
+                    {notificationsLoading && userNotifications.length === 0 ? <p>Bildirimler yÃ¼kleniyor...</p> : null}
+                    {!notificationsLoading && userNotifications.length === 0 && !notificationsError ? <p>HenÃ¼z hesabÄ±na ait bir bildirim yok.</p> : null}
                     <div style={{ display: "grid", gap: 9, marginTop: 10 }}>
                       {userNotifications.map((item) => (
                         <article key={item.id} style={{ border: item.is_read ? "1px solid #e2e8e4" : "1px solid #9dbda7", background: item.is_read ? "#fff" : "#f0f7f2", borderRadius: 12, padding: 13 }}>
@@ -6540,7 +6626,7 @@ useEffect(() => {
                           <p style={{ margin: "7px 0", whiteSpace: "pre-wrap" }}>{item.message}</p>
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
                             <small style={{ color: "#68746c" }}>{item.created_at ? new Date(item.created_at).toLocaleString("tr-TR") : ""}</small>
-                            {!item.is_read && <button type="button" onClick={() => markNotificationRead(item.id)}>Okundu olarak işaretle</button>}
+                            {!item.is_read && <button type="button" onClick={() => markNotificationRead(item.id)}>Okundu olarak iÅŸaretle</button>}
                           </div>
                         </article>
                       ))}
@@ -6554,34 +6640,34 @@ useEffect(() => {
                       marginBottom: "15px",
                     }}
                   >
-                    <h4>🖥️ Tarayıcı Bildirimleri</h4>
+                    <h4>ğŸ–¥ï¸ TarayÄ±cÄ± Bildirimleri</h4>
                     <p>
-                      Arkadaşlık istekleri geldiğinde tarayıcından bildirim almak
-                      için izin verebilirsin.
+                      ArkadaÅŸlÄ±k istekleri geldiÄŸinde tarayÄ±cÄ±ndan bildirim almak
+                      iÃ§in izin verebilirsin.
                     </p>
                     {notificationPermission === "granted" ? (
                       <p style={{ color: "green" }}>
-                        ✅ Tarayıcı bildirimleri etkin.
+                        âœ… TarayÄ±cÄ± bildirimleri etkin.
                       </p>
                     ) : notificationPermission === "denied" ? (
                       <p>
-                        Tarayıcı bildirimleri engellenmiş. Tarayıcı
-                        ayarlarından izin vermen gerekiyor.
+                        TarayÄ±cÄ± bildirimleri engellenmiÅŸ. TarayÄ±cÄ±
+                        ayarlarÄ±ndan izin vermen gerekiyor.
                       </p>
                     ) : notificationPermission === "unsupported" ? (
-                      <p>Bu tarayıcı bildirimleri desteklemiyor.</p>
+                      <p>Bu tarayÄ±cÄ± bildirimleri desteklemiyor.</p>
                     ) : (
                       <button
                         type="button"
                         onClick={requestBrowserNotificationPermission}
                       >
-                        🔔 Bildirimleri Etkinleştir
+                        ğŸ”” Bildirimleri EtkinleÅŸtir
                       </button>
                     )}
                   </div>
-                  <h3>📩 Arkadaşlık İstekleri</h3>
+                  <h3>ğŸ“© ArkadaÅŸlÄ±k Ä°stekleri</h3>
                   {incomingProfiles.length === 0 ? (
-                    <p>Şu anda yeni bir arkadaşlık isteğin yok. 🐺</p>
+                    <p>Åu anda yeni bir arkadaÅŸlÄ±k isteÄŸin yok. ğŸº</p>
                   ) : (
                     incomingProfiles.map((person) => (
                       <div className="comment-item" key={person.id}>
@@ -6606,31 +6692,31 @@ useEffect(() => {
                   )}
                   <button
                     type="button"
-                    onClick={() => setActivePage("Arkadaşlar")}
+                    onClick={() => setActivePage("ArkadaÅŸlar")}
                     style={GO_FRIENDS_BTN_STYLE}
                   >
-                    👥 Arkadaşlar Sayfasına Git
+                    ğŸ‘¥ ArkadaÅŸlar SayfasÄ±na Git
                   </button>
                 </div>
               </div>
             )}
  
-            {activePage !== "Akış" &&
-              activePage !== "Yönetici Paneli" &&
+            {activePage !== "AkÄ±ÅŸ" &&
+              activePage !== "YÃ¶netici Paneli" &&
               activePage !== "Profilim" &&
-              activePage !== "Arkadaşlar" &&
+              activePage !== "ArkadaÅŸlar" &&
               activePage !== "Mesajlar" &&
               activePage !== "Bildirimler" &&
-              activePage !== "ÜyeProfili" &&
-              activePage !== "Kültürümüz" &&
-              activePage !== "Köylerimiz" &&
-              activePage !== "Hakkımızda" && (
+              activePage !== "ÃœyeProfili" &&
+              activePage !== "KÃ¼ltÃ¼rÃ¼mÃ¼z" &&
+              activePage !== "KÃ¶ylerimiz" &&
+              activePage !== "HakkÄ±mÄ±zda" && (
                 <div className="coming-soon">
-                  <div>🐺</div>
+                  <div>ğŸº</div>
                   <h2>{activePage}</h2>
-                  <p>Bu bölüm üzerinde çalışıyoruz.</p>
-                  <button type="button" onClick={() => setActivePage("Akış")}>
-                    Ana Akışa Dön
+                  <p>Bu bÃ¶lÃ¼m Ã¼zerinde Ã§alÄ±ÅŸÄ±yoruz.</p>
+                  <button type="button" onClick={() => setActivePage("AkÄ±ÅŸ")}>
+                    Ana AkÄ±ÅŸa DÃ¶n
                   </button>
                 </div>
               )}
@@ -6641,36 +6727,36 @@ useEffect(() => {
         {user && renderBottomChatDock()}
         {!user && showAuthModal && (
           <div className="guest-auth-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setShowAuthModal(false); }}>
-            <section className="guest-auth-modal" role="dialog" aria-modal="true" aria-label="Giriş yap veya üye ol">
-              <button type="button" className="guest-auth-close" onClick={() => setShowAuthModal(false)} aria-label="Pencereyi kapat">✕</button>
+            <section className="guest-auth-modal" role="dialog" aria-modal="true" aria-label="GiriÅŸ yap veya Ã¼ye ol">
+              <button type="button" className="guest-auth-close" onClick={() => setShowAuthModal(false)} aria-label="Pencereyi kapat">âœ•</button>
               <div className="auth-card guest-auth-card">
-                <div className="auth-icon">🐺</div>
-                <h2>{mode === "login" ? "Hoş Geldiniz" : "Aramıza Katıl"}</h2>
-                <p className="auth-description">{mode === "login" ? "Hesabınıza giriş yaparak topluluğumuza katılın." : "ÇEÇEN DASKÜP ailesine ücretsiz katılın."}</p>
+                <div className="auth-icon">ğŸº</div>
+                <h2>{mode === "login" ? "HoÅŸ Geldiniz" : "AramÄ±za KatÄ±l"}</h2>
+                <p className="auth-description">{mode === "login" ? "HesabÄ±nÄ±za giriÅŸ yaparak topluluÄŸumuza katÄ±lÄ±n." : "Ã‡EÃ‡EN DASKÃœP ailesine Ã¼cretsiz katÄ±lÄ±n."}</p>
                 <form onSubmit={handleAuth} className="auth-form">
                   {mode === "register" && <>
-                    <input type="text" placeholder="Adınız" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
-                    <input type="text" placeholder="Soyadınız" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
-                    <input type="text" placeholder="Kullanıcı adı (3-20 karakter)" value={username} onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} minLength={3} maxLength={20} required />
-                    <small>Kullanıcı adınız size özel olacaktır. İngilizce harf, rakam ve alt çizgi kullanabilirsiniz.</small>
+                    <input type="text" placeholder="AdÄ±nÄ±z" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
+                    <input type="text" placeholder="SoyadÄ±nÄ±z" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
+                    <input type="text" placeholder="KullanÄ±cÄ± adÄ± (3-20 karakter)" value={username} onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} minLength={3} maxLength={20} required />
+                    <small>KullanÄ±cÄ± adÄ±nÄ±z size Ã¶zel olacaktÄ±r. Ä°ngilizce harf, rakam ve alt Ã§izgi kullanabilirsiniz.</small>
                   </>}
                   <input type="email" placeholder="E-posta adresiniz" value={email} onChange={(e) => setEmail(e.target.value)} required />
                   <div className="password-field">
-                    <input type={showPassword ? "text" : "password"} placeholder="Şifreniz (en az 6 karakter)" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
-                    <button type="button" onClick={() => setShowPassword((prev) => !prev)}>{showPassword ? "🙈" : "👁️"}</button>
+                    <input type={showPassword ? "text" : "password"} placeholder="Åifreniz (en az 6 karakter)" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
+                    <button type="button" onClick={() => setShowPassword((prev) => !prev)}>{showPassword ? "ğŸ™ˆ" : "ğŸ‘ï¸"}</button>
                   </div>
                   {mode === "register" && <div className="password-field">
-                    <input type={showConfirmPassword ? "text" : "password"} placeholder="Şifrenizi tekrar girin" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} minLength={6} required />
-                    <button type="button" onClick={() => setShowConfirmPassword((prev) => !prev)}>{showConfirmPassword ? "🙈" : "👁️"}</button>
+                    <input type={showConfirmPassword ? "text" : "password"} placeholder="Åifrenizi tekrar girin" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} minLength={6} required />
+                    <button type="button" onClick={() => setShowConfirmPassword((prev) => !prev)}>{showConfirmPassword ? "ğŸ™ˆ" : "ğŸ‘ï¸"}</button>
                   </div>}
-                  <button type="submit" disabled={loading} className="auth-submit">{loading ? "İşleniyor..." : mode === "login" ? "GİRİŞ YAP" : "ÜYE OL"}</button>
+                  <button type="submit" disabled={loading} className="auth-submit">{loading ? "Ä°ÅŸleniyor..." : mode === "login" ? "GÄ°RÄ°Å YAP" : "ÃœYE OL"}</button>
                 </form>
                 {message && <p className="auth-message">{message}</p>}
                 <div className="auth-switch">
-                  {mode === "login" ? "Henüz üye değil misiniz?" : "Zaten hesabınız var mı?"}
-                  <button type="button" onClick={() => { setMode((prev) => prev === "login" ? "register" : "login"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>{mode === "login" ? "Ücretsiz Üye Ol" : "Giriş Yap"}</button>
+                  {mode === "login" ? "HenÃ¼z Ã¼ye deÄŸil misiniz?" : "Zaten hesabÄ±nÄ±z var mÄ±?"}
+                  <button type="button" onClick={() => { setMode((prev) => prev === "login" ? "register" : "login"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>{mode === "login" ? "Ãœcretsiz Ãœye Ol" : "GiriÅŸ Yap"}</button>
                 </div>
-                {mode === "login" && <button type="button" className="forgot-password" onClick={handlePasswordReset}>Şifremi Unuttum</button>}
+                {mode === "login" && <button type="button" className="forgot-password" onClick={handlePasswordReset}>Åifremi Unuttum</button>}
               </div>
             </section>
           </div>
@@ -6681,7 +6767,7 @@ useEffect(() => {
  
   return (
     <div className="daskup-landing">
-      <aside className="daskup-flag-rail" aria-label="Çeçenistan Bayrağı Şeridi">
+      <aside className="daskup-flag-rail" aria-label="Ã‡eÃ§enistan BayraÄŸÄ± Åeridi">
         <div className="daskup-flag-stripes">
           <span className="flag-stripe-green-main" />
           <span className="flag-stripe-white-inner" />
@@ -6702,18 +6788,18 @@ useEffect(() => {
         >
           <img
             src="/cecen-logo.png.png"
-            alt="ÇEÇEN DASKÜP Bozkurt Logosu"
+            alt="Ã‡EÃ‡EN DASKÃœP Bozkurt Logosu"
             className="daskup-brand-logo"
           />
           <div className="daskup-brand-text">
             <p className="daskup-brand-subtitle">
-              <span>Çeçen Kültürünü Merkezine Alan,</span>
-              <span>Herkese Açık Topluluk Platformu</span>
+              <span>Ã‡eÃ§en KÃ¼ltÃ¼rÃ¼nÃ¼ Merkezine Alan,</span>
+              <span>Herkese AÃ§Ä±k Topluluk Platformu</span>
             </p>
           </div>
         </a>
  
-        <nav className="daskup-top-nav" aria-label="Ana Menü">
+        <nav className="daskup-top-nav" aria-label="Ana MenÃ¼">
           <a
             href="/koylerimiz"
             className="daskup-nav-item"
@@ -6722,8 +6808,8 @@ useEffect(() => {
               navigateToPath("/koylerimiz");
             }}
           >
-            <span className="daskup-nav-icon">🏘️</span>
-            <span>Köylerimiz</span>
+            <span className="daskup-nav-icon">ğŸ˜ï¸</span>
+            <span>KÃ¶ylerimiz</span>
           </a>
           <a
             href="/kulturumuz"
@@ -6733,8 +6819,8 @@ useEffect(() => {
               navigateToPath("/kulturumuz");
             }}
           >
-            <span className="daskup-nav-icon">🏛️</span>
-            <span>Kültürümüz</span>
+            <span className="daskup-nav-icon">ğŸ›ï¸</span>
+            <span>KÃ¼ltÃ¼rÃ¼mÃ¼z</span>
           </a>
           <a
             href="/hakkimizda"
@@ -6744,8 +6830,8 @@ useEffect(() => {
               navigateToPath("/hakkimizda");
             }}
           >
-            <span className="daskup-nav-icon">ℹ️</span>
-            <span>Hakkımızda</span>
+            <span className="daskup-nav-icon">â„¹ï¸</span>
+            <span>HakkÄ±mÄ±zda</span>
           </a>
           <a
             href="/iletisim"
@@ -6755,26 +6841,26 @@ useEffect(() => {
               navigateToPath("/iletisim");
             }}
           >
-            <span className="daskup-nav-icon">✉️</span>
-            <span>İletişim</span>
+            <span className="daskup-nav-icon">âœ‰ï¸</span>
+            <span>Ä°letiÅŸim</span>
           </a>
           <a
             href="/topluluk-kurallari"
             className="daskup-nav-item"
             onClick={(e) => { e.preventDefault(); navigateToPath("/topluluk-kurallari"); }}
           >
-            <span className="daskup-nav-icon">📜</span>
+            <span className="daskup-nav-icon">ğŸ“œ</span>
             <span>Kurallar</span>
           </a>
           <a
-            href="/sosyalmedia/akis"
+            href="/akis"
             className="daskup-nav-item"
             onClick={(e) => {
               e.preventDefault();
-              navigateToPath("/sosyalmedia/akis");
+              navigateToPath("/akis");
             }}
           >
-            <span className="daskup-nav-icon">🌐</span>
+            <span className="daskup-nav-icon">ğŸŒ</span>
             <span>Sosyal Medya</span>
           </a>
           <a
@@ -6786,8 +6872,8 @@ useEffect(() => {
               scrollToAuth("login");
             }}
           >
-            <span className="daskup-nav-icon">🔐</span>
-            <span>Giriş Yap / Üye Ol</span>
+            <span className="daskup-nav-icon">ğŸ”</span>
+            <span>GiriÅŸ Yap / Ãœye Ol</span>
           </a>
         </nav>
       </header>
@@ -6804,26 +6890,26 @@ useEffect(() => {
           <div className="daskup-hero-grid">
             <div className="daskup-hero-copy">
               <h2 className="daskup-welcome-heading">
-                ÇEÇEN DASKÜP'E HOŞGELDİNİZ
+                Ã‡EÃ‡EN DASKÃœP'E HOÅGELDÄ°NÄ°Z
               </h2>
               <p className="daskup-hero-desc">
-                Farklı kültürlerden insanlarla tanışın, paylaşımlarda bulunun,
-                yeni dostluklar kurun ve arkadaşlarınızı ekleyin. Uçtan uca şifrelenmiş 
-                özel mesajlaşma ile gizliliğinizi koruyarak güvenle iletişim kurun.
+                FarklÄ± kÃ¼ltÃ¼rlerden insanlarla tanÄ±ÅŸÄ±n, paylaÅŸÄ±mlarda bulunun,
+                yeni dostluklar kurun ve arkadaÅŸlarÄ±nÄ±zÄ± ekleyin. UÃ§tan uca ÅŸifrelenmiÅŸ 
+                Ã¶zel mesajlaÅŸma ile gizliliÄŸinizi koruyarak gÃ¼venle iletiÅŸim kurun.
               </p>
-              <strong>Farklı Kökler, Ortak Bir Gelecek!</strong>
+              <strong>FarklÄ± KÃ¶kler, Ortak Bir Gelecek!</strong>
               <p style={{ marginTop: "12px" }}>
                 <a href="/topluluk-kurallari" onClick={(e) => { e.preventDefault(); navigateToPath("/topluluk-kurallari"); }} style={{ color: "#fff", textDecoration: "underline", fontWeight: 700 }}></a>
               </p>
             </div>
  
             <div className="daskup-landing-cta">
-              <h3>ÇEÇEN DASKÜP'Ü KEŞFET</h3>
-              <p>Paylaşımları görüntüle, herkese açık profilleri keşfet ve topluluğumuzla tanış.</p>
-              <button type="button" onClick={() => navigateToPath("/sosyalmedia/akis")}>
-                Sosyal Medyaya Geç <span>→</span>
+              <h3>Ã‡EÃ‡EN DASKÃœP'Ãœ KEÅFET</h3>
+              <p>PaylaÅŸÄ±mlarÄ± gÃ¶rÃ¼ntÃ¼le, herkese aÃ§Ä±k profilleri keÅŸfet ve topluluÄŸumuzla tanÄ±ÅŸ.</p>
+              <button type="button" onClick={() => navigateToPath("/akis")}>
+                Sosyal Medyaya GeÃ§ <span>â†’</span>
               </button>
-              <small>Paylaşım yapmak ve mesajlaşmak için üyelik girişi gerekir.</small>
+              <small>PaylaÅŸÄ±m yapmak ve mesajlaÅŸmak iÃ§in Ã¼yelik giriÅŸi gerekir.</small>
             </div>
           </div>
 
@@ -6831,23 +6917,23 @@ useEffect(() => {
             <div
               className="daskup-photo-card"
               style={{
-                backgroundImage: `url("${encodeURI("/cecendansı.webp")}")`,
+                backgroundImage: `url("${encodeURI("/cecendansÄ±.webp")}")`,
               }}
-              aria-label="Çeçen halk dansı"
+              aria-label="Ã‡eÃ§en halk dansÄ±"
             />
             <div
               className="daskup-photo-card"
               style={{
                 backgroundImage: `url("${encodeURI("/manzara.webp")}")`,
               }}
-              aria-label="Kafkas dağları ve manzara"
+              aria-label="Kafkas daÄŸlarÄ± ve manzara"
             />
             <div
               className="daskup-photo-card"
               style={{
-                backgroundImage: `url("${encodeURI("/seyhşamil.webp")}")`,
+                backgroundImage: `url("${encodeURI("/seyhÅŸamil.webp")}")`,
               }}
-              aria-label="Şeyh Şamil, kurt ve Çeçen bayrağı"
+              aria-label="Åeyh Åamil, kurt ve Ã‡eÃ§en bayraÄŸÄ±"
             />
           </div>
         </section>
@@ -6855,3 +6941,4 @@ useEffect(() => {
     </div>
   );
 }
+
