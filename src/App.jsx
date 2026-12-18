@@ -6554,7 +6554,7 @@ export default function App() {
               </p>
               <strong>Farklı Kökler, Ortak Bir Gelecek!</strong>
               <p style={{ marginTop: "12px" }}>
-                <a href="/topluluk-kurallari" onClick={(e) => { e.preventDefault(); navigateToPath("/topluluk-kurallari"); }} style={{ color: "#fff", textDecoration: "underline", fontWeight: 700 }}>📜 Topluluk Kuralları</a>
+                <a href="/topluluk-kurallari" onClick={(e) => { e.preventDefault(); navigateToPath("/topluluk-kurallari"); }} style={{ color: "#fff", textDecoration: "underline", fontWeight: 700 }}></a>
               </p>
             </div>
  
