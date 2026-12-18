@@ -241,19 +241,20 @@ const CULTURE_ITEMS = [
 ];
  
 const MENU_ITEMS = [
-  { icon: "🏠", name: "Akış" },
-  { icon: "👤", name: "Profilim" },
-  { icon: "👥", name: "Arkadaşlar" },
-  { icon: "📷", name: "Fotoğraflar" },
-  { icon: "💬", name: "Mesajlar" },
-  { icon: "🔔", name: "Bildirimler" },
-  { icon: "🏘️", name: "Köylerimiz" },
-  { icon: "ℹ️", name: "Hakkımızda" },
-  { icon: "❤️", name: "Kültürümüz" },
+  { icon: "🏠", name: "Akış", path: "/akis" },
+  { icon: "👤", name: "Profilim", path: "/profilim" },
+  { icon: "👥", name: "Arkadaşlar", path: "/arkadaslar" },
+  { icon: "💬", name: "Mesajlar", path: "/mesajlar" },
+  { icon: "🔔", name: "Bildirimler", path: "/bildirimler" },
+  { icon: "⚙️", name: "Ayarlar", path: "/ayarlar" },
+  { icon: "🛡️", name: "Yönetici Paneli", path: "/yonetici-paneli" },
+  { icon: "🏘️", name: "Köylerimiz", path: "/koylerimiz" },
+  { icon: "ℹ️", name: "Hakkımızda", path: "/hakkimizda" },
+  { icon: "❤️", name: "Kültürümüz", path: "/kulturumuz" },
   { icon: "🖼️", name: "Fotoğraf Galerisi" },
   { icon: "📢", name: "Duyurular" },
   { icon: "🤝", name: "Topluluğumuz" },
-  { icon: "📜", name: "Kurallar" },
+  { icon: "📜", name: "Kurallar", path: "/topluluk-kurallari" },
 ];
  
 const MENU_BUTTON_STYLE = {
@@ -647,6 +648,26 @@ export default function App() {
   return "/topluluk-kurallari";
 }
  
+const authRoutes = { "/giris-yap": "login", "/uye-ol": "register" };
+if (authRoutes[normalized]) {
+  setShowSocialMedia(true);
+  setProfileUsernameFromUrl("");
+  setMode(authRoutes[normalized]);
+  setMessage("");
+  setShowAuthModal(true);
+  return normalized;
+}
+const memberRoutes = {
+  "/akis": "Akış", "/arkadaslar": "Arkadaşlar", "/mesajlar": "Mesajlar",
+  "/bildirimler": "Bildirimler", "/ayarlar": "Ayarlar",
+  "/yonetici-paneli": "Yönetici Paneli", "/profilim": "Profilim"
+};
+if (memberRoutes[normalized]) {
+  setShowSocialMedia(true);
+  setProfileUsernameFromUrl("");
+  setActivePage(memberRoutes[normalized]);
+  return normalized;
+}
 if (normalized.startsWith("/sosyalmedia/")) {
   setShowSocialMedia(true);
   const usernameFromPath = normalized.slice("/sosyalmedia/".length);
@@ -657,9 +678,16 @@ if (normalized.startsWith("/sosyalmedia/")) {
 if (normalized === "/akis" || normalized === "/sosyalmedia") {
   setShowSocialMedia(true);
   setProfileUsernameFromUrl("");
+  setActivePage("Akış");
   return normalized === "/sosyalmedia" ? "/akis" : normalized;
 }
  
+if (/^\/[a-zA-Z0-9_]+$/.test(normalized) && normalized !== "/") {
+  setShowSocialMedia(true);
+  setProfileUsernameFromUrl(decodeURIComponent(normalized.slice(1)));
+  setActivePage("Profilim");
+  return normalized;
+}
 setShowSocialMedia(false);
 return "/";
 }
@@ -5225,7 +5253,7 @@ useEffect(() => {
               </div>
             </div>
             <h3>MENÜ</h3>
-            {MENU_ITEMS.map((item, index) => (
+            {MENU_ITEMS.filter((item) => item.name !== "Yönetici Paneli" || isAdmin).map((item, index) => (
               <React.Fragment key={item.name}>
                 {index === 7 && (
                   <h3 className="menu-section-title">DİĞER BÖLÜMLER</h3>
@@ -5243,8 +5271,27 @@ useEffect(() => {
                       setShowAuthModal(true);
                       return;
                     }
+                    if (item.name === "Profilim") {
+                      const ownUsername = String(profile?.username || user?.user_metadata?.username || "").trim();
+                      navigateToPath(ownUsername ? `/${encodeURIComponent(ownUsername)}` : "/profilim");
+                      setActivePage("Profilim");
+                      return;
+                    }
+                    if (item.name === "Ayarlar") {
+                      navigateToPath("/ayarlar");
+                      setSettingsTab("Hesap");
+                      setSettingsDrawerOpen(true);
+                      return;
+                    }
+                    if (item.name === "Yönetici Paneli") {
+                      navigateToPath("/yonetici-paneli");
+                      setActivePage("Yönetici Paneli");
+                      setAdminFeedback("");
+                      loadAdminReports();
+                      return;
+                    }
+                    if (item.path) navigateToPath(item.path);
                     if (item.name === "Akış") {
-                      navigateToPath("/akis");
                       setActivePage("Akış");
                       return;
                     }
@@ -5337,33 +5384,8 @@ useEffect(() => {
                 </button>
               </React.Fragment>
             ))}
-            {isAdmin && (
-              <button
-                type="button"
-                className={
-                  activePage === "Yönetici Paneli"
-                    ? "side-link active"
-                    : "side-link"
-                }
-                onClick={() => {
-                  setActivePage("Yönetici Paneli");
-                  setAdminFeedback("");
-                  loadAdminReports();
-                }}
-              >
-                <span>🛡️</span>
-                <span>Yönetici Paneli</span>
-              </button>
-            )}
             {user ? (
               <>
-                <button
-                  type="button"
-                  className="side-link"
-                  onClick={() => { setSettingsTab("Hesap"); setSettingsDrawerOpen(true); }}
-                >
-                  <span>⚙️</span><span>Ayarlar</span>
-                </button>
                 <button type="button" className="side-logout" onClick={handleLogout} disabled={loading}>
                   🚪 Çıkış Yap
                 </button>
@@ -6707,10 +6729,6 @@ useEffect(() => {
             <span>Sosyal Medya</span>
           </a>
         </nav>
-        <div className="daskup-landing-auth" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "16px", width: "100%", padding: "14px 20px 18px", boxSizing: "border-box", flexWrap: "wrap" }}>
-          <button type="button" onClick={() => { navigateToPath("/akis"); setMode("login"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 12, padding: "14px 34px", minWidth: 170, fontSize: "1.05rem", fontWeight: 800, cursor: "pointer", boxShadow: "0 5px 14px rgba(85,20,32,.22)" }}>Giriş Yap</button>
-          <button type="button" onClick={() => { navigateToPath("/akis"); setMode("register"); setMessage(""); setShowAuthModal(true); }} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 12, padding: "14px 34px", minWidth: 170, fontSize: "1.05rem", fontWeight: 900, cursor: "pointer", boxShadow: "0 5px 14px rgba(85,20,32,.18)" }}>Üye Ol</button>
-        </div>
       </header>
  
       {renderPublicModals()}
@@ -6738,13 +6756,16 @@ useEffect(() => {
               </p>
             </div>
  
+            <div className="daskup-landing-discovery-wrap" style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%", gap: "0" }}>
+            <div className="daskup-landing-auth" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "16px", width: "100%", padding: "0 20px 16px", boxSizing: "border-box", flexWrap: "wrap" }}>
+              <button type="button" onClick={() => navigateToPath("/giris-yap")} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 12, padding: "14px 34px", minWidth: 170, fontSize: "1.05rem", fontWeight: 800, cursor: "pointer", boxShadow: "0 5px 14px rgba(85,20,32,.22)" }}>Giriş Yap</button>
+              <button type="button" onClick={() => navigateToPath("/uye-ol")} style={{ border: "2px solid #7f1d2d", background: "#7f1d2d", color: "#fff", borderRadius: 12, padding: "14px 34px", minWidth: 170, fontSize: "1.05rem", fontWeight: 900, cursor: "pointer", boxShadow: "0 5px 14px rgba(85,20,32,.18)" }}>Üye Ol</button>
+            </div>
             <div className="daskup-landing-cta">
               <h3>ÇEÇEN DASKÜP'Ü KEŞFET</h3>
               <p>Paylaşımları görüntüle, herkese açık profilleri keşfet ve topluluğumuzla tanış.</p>
-              <button type="button" onClick={() => navigateToPath("/akis")}>
-                Akışa Geç <span>→</span>
-              </button>
               <small>Paylaşım yapmak ve mesajlaşmak için üyelik girişi gerekir.</small>
+            </div>
             </div>
           </div>
  
