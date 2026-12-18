@@ -6642,6 +6642,8 @@ useEffect(() => {
           </button>
           <button
             type="button"
+            aria-label="Mesajlar"
+            aria-expanded={dockOpen}
             className={dockOpen ? "active" : ""}
             onClick={() => {
               if (!user) {
@@ -6652,7 +6654,7 @@ useEffect(() => {
               }
               setMobileQuickPanel(null);
               setIncomingNotice("");
-              setDockOpen(true);
+              setDockOpen((open) => !open);
               fetchUnreadCount();
             }}
           >
