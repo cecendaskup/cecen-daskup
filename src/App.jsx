@@ -886,6 +886,8 @@ export default function App() {
   const scrollToAuth = (nextMode = "login") => {
     setMode(nextMode);
     setMessage("");
+    setGuestProfile(null);
+    setShowSocialMedia(true);
     setShowAuthModal(true);
   };
 
@@ -5051,49 +5053,96 @@ export default function App() {
  
   if (showSocialMedia && !user) {
     const guestPosts = posts.filter((post) => post.visibility !== "friends");
-    const openLogin = (nextMode = "login") => {
+    const openLogin = (nextMode = "login", prompt = "") => {
       setMode(nextMode);
-      setMessage("");
+      setMessage(prompt);
       setShowAuthModal(true);
     };
+    const handleGuestMenu = (item) => {
+      if (item.name === "Akış") {
+        setGuestProfile(null);
+        setActivePage("Akış");
+        setMessage("");
+        return;
+      }
+      if (item.name === "Köylerimiz") {
+        navigateToPath("/koylerimiz");
+        return;
+      }
+      if (item.name === "Kültürümüz") {
+        navigateToPath("/kulturumuz");
+        return;
+      }
+      if (item.name === "Hakkımızda") {
+        navigateToPath("/hakkimizda");
+        return;
+      }
+      if (item.name === "Kurallar") {
+        navigateToPath("/topluluk-kurallari");
+        return;
+      }
+      openLogin("login", "Bu bölümü kullanabilmek için lütfen önce giriş yapın veya üye olun.");
+    };
+
     return (
       <div className="social-app guest-social-app">
-        <header className="social-header guest-social-header">
+        <header className="social-header">
           <div className="social-brand social-brand--left">
-            <img src="/cecen-logo.png.png" alt="ÇEÇEN DASKÜP" className="social-logo-large" />
+            <img
+              src="/cecen-logo.png.png"
+              alt="ÇEÇEN DASKÜP"
+              className="social-logo-large"
+            />
             <div className="social-header-title">
-              <h1>ÇEÇEN DASKÜP Sosyal Medya</h1>
-              <p>Çeçen topluluğunun herkese açık paylaşımları</p>
+              <h1>Çeçen Kültürünü Merkezine Alan, Herkese Açık Topluluk Platformu</h1>
             </div>
-          </div>
-          <div className="guest-header-actions">
-            <button type="button" onClick={() => { setShowSocialMedia(false); setGuestProfile(null); }}>
-              Ana Sayfa
-            </button>
-            <button type="button" className="guest-login-button" onClick={() => openLogin("login")}>
-              Giriş Yap
-            </button>
-            <button type="button" className="guest-register-button" onClick={() => openLogin("register")}>
-              Üye Ol
-            </button>
           </div>
         </header>
 
-        <main className="guest-social-content">
-          <aside className="guest-social-info">
-            <div className="guest-info-card">
-              <div className="guest-info-icon">🐺</div>
-              <h2>Topluluğu keşfet</h2>
-              <p>Üye olmadan herkese açık paylaşımları ve herkese açık profilleri inceleyebilirsin.</p>
-              <p>Paylaşım yapmak, yorum yazmak, arkadaş eklemek veya mesaj göndermek için giriş yapmalısın.</p>
-              <button type="button" onClick={() => openLogin("register")}>Ücretsiz Üye Ol</button>
+        {renderPublicModals()}
+
+        <div className="social-layout guest-social-layout">
+          <aside className="social-sidebar">
+            <div className="member-info" style={{ display: "flex", justifyContent: "center", padding: "16px 12px 10px" }}>
+              <div className="member-avatar is-emoji" style={{ width: 112, height: 112, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", border: "3px solid #173b2b", boxShadow: "0 6px 16px rgba(23, 59, 43, 0.16)", fontSize: "3rem", background: "#eef5f0" }}>
+                🐺
+              </div>
             </div>
+            <h3>MENÜ</h3>
+            {MENU_ITEMS.map((item, index) => (
+              <React.Fragment key={item.name}>
+                {index === 7 && <h3 className="menu-section-title">DİĞER BÖLÜMLER</h3>}
+                <button
+                  type="button"
+                  className={item.name === "Akış" && !guestProfile ? "side-link active" : "side-link"}
+                  onClick={() => handleGuestMenu(item)}
+                >
+                  <span>{item.icon}</span>
+                  <span>{item.name}</span>
+                  {!["Akış", "Köylerimiz", "Hakkımızda", "Kültürümüz", "Kurallar"].includes(item.name) && (
+                    <span className="guest-menu-lock" aria-label="Giriş gerekli">🔒</span>
+                  )}
+                </button>
+              </React.Fragment>
+            ))}
+            <button
+              type="button"
+              className="side-link"
+              onClick={() => openLogin("login", "Ayarları kullanabilmek için lütfen önce giriş yapın veya üye olun.")}
+            >
+              <span>⚙️</span><span>Ayarlar</span><span className="guest-menu-lock">🔒</span>
+            </button>
+            <div className="guest-sidebar-auth">
+              <button type="button" className="guest-sidebar-login" onClick={() => openLogin("login")}>Giriş Yap</button>
+              <button type="button" className="guest-sidebar-register" onClick={() => openLogin("register")}>Üye Ol</button>
+            </div>
+            <p className="guest-sidebar-note">Paylaşım yapmak ve mesajlaşmak için üye olmanız gerekir.</p>
           </aside>
 
-          <section className="guest-feed-column">
+          <main className="social-main guest-social-main">
             {guestProfile ? (
-              <div className="guest-profile-card">
-                <button type="button" className="guest-back-button" onClick={() => setGuestProfile(null)}>← Paylaşımlara dön</button>
+              <section className="guest-profile-card">
+                <button type="button" className="guest-back-button" onClick={() => setGuestProfile(null)}>← Akışa dön</button>
                 <div className="guest-profile-heading">
                   {guestProfile.avatar_url
                     ? <img src={guestProfile.avatar_url} alt="Profil fotoğrafı" />
@@ -5111,25 +5160,28 @@ export default function App() {
                       <p className="guest-post-date">{new Date(post.created_at).toLocaleString("tr-TR")}</p>
                       {post.content && <p className="guest-post-text">{post.content}</p>}
                       {post.image_url && <img className="guest-post-image" src={post.image_url} alt="Paylaşım görseli" />}
-                      <button type="button" className="guest-action-link" onClick={() => openLogin("login")}>Etkileşim kurmak için giriş yap</button>
+                      <button type="button" className="guest-action-link" onClick={() => openLogin("login", "Etkileşim kurabilmek için lütfen giriş yapın veya üye olun.")}>Etkileşim kurmak için giriş yap</button>
                     </article>
                   ))}
-              </div>
+              </section>
             ) : (
               <>
                 <div className="guest-feed-intro">
                   <div>
-                    <h2>🌍 Topluluk Paylaşımları</h2>
-                    <p>Herkese açık gönderileri üye olmadan görüntüleyebilirsin.</p>
+                    <h2>🏠 Akış</h2>
+                    <p>ÇEÇEN DASKÜP topluluğunun herkese açık paylaşımları.</p>
                   </div>
                   <span>{guestPosts.length} paylaşım</span>
+                </div>
+                <div className="guest-feed-notice">
+                  Herkese açık gönderileri ve herkese açık profilleri üye olmadan görüntüleyebilirsiniz. Paylaşım yapmak, beğenmek, yorum yazmak ve mesaj göndermek için giriş yapmanız gerekir.
                 </div>
                 {postsLoading && <p className="guest-empty">Paylaşımlar yükleniyor...</p>}
                 {!postsLoading && guestPosts.length === 0 && (
                   <div className="guest-empty">
                     <div>🐺</div>
                     <h3>Henüz herkese açık paylaşım yok.</h3>
-                    <p>Topluluğa katılarak ilk paylaşımı sen yapabilirsin.</p>
+                    <p>Topluluğa katılarak ilk paylaşımı siz yapabilirsiniz.</p>
                   </div>
                 )}
                 {guestPosts.map((post) => (
@@ -5146,17 +5198,17 @@ export default function App() {
                     {post.text && <p className="guest-post-text">{post.text}</p>}
                     {post.image_url && <img className="guest-post-image" src={post.image_url} alt="Paylaşım görseli" />}
                     <div className="guest-post-actions">
-                      <button type="button" onClick={() => openLogin("login")}>♡ Beğen</button>
-                      <button type="button" onClick={() => openLogin("login")}>Yorum Yap</button>
-                      <button type="button" onClick={() => openLogin("login")}>Mesaj Gönder</button>
+                      <button type="button" onClick={() => openLogin("login", "Beğenmek için lütfen önce giriş yapın veya üye olun.")}>♡ Beğen</button>
+                      <button type="button" onClick={() => openLogin("login", "Yorum yazmak için lütfen önce giriş yapın veya üye olun.")}>Yorum Yap</button>
+                      <button type="button" onClick={() => openLogin("login", "Mesaj göndermek için lütfen önce giriş yapın veya üye olun.")}>Mesaj Gönder</button>
                     </div>
                   </article>
                 ))}
               </>
             )}
             {guestProfileLoading && <div className="guest-loading-overlay">Profil yükleniyor...</div>}
-          </section>
-        </main>
+          </main>
+        </div>
 
         {showAuthModal && (
           <div className="guest-auth-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setShowAuthModal(false); }}>
