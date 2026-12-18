@@ -2307,3 +2307,22 @@ nav a:hover {
     text-align: center;
   }
 }
+
+/* === KARŞILAMA SAYFASI: SOL DİKEY RENK ŞERİDİNİ KALDIR === */
+.daskup-flag-rail {
+  display: none !important;
+}
+
+.daskup-landing {
+  padding-left: 0 !important;
+}
+
+
+/* === TÜM EKRANLAR: SOL BAYRAK ŞERİDİNİ KALDIR === */
+.daskup-flag-rail {
+  display: none !important;
+}
+
+.daskup-landing {
+  padding-left: 0 !important;
+}
