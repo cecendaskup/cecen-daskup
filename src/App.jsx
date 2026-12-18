@@ -645,6 +645,13 @@ export default function App() {
   setShowCommunityRules(true);
   return "/topluluk-kurallari";
 }
+
+if (normalized.startsWith("/profil/")) {
+  const usernameFromPath = normalized.slice("/profil/".length);
+  setProfileUsernameFromUrl(decodeURIComponent(usernameFromPath));
+  return normalized;
+}
+
 return "/";
 }
   function navigateToPath(path) {
