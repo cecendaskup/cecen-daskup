@@ -5768,7 +5768,7 @@ useEffect(() => {
                         background: "linear-gradient(135deg, #173b2b 0%, #205638 100%)",
                         color: "#ffffff",
                         fontWeight: 700,
-                        fontSize: "0.98rem",
+                        fontSize: "0.88rem",
                         cursor: "pointer",
                       }}
                     >
@@ -5797,7 +5797,7 @@ useEffect(() => {
                           background: "#fff6f6",
                           color: "#b42318",
                           fontWeight: 700,
-                          fontSize: "0.98rem",
+                          fontSize: "0.88rem",
                           cursor: "pointer",
                         }}
                       >
@@ -5954,7 +5954,7 @@ useEffect(() => {
                                 background: "#fff6f6",
                                 color: "#b42318",
                                 fontWeight: 700,
-                                fontSize: "0.98rem",
+                                fontSize: "0.88rem",
                                 cursor: "pointer",
                               }}
                             >
@@ -6000,7 +6000,7 @@ useEffect(() => {
                                   "linear-gradient(135deg, #173b2b 0%, #205638 100%)",
                                 color: "#ffffff",
                                 fontWeight: 700,
-                                fontSize: "0.98rem",
+                                fontSize: "0.88rem",
                                 cursor: "pointer",
                               }}
                             >
@@ -6653,13 +6653,20 @@ useEffect(() => {
             src="/cecen-logo.png.png"
             alt="ÇEÇEN DASKÜP Bozkurt Logosu"
             className="daskup-brand-logo"
+            style={{ width: "116px", height: "116px" }}
           />
+          <div className="daskup-brand-text">
+            <p className="daskup-brand-subtitle">
+              <span>Çeçen Kültürünü Merkezine Alan,</span>
+              <span>Herkese Açık Topluluk Platformu</span>
+            </p>
+          </div>
         </a>
  
-        <nav className="daskup-top-nav" aria-label="Ana Menü" style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: "12px", width: "100%", padding: "16px 24px 10px", boxSizing: "border-box", alignItems: "stretch" }}>
+        <nav className="daskup-top-nav" aria-label="Ana Menü" style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: "9px", width: "100%", padding: "12px 20px 8px", boxSizing: "border-box", alignItems: "stretch" }}>
           <a
             href="/koylerimiz"
-            className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", minHeight: "58px", padding: "12px 10px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.98rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
+            className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", minHeight: "48px", padding: "9px 8px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.88rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
             onClick={(e) => {
               e.preventDefault();
               navigateToPath("/koylerimiz");
@@ -6670,7 +6677,7 @@ useEffect(() => {
           </a>
           <a
             href="/kulturumuz"
-            className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", minHeight: "58px", padding: "12px 10px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.98rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
+            className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", minHeight: "48px", padding: "9px 8px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.88rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
             onClick={(e) => {
               e.preventDefault();
               navigateToPath("/kulturumuz");
@@ -6681,7 +6688,7 @@ useEffect(() => {
           </a>
           <a
             href="/hakkimizda"
-            className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", minHeight: "58px", padding: "12px 10px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.98rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
+            className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", minHeight: "48px", padding: "9px 8px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.88rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
             onClick={(e) => {
               e.preventDefault();
               navigateToPath("/hakkimizda");
@@ -6692,7 +6699,7 @@ useEffect(() => {
           </a>
           <a
             href="/iletisim"
-            className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", minHeight: "58px", padding: "12px 10px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.98rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
+            className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", minHeight: "48px", padding: "9px 8px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.88rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
             onClick={(e) => {
               e.preventDefault();
               navigateToPath("/iletisim");
@@ -6703,7 +6710,7 @@ useEffect(() => {
           </a>
           <a
             href="/topluluk-kurallari"
-            className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", minHeight: "58px", padding: "12px 10px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.98rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
+            className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", minHeight: "48px", padding: "9px 8px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.88rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
             onClick={(e) => { e.preventDefault(); navigateToPath("/topluluk-kurallari"); }}
           >
             <span className="daskup-nav-icon">📜</span>
@@ -6711,7 +6718,7 @@ useEffect(() => {
           </a>
           <a
             href="/sosyal-medya"
-            className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", minHeight: "58px", padding: "12px 10px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.98rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
+            className="daskup-nav-item" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", minHeight: "48px", padding: "9px 8px", boxSizing: "border-box", border: "1px solid #7f1d2d", borderRadius: "12px", background: "#fff7f7", color: "#7f1d2d", fontWeight: 800, fontSize: "0.88rem", textAlign: "center", textDecoration: "none", whiteSpace: "nowrap" }}
             onClick={(e) => {
               e.preventDefault();
               navigateToPath("/akis");
