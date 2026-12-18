@@ -2243,3 +2243,67 @@ nav a:hover {
     padding-right: 18px;
   }
 }
+
+
+/* === SADECE MOBİL: KARŞILAMA SAYFASI ÜST MENÜ DÜZENİ === */
+@media (max-width: 640px) {
+  .daskup-topbar {
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 12px 12px !important;
+  }
+
+  .daskup-brand-left {
+    width: 100%;
+    justify-content: center;
+    gap: 10px !important;
+  }
+
+  .daskup-brand-logo {
+    width: 58px !important;
+    height: 58px !important;
+  }
+
+  .daskup-brand-text {
+    padding-left: 10px !important;
+  }
+
+  .daskup-brand-subtitle {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  .daskup-top-nav {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    padding: 8px 0 0 !important;
+    justify-content: stretch !important;
+  }
+
+  .daskup-top-nav .daskup-nav-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    padding: 8px 6px !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .daskup-top-nav .daskup-nav-icon {
+    flex: 0 0 auto;
+    font-size: 14px;
+  }
+
+  .daskup-top-nav .daskup-nav-item span:last-child {
+    min-width: 0;
+    text-align: center;
+  }
+}
