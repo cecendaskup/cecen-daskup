@@ -460,8 +460,6 @@ export default function App() {
   const [mode, setMode] = useState("login");
   const [showSocialMedia, setShowSocialMedia] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const [guestProfile, setGuestProfile] = useState(null);
-  const [guestProfileLoading, setGuestProfileLoading] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
   const [showCulture, setShowCulture] = useState(false);
   const [showContact, setShowContact] = useState(false);
@@ -886,42 +884,10 @@ export default function App() {
   const scrollToAuth = (nextMode = "login") => {
     setMode(nextMode);
     setMessage("");
-    setGuestProfile(null);
     setShowSocialMedia(true);
     setShowAuthModal(true);
   };
 
-  const openGuestProfile = async (profileId) => {
-    if (!profileId) return;
-    setGuestProfileLoading(true);
-    setGuestProfile(null);
-    try {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("id, first_name, last_name, username, avatar_url")
-        .eq("id", profileId)
-        .maybeSingle();
-      if (error) throw error;
-      if (!data) {
-        setMessage("Bu profil şu anda görüntülenemiyor.");
-        return;
-      }
-      const { data: profilePosts, error: postsError } = await supabase
-        .from("posts")
-        .select("id, user_id, author, content, image_url, visibility, created_at")
-        .eq("user_id", profileId)
-        .or("visibility.eq.public,visibility.is.null")
-        .order("created_at", { ascending: false });
-      if (postsError) throw postsError;
-      setGuestProfile({ ...data, posts: profilePosts || [] });
-    } catch (error) {
-      console.error("Herkese açık profil yüklenemedi:", error);
-      setMessage("Profil yüklenemedi. " + error.message);
-    } finally {
-      setGuestProfileLoading(false);
-    }
-  };
- 
   const getUsername = () => {
     const name =
       profile?.username ||
@@ -2317,7 +2283,7 @@ export default function App() {
       try {
         let postQuery = supabase
           .from("posts")
-          .select("*")
+          .select("id,user_id,author,content,image_url,visibility,created_at")
           .order("created_at", { ascending: false });
         if (!user) {
           postQuery = postQuery.or("visibility.eq.public,visibility.is.null");
@@ -2353,13 +2319,18 @@ export default function App() {
           ]),
         ].filter(Boolean);
         let profileMap = new Map();
-        if (authorIds.length > 0) {
+        // Profil bilgileri yalnızca ek bilgi niteliğindedir. Anonim ziyaretçinin
+        // profiles tablosunu okuyamaması herkese açık gönderilerin yüklenmesini engellemez.
+        if (user && authorIds.length > 0) {
           const { data: authorProfiles, error: profileError } = await supabase
             .from("profiles")
             .select("id,username,avatar_url")
             .in("id", authorIds);
-          if (profileError) throw profileError;
-          profileMap = new Map((authorProfiles || []).map((p) => [p.id, p]));
+          if (profileError) {
+            console.warn("Yazar profilleri alınamadı; gönderiler author alanıyla gösterilecek:", profileError);
+          } else {
+            profileMap = new Map((authorProfiles || []).map((p) => [p.id, p]));
+          }
         }
         if (!active) return;
         const displayAuthor = (userId, oldAuthor) => {
@@ -2914,7 +2885,7 @@ export default function App() {
   }
  
   function renderPost(post) {
-    const isOwner = post.user_id === user.id;
+    const isOwner = !!user && post.user_id === user.id;
     return (
       <article className="post-card" id={`gonderi-${post.id}`} key={post.id}>
         <div className="post-author">
@@ -2923,7 +2894,7 @@ export default function App() {
             className={`post-avatar profile-link ${
               post.avatar_url ? "has-photo" : "is-emoji"
             }`}
-            onClick={() => openUserProfile(post.user_id)}
+            onClick={() => user ? openUserProfile(post.user_id) : (setMode("login"), setMessage("Üye profillerini ayrıntılı görüntülemek için giriş yapın."), setShowAuthModal(true))}
           >
             {post.avatar_url ? (
               <img
@@ -2938,7 +2909,7 @@ export default function App() {
             <button
               type="button"
               className="profile-name-link"
-              onClick={() => openUserProfile(post.user_id)}
+              onClick={() => user ? openUserProfile(post.user_id) : (setMode("login"), setMessage("Üye profillerini ayrıntılı görüntülemek için giriş yapın."), setShowAuthModal(true))}
             >
               <strong>{post.author}</strong>
             </button>
@@ -2986,7 +2957,7 @@ export default function App() {
                   <button
                     type="button"
                     style={{ ...MENU_BUTTON_STYLE, color: "#c62828" }}
-                    onClick={() => openPostReport(post)}
+                    onClick={() => user ? openPostReport(post) : (setMode("login"), setMessage("Gönderiyi şikâyet etmek için giriş yapın."), setShowAuthModal(true))}
                   >
                     🚩 Şikâyet Et
                   </button>
@@ -3086,18 +3057,16 @@ export default function App() {
           <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
             <button
               type="button"
-              onClick={() => likePost(post.id)}
+              onClick={() => user ? likePost(post.id) : (setMode("login"), setMessage("Gönderileri beğenmek için giriş yapın veya üye olun."), setShowAuthModal(true))}
               disabled={!!busyLikes[post.id]}
             >
               {post.liked ? "❤️ Beğenildi" : "🤍 Beğen"} ({post.likes})
             </button>
             <button
               type="button"
-              onClick={() =>
-                setOpenComments((prev) => ({
-                  ...prev,
-                  [post.id]: !prev[post.id],
-                }))
+              onClick={() => user
+                ? setOpenComments((prev) => ({ ...prev, [post.id]: !prev[post.id] }))
+                : (setMode("login"), setMessage("Yorumları görüntülemek ve yazmak için giriş yapın."), setShowAuthModal(true))
               }
             >
               💬 Yorum ({post.comments.length})
@@ -3144,7 +3113,7 @@ export default function App() {
                 <div>
                   <strong>{c.author}</strong>: {c.content}
                 </div>
-                {c.user_id === user.id && (
+                {user && c.user_id === user.id && (
                   <button
                     type="button"
                     onClick={() => deleteComment(post.id, c.id)}
@@ -3154,7 +3123,7 @@ export default function App() {
                 )}
               </div>
             ))}
-            <div style={{ display: "flex", gap: "8px", marginTop: "8px" }}>
+            {user && <div style={{ display: "flex", gap: "8px", marginTop: "8px" }}>
               <input
                 type="text"
                 placeholder="Yorum yaz..."
@@ -3174,7 +3143,7 @@ export default function App() {
               >
                 Gönder
               </button>
-            </div>
+            </div>}
           </div>
         )}
       </article>
@@ -3186,6 +3155,7 @@ export default function App() {
     friendProfiles.some((friend) => friend.id === post.user_id);
  
   const visiblePosts = posts.filter((post) => {
+    if (!user) return post.visibility !== "friends";
     const isFriendsOnly = post.visibility === "friends";
     if (feedTab === "community") {
       return !isFriendsOnly || isFriendOrSelf(post);
@@ -5051,218 +5021,9 @@ export default function App() {
     );
   }
  
-  if (showSocialMedia && !user) {
-    const guestPosts = posts.filter((post) => post.visibility !== "friends");
-    const openLogin = (nextMode = "login", prompt = "") => {
-      setMode(nextMode);
-      setMessage(prompt);
-      setShowAuthModal(true);
-    };
-    const handleGuestMenu = (item) => {
-      if (item.name === "Akış") {
-        setGuestProfile(null);
-        setActivePage("Akış");
-        setMessage("");
-        return;
-      }
-      if (item.name === "Köylerimiz") {
-        navigateToPath("/koylerimiz");
-        return;
-      }
-      if (item.name === "Kültürümüz") {
-        navigateToPath("/kulturumuz");
-        return;
-      }
-      if (item.name === "Hakkımızda") {
-        navigateToPath("/hakkimizda");
-        return;
-      }
-      if (item.name === "Kurallar") {
-        navigateToPath("/topluluk-kurallari");
-        return;
-      }
-      openLogin("login", "Bu bölümü kullanabilmek için lütfen önce giriş yapın veya üye olun.");
-    };
-
+  if (showSocialMedia) {
     return (
-      <div className="social-app guest-social-app">
-        <header className="social-header">
-          <div className="social-brand social-brand--left">
-            <img
-              src="/cecen-logo.png.png"
-              alt="ÇEÇEN DASKÜP"
-              className="social-logo-large"
-            />
-            <div className="social-header-title">
-              <h1>Çeçen Kültürünü Merkezine Alan, Herkese Açık Topluluk Platformu</h1>
-            </div>
-          </div>
-        </header>
-
-        {renderPublicModals()}
-
-        <div className="social-layout guest-social-layout">
-          <aside className="social-sidebar">
-            <div className="member-info" style={{ display: "flex", justifyContent: "center", padding: "16px 12px 10px" }}>
-              <div className="member-avatar is-emoji" style={{ width: 112, height: 112, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", border: "3px solid #173b2b", boxShadow: "0 6px 16px rgba(23, 59, 43, 0.16)", fontSize: "3rem", background: "#eef5f0" }}>
-                🐺
-              </div>
-            </div>
-            <h3>MENÜ</h3>
-            {MENU_ITEMS.map((item, index) => (
-              <React.Fragment key={item.name}>
-                {index === 7 && <h3 className="menu-section-title">DİĞER BÖLÜMLER</h3>}
-                <button
-                  type="button"
-                  className={item.name === "Akış" && !guestProfile ? "side-link active" : "side-link"}
-                  onClick={() => handleGuestMenu(item)}
-                >
-                  <span>{item.icon}</span>
-                  <span>{item.name}</span>
-                  {!["Akış", "Köylerimiz", "Hakkımızda", "Kültürümüz", "Kurallar"].includes(item.name) && (
-                    <span className="guest-menu-lock" aria-label="Giriş gerekli">🔒</span>
-                  )}
-                </button>
-              </React.Fragment>
-            ))}
-            <button
-              type="button"
-              className="side-link"
-              onClick={() => openLogin("login", "Ayarları kullanabilmek için lütfen önce giriş yapın veya üye olun.")}
-            >
-              <span>⚙️</span><span>Ayarlar</span><span className="guest-menu-lock">🔒</span>
-            </button>
-            <div className="guest-sidebar-auth">
-              <button type="button" className="guest-sidebar-login" onClick={() => openLogin("login")}>Giriş Yap</button>
-              <button type="button" className="guest-sidebar-register" onClick={() => openLogin("register")}>Üye Ol</button>
-            </div>
-            <p className="guest-sidebar-note">Paylaşım yapmak ve mesajlaşmak için üye olmanız gerekir.</p>
-          </aside>
-
-          <main className="social-main guest-social-main">
-            {guestProfile ? (
-              <section className="guest-profile-card">
-                <button type="button" className="guest-back-button" onClick={() => setGuestProfile(null)}>← Akışa dön</button>
-                <div className="guest-profile-heading">
-                  {guestProfile.avatar_url
-                    ? <img src={guestProfile.avatar_url} alt="Profil fotoğrafı" />
-                    : <div className="guest-profile-placeholder">🐺</div>}
-                  <div>
-                    <h2>{`${guestProfile.first_name || ""} ${guestProfile.last_name || ""}`.trim() || "ÇEÇEN DASKÜP Üyesi"}</h2>
-                    <p>@{guestProfile.username || "kullanıcı"}</p>
-                  </div>
-                </div>
-                <h3>Herkese Açık Paylaşımlar</h3>
-                {(guestProfile.posts || []).length === 0
-                  ? <p className="guest-empty">Bu üyenin herkese açık paylaşımı bulunmuyor.</p>
-                  : guestProfile.posts.map((post) => (
-                    <article className="guest-post-card" key={post.id}>
-                      <p className="guest-post-date">{new Date(post.created_at).toLocaleString("tr-TR")}</p>
-                      {post.content && <p className="guest-post-text">{post.content}</p>}
-                      {post.image_url && <img className="guest-post-image" src={post.image_url} alt="Paylaşım görseli" />}
-                      <button type="button" className="guest-action-link" onClick={() => openLogin("login", "Etkileşim kurabilmek için lütfen giriş yapın veya üye olun.")}>Etkileşim kurmak için giriş yap</button>
-                    </article>
-                  ))}
-              </section>
-            ) : (
-              <>
-                <div className="guest-feed-intro">
-                  <div>
-                    <h2>🏠 Akış</h2>
-                    <p>ÇEÇEN DASKÜP topluluğunun herkese açık paylaşımları.</p>
-                  </div>
-                  <span>{guestPosts.length} paylaşım</span>
-                </div>
-                <div className="guest-feed-notice">
-                  Herkese açık gönderileri ve herkese açık profilleri üye olmadan görüntüleyebilirsiniz. Paylaşım yapmak, beğenmek, yorum yazmak ve mesaj göndermek için giriş yapmanız gerekir.
-                </div>
-                {postsLoading && <p className="guest-empty">Paylaşımlar yükleniyor...</p>}
-                {!postsLoading && guestPosts.length === 0 && (
-                  <div className="guest-empty">
-                    <div>🐺</div>
-                    <h3>Henüz herkese açık paylaşım yok.</h3>
-                    <p>Topluluğa katılarak ilk paylaşımı siz yapabilirsiniz.</p>
-                  </div>
-                )}
-                {guestPosts.map((post) => (
-                  <article className="guest-post-card" id={`misafir-gonderi-${post.id}`} key={post.id}>
-                    <div className="guest-post-author">
-                      <button type="button" className="guest-author-profile" onClick={() => openGuestProfile(post.user_id)}>
-                        {post.avatar_url ? <img src={post.avatar_url} alt="" /> : "🐺"}
-                      </button>
-                      <div>
-                        <button type="button" className="guest-author-name" onClick={() => openGuestProfile(post.user_id)}>{post.author}</button>
-                        <small>{post.date}</small>
-                      </div>
-                    </div>
-                    {post.text && <p className="guest-post-text">{post.text}</p>}
-                    {post.image_url && <img className="guest-post-image" src={post.image_url} alt="Paylaşım görseli" />}
-                    <div className="guest-post-actions">
-                      <button type="button" onClick={() => openLogin("login", "Beğenmek için lütfen önce giriş yapın veya üye olun.")}>♡ Beğen</button>
-                      <button type="button" onClick={() => openLogin("login", "Yorum yazmak için lütfen önce giriş yapın veya üye olun.")}>Yorum Yap</button>
-                      <button type="button" onClick={() => openLogin("login", "Mesaj göndermek için lütfen önce giriş yapın veya üye olun.")}>Mesaj Gönder</button>
-                    </div>
-                  </article>
-                ))}
-              </>
-            )}
-            {guestProfileLoading && <div className="guest-loading-overlay">Profil yükleniyor...</div>}
-          </main>
-        </div>
-
-        {showAuthModal && (
-          <div className="guest-auth-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setShowAuthModal(false); }}>
-            <section className="guest-auth-modal" role="dialog" aria-modal="true" aria-label="Giriş yap veya üye ol">
-              <button type="button" className="guest-auth-close" onClick={() => setShowAuthModal(false)} aria-label="Pencereyi kapat">✕</button>
-              <div className="auth-card guest-auth-card">
-                <div className="auth-icon">🐺</div>
-                <h2>{mode === "login" ? "Hoş Geldiniz" : "Aramıza Katıl"}</h2>
-                <p className="auth-description">
-                  {mode === "login" ? "Hesabınıza giriş yaparak topluluğumuza katılın." : "ÇEÇEN DASKÜP ailesine ücretsiz katılın."}
-                </p>
-                <form onSubmit={handleAuth} className="auth-form">
-                  {mode === "register" && (
-                    <>
-                      <input type="text" placeholder="Adınız" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
-                      <input type="text" placeholder="Soyadınız" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
-                      <input type="text" placeholder="Kullanıcı adı (3-20 karakter)" value={username} onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} minLength={3} maxLength={20} required />
-                      <small>Kullanıcı adınız size özel olacaktır. İngilizce harf, rakam ve alt çizgi kullanabilirsiniz.</small>
-                    </>
-                  )}
-                  <input type="email" placeholder="E-posta adresiniz" value={email} onChange={(e) => setEmail(e.target.value)} required />
-                  <div className="password-field">
-                    <input type={showPassword ? "text" : "password"} placeholder="Şifreniz (en az 6 karakter)" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
-                    <button type="button" onClick={() => setShowPassword((prev) => !prev)}>{showPassword ? "🙈" : "👁️"}</button>
-                  </div>
-                  {mode === "register" && (
-                    <div className="password-field">
-                      <input type={showConfirmPassword ? "text" : "password"} placeholder="Şifrenizi tekrar girin" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} minLength={6} required />
-                      <button type="button" onClick={() => setShowConfirmPassword((prev) => !prev)}>{showConfirmPassword ? "🙈" : "👁️"}</button>
-                    </div>
-                  )}
-                  <button type="submit" disabled={loading} className="auth-submit">
-                    {loading ? "İşleniyor..." : mode === "login" ? "GİRİŞ YAP" : "ÜYE OL"}
-                  </button>
-                </form>
-                {message && <p className="auth-message">{message}</p>}
-                <div className="auth-switch">
-                  {mode === "login" ? "Henüz üye değil misiniz?" : "Zaten hesabınız var mı?"}
-                  <button type="button" onClick={() => { setMode((prev) => prev === "login" ? "register" : "login"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>
-                    {mode === "login" ? "Ücretsiz Üye Ol" : "Giriş Yap"}
-                  </button>
-                </div>
-                {mode === "login" && <button type="button" className="forgot-password" onClick={handlePasswordReset}>Şifremi Unuttum</button>}
-              </div>
-            </section>
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  if (user) {
-    return (
-      <div className="social-app">
+      <div className={user ? "social-app" : "social-app guest-view"}>
         <header
           className="social-header"
           style={{
@@ -5293,7 +5054,7 @@ export default function App() {
         </header>
  
         {renderPublicModals()}
-        {renderSettingsDrawer()}
+        {user && renderSettingsDrawer()}
         {friendListModalUser && (
           <div onClick={() => setFriendListModalUser(null)} style={{ position: "fixed", inset: 0, zIndex: 13000, background: "rgba(0,0,0,.48)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
             <section role="dialog" aria-modal="true" aria-label={`${friendListModalUser.name} arkadaş listesi`} onClick={(e) => e.stopPropagation()} style={{ width: "min(520px, 96vw)", maxHeight: "80vh", overflowY: "auto", background: "#fff", borderRadius: 18, padding: 20, boxShadow: "0 18px 50px rgba(0,0,0,.24)" }}>
@@ -5372,6 +5133,13 @@ export default function App() {
                     activePage === item.name ? "side-link active" : "side-link"
                   }
                   onClick={async () => {
+                    const guestPublicPages = ["Akış", "Köylerimiz", "Kültürümüz", "Hakkımızda", "Kurallar"];
+                    if (!user && !guestPublicPages.includes(item.name)) {
+                      setMode("login");
+                      setMessage("Bu bölümü kullanabilmek için giriş yapın veya üye olun.");
+                      setShowAuthModal(true);
+                      return;
+                    }
                     if (item.name === "Kültürümüz") {
                       navigateToPath("/kulturumuz");
                       return;
@@ -5411,6 +5179,9 @@ export default function App() {
                 >
                   <span>{item.icon}</span>
                   <span>{item.name}</span>
+                  {!user && !["Akış", "Köylerimiz", "Kültürümüz", "Hakkımızda", "Kurallar"].includes(item.name) && (
+                    <span className="guest-menu-lock" aria-label="Giriş gerekli">🔒</span>
+                  )}
                   {item.name === "Mesajlar" && unreadCount > 0 && (
                     <span
                       style={{
@@ -5476,34 +5247,39 @@ export default function App() {
                 <span>Yönetici Paneli</span>
               </button>
             )}
-            <button
-              type="button"
-              className="side-link"
-              onClick={() => { setSettingsTab("Hesap"); setSettingsDrawerOpen(true); }}
-            >
-              <span>⚙️</span><span>Ayarlar</span>
-            </button>
-            <button
-              type="button"
-              className="side-logout"
-              onClick={handleLogout}
-              disabled={loading}
-            >
-              🚪 Çıkış Yap
-            </button>
+            {user ? (
+              <>
+                <button
+                  type="button"
+                  className="side-link"
+                  onClick={() => { setSettingsTab("Hesap"); setSettingsDrawerOpen(true); }}
+                >
+                  <span>⚙️</span><span>Ayarlar</span>
+                </button>
+                <button type="button" className="side-logout" onClick={handleLogout} disabled={loading}>
+                  🚪 Çıkış Yap
+                </button>
+              </>
+            ) : (
+              <div className="guest-sidebar-auth">
+                <button type="button" className="guest-sidebar-login" onClick={() => { setMode("login"); setMessage(""); setShowAuthModal(true); }}>Giriş Yap</button>
+                <button type="button" className="guest-sidebar-register" onClick={() => { setMode("register"); setMessage(""); setShowAuthModal(true); }}>Üye Ol</button>
+                <p className="guest-sidebar-note">Paylaşım yapmak, beğenmek ve mesajlaşmak için giriş yapın.</p>
+              </div>
+            )}
           </aside>
  
           <main className="social-main">
             <div className="social-welcome">
               <h2>
                 Hoş geldin,{" "}
-                {profile?.first_name ||
-                  user.user_metadata?.first_name ||
-                  "ÇEÇEN DASKÜP üyesi"}
+                {user
+                  ? (profile?.first_name || user.user_metadata?.first_name || "ÇEÇEN DASKÜP üyesi")
+                  : "Ziyaretçi"}
                 ! 🐺
               </h2>
               <p>
-                ÇEÇEN DASKÜP ailesine hoş geldin. Birlikte daha güçlüyüz!
+                {user ? "ÇEÇEN DASKÜP ailesine hoş geldin. Birlikte daha güçlüyüz!" : "Topluluğun herkese açık paylaşımlarını keşfet."}
               </p>
             </div>
  
@@ -5539,7 +5315,7 @@ export default function App() {
                 className="feed"
                 style={{ display: "flex", flexDirection: "column", gap: "12px" }}
               >
-                <form
+                {user ? <form
                   onSubmit={createPost}
                   className="composer-card"
                   style={{ marginBottom: 0 }}
@@ -5708,10 +5484,19 @@ export default function App() {
                           : "📢 Paylaş"}
                     </button>
                   </div>
-                </form>
+                </form> : (
+                  <div className="composer-card guest-composer-prompt">
+                    <h3>🐺 Topluluğa katılın</h3>
+                    <p>Paylaşım yapmak, fotoğraf eklemek ve diğer üyelerle etkileşim kurmak için giriş yapın veya ücretsiz üye olun.</p>
+                    <div className="guest-sidebar-auth">
+                      <button type="button" className="guest-sidebar-login" onClick={() => { setMode("login"); setMessage(""); setShowAuthModal(true); }}>Giriş Yap</button>
+                      <button type="button" className="guest-sidebar-register" onClick={() => { setMode("register"); setMessage(""); setShowAuthModal(true); }}>Üye Ol</button>
+                    </div>
+                  </div>
+                )}
  
                 <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                  <div className="feed-tabs-bar" style={{ marginBottom: 0 }}>
+                  {user && <div className="feed-tabs-bar" style={{ marginBottom: 0 }}>
                     <button
                       type="button"
                       onClick={() => setFeedTab("community")}
@@ -5732,7 +5517,7 @@ export default function App() {
                       <span>👥 Arkadaşlarım</span>
                       <small>Sadece Arkadaş Paylaşımlarını Gör</small>
                     </button>
-                  </div>
+                  </div>}
  
                   {postsLoading && <p>Gönderiler yükleniyor...</p>}
                   {!postsLoading && visiblePosts.length === 0 && (
@@ -6673,7 +6458,43 @@ export default function App() {
           </main>
         </div>
  
-        {renderBottomChatDock()}
+        {user && renderBottomChatDock()}
+        {!user && showAuthModal && (
+          <div className="guest-auth-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setShowAuthModal(false); }}>
+            <section className="guest-auth-modal" role="dialog" aria-modal="true" aria-label="Giriş yap veya üye ol">
+              <button type="button" className="guest-auth-close" onClick={() => setShowAuthModal(false)} aria-label="Pencereyi kapat">✕</button>
+              <div className="auth-card guest-auth-card">
+                <div className="auth-icon">🐺</div>
+                <h2>{mode === "login" ? "Hoş Geldiniz" : "Aramıza Katıl"}</h2>
+                <p className="auth-description">{mode === "login" ? "Hesabınıza giriş yaparak topluluğumuza katılın." : "ÇEÇEN DASKÜP ailesine ücretsiz katılın."}</p>
+                <form onSubmit={handleAuth} className="auth-form">
+                  {mode === "register" && <>
+                    <input type="text" placeholder="Adınız" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
+                    <input type="text" placeholder="Soyadınız" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
+                    <input type="text" placeholder="Kullanıcı adı (3-20 karakter)" value={username} onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} minLength={3} maxLength={20} required />
+                    <small>Kullanıcı adınız size özel olacaktır. İngilizce harf, rakam ve alt çizgi kullanabilirsiniz.</small>
+                  </>}
+                  <input type="email" placeholder="E-posta adresiniz" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                  <div className="password-field">
+                    <input type={showPassword ? "text" : "password"} placeholder="Şifreniz (en az 6 karakter)" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
+                    <button type="button" onClick={() => setShowPassword((prev) => !prev)}>{showPassword ? "🙈" : "👁️"}</button>
+                  </div>
+                  {mode === "register" && <div className="password-field">
+                    <input type={showConfirmPassword ? "text" : "password"} placeholder="Şifrenizi tekrar girin" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} minLength={6} required />
+                    <button type="button" onClick={() => setShowConfirmPassword((prev) => !prev)}>{showConfirmPassword ? "🙈" : "👁️"}</button>
+                  </div>}
+                  <button type="submit" disabled={loading} className="auth-submit">{loading ? "İşleniyor..." : mode === "login" ? "GİRİŞ YAP" : "ÜYE OL"}</button>
+                </form>
+                {message && <p className="auth-message">{message}</p>}
+                <div className="auth-switch">
+                  {mode === "login" ? "Henüz üye değil misiniz?" : "Zaten hesabınız var mı?"}
+                  <button type="button" onClick={() => { setMode((prev) => prev === "login" ? "register" : "login"); setMessage(""); setPassword(""); setConfirmPassword(""); }}>{mode === "login" ? "Ücretsiz Üye Ol" : "Giriş Yap"}</button>
+                </div>
+                {mode === "login" && <button type="button" className="forgot-password" onClick={handlePasswordReset}>Şifremi Unuttum</button>}
+              </div>
+            </section>
+          </div>
+        )}
       </div>
     );
   }
@@ -6771,8 +6592,7 @@ export default function App() {
             onClick={(e) => {
               e.preventDefault();
               setShowSocialMedia(true);
-              setGuestProfile(null);
-            }}
+                      }}
           >
             <span className="daskup-nav-icon">🌐</span>
             <span>Sosyal Medya</span>
@@ -6820,7 +6640,7 @@ export default function App() {
             <div className="daskup-landing-cta">
               <h3>ÇEÇEN DASKÜP'Ü KEŞFET</h3>
               <p>Paylaşımları görüntüle, herkese açık profilleri keşfet ve topluluğumuzla tanış.</p>
-              <button type="button" onClick={() => { setShowSocialMedia(true); setGuestProfile(null); }}>
+              <button type="button" onClick={() => setShowSocialMedia(true)}>
                 Sosyal Medyaya Geç <span>→</span>
               </button>
               <small>Paylaşım yapmak ve mesajlaşmak için üyelik girişi gerekir.</small>
