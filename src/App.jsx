@@ -502,6 +502,19 @@ export default function App() {
   const [dockOpen, setDockOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileQuickPanel, setMobileQuickPanel] = useState(null);
+  useEffect(() => {
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    if (!isMobile || !dockOpen) return;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+    };
+  }, [dockOpen]);
+
   const [dockDeleteMode, setDockDeleteMode] = useState(false);
   const [dockMessageText, setDockMessageText] = useState("");
   const [dockSending, setDockSending] = useState(false);
@@ -5181,7 +5194,11 @@ useEffect(() => {
             className="mobile-menu-trigger"
             aria-label="Menüyü aç"
             aria-expanded={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen((open) => !open)}
+            onClick={() => {
+              setDockOpen(false);
+              setMobileQuickPanel(null);
+              setMobileMenuOpen((open) => !open);
+            }}
           >
             <span>☰</span>
           </button>
@@ -6624,9 +6641,15 @@ useEffect(() => {
             className={activePage === "Akış" && !mobileQuickPanel ? "active" : ""}
             onClick={() => {
               setMobileQuickPanel(null);
+              setDockOpen(false);
               setMobileMenuOpen(false);
-              setActivePage("Akış");
-              navigateToPath("/akis");
+              if (activePage === "Akış") {
+                window.location.reload();
+              } else {
+                setActivePage("Akış");
+                navigateToPath("/akis");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
             }}
           >
             <span>🏠</span><small>Akış</small>
@@ -6642,6 +6665,7 @@ useEffect(() => {
                 return;
               }
               setMobileMenuOpen(false);
+              setDockOpen(false);
               setMobileQuickPanel((panel) => panel === "friends" ? null : "friends");
               setSearchResults([]);
               setMemberSearch("");
@@ -6662,6 +6686,7 @@ useEffect(() => {
                 return;
               }
               setMobileQuickPanel(null);
+              setMobileMenuOpen(false);
               setIncomingNotice("");
               setDockOpen((open) => !open);
               fetchUnreadCount();
