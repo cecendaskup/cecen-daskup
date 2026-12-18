@@ -5041,8 +5041,7 @@ export default function App() {
               className="social-logo-large"
             />
             <div className="social-header-title">
-              <h1>ÇEÇEN DASKÜP</h1>
-              <p>Çeçen Dayanışma, Sosyal ve Kültürel Platform</p>
+              <h1>Çeçen Kültürünü Merkezine Alan, Herkese Açık Topluluk Platformu</h1>
             </div>
           </div>
         </header>
