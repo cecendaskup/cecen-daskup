@@ -255,6 +255,32 @@ const MENU_ITEMS = [
   { icon: "🤝", name: "Topluluğumuz" },
   { icon: "📜", name: "Kurallar" },
 ];
+
+const SOCIAL_ROUTE_PAGES = {
+  akis: "Akış",
+  arkadaslar: "Arkadaşlar",
+  mesajlar: "Mesajlar",
+  bildirimler: "Bildirimler",
+};
+
+function getMenuRoutePath(menuName, currentUsername = "") {
+  switch (menuName) {
+    case "Akış":
+      return "/sosyalmedia/akis";
+    case "Profilim":
+      return currentUsername
+        ? `/sosyalmedia/${encodeURIComponent(currentUsername)}`
+        : "/sosyalmedia/profilim";
+    case "Arkadaşlar":
+      return "/sosyalmedia/arkadaslar";
+    case "Mesajlar":
+      return "/sosyalmedia/mesajlar";
+    case "Bildirimler":
+      return "/sosyalmedia/bildirimler";
+    default:
+      return null;
+  }
+}
  
 const MENU_BUTTON_STYLE = {
   display: "block",
@@ -646,19 +672,60 @@ export default function App() {
   return "/topluluk-kurallari";
 }
 
-if (normalized.startsWith("/sosyalmedia/")) {
+if (normalized === "/sosyalmedia" || normalized === "/sosyalmedia/akis") {
   setShowSocialMedia(true);
+  setProfileUsernameFromUrl("");
+  setViewedProfile(null);
+  setActivePage("Akış");
+  return "/sosyalmedia/akis";
+}
 
-  const usernameFromPath = normalized.slice(
-    "/sosyalmedia/".length
-  );
-
-  setProfileUsernameFromUrl(decodeURIComponent(usernameFromPath));
+if (normalized === "/sosyalmedia/arkadaslar") {
+  setShowSocialMedia(true);
+  setProfileUsernameFromUrl("");
+  setViewedProfile(null);
+  setActivePage("Arkadaşlar");
   return normalized;
 }
 
-if (normalized === "/sosyalmedia") {
+if (normalized === "/sosyalmedia/mesajlar") {
   setShowSocialMedia(true);
+  setProfileUsernameFromUrl("");
+  setViewedProfile(null);
+  setActivePage("Mesajlar");
+  return normalized;
+}
+
+if (normalized === "/sosyalmedia/bildirimler") {
+  setShowSocialMedia(true);
+  setProfileUsernameFromUrl("");
+  setViewedProfile(null);
+  setActivePage("Bildirimler");
+  return normalized;
+}
+
+if (normalized === "/sosyalmedia/profilim") {
+  setShowSocialMedia(true);
+  setProfileUsernameFromUrl("");
+  setViewedProfile(null);
+  setActivePage("Profilim");
+  return normalized;
+}
+
+if (normalized.startsWith("/sosyalmedia/")) {
+  setShowSocialMedia(true);
+  const rawSegment = normalized.slice("/sosyalmedia/".length);
+  const decodedSegment = decodeURIComponent(rawSegment);
+  const lowerSegment = decodedSegment.toLowerCase();
+
+  if (SOCIAL_ROUTE_PAGES[lowerSegment]) {
+    setProfileUsernameFromUrl("");
+    setViewedProfile(null);
+    setActivePage(SOCIAL_ROUTE_PAGES[lowerSegment]);
+    return `/sosyalmedia/${lowerSegment}`;
+  }
+
+  setProfileUsernameFromUrl(decodedSegment);
   return normalized;
 }
 
@@ -692,7 +759,22 @@ return "/";
   }, [villageBySlug, cultureBySlug]);
  
 useEffect(() => {
-  if (!authReady || !profileUsernameFromUrl || !user?.id) return;
+  if (!authReady || !user?.id) return;
+
+  const normalized = window.location.pathname.replace(/\/+$/, "") || "/";
+  const currentUsername = getUsername();
+
+  if (normalized === "/sosyalmedia/profilim" && currentUsername) {
+    const ownPath = `/sosyalmedia/${encodeURIComponent(currentUsername)}`;
+    if (window.location.pathname !== ownPath) {
+      window.history.replaceState({}, "", ownPath);
+    }
+    setActivePage("Profilim");
+    return;
+  }
+
+  if (!profileUsernameFromUrl) return;
+  if (SOCIAL_ROUTE_PAGES[profileUsernameFromUrl.toLowerCase()]) return;
 
   let cancelled = false;
 
@@ -722,7 +804,7 @@ useEffect(() => {
   return () => {
     cancelled = true;
   };
-}, [authReady, profileUsernameFromUrl, user?.id]);
+}, [authReady, profileUsernameFromUrl, user?.id, profile?.username]);
  
   useEffect(() => {
     const normalized = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -5238,6 +5320,15 @@ useEffect(() => {
                       navigateToPath("/topluluk-kurallari");
                       return;
                     }
+                    const targetSocialPath = getMenuRoutePath(item.name, getUsername());
+                    if (targetSocialPath && window.location.pathname !== targetSocialPath) {
+                      window.history.pushState({}, "", targetSocialPath);
+                    }
+                    if (item.name === "Profilim") {
+                      setViewedProfile(null);
+                      setViewedProfileFriendCount(null);
+                      setProfileUsernameFromUrl("");
+                    }
                     setActivePage(item.name);
                     setMessage("");
                     if (item.name === "Arkadaşlar") {
@@ -5788,8 +5879,8 @@ useEffect(() => {
   setViewedProfileFriendCount(null);
   setProfileUsernameFromUrl("");
 
-  if (window.location.pathname !== "/") {
-    window.history.pushState({}, "", "/");
+  if (window.location.pathname !== "/sosyalmedia/akis") {
+    window.history.pushState({}, "", "/sosyalmedia/akis");
   }
 
   setActivePage("Akış");
@@ -6676,12 +6767,12 @@ useEffect(() => {
             <span>Kurallar</span>
           </a>
           <a
-            href="/sosyal-medya"
+            href="/sosyalmedia/akis"
             className="daskup-nav-item"
             onClick={(e) => {
               e.preventDefault();
-              setShowSocialMedia(true);
-                      }}
+              navigateToPath("/sosyalmedia/akis");
+            }}
           >
             <span className="daskup-nav-icon">🌐</span>
             <span>Sosyal Medya</span>
@@ -6729,7 +6820,7 @@ useEffect(() => {
             <div className="daskup-landing-cta">
               <h3>ÇEÇEN DASKÜP'Ü KEŞFET</h3>
               <p>Paylaşımları görüntüle, herkese açık profilleri keşfet ve topluluğumuzla tanış.</p>
-              <button type="button" onClick={() => setShowSocialMedia(true)}>
+              <button type="button" onClick={() => navigateToPath("/sosyalmedia/akis")}>
                 Sosyal Medyaya Geç <span>→</span>
               </button>
               <small>Paylaşım yapmak ve mesajlaşmak için üyelik girişi gerekir.</small>
