@@ -646,7 +646,7 @@ export default function App() {
   return "/topluluk-kurallari";
 }
 return "/";
- 
+}
   function navigateToPath(path) {
     const normalized = path.replace(/\/+$/, "") || "/";
     if (window.location.pathname !== normalized) {
