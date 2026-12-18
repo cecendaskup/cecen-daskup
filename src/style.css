@@ -2219,3 +2219,27 @@ nav a:hover {
     position: static;
   }
 }
+
+
+/* Tek sosyal medya arayüzünün misafir görünümü */
+.social-app.guest-view .social-layout {
+  padding-right: 24px;
+}
+.social-app.guest-view .social-sidebar {
+  position: sticky;
+  top: 18px;
+}
+.guest-composer-prompt p {
+  color: #68746c;
+  line-height: 1.6;
+  margin: 8px 0 4px;
+}
+.guest-composer-prompt .guest-sidebar-auth {
+  max-width: 320px;
+}
+@media (max-width: 900px) {
+  .social-app.guest-view .social-layout {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
