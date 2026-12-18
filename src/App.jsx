@@ -953,9 +953,9 @@ useEffect(() => {
   setViewedProfile(null);
   setViewedProfileFriendCount(null);
 
-  if (window.location.pathname !== "/") {
-    window.history.pushState({}, "", "/");
-  }
+  if (window.location.pathname !== "/sosyalmedia") {
+  window.history.pushState({}, "", "/sosyalmedia");
+}
 
   setActivePage("Profilim");
   return;
