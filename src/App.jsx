@@ -641,12 +641,18 @@ export default function App() {
       setShowContact(true);
       return "/iletisim";
     }
-    if (normalized === "/topluluk-kurallari") {
-      setShowCommunityRules(true);
-      return "/topluluk-kurallari";
-    }
-    return "/";
-  };
+   if (normalized === "/topluluk-kurallari") {
+  setShowCommunityRules(true);
+  return "/topluluk-kurallari";
+}
+
+if (normalized.startsWith("/profil/")) {
+  const usernameFromPath = normalized.slice("/profil/".length);
+  setProfileUsernameFromUrl(decodeURIComponent(usernameFromPath));
+  return normalized;
+}
+
+return "/";
  
   function navigateToPath(path) {
     const normalized = path.replace(/\/+$/, "") || "/";
