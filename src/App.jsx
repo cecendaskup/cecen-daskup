@@ -957,62 +957,77 @@ useEffect(() => {
     return typeof name === "string" ? name.trim() : "";
   };
  
-  const openUserProfile = async (profileId) => {
-    if (!profileId) return;
-    if (profileId === user?.id) {
-  setViewedProfile(null);
+ const openUserProfile = async (profileId) => {
+  if (!profileId) return;
+
+  setShowSocialMedia(true);
+
+  // Kendi profilini açıyorsa
+  if (profileId === user?.id) {
+    setViewedProfile(null);
+    setViewedProfileFriendCount(null);
+    setProfileUsernameFromUrl("");
+
+    const ownProfilePath = `/sosyalmedia/${encodeURIComponent(getUsername())}`;
+
+    if (getUsername() && window.location.pathname !== ownProfilePath) {
+      window.history.pushState({}, "", ownProfilePath);
+    }
+
+    setActivePage("Profilim");
+    return;
+  }
+
+  // Başka bir üyenin profilini açıyorsa
+  setViewedProfileLoading(true);
   setViewedProfileFriendCount(null);
 
-  if (window.location.pathname !== "/sosyalmedia") {
-  window.history.pushState({}, "", "/sosyalmedia");
-}
+  try {
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("id, first_name, last_name, username, avatar_url")
+      .eq("id", profileId)
+      .maybeSingle();
 
-  setActivePage("Profilim");
-  return;
-}
-    setViewedProfileLoading(true);
-    setViewedProfileFriendCount(null);
-    try {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("id, first_name, last_name, username, avatar_url")
-        .eq("id", profileId)
-        .maybeSingle();
-      if (error) throw error;
-      if (!data) {
-        setMessage("Kullanıcı profili bulunamadı.");
-        return;
-      }
-       setViewedProfile(data);
+    if (error) throw error;
 
-      if (data.username) {
-        const profilePath = `/sosyalmedia/profil/${encodeURIComponent(data.username)}`;
-
-        if (window.location.pathname !== profilePath) {
-          window.history.pushState({}, "", profilePath);
-        }
-      }
-
-      const { data: friendCount, error: countError } = await supabase.rpc(
-        "get_public_friend_count",
-        { profile_uuid: profileId }
-      );
-
-      if (countError) {
-        console.error("Profil arkadaş sayısı alınamadı:", countError);
-        setViewedProfileFriendCount(null);
-      } else {
-        setViewedProfileFriendCount(Number(friendCount) || 0);
-      }
-
-      setActivePage("ÜyeProfili");
-    } catch (error) {
-      console.error("Profil açılamadı:", error);
-      setMessage("Profil açılırken bir hata oluştu.");
-    } finally {
-      setViewedProfileLoading(false);
+    if (!data) {
+      setMessage("Kullanıcı profili bulunamadı.");
+      return;
     }
-  };
+
+    setViewedProfile(data);
+
+    if (data.username) {
+      const profilePath = `/sosyalmedia/${encodeURIComponent(data.username)}`;
+
+      if (window.location.pathname !== profilePath) {
+        window.history.pushState({}, "", profilePath);
+      }
+
+      setProfileUsernameFromUrl(data.username);
+    }
+
+    const { data: friendCount, error: countError } = await supabase.rpc(
+      "get_public_friend_count",
+      { profile_uuid: profileId }
+    );
+
+    if (countError) {
+      console.error("Profil arkadaş sayısı alınamadı:", countError);
+      setViewedProfileFriendCount(null);
+    } else {
+      setViewedProfileFriendCount(Number(friendCount) || 0);
+    }
+
+    setActivePage("ÜyeProfili");
+  } catch (error) {
+    console.error("Profil açılamadı:", error);
+    setMessage("Profil açılırken bir hata oluştu.");
+  } finally {
+    setViewedProfileLoading(false);
+  }
+};
  
   const handleGoToReportedMemberProfile = async (reportItem) => {
     if (!reportItem) return;
