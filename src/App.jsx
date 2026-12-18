@@ -5175,7 +5175,6 @@ useEffect(() => {
               className="social-logo-large"
             />
             <div className="social-header-title">
-              <h1>Çeçen Kültürünü Merkezine Alan, Herkese Açık Topluluk Platformu</h1>
             </div>
           </div>
           {!user && <div style={{ display: "flex", alignItems: "center", gap: "10px", marginLeft: "auto" }}>
