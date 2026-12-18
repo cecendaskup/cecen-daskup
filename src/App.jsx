@@ -6654,12 +6654,6 @@ useEffect(() => {
             alt="ÇEÇEN DASKÜP Bozkurt Logosu"
             className="daskup-brand-logo"
           />
-          <div className="daskup-brand-text">
-            <p className="daskup-brand-subtitle">
-              <span>Çeçen Kültürünü Merkezine Alan,</span>
-              <span>Herkese Açık Topluluk Platformu</span>
-            </p>
-          </div>
         </a>
  
         <nav className="daskup-top-nav" aria-label="Ana Menü" style={{ display: "grid", gridTemplateColumns: "repeat(6, minmax(0, 1fr))", gap: "12px", width: "100%", padding: "16px 24px 10px", boxSizing: "border-box", alignItems: "stretch" }}>
