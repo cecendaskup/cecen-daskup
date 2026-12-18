@@ -2498,8 +2498,9 @@ nav a:hover {
     right: 0;
     bottom: calc(66px + env(safe-area-inset-bottom, 0px));
     z-index: 10011;
-    max-height: min(72dvh, 620px);
-    padding: 8px 16px 14px;
+    height: min(86dvh, 760px);
+    max-height: min(86dvh, 760px);
+    padding: 8px 16px calc(14px + env(safe-area-inset-bottom, 0px));
     border-radius: 22px 22px 0 0;
     background: #fff;
     box-shadow: 0 -12px 36px rgba(7, 20, 12, .2);
@@ -2614,6 +2615,22 @@ nav a:hover {
 
   .social-app > div[style*="position: fixed"][style*="right: 20px"] {
     bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+
+  /* Mesaj paneli açıkken arka plandaki akış kaymasın; sohbet kendi içinde kaydırılsın. */
+  .social-app > div[style*="position: fixed"][style*="right: 20px"] {
+    overscroll-behavior: contain !important;
+    touch-action: pan-y;
+  }
+
+  .social-app > div[style*="position: fixed"][style*="right: 20px"] > div:first-child {
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+
+  .mobile-friend-search-sheet {
+    overscroll-behavior: contain;
   }
 
   /* Mevcut sohbet dock'u alt gezinme çubuğunun üstünde tam genişlikte açılır. */
