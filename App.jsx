@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
+﻿import React, { useState, useEffect, useRef, useMemo } from "react";
 import { supabase } from "./supabase";
 import "./style.css";
 const AdminPanel = React.lazy(() => import("./AdminPanel.jsx"));
@@ -206,7 +206,7 @@ const CULTURE_ITEMS = [
   {
     name: "Geleneksel Kıyafetler",
     description: "Çeçen kültürünün geleneksel giyim mirası.",
-    image: "/gelenekselkıyafet.png",
+    image: "/gelenekselkıyafet.jpg",
     summary:
       "Çeçenlerin geleneksel kıyafetleri, tarih boyunca şekillenen maddi kültürün önemli parçalarından biridir. Günlük yaşamda, özel günlerde ve törenlerde kullanılan kıyafetler; yaşanılan coğrafyanın şartlarını, toplumsal yaşamı ve estetik anlayışı yansıtır.\n\nErkek kıyafetlerinde çerkeska, beşmet, papakha, gazırlar ve burka öne çıkan unsurlar arasındadır. Kadın kıyafetlerinde ise uzun elbiseler, zarif işlemeler, kemerler ve baş örtüleri dikkat çeker.\n\nGeleneksel kıyafetler yalnızca giyim ihtiyacını karşılamamış, aynı zamanda geçmişin yaşam biçimini ve el sanatlarını günümüze taşıyan kültürel değerler olmuştur. Günümüzde bu kıyafetler özellikle kültürel etkinliklerde, düğünlerde ve geleneksel gösterilerde yaşatılmaktadır.",
     source:
