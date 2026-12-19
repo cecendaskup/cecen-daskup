@@ -1706,7 +1706,7 @@ useEffect(() => {
             ) {
               new Notification("ÇEÇEN DASKÜP", {
                 body: "Yeni bir özel mesajın var! 💬",
-                icon: "/cecen-logo.png.png",
+                icon: "/cecen-logo-232.png",
               });
             }
           }
@@ -2116,7 +2116,7 @@ useEffect(() => {
           ) {
             const notification = new Notification("ÇEÇEN DASKÜP 🐺", {
               body: `${senderName} sana arkadaşlık isteği gönderdi.`,
-              icon: "/cecen-logo.png.png",
+              icon: "/cecen-logo-232.png",
               tag: `friend-request-${request.id}`,
             });
             notification.onclick = () => {
@@ -5120,7 +5120,7 @@ useEffect(() => {
         <div className="auth-card">
           <div className="auth-icon">
             <img
-              src="/cecen-logo.png.png"
+              src="/cecen-logo-232.png"
               alt="ÇEÇEN DASKÜP"
               style={{ width: "100px", height: "100px", objectFit: "contain" }}
             />
@@ -6812,7 +6812,7 @@ useEffect(() => {
           }}
         >
           <img
-            src="/cecen-logo.png.png"
+            src="/cecen-logo-232.png"
             alt="ÇEÇEN DASKÜP Bozkurt Logosu"
             className="daskup-brand-logo"
             style={{ width: "116px", height: "116px" }}
