@@ -1,0 +1,13 @@
+# ÇEÇEN DASKÜP
+
+ÇEÇEN DASKÜP, Çeçen köylerini, kültürünü, tarihini ve toplumsal dayanışmayı bir araya getiren Türkçe dijital topluluk platformudur.
+
+## Ana bölümler
+- Köylerimiz: Çeçen köyleri ve yerleşimleri hakkında bilgiler.
+- Kültürümüz: Çeçen gelenekleri, yemek kültürü, tarih ve yaşam.
+- Hakkımızda: Platformun amacı ve topluluk bilgileri.
+- İletişim: Platformla iletişim bilgileri.
+- Sosyal Medya: Üyelerin paylaşım ve iletişim alanı.
+
+## Ana sayfa
+https://cecen-daskup.bayammelik.workers.dev/
