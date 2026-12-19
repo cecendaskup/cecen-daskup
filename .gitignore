@@ -4,3 +4,5 @@ App.jsx.yedek
 .env
 .env.*
 !.env.example
+
+_img_backup/
