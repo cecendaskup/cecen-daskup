@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { supabase } from "./supabase";
 import "./style.css";
-import AdminPanel from "./AdminPanel.jsx";
+const AdminPanel = React.lazy(() => import("./AdminPanel.jsx"));
  
 const HERO_BANNER = "/manzara.webp";
 const SITE_ORIGIN = "https://cecen-daskup.bayammelik.workers.dev";
@@ -4604,14 +4604,14 @@ useEffect(() => {
               </div>
             )}
  
-            <AdminPanel
+            <React.Suspense fallback={null}><AdminPanel
               isActive={activePage === "Yönetici Paneli"}
               user={user}
               isAdmin={isAdmin}
               posts={posts}
               openUserProfile={openUserProfile}
               setActivePage={setActivePage}
-            />
+            /></React.Suspense>
  
             {activePage === "Profilim" && (
               <div className="profile-page">
