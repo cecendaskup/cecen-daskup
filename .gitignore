@@ -1,0 +1,6 @@
+node_modules/
+dist/
+App.jsx.yedek
+.env
+.env.*
+!.env.example
